@@ -1,0 +1,441 @@
+#+title: wb-python Agent Runtime technical reference
+#+date: 2026-11-29
+#+language: en
+#+author: Gunwoo Park
+
+[[#generation-details][AI-generated text]]
+
+* Orientation
+:PROPERTIES:
+:CUSTOM_ID: architecture
+:END:
+
+This reference covers the independent Responses API realization in wb-python.
+Use the runtime's [[file:API_RUNTIME.org][Python and Workspace guide]] for focused examples,
+[[file:RUNTIME_POLICY.org][Runtime Policy schema]] for field validation and lifecycle behavior,
+[[file:SECURITY.org][security guide]] for isolation and transport boundaries, and
+[[file:API.org][native Python interface reference]] for the existing Codex adapter.
+
+#+begin_example
+wb-plugins                         reusable Workbench protocols
+       |
+       v
+wb-templates / wb-python           executable clients and adapters
+       |                          (native Codex and independent API)
+       +-- local Profile, Scope, User Profile and Case helpers
+       |
+       +-- Session -> Conversation -> provider SDK -> Responses API
+               |           |
+               |           +-- scoped discovery, tools, working copies
+               +-- campaign, journal, checkpoint, usage and handoff
+
+consumer Workspace                 actual Scope, Runtime Policy, settings,
+                                   Profiles, grants and generated records
+wb-applications                    application-specific consumers
+#+end_example
+
+The SDK implements the runtime identity =wb-agent-runtime=. A configured Environment must admit the matching identity. The public plugin collection supplies the selected Session and Agent owners. The installed Session Protocols helper owns Profile binding and
+Parking. The Agent Profiles helper owns allocation, the invocation snapshot and
+its disposition. Multiagent System owns Case exchange and canonical integration
+semantics. The User Profile supplies human authority. The Python package connects
+these through local helpers selected by path and SHA-256. A plugin entry or a
+discovered capability is an inventory result. The applicable executable, grant
+and available local driver determine actual execution.
+
+The Project owns the work and canonical resources. A Workspace is the selected
+filesystem root and its resource boundaries. An Agent Environment identifies a
+runtime and its administrative role in the Project. A Session is a runtime
+lifecycle with its own identity and records. Its Session Profile is the
+persistent recovery and contextual association. An Agent Profile defines a
+reusable role. An Agent Instance is one allocated invocation of that role,
+associated with its actual caller. A Task is an objective and ownership record.
+A campaign can contain multiple scheduling items, and its internal item IDs
+are distinct from shared Case task IDs. A Connection session provides access to
+an environment. A native Codex Conversation or Thread has its own identity.
+
+| Source | Execution responsibility |
+|--------+--------------------------|
+| [[file:../wb_python/api_cli.py][api_cli.py]], [[file:../wb_python/api_terminal.py][api_terminal.py]] | Parse commands, select Profiles, preflight, open CLI Session, collect operator input, and drive ordinary requests, Wake or campaigns. |
+| [[file:../wb_python/api_workbench.py][api_workbench.py]] | Resolve helper pins, access Profiles and Cases, create Session, allocate Agent Instance, admit sources, persist local records and verify Parking. |
+| [[file:../wb_python/api_runtime.py][api_runtime.py]], [[file:../wb_python/api_context.py][api_context.py]] | Initialize SDK, construct requests, stream provider events, dispatch complete calls sequentially, project context, track usage, interrupt and recover a pending turn. |
+| [[file:../wb_python/runtime_policy.py][runtime_policy.py]] | Validate and pin YAML, derive effective execution parameters and identify declarative fields with partial or unavailable handlers. |
+| [[file:../wb_python/workbench_tools.py][workbench_tools.py]], [[file:../wb_python/workspace_discovery.py][workspace_discovery.py]] | Validate authority and selected Scope, separate local and provider grants, stage candidate changes, dispatch observed tools and support continued retrieval. |
+| [[file:../wb_python/workspace_execution.py][workspace_execution.py]] | Probe Bubblewrap, stage checked base and editable copy, isolate the command and persist full paged output. |
+| [[file:../wb_python/api_campaign.py][api_campaign.py]] | Persist structured campaign transitions, schedule ready items, assess receipts and completion, and resume after reports or relevant Case events. |
+| [[file:../wb_python/case_wake.py][case_wake.py]], [[file:../wb_python/case_monitor.py][case_monitor.py]] | Observe an exact granted Case task, dispatch relevant messages in foreground Wake, and collect scoped Monitor evidence. |
+| [[file:../wb_python/api_diagnostics.py][api_diagnostics.py]], [[file:../compatibility/provider/diagnostics.py][test_api_runtime.py]] | Classify errors and recovery, and exercise source-pinned fixture and transport paths. |
+
+The SDK sends explicit Responses items, local instructions, current input and
+granted tool schemas with =store=False=, =truncation="disabled"= and, when tools
+are attached, =parallel_tool_calls=False=. Runtime state keeps complete response
+groups and can use returned encrypted reasoning items. The request boundary
+excludes credentials. A changed pin can block submission. An eligible ordinary
+Workspace source can refresh and replace stale retrieval context with
+provenance checks, while the Scope, reviewed bootstrap sources, executable
+pins and verification bindings retain stronger edition checks. Model context
+assembly and budget estimation are separate from serialized JSON byte size.
+[[file:./API_RUNTIME.org::#runtime-working-context][Projection, counts and recovery]]
+
+* Configuration
+:PROPERTIES:
+:CUSTOM_ID: configuration
+:END:
+
+** Inputs in selection order
+
+1. Start with the selected Workspace, explicit =--config= and Environment.
+   =.codex/session-protocols.json= supplies the Profile and runtime work roots,
+   helper configuration, and Workspace exclusions. =runtime.json= is an
+   operator-selected helper/store binding with =agent_root=, =plugin_dirs=
+   and a =helpers= map. =session=, =activity= and =agent= are required by
+   the API adapter. =context= and =coordination= are capability-specific.
+   The =activity= pin must identify the actual helper next to the Session
+   entry point. The JSON, Workspace configuration and selected helper bytes
+   are checked by the adapter. The Profile registry and recovery record
+   govern valid Session Profile names. The Agent Profile store governs role
+   selection and per-invocation memory.
+2. Select =--workbench-scope RELATIVE_JSON= for Workspace or Case facilities.
+   The Scope interface resolves Environment and administrator authority from
+   the configured governance and User Profile. It controls read roots,
+   separate provider roots/source disclosure/exclusions, startup and
+   reference source pins, working files and proposal targets, checks,
+   execution driver, checkpoint and foreground bindings, Case/task/actions
+   and administrative limits. Helper and check definitions bind paths and
+   digests. Exact model IDs in =model_contexts= carry a source and
+   =window_tokens=, =max_input_tokens= and =max_output_tokens=. A verified
+   triple is required for YAML policy resolution. Model discovery, pricing and
+   permitted paths are distinct configuration concerns.
+3. Where selected, =--runtime-policy RELATIVE_YAML= pins a schema ="2.0"=
+   edition using the =runtime-policy= extra. The policy owner must match the
+   approved User Profile in a Workspace Scope. The CLI rejects conflicting
+   model, effort, budget mode or integer execution-limit overrides, and it
+   refuses legacy Wake flags with YAML. An optional supplied edition hash
+   must match. A CLI Session budget in this mode must fit an explicit YAML
+   Session or campaign ceiling. Scope administrative ceilings and registered
+   provider capacities constrain resolved values. Without YAML, explicit CLI
+   values apply over Scope defaults and within its ceilings. Restricted mode
+   falls back to the built-in =Limits= values below.
+4. Prices for Responses are CLI or embedding arguments, with a cached rate
+   defaulting to the ordinary input rate. Actual entitlement, permissions
+   and service availability come from the provider. The SDK reads
+   =OPENAI_API_KEY= or uses the authorized sandbox proxy placeholder. The
+   client refuses SDK info/debug logging at construction. Required SDK
+   availability, the terminal extra, YAML extra and external execution-driver
+   probe are separate checks. The local launch can succeed at preflight
+   when credential routing and model execution are still untested.
+5. Live =/limits= and =/budget= changes apply in memory where authorized.
+   Temporary task overrides expire with the task. =/limits reset= uses the
+   selected launch baseline. =/run= or =/mode= changes the next submission.
+   Adaptive allocation and projection use current observations. Persistent
+   changes to Scope, Runtime Policy, helper pins, model/rates or Profile
+   require fresh selection and verification under the governing owner.
+
+** Values and effective inspection
+
+The policy loader accepts unique string keys and YAML without aliases.
+=null= declares no added local policy limit on that dimension. The checked
+implementation distinguishes that value from an unsupported positive limit.
+=auto= resolves a verified capability when the field has such a source.
+=maximum-supported= uses the verified model maximum or applicable administrative
+ceiling. Where the YAML Workspace slice has no local ceiling, that field
+resolves without an added cutoff. =adaptive= output begins with a
+capacity-derived seed, clipped to model and Scope, then responds to observed
+output and confirmed exhaustion. Other =adaptive= statements in the YAML have
+only the consumers identified by policy inspection. Use =diagnose= with YAML
+or =/policy= for the selected edition, resolved fields, origins and per-leaf
+coverage statuses. Use =/limits= over any generic help defaults for a running
+Workspace, and =/context= for actual projection and provider accounting.
+
+| Parameter | Type and default or resolution | Application and change control |
+|-----------+--------------------------------+--------------------------------|
+| Model and reasoning | Exact string ID and one of =none=, =minimal=, =low=, =medium=, =high= or =xhigh=. Generic CLI requires a model or policy. Effort omitted leaves provider selection. | Startup. YAML uses =model.name= and =model.reasoning.default_effort=. Verify model support, context and pricing before selection. |
+| Context capacity | Positive integer tokens from the authorized exact model's Scope entry. | Startup registry, per-request projection. Counts input plus reserved output against the window and observes a separate input maximum where available. Uses the provider count route when supported. |
+| =output_tokens= | Integer tokens, minimum 16. Restricted default 768, with a fallback maximum of 4,096 absent verified output metadata (or a smaller known window). YAML resolves =output.initial_max_tokens= and =output.maximum_tokens=. | Startup, adaptation and local =/limits= within verified capacity and administrative ceiling. Keep input/output accounting separate. |
+| =model_calls=, =tool_calls=, =turn_seconds= | Integers, minima 1, 0 and 1. Restricted defaults 4, 6 and 90. YAML uses =execution.slice= integers or supported symbolic values. | Local =/limits= takes integers. Tool zero suppresses model tool dispatch. Applicable Scope ceilings also constrain cumulative task usage. |
+| =request_bytes=, =retained_turns= | Positive integer UTF-8 JSON bytes and completed turns. Restricted defaults 65,536 and 8. In Workspace these context caps apply when selected by policy, operator or applicable Scope. | Local =/limits= when granted. Provider window and minimum safe projection still apply. |
+| Prompt length | =operator.interaction.input_length_limit=, null or positive bytes. | Startup. Restricted mode defaults to 32,768 bytes. =/load= checks file selection and input eligibility. |
+| Document retrieval | Separate local/provider roots, protected paths/exclusions, file type, pinned records and ordinary source selectors. | Startup grants. Source ranges, search cursors and catalogue pages are per-operation. Provider capacity and actual filesystem constrain access. |
+| Tool execution | Selected driver =bubblewrap= and successful probe for general execution, or exact reviewed =checks= entries. | Startup. Selected paths and Session copies govern each invocation. Empty =inputs= reuses a copy. Any active duration policy also applies. |
+| Concurrency | Conversation tool calls are sequential. Each Session has one active conversation operation. | Separate Agent Instance execution and adaptive worker dispatch require an actual receiver. Policy declarations for agent concurrency do not start workers. |
+| Persistence | =runtime_work_root= and helper-owned Profile stores. YAML can declare no cumulative policy limit. | Startup path, per-operation pagination and physical filesystem limits. Session journals and checkpoints retained independently of compacted request context. |
+| Coordination | Optional Scope Case, tasks and actions. Legacy Wake takes explicit task, optional interval deadline and round count. | Startup grants. =/sleep= and =/wake= control legacy observation. Structured campaign waiting requires a granted Case task and relevant change. |
+| Finance | =enforced=, =monitor-only=, =provider-managed=. Local USD reference and USD per million input, cached input and output tokens. | CLI/YAML selection, local =/budget= when granted. Enforced mode requires a positive amount. Provider-managed mode records estimates, usage and uncertain reserves without gating on estimates. |
+| Execution mode | YAML =interactive= or =sustained-agentic=. Explicitly armed first/next submission for the latter. | Startup can arm with =--sustained=. Local =/run= and =/mode interactive=. =/continue= resumes selected suspended work. |
+| Recovery and control | Provider output and context recovery flags, Scope foreground continuation and explicit operator cancellation. | Per failure and active state. Recover context by reducing projection. Confirmed billing refusal is latched. Ctrl+C has priority. |
+
+A JSON or YAML size bound at a configuration ingress, a page size, a finite
+helper invocation, or the restricted compatibility mode's bounds have a
+different scope from accumulated Workspace documents or storage. For example,
+Workspace listings return 24 items per page, search pages scan a bounded number
+of entries, campaign status pages return 12 entries, and scoped Case queue
+pages return 32 tasks. Checkpoint payloads and normal Workspace working copies
+have no prior prototype byte quota. Case mutation still materializes the
+projection locally and uses a revision-checked atomic replacement. Some
+short operation labels, notes, helper maps and handoff formats retain
+schema or interface bounds. The human policy coverage index lives with each
+consumer's maintained =POLICY_READBACK=, and a fresh preflight is the
+effective-value source for the selected environment. [[file:RUNTIME_POLICY.org][Policy reference]]
+
+* Command-line entry points
+:PROPERTIES:
+:CUSTOM_ID: command-line
+:END:
+
+Installed =wb-api= and source =python -B -m wb_python.api_cli= share this
+parser. Run from an installed package environment or put the package root
+on =PYTHONPATH=. Place =--workspace PATH= (default current directory) and required
+=--config PATH= before the subcommand. Scope, policy and admitted document
+arguments use Workspace-relative paths. Run subcommand =--help= to inspect
+the current executable without opening a Session.
+
+| Subcommand | Arguments and observable result |
+|------------+---------------------------------|
+| =inspect= | Prints JSON with registered Session Profiles, Agent Profiles and plugin metadata. Local helper and store prerequisites apply. |
+| =diagnose= | =--environment NAME --profile PROFILE --agent-profile AGENT --workbench-scope RELATIVE_JSON [--runtime-policy RELATIVE_YAML]=. Prints checks, Scope, bindings and profile status. Inspect check values and environment matching even on exit 0. |
+| =recover-task= | =--profile PROFILE --session UUID=. [[#task-checkpoint-recovery][Read the verified task checkpoint locally]]. |
+| =chat= | =--environment NAME --input-usd-per-million RATE --output-usd-per-million RATE=, plus model or policy. Omitted =--profile= and =--agent-profile= prompt for an existing selection. Opens a new Session, enters the editor and prints the saved handoff on successful closure. |
+| =wb-python= | Existing selected native Profile, status, plan and execution interfaces under their own namespace. [[file:./API.org::#cli][Native CLI]] |
+| =wb-python-endpoint= | Existing guarded native transport endpoint. Use its own selected configuration and security contract. [[file:./API.org::#wbpy-api-local][Restricted transport]] |
+
+The complete optional =chat= argument groups are:
+
+| Group | Flags |
+|-------+-------|
+| Identity and model | =--profile=, =--agent-profile=, =--model=, =--reasoning=, =--workbench-scope= |
+| Policy and execution | =--runtime-policy=, =--runtime-policy-sha256=, =--sustained=. Without YAML use =--model-calls=, =--tool-calls=, =--output-tokens=, =--turn-seconds=, =--request-bytes= and =--retained-turns= |
+| Finance | =--budget-mode=, =--budget-usd=, =--cached-input-usd-per-million=, =--allow-budget-mode-change= |
+| Source and recording | Repeated =--document FILE=, =--section FILE EXACT_HEADING= and =--prime DOCUMENT_ID=. Flags include =--share-role=, =--share-plugin-index=, =--record-text= |
+| Local Case and foreground Wake | =--case=, =--wake-case-task=, =--wake-seconds=, =--wake-rounds=, =--wake-workflow=, =--wake-auto-continue= |
+| Recovery | =--handoff SESSION_UUID= displays a local verified handoff before a new Session. =--task-checkpoint SESSION_UUID= prepares a draft. =--resume-campaign SESSION_UUID= selects a structured campaign. |
+
+Command help and successful local operations exit 0. Parse errors and
+unrecoverable launch failures generally exit 2. A keyboard interruption at the
+outer launch boundary exits 130. During a usable terminal Session, recoverable
+errors remain local and use an error code, operation, resource and recovery
+action. =--case= selects a local view. Permissions for model-side Case tools
+come from the selected Scope. Wake selects a task and terminal. It is a
+separate foreground diagnostic or coordination path.
+
+** Read a saved task checkpoint
+:PROPERTIES:
+:CUSTOM_ID: task-checkpoint-recovery
+:END:
+
+Use the workspace and runtime configuration that own the saved task. Replace
+=PROFILE= with the selected Session Profile and =SESSION_UUID= with the exact
+independent runtime Session UUID from that Profile's records.
+
+#+begin_src sh
+wb-api recover-task --help
+wb-api --workspace /chosen/workspace --config /chosen/runtime.json \
+  recover-task --profile PROFILE --session SESSION_UUID
+#+end_src
+
+On success, the command prints local JSON with the checkpoint ID, objective,
+progress, next action, status and saved working-copy names. The lookup verifies
+Profile membership and the latest committed checkpoint against its journal
+digest. =unknown_session= means that the selected Profile does not own that
+independent Session. =checkpoint_changed= means the latest checkpoint fails
+its digest check. Recovery stops there. Inspect the retained checkpoint and journal.
+The command opens no new Session or provider connection.
+
+To continue, add =--task-checkpoint SESSION_UUID= to the ordinary =wb-api chat=
+command with the selected Profile, Agent Profile and authorized Workspace Scope.
+The new Session opens with an editable draft. Review the evidence and next
+action, then use Ctrl+S to submit or Ctrl+C to discard the draft. For a saved
+structured campaign, use =--resume-campaign SESSION_UUID= with its sustained
+Runtime Policy and review the continuation before submitting. Campaign recovery
+checks the saved journal and requires reconciliation of uncertain prior model
+or tool operations. See the [[file:./API_RUNTIME.org::#workspace-execution][Workspace recovery procedure]]
+for saved working-copy boundaries.
+
+* Interactive controls
+:PROPERTIES:
+:CUSTOM_ID: operator
+:END:
+
+Use Enter to add a line, Ctrl+S to submit the draft, Ctrl+X to execute a local
+command, and Ctrl+C to discard the draft or interrupt a foreground operation.
+Typing =/status= and pressing Ctrl+S sends ordinary text. Ctrl+C while driving a
+campaign suspends it, disarms continuation and prevents another model call
+until explicit action. A foreground campaign owns the editor while executing
+or waiting. Live progress streams to the same terminal. Use a separate
+authorized read-only observation to inspect active process and persisted
+events while the editor is busy. The confirmed process identity is
+namespace-specific. An observer outside that namespace can report UNKNOWN.
+
+| Local command | Effect |
+|---------------+--------|
+| =/status=, =/context=, =/policy= | Session/Agent Instance, campaign reason, errors/receipts, projection and policy inspection. =/policy= requires selected YAML. |
+| =/limits= with =show=, =reset=, =approve=, =decline= or =FIELD INTEGER= | Show resolved ranges/ceilings, reset, decide a pending task request, or adjust a supported value. |
+| =/budget= with =show=, =MODE= or =retry= | Inspect cost and reservations, choose an authorized mode, or explicitly clear a provider billing latch after reconciliation. |
+| =/run=, =/mode sustained-agentic=, =/mode interactive= | Arm or disarm sustained execution for the next submitted draft. |
+| =/load PATH= | Load an eligible UTF-8 Org, Markdown or text file into the editor. Review before submitting. |
+| =/browse [DIR [AFTER]]=, =/find QUERY [DIR]=, =/search QUERY [DIR]=, =/search-next CURSOR=, =/read PATH [SELECTOR]= | Local Workspace listing, paths, literal search and read. Quote spaces in arguments. A read can return a line cursor for the next page. |
+| =/drop ID= | Revoke a selected document grant and discard its dependent context. Usage and journal evidence persist. |
+| =/participants=, =/case= | Inspect registered runtime participants in the Session Profile or a selected existing Case. |
+| =/continue=, =/cancel= | Resume safe pending turn or campaign, or discard pending continuation and disarm it. Reconcile uncertain effects first. |
+| =/sleep=, =/wake= | Disable or rearm selected legacy foreground observation after reconciling pending work. |
+| =/park [SUMMARY]=, =/cancel-park=, =/quit [SUMMARY]= | Persist verified PARKED handoff, dismiss a pending Parking draft, or close with a verified handoff. Bare =/park= confirms a pending draft. |
+
+For a first local check assign the actual adapter configuration path to
+=config=, then run =wb-api --workspace "$PWD" --config "$config" inspect=.
+Verify that the Profile you intend to use appears. Then use =diagnose= with
+the exact Profile, Agent Profile, Environment and Scope. A scope/pin failure
+identifies which local selection needs repair. The corresponding consumer
+manual owns exact launcher commands, venv and credential routing.
+
+* Reusable Python interfaces
+:PROPERTIES:
+:CUSTOM_ID: python-interfaces
+:END:
+
+Import =ApiWorkbench= from =wb_python.api_workbench= and =Budget= and
+=openai_client= from =wb_python.api_runtime=. The package's native Profile and
+Codex facilities use the separate [[file:API.org][wb-python API reference]].
+
+#+begin_src python :eval never
+from pathlib import Path
+from wb_python.api_workbench import ApiWorkbench
+
+# Supply the consumer's actual runtime.json path.
+wb = ApiWorkbench.from_file(Path.cwd(), Path("path/to/runtime.json"))
+print(wb.list_profiles())
+print(wb.list_agent_profiles())
+# Local checkpoint lookup with an explicitly selected profile and session:
+# print(wb.recover_task_checkpoint(profile, previous_session_id))
+#+end_src
+
+| Interface | Arguments, result and applicable errors |
+|-----------+-----------------------------------------|
+| =ApiWorkbench.from_file(workspace, config)= | Returns selected local adapter. Invalid paths, config, helper pins or runtime root raise local diagnostics. =list_profiles()= returns names, =list_agent_profiles()= returns profile rows, =plugins()= returns inventory metadata. |
+| =wb.diagnose(profile, agent_profile, environment=…, scope=…, runtime_policy=…)= | Returns Scope/profiles and local readiness checks as a dict. Discovery of an SDK module is a distinct check from credential routing or inference. |
+| =load_runtime_policy(wb, relative)= | Returns pinned =RuntimePolicy=. Validation or missing dependency raises =WorkbenchError=. =policy.resolve(model_contexts=…, user_id=…, workspace_scope=…, ceilings=…)= returns effective startup settings, and =policy.inspect(effective)= returns the leaf readback. |
+| =openai_client(environment)= | Context manager yielding an SDK client in the selected Environment. Driver checks sandbox identity, SDK/transport configuration and credentials. The client closes on exit, uses no SDK automatic retries and leaves synthetic wall-clock timeout unset in the unlimited path. |
+| =Budget(usd, input_per_million, output_per_million, cached_input_per_million=…, mode=…, operator_mode_change=…)= | Local estimator and reservation ledger. Constructor validates modes and rates. =snapshot()= returns amounts, cost components, mode and provider refusal state. |
+| =wb.open_session(profile, confirmation, environment=…, record_text=False)= | Returns allocated =ApiSession= after verified Profile recovery and native helper binding. Pass the explicitly confirmed Profile name. |
+| =session.activate_agent(profile, client=…, model=…, budget=…, documents=…, limits=…, reasoning=…, workbench_scope=…, runtime_policy=…)= | Allocates the Agent Instance and starts an active conversation. Documents are path/heading pairs. Optional =share_role=, =share_plugins= and =initial= control extra admissions. Returns the activated Session. |
+| =session.turn(message, on_event=None, allowed_tools=None, campaign=False)= and =session.resume(on_event=None)= | Return answer text, can emit stream events, or raise a diagnostic for paused/failed execution. The internal campaign driver owns calls with =campaign=True=. |
+| =session.status()=, =session.set_limits(...)=, =session.reset_limits()=, =session.configure_budget(selection)=, =session.cancel_pending()= | Local status and controlled in-process updates. Limits and budget errors retain policy provenance. |
+| =session.park(summary)= / =session.close(summary)= | Persist and verify lifecycle handoff, returning its path. =wb.recover_handoff(profile, session_id)= returns verified text and =wb.recover_task_checkpoint(...)= returns a verified dict. |
+| =wb.coordination_snapshot(case, seconds=12)= and =wb.coordination_record(case, revision, event, seconds=12)= | Read selected Case or record a proposed event against its expected revision via the pinned helper. The caller must establish its actor/task grant. Inspect a retained result before repeating an uncertain write. |
+
+For a connected =turn= and =park= example see [[file:./API_RUNTIME.org::#start-from-python][Start from Python]].
+The application-facing integration is =ApiWorkbench= and =ApiSession=.
+=Conversation=, =Campaign=, =WorkbenchTools= and =workspace_execution= are
+implementation components. Their internals document current behavior. Replaying
+a campaign or managing copies uses the CLI, Scope-bound tools and persisted
+records. Invoking a raw helper is not a substitute for the Scope or actor
+checks at the calling boundary.
+
+* Model-facing tools
+:PROPERTIES:
+:CUSTOM_ID: model-tools
+:END:
+
+The provider function schema uses strict object arguments, with all listed
+keys required and additional properties disallowed. Values below are strings
+unless specified. For unused selector fields use the empty string where the
+specific operation allows it. JSON arrays for =requests=, =inputs= and
+=workdirs= are encoded inside the corresponding string. Result envelopes
+below identify the fields needed by callers. Additional provenance and state
+fields come from the binding. Tool errors return ={"error":"CODE"}= and can
+produce local diagnostics. Stale source or unauthorized scope errors require
+review of the implicated grant or edition. The runtime consumes complete calls
+through the same binding even after supported output recovery.
+[[file:../wb_python/workbench_tools.py][Scoped tool schemas and dispatch]]
+[[file:../wb_python/api_workbench.py][Base read tools]]
+
+| Function | Inputs and practical call | Result, grant and side effect |
+|----------+---------------------------+-------------------------------|
+| =wb_catalog=, =wb_read= | =query=""= and =id="d1"= respectively | Catalog of admitted sources or selected source text and provenance. Plugin metadata is optional. Exact admission and edition checks apply. |
+| =wb_discover= | =directory="", mode="path", query="INDEX.org"= | Eligible entries/matches and truncation indicator. =list= returns =next_after=, recursive =path=, =glob= and =text= searches use returned cursor with =mode="next"=. Provider roots required. |
+| =wb_open= | =path="docs/guide.org", heading="", lines="20:60"= | Source ID, path, text and source hash, with =next_lines= for a further range or long line. Use the same path and heading with that cursor. Eligible Workspace file and source disclosure grant required. |
+| =wb_open_many= | =requests='[{"path":"docs/guide.org","heading":"","lines":""}]'= | Ordered read results, optionally =next_index= (one-based first unprocessed request). Page a large item via its own locator. |
+| =wb_catalog_page= | =query="", after="<next_after>"= | Next catalogue page. Uses the same query and eligible grant. |
+| =wb_admit=, =wb_follow= | =path="", heading=""= and =id="d1"= respectively | List named roots or admit an eligible path/heading and establish an ID. Follow returns filtered eligible links or registered reference IDs. |
+| =wb_inventory=, =wb_run_check= | =package="<scope alias>"= for inventory and =check=""= or =check="<check ID>"= | Inventory metadata or configured check list/result. Reviewed pinned helpers only. A check output is a receipt for that exact invocation. |
+| =wb_exec= | =workdir="trial", inputs='["src"]', command="diff -ru /base /work"= | =status=, =exit_code=, =workdir=, =output_id=, =output_bytes=, initial output and next offset. Uses Bubblewrap and a copy rooted in the Session. Use =inputs="[]"= for follow-ups. |
+| =wb_exec_output= | =output_id="<id>", offset="0"= | =output=, =output_id=, =truncated= and optional =next_offset= in decoded characters. Read this Session's retained output. |
+| =wb_workfile= | =filename="notes.org", content="* Result"= | =workfile=, =sha256=, =bytes= and status. Exclusive creation of eligible files under the Session, subject to working-file scope. |
+| =wb_propose= | =id="<full source ID>", before="<unique span>", after="<replacement>"= | Candidate proposal ID, source ID, candidate hash and status. Exact target or Workspace proposal grant and eligible source required. Creates proposal only. |
+| =wb_verify= | =proposal="<proposal ID>"= | Proposal/base hashes, syntax, structural evidence, functional/scientific status, diff/optional output cursor. Session-owned candidate and matching original edition required. |
+| =wb_task_checkpoint= | =objective=, =progress=, =next_action=, =status="active"=, =workdirs='["trial"]'= | Checkpoint ID, hash and status. Other statuses =blocked= and =verified=. Saves semantic state, leaving execution independent of the save. |
+| =wb_campaign= | =action=, =item=, =objective=, =acceptance=, =dependencies=, =evidence=, =note= | Requires active structured campaign. =add= registers item and prior dependency IDs, =status= pages items/receipts by =item= cursor, =report= emits progress, =verify= links item receipts, =milestone= groups verified items, =block= records blocker, =wait= uses an authorized Case task in =evidence=, =finish= proposes conclusion. Use space-separated IDs. |
+| =wb_capabilities=, =wb_diagnostics= | =plugin="wb-agent-runtime"= or empty for capability discovery. Diagnostics takes no arguments. | Compiled binding availability, Scope and evidence limits. Discovery alone runs no external capability. |
+| =wb_request_limit= | =field="model_calls", value="12", reason="<specific need>"= | Task-scoped request status within administrative limits. Supports the four adjustable execution fields. Explicit delegation or local decision applies. |
+| =wb_prepare_parking= | =summary="<verified continuation summary>"= | Prepares a local draft for a current human request. Operator =/park= commits the lifecycle state. |
+| =wb_review= | =proposal="<verified ID>", note="<review request>"= | Draft handoff and, with a Case offer grant, a Case readback. Maintains the canonical integration owner's decision. |
+| =wb_improvement= | =issue=, =expected=, =observed=, =evidence=, =attempted=, =scope=, =acceptance= | Bounded issue handoff with reference/digest and availability or Case recording status. Equal repeated requests reuse the existing record where confirmed. |
+| =wb_case_queue=, =wb_case_status=, =wb_case_history= | =after=""= (queue), =task="<id>"= (status) and =task="<id>", cursor="0"= (history) | Revision with visible tasks, state/limited notes, or paged notes plus optional =next_cursor=. Task scope and message-read grant control visibility. |
+| =wb_case_message=, =wb_case_return= | =task="<id>", note="<message>"=. Add =proposal="<verified ID>"= for return | Record authorized note or return and verify readback, with explicit already-recorded or unconfirmed state on matching/uncertain operations. Accepted task assignment and return grant are required for return. |
+
+General execution can compose existing admitted software, compile files, run
+tests or produce candidate artifacts in its working copy without a dedicated
+tool per logical capability. The network and credential isolation apply to
+that execution. Dedicated provider and reviewed helper bindings use their
+own checked execution paths. [[file:./API_RUNTIME.org::#workspace-execution][Execution namespace and examples]]
+
+* Lifecycle, coordination and data
+:PROPERTIES:
+:CUSTOM_ID: lifecycle
+:END:
+
+A completed response ends one provider cycle. A completed slice records the
+actual slice boundary. Foreground slice continuation resumes safe pending
+operations. A structured sustained campaign assesses its backlog after model
+responses, checkpoints and reports. It selects a ready item whose prerequisites
+are verified, preserves a blocked item and can proceed with another. Completion
+requires a nonempty verified backlog, a =finish= candidate and a successful
+closing model response. Runtime receipt linkage establishes tool evidence for
+a criterion. The quality and completeness of substantive scientific or
+functional evidence still depend on the applicable test. Operator interruption,
+provider/resource refusal, failure or persistent stalled progress has its own
+recorded disposition. A Case event wait uses deterministic observation of the existing store at
+bounded intervals. The foreground observer backs off from one to eight
+seconds without model polling. A qualifying event must be from the named
+recipient, carry the exact Case task, and have a matching operation kind.
+[[file:./RUNTIME_POLICY.org::#sustained-execution][Policy and continuation semantics]]
+
+An Environment grant determines its actor, tasks and actions. A Case is
+selected explicitly. Task offer, acceptance and ownership use the existing
+local coordination helper and the receiving Environment's role. The model queue
+binding exposes scoped observation. Tool-level message, proposal return, review and
+improvement are separately granted. Wake is scoped to an exact receiving
+task. Primary/Subordinate assignment determines canonical integration
+authority. Ordinary access, execution and output depend on the selected
+Scope. The responsible receiving Environment resolves a handoff, checks its
+artifact and digest, records acceptance or disposition and then follows
+authorized integration. Shared storage or a remote note alone supplies no
+independent worker. [[file:./API_RUNTIME.org::#foreground-case-diagnostics][Wake and review procedure]]
+
+| State owner and path relative to runtime Session | Format, integrity and access |
+|--------------------------------------------------+------------------------------|
+| =events.jsonl= and live checkpoint status, Session owner | Appended events with in-process pending operation status. Default user and answer events use hash/length instead of bodies. Usage, errors, tool evidence and transition details remain. Read with local status/observation and inspect incomplete writes before restart. |
+| =task-checkpoints/<UUID>.json=, Session owner | Objective/progress/next action/status and copy names. Exclusive write, fsync and journal digest receipt. =recover-task= and =--task-checkpoint= use the latest committed verified checkpoint. |
+| =campaign_transition= events, campaign owner in Session journal | Sequence, previous digest, operation, details and commit. Replay validates chain and links a resumed campaign to its prior Session and commit. External work and ambiguous operations are reconciled before resumption. |
+| =execution/<name>/{base,work,inputs.json}= and =execution-output/<id>= | Per-copy base, writable tree and pin manifest. Captured output has an owned ID. Restore selected parked copies after checking prior manifest and current grants. |
+| =working/=, =proposals/<id>/record.json= and candidate | Session-owned workfiles and proposal metadata with source/candidate hashes, actor and Scope edition. =wb_verify= checks structure and source conflict. Review or Case return carries a pin. |
+| =HANDOFF.org= and Session/Agent Profile records | Verified handoff, lifecycle and runtime association, with persisted Profile recovery evidence. =/park=, =/quit= and recovery helpers own the write/readback. |
+| Selected Multiagent Case outside Session state | Revision-checked task and event record. Case history and queue model pages restrict selection. Local coordination helper reads the full projection. |
+| Usage and policy readback | Journal records provider-reported tokens and separate local estimates, reservations and policy/Scope evidence. Scope, YAML and launcher own effective launch configuration. |
+| Improvement handoff | Session draft with source ref/hash and authorized Case record when available. Record receipt status preserves unconfirmed delivery and local fallback. |
+
+* Verification boundary
+:PROPERTIES:
+:CUSTOM_ID: evidence
+:END:
+
+The command reference describes the included text and scoped workbench interfaces.
+A source declaration, an offline help result, a fixture runtime, a local
+Bubblewrap run and a live provider Session give different evidence. Use the
+consumer's current acceptance records for outcomes in its target environment.
+Local entry points and their fixture tests cannot establish actual provider
+availability, independent worker activation or cross-mount receiving behavior.
+
+* Generation details
+:PROPERTIES:
+:CUSTOM_ID: generation-details
+:END:
+
+Gunwoo Park directs the project. The [[file:../documentation/provenance.json][edition provenance]] records the scope and assistance for these SDK documents.

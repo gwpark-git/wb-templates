@@ -63,6 +63,8 @@ velocity reconstruction. See the measured refinement,
 C++–Python comparison and publication scope.
 [Inlet velocity validation](docs/INLET_VELOCITY.org)
 
+A prescribed-velocity input uses the specified inlet velocity directly. The viewer’s eight full archived cases use that boundary and support profile replay. To evaluate the pressure-inlet stencil, use the inlet report's clean analytical problem and compare its velocity error under grid refinement. For a missing Level 2 sibling in a Level 3 build, export the complete `mbla-cpp` package to a new directory. Its unity-provider fixture compares axial, integral and outlet tables with the Level 2 built-in unity closure. [Unity provider instructions](modern-lv3/README.md)
+
 ## Build the root C++ baseline
 
 Run these commands from the mBLA package root to build its baseline CLI.

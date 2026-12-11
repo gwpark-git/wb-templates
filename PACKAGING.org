@@ -3,8 +3,7 @@
 
 * Collection
 The catalog =templates.json= identifies each reusable child and its entry
-document. The wb-python entry supplies documentation for a separately supplied
-runtime. Each scientific template owns its interfaces, data formats, tests,
+document. The wb-python SDK can be installed from its independently exported source. The wb-studio scaffold creates a synthetic workspace at a new destination. The role exercise is shared collection material. Each scientific template owns its interfaces, data formats, tests,
 dependencies, scientific assumptions and applicable licenses.
 
 * Verify and copy
@@ -13,6 +12,8 @@ counts and SHA-256 hashes. Use =tools/export_template.py= with a new output
 directory to copy one child or the collection. Copy dependencies separately
 and use the child guide to run a supported example. For mBLA Level 3,
 copy the whole mBLA package so the example can build against its Level 2 solver.
+
+Export IDs and folder names can differ. The =bd-mc= selector copies =wb-bd-mc/=, and =mbla-cpp= copies =wb-mbla/= with its Level 2 sibling for Level 3. A detached mBLA child receives =LICENSE.NEW= alongside its own grant and notices. If the destination already exists, preserve it and select a fresh path. A changed file hash calls for comparing with a trusted copy of the exact edition. The [[file:documentation/collection-guide/_reference.md][functional reference]] lists selectors, kinds, edition markers and dependencies.
 
 * Maintained documentation
 Place concise explanations at meaningful source, script and configuration

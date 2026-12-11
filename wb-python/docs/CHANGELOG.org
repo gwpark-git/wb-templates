@@ -1,0 +1,4 @@
+#+title: wb-python public edition history
+
+* 0.9.0
+The SDK installs as wb-python, imports as wb_python, and supplies eight console scripts. The prior public collection documented the 0.2.0 interface. See [[file:SDK.org][installation, managed prerequisites and receipt recovery]] and [[file:REMOTE.org][wire compatibility]].

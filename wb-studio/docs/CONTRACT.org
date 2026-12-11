@@ -1,0 +1,10 @@
+#+title: Workspace creation contract
+
+* Inputs and owner
+Python 3.11+ on POSIX opens the selected parent and reads the kit's fixed =workspace-templates.json=. The generator requires one fresh destination and an optional ID and printable label. It checks every directory component, refuses links, and creates files with exclusive access. An operator controls any subsequent application registration or enrollment.
+
+* Produced files
+The workspace contains =documents/WELCOME.org=, synthetic Profile, task and validation records under =metadata/=, and a passive HTML example under =publications/=. =config.json= registers these paths. =workspace-templates.json= lists five declarative views. =resource-accounting.json= and =knowledge-selection.json= select local resources for optional tools. =WORKSPACE.org= explains how to inspect the result. =recipe.json= identifies every other member and pins its bytes with SHA-256. A successful hash comparison establishes byte equality. It supplies no execution approval or scientific validation.
+
+* The first and second invocation
+Run =python3 create_workspace.py --workspace /path/to/NEW_DIRECTORY=. The response names the workspace, edition and number of files created. The same command with the same destination refuses. A failed write after creating the directory may leave partial files. Preserve the partial destination for inspection and select a fresh path for another attempt. The [[file:../tests/test_generator.py][scaffold-only fixture]] checks recipe hashes, absence of active grants and preservation of existing files.

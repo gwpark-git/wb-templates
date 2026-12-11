@@ -26,6 +26,10 @@ for the relationship between tested capabilities and each level.
 
 The remaining Level 2 workflow check needs exact labeled-event ordering and tolerance-based numerical agreement. Invoke the legacy executable directly for active shear. The Python `LegacyRunner` accepts quiescent cases only.
 
+## Follow a short run through restart
+
+From a built child, run the CPU quickstart to a fresh destination. Its `run.json` and compressed trajectory describe the sampled run. For exact continuation from a simulation in memory, use `bdmc.io.save_checkpoint` to write a new checkpoint, then `load_checkpoint` to restore state and RNG history. The supplied test advances three steps, saves, samples the next 13 steps on both original and restored objects, and checks arrays including steps, positions, forces and energy. It covers Brownian and dumbbell models with both supported noise policies. With the test dependencies installed, run `python -m pytest -q tests/python/test_checkpoint_io.py` from the child root. A damaged state or unsupported checkpoint version is rejected. Retain the original checkpoint and resolve the edition or integrity error before continuation. [CPU quickstart](BUILD_AND_USAGE.md) · [Exact continuation fixture](../tests/python/test_checkpoint_io.py)
+
 ## Recorded bounded evidence
 
 The [equilibrium EOS comparison](EQUILIBRIUM_EOS.org) adds a separate hard-sphere MC unit target, a stored-observation replay and a matched LAMMPS soft-BD comparison against Carnahan–Starling. Pressure agreement has model-, density- and estimator-specific limits. The MC clock covers trials and provides no physical transport measurement.

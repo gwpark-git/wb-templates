@@ -23,8 +23,8 @@
     },
     {
       "path": "CITATION.cff",
-      "bytes": 420,
-      "sha256": "f2c10ee19714756fdc94db2a389bc18d3352dc0cc6c944f99d882713f522ba30"
+      "bytes": 437,
+      "sha256": "46eeb5b657cbfc20fae7e80e05aed04da3d700493046f261c3cf31e7c2800578"
     },
     {
       "path": "LICENSE",
@@ -33,8 +33,8 @@
     },
     {
       "path": "LICENSE_SCOPE.md",
-      "bytes": 2744,
-      "sha256": "a8292f48f74836dd32d2329cfba3fa15d5116a7f1ac1ecd58ba64d249612f1b7"
+      "bytes": 3217,
+      "sha256": "ae8201dcf5c7a4aedfbd59c069d2478e9a043c52b1d269cdd3dfb9ae59e01c7b"
     },
     {
       "path": "NOTICE.md",
@@ -43,33 +43,38 @@
     },
     {
       "path": "PACKAGING.org",
-      "bytes": 1143,
-      "sha256": "d8723bb241720fe51b2b789cba45eedd6ce585704d115f475a6fc55aa9b22b82"
+      "bytes": 1791,
+      "sha256": "1aa936d6050c5a6f05afb0056bb1cda3a06342eff2a712c374f7694132a41570"
     },
     {
       "path": "README.de.md",
-      "bytes": 14139,
-      "sha256": "b482883b8c648908498cfd10502aa7e55e2bd29b223a971d1c4f8c432767552b"
+      "bytes": 15052,
+      "sha256": "9c55fad9c2d6de6c12c98a1e412ea571be4d3cee7c1b80e98edee5f820215027"
     },
     {
       "path": "README.ko.md",
-      "bytes": 12820,
-      "sha256": "926259c8220f21043aa9c6d54f555aefcae626d11c6aa358c5b5a093a31c0578"
+      "bytes": 13895,
+      "sha256": "4bd57298d470cd34760c0ce4580f484869efb0b1b0e96d667d3fda3a3f4c2820"
     },
     {
       "path": "README.md",
-      "bytes": 14096,
-      "sha256": "c0abc4306cf867480512901d973ed2ae4e8110044300f27eca3922953f4c35fb"
+      "bytes": 15072,
+      "sha256": "29128f627b0562e5f2bff9c51537f7b378c0906dd50d857ca5caa37801b03149"
     },
     {
       "path": "documentation/README.md",
-      "bytes": 2719,
-      "sha256": "ffc5020093ba5af1c0813087cbaf77072585b68d8e54ac20542c901f06add7cb"
+      "bytes": 2973,
+      "sha256": "cca5dd8371ac8ebcfaa5dfa135001df5738b32f7b6ba186ce901b92a2a2a6ecd"
+    },
+    {
+      "path": "documentation/changes-0.6.0.md",
+      "bytes": 4539,
+      "sha256": "439d679b6799c6bccdc5f68a0341b3f30a7c444b0c9a09f79aefdf73dd236839"
     },
     {
       "path": "documentation/collection-guide/_guide.md",
-      "bytes": 12628,
-      "sha256": "35ca643f980ef396926f8036ff25054611e85ca1a4741ab621cba1cb63038f88"
+      "bytes": 15859,
+      "sha256": "4c0ffe775bfa71792455fc6e4489145735205a518d8b14ff317feecaffe4808a"
     },
     {
       "path": "documentation/collection-guide/_quarto.yml",
@@ -78,13 +83,8 @@
     },
     {
       "path": "documentation/collection-guide/_reference.md",
-      "bytes": 4618,
-      "sha256": "fd74c8900aecbf3ac479b22b7fd26945c7314332a0ef615f0587537f8df0d3a4"
-    },
-    {
-      "path": "documentation/collection-guide/report.html",
-      "bytes": 1225587,
-      "sha256": "f5137dc8191cc07b709d6c332a990a4c50e351120de8ad8eb2f01588a8b1ce25"
+      "bytes": 7525,
+      "sha256": "ea17c056d84ed250bb6706fdb704885b29dd7ed213646c7990bc377878de3950"
     },
     {
       "path": "documentation/collection-guide/report.qmd",
@@ -258,13 +258,53 @@
     },
     {
       "path": "documentation/wb-python-preset.md",
-      "bytes": 3394,
-      "sha256": "6f2006ce9cb4d128e0ed8f617ce92e34f6b12e56bdf250111aaadbce7227a29b"
+      "bytes": 3681,
+      "sha256": "4f4e31f08f653e28d6f6bdec0856fa949cb1e214bddca0c9092e2a2c2120da4e"
+    },
+    {
+      "path": "examples/affiliated-agents/README.md",
+      "bytes": 4718,
+      "sha256": "8d18694ceb0ef5dac48c8a2eeafe413de80715485ec322844f710d21363ebd8e"
+    },
+    {
+      "path": "examples/affiliated-agents/TASK.org",
+      "bytes": 1283,
+      "sha256": "4ebfc9c4394bfe009fb4f220a3283c3c011cc48e7b6c44e9af1f0f3cba1c8f2a"
+    },
+    {
+      "path": "examples/affiliated-agents/expected-observations.md",
+      "bytes": 2687,
+      "sha256": "e16a3ca8d59fa88a60704fbc34df84080c522dac57d9d2222c027b319a418e9c"
+    },
+    {
+      "path": "examples/affiliated-agents/inspect_measurement.py",
+      "bytes": 897,
+      "sha256": "6f337b403c41e4bace13601dc5ce9c0f166bcb2b61ff43c173152dbb90aa9fd6"
+    },
+    {
+      "path": "examples/affiliated-agents/measurement.csv",
+      "bytes": 223,
+      "sha256": "ded807357a4043973a732600d01d7a9ca1033a5c35b7641b4d51ea444b8b83ae"
+    },
+    {
+      "path": "examples/affiliated-agents/roles/applied-mathematician.json",
+      "bytes": 728,
+      "sha256": "3a4e4588c929fa57cdf8e0e2addb5253f438dd5f34407a8e7c5c7f8dca580c06"
+    },
+    {
+      "path": "examples/affiliated-agents/roles/colloidal-scientist.json",
+      "bytes": 719,
+      "sha256": "7206d7a11ec6688726267bf0e1b5d48bc7a5b95c9de262a002e158b44fc0faa3"
+    },
+    {
+      "path": "examples/affiliated-agents/roles/data-scientist.json",
+      "bytes": 724,
+      "sha256": "3a6ca588b4f08a98b9b5fd8aca041d28288a84ece8a9338f3bbd0486835f3ef4"
     },
     {
       "path": "examples/bdmc-eos/README.md",
-      "bytes": 4820,
-      "sha256": "ccbc2f8b578c70fbcd0f0fad5eef063cf79647c501f9f7a9788b2b7d553f57f4"
+      "bytes": 5582,
+      "sha256": "667c9bd1edf8d8fbc2c59dadd39f41d7b21fd7bcafc00897882964045c7b6868"
     },
     {
       "path": "examples/bdmc-eos/equation_of_state.csv",
@@ -363,8 +403,8 @@
     },
     {
       "path": "provenance/DOCUMENTATION_PROVENANCE.json",
-      "bytes": 20913,
-      "sha256": "1a07b30c8b64e810fa655c4da6bb262f47cb0034a2927f50f1744c4a33679c07"
+      "bytes": 22066,
+      "sha256": "6c1b234c1879b7739ec5bbbd039dad76ba16dcee79ba141101f2cb491e7df709"
     },
     {
       "path": "provenance/VALIDATION.org",
@@ -423,8 +463,8 @@
     },
     {
       "path": "templates.json",
-      "bytes": 2158,
-      "sha256": "c46ca5e7219c1fed3f6df8a3eb99edb68c966768dec3d3924209f60dd94ae589"
+      "bytes": 3381,
+      "sha256": "b7d9c35d073c8d53b068399c3fb785ad059c60fba9b7695b854052705d268773"
     },
     {
       "path": "tools/build_html.py",
@@ -528,8 +568,8 @@
     },
     {
       "path": "wb-bd-mc/docs/VALIDATION.md",
-      "bytes": 6262,
-      "sha256": "5a26158b6ef25e0eba2b4cb431bc3dc53e7273c201bf8c272b931d6399229075"
+      "bytes": 7240,
+      "sha256": "3502d43aef6bb3902d57de1dd3ea2c372ec2e0417b00888cce5ed8e42a36ff4e"
     },
     {
       "path": "wb-bd-mc/examples/benchmark_neighbors.py",
@@ -2078,8 +2118,8 @@
     },
     {
       "path": "wb-mbla/README.md",
-      "bytes": 6793,
-      "sha256": "18b48f7efc57bcd59c23666f03eacd51c7dea920a0a8bcf5041fc039d1f2602c"
+      "bytes": 7367,
+      "sha256": "47b119e1c6410fa51780fd82092c8dbe7f334e431548f52d28987b74b738e306"
     },
     {
       "path": "wb-mbla/THIRD_PARTY_NOTICES.org",
@@ -2967,34 +3007,564 @@
       "sha256": "190eb433abf1657b69da636b08fdfa1dc272fe2da08c5564a02394ad689ac5a2"
     },
     {
+      "path": "wb-python/LICENSE",
+      "bytes": 1068,
+      "sha256": "fd657a5b6158129af52d8c4145d80b80c52a15cce9e089a04e1d2e8a21edd99f"
+    },
+    {
+      "path": "wb-python/MANIFEST.in",
+      "bytes": 2011,
+      "sha256": "1b832b19ca0597c1c52c714ce9d5f642fe36d818e82339e1fc87778ae5148b83"
+    },
+    {
+      "path": "wb-python/NOTICE.md",
+      "bytes": 326,
+      "sha256": "bf623cb24f6ee58e3c699f54591a3f0ec44a4fd340860d20e0bdb7682d13b74e"
+    },
+    {
       "path": "wb-python/README.md",
-      "bytes": 2091,
-      "sha256": "9b543c7c86174066c9783dbb7e52f950382b895177184b04fbe9ce32b77e32ea"
+      "bytes": 1673,
+      "sha256": "6dcdb5123e65704da0481e7fd436238cedccaa223de2a7243b042005e74e6b8b"
+    },
+    {
+      "path": "wb-python/compatibility/managed/README.md",
+      "bytes": 1137,
+      "sha256": "ba6d76ed9c2a18a46e13fda1287167bd50ce173bfd77615448b877d3857aac94"
+    },
+    {
+      "path": "wb-python/compatibility/managed/native_fixture.py",
+      "bytes": 40408,
+      "sha256": "3067285b59b49c78ba16b2024802fcc5f89771253059a00b283aa44b5ea154f3"
+    },
+    {
+      "path": "wb-python/compatibility/managed/notebook_rules_fixture.py",
+      "bytes": 9856,
+      "sha256": "3f1e64d75e96730da59cc6500d0dd60c6b2ab0c4ae3b26ccd1a36d709d931d43"
+    },
+    {
+      "path": "wb-python/compatibility/managed/profile_revision_fixture.py",
+      "bytes": 9624,
+      "sha256": "3e97a8d43b36c64bb4986dc2d6409bd7d961c410332e8fffaad7f92225cc8f8f"
+    },
+    {
+      "path": "wb-python/compatibility/managed/sub_return_fixture.py",
+      "bytes": 12636,
+      "sha256": "130594add35579ac52362c9c270f5413658761d185ca9a28d9ace8e22d484c93"
+    },
+    {
+      "path": "wb-python/compatibility/managed/tui_fixture.py",
+      "bytes": 24950,
+      "sha256": "ee15c106f237a158fd6449aa5c350a32f0c652853fd0dfaaea6311e6c18dff14"
+    },
+    {
+      "path": "wb-python/compatibility/managed/visit_fixture.py",
+      "bytes": 19862,
+      "sha256": "aec8cf0c9889b7205b89e02ceb8134c966f7b8b64a83c4f2efcd64d6e9ed35d1"
+    },
+    {
+      "path": "wb-python/compatibility/managed/visit_review_fixture.py",
+      "bytes": 7330,
+      "sha256": "4a34190decda85c11a8b3bf782d3e1bbf402252ed71435dc1db9965d270af56e"
+    },
+    {
+      "path": "wb-python/compatibility/managed/visit_tool_scope.py",
+      "bytes": 3727,
+      "sha256": "fd1ca82e7e7acacc15fa3abaf08c8238ec7bd74844d886d9364fef3210b27f02"
+    },
+    {
+      "path": "wb-python/compatibility/provider/diagnostics.py",
+      "bytes": 6021,
+      "sha256": "23dd2d7b080ad703c934b7801c3dd9f8ae54978b2b088fa7efa530d833f7a5da"
+    },
+    {
+      "path": "wb-python/compatibility/v1/README.md",
+      "bytes": 1619,
+      "sha256": "ef40c782c2c1157c55a45477a62813ec3cb55ed4b005a1d1eb55dfc0456b1455"
+    },
+    {
+      "path": "wb-python/compatibility/v1/check_endpoint.py",
+      "bytes": 5860,
+      "sha256": "9194bd9a5f4f8dc7eeff3aaabc0544230bb10257233a5be41b36904d1bd36670"
+    },
+    {
+      "path": "wb-python/compatibility/v2/check_capacity.py",
+      "bytes": 6130,
+      "sha256": "de6611ce928d983976ee34801f7911641df8f19cd0fa663b61b8e99792d36ece"
+    },
+    {
+      "path": "wb-python/docs/AGENT_VISITS.org",
+      "bytes": 11443,
+      "sha256": "cc38c0e00c57c2d9ed1e5e1a7d1778c8c6bc247b2f08bfd84ae61a84944bc1b5"
     },
     {
       "path": "wb-python/docs/API.org",
-      "bytes": 11401,
-      "sha256": "01d23c7b1cbbd46cb9ef47c643d032b62fb9635f5065b788db410fd8a41b3af0"
+      "bytes": 24102,
+      "sha256": "2c86af56623ce02724a4a97624911f3968e2b686746c179edfd8ae041375f135"
+    },
+    {
+      "path": "wb-python/docs/API_RUNTIME.org",
+      "bytes": 42543,
+      "sha256": "ca1c8e5de451a37ae310e2a3ab1f7138678504bd8ccbf658754379c09e71c468"
+    },
+    {
+      "path": "wb-python/docs/CHANGELOG.org",
+      "bytes": 324,
+      "sha256": "d5c6234720b63404e5b8a0d2ea396f3c1f0a8299eb74edab92539761b1e3fad0"
+    },
+    {
+      "path": "wb-python/docs/MANAGED_STUDIES.org",
+      "bytes": 26089,
+      "sha256": "b8135b37181d0a9223c8b371e0787357b0f23a08a603a3b3c3de7ace0b2085d0"
+    },
+    {
+      "path": "wb-python/docs/NOTEBOOK_RULES.org",
+      "bytes": 9012,
+      "sha256": "9a2f5bb264444faee9e0c6cbcb26a0cfde05af163efefe08496f2e8a090f9ec2"
     },
     {
       "path": "wb-python/docs/READER_GUIDE.org",
-      "bytes": 16108,
-      "sha256": "089ffcfa576ef387355eb373f87448680cd2843f7217842eae98da8d6b61fd1f"
+      "bytes": 16179,
+      "sha256": "fd190f706192901be4da2223dde75f33e5bd599ee81a9e0402ee332119235ae1"
     },
     {
       "path": "wb-python/docs/REMOTE.org",
-      "bytes": 8617,
-      "sha256": "f87b9c38e9f0f0dab947b61f5b3ea8b2394243999c742b9a099c69f6522512f6"
+      "bytes": 8646,
+      "sha256": "9cabad25b4f83450555a0bfeb27e3eacfdac5cd8671777cb6f459d72f22a295a"
+    },
+    {
+      "path": "wb-python/docs/RUNTIME_POLICY.org",
+      "bytes": 8699,
+      "sha256": "7fb978f75d059146ec16866d62ee47c5c5f30cab73887eff903f122a8f7c6375"
+    },
+    {
+      "path": "wb-python/docs/RUNTIME_REFERENCE.org",
+      "bytes": 39549,
+      "sha256": "10dd7674efe2da21596e0ec906a56a3a086a4552e926cf0d901961c4272742c7"
+    },
+    {
+      "path": "wb-python/docs/SDK.org",
+      "bytes": 11206,
+      "sha256": "f6cebaee4e0cd8ad65d748eb98f3259bd12d1bb81b0209932054ddb96e478d03"
     },
     {
       "path": "wb-python/docs/SECURITY.org",
-      "bytes": 5200,
-      "sha256": "db2063bdac81cefe74f56e144cd3e35d51f4357791e6b7858408a6375b2c8905"
+      "bytes": 6663,
+      "sha256": "352bbac9f87005a076a898647e567bb127876d977e207d8daa002d2fa65697a9"
     },
     {
       "path": "wb-python/docs/VALIDATION.org",
-      "bytes": 3172,
-      "sha256": "8f9364801a21caeba2f35f4716be91615eb626aa806d9b747c2ffdb9ff31f4e2"
+      "bytes": 929,
+      "sha256": "0798b7b0f82121f50605e7c6f3c491334d5122b19e3f3349cd48002a837d972d"
+    },
+    {
+      "path": "wb-python/documentation/assets/python-execution.svg",
+      "bytes": 6575,
+      "sha256": "addcb4c6c5c1c6238a8fb25c084b011fe29b6181ff48adac8f4ab226312addf9"
+    },
+    {
+      "path": "wb-python/documentation/provenance.json",
+      "bytes": 370,
+      "sha256": "bd630482005326af0ad319f86e4cbd28596b9dd0933d4796b8aca2731c0f414e"
+    },
+    {
+      "path": "wb-python/documentation/start-here.md",
+      "bytes": 522,
+      "sha256": "75791e3b2451aa8f6ec9853ec29a6f3dfffac7956978edde8d3e6075e56a744e"
+    },
+    {
+      "path": "wb-python/examples/first_use.py",
+      "bytes": 2237,
+      "sha256": "d8f077405545c5903b84b0fa0d8bb8629ede819d211ba8f68424402ca0ee5e26"
+    },
+    {
+      "path": "wb-python/examples/local_client.py",
+      "bytes": 908,
+      "sha256": "acb93e1a2de7eba363671e8de936647e77c240596c2648df62ef42aef0d78bcd"
+    },
+    {
+      "path": "wb-python/examples/local_workflow.py",
+      "bytes": 6641,
+      "sha256": "a2051f659baa7341690d711e0b2777191215391831964de9ef6c54f8657887cd"
+    },
+    {
+      "path": "wb-python/examples/native_request.py",
+      "bytes": 2125,
+      "sha256": "575612b37998f1634a9be391e056ac6d7661fc50d982442d67d770cbfcc485c5"
+    },
+    {
+      "path": "wb-python/examples/receipt_readback.py",
+      "bytes": 1878,
+      "sha256": "ae35cbc59dbb62a6b5194ebd4b1ac2235dc80d2eaaa32974a0f1dd90b06ebe52"
+    },
+    {
+      "path": "wb-python/examples/selected_request.py",
+      "bytes": 886,
+      "sha256": "c07a56f03790cf8caf17afe4c5cee8fec00652993366801d308bd3fa013ae781"
+    },
+    {
+      "path": "wb-python/examples/selected_templates.py",
+      "bytes": 605,
+      "sha256": "96aa13058405ec93351ac6e64f812b58158b55213962dc6543f968ce6616c73e"
+    },
+    {
+      "path": "wb-python/pyproject.toml",
+      "bytes": 968,
+      "sha256": "d6a769e34988a4d444575243ef18a30035d869a5e8ef1a9b309fd1b1e4f6dbd1"
+    },
+    {
+      "path": "wb-python/tests/test_agent_visits.py",
+      "bytes": 6728,
+      "sha256": "05c99ce01ec8d12096624d8e78793827eda18b333852cc9c59ae60c55f5e7af5"
+    },
+    {
+      "path": "wb-python/tests/test_api_transcript.py",
+      "bytes": 2974,
+      "sha256": "371259b5379583ffcdfce9406c89f706a93c39cb37716d21921cb3f54602789b"
+    },
+    {
+      "path": "wb-python/tests/test_connection_capacity.py",
+      "bytes": 6705,
+      "sha256": "915de14590c9979d34d59eff19e1c68d84569d128273ba4a1f095b03b6f2c135"
+    },
+    {
+      "path": "wb-python/tests/test_endpoint.py",
+      "bytes": 17385,
+      "sha256": "8d1e652193231e7c4fd59d332e25107d5994cac7a75752c7bb408989f7c368ff"
+    },
+    {
+      "path": "wb-python/tests/test_endpoint_authorization.py",
+      "bytes": 6102,
+      "sha256": "e3673e99b0cd5ff47732e5d4c02c6b7883d0ce5734898d002c0289399150f8ae"
+    },
+    {
+      "path": "wb-python/tests/test_foundation.py",
+      "bytes": 23919,
+      "sha256": "6cb7ad0cb914c5018dbb56767face5a3e31609b97f3a164282f1287911b0a975"
+    },
+    {
+      "path": "wb-python/tests/test_local.py",
+      "bytes": 7631,
+      "sha256": "926f86ede98f358bf371ba59f128dec1fc5735bb8a51f79c80da6a7a25bbddd5"
+    },
+    {
+      "path": "wb-python/tests/test_main_session.py",
+      "bytes": 11654,
+      "sha256": "0dc0cca392aa3377a331299f52ecb2a67216eb8e719e35547bc7b8fc7cca9d4c"
+    },
+    {
+      "path": "wb-python/tests/test_main_tui.py",
+      "bytes": 1731,
+      "sha256": "356a33ae4126e5aff97c0a2cb3fa51baf23017c6ce97210f6aed93f7db2c8d7f"
+    },
+    {
+      "path": "wb-python/tests/test_managed_broker.py",
+      "bytes": 6042,
+      "sha256": "b30b0e8a1d2f4d5d602e4570e6c4d29220ee289cb4dc3ee732d7ce312f13ea50"
+    },
+    {
+      "path": "wb-python/tests/test_managed_studies.py",
+      "bytes": 10130,
+      "sha256": "56a7e274eb7acf048694f23677ddfd4ff3070f67062feb2c4dfa89ec6010c7a6"
+    },
+    {
+      "path": "wb-python/tests/test_notebook_rules.py",
+      "bytes": 5510,
+      "sha256": "aa2c40cab91849367663dd8c8392172cf44c3dbd59bf37864d9175c875eebbdd"
+    },
+    {
+      "path": "wb-python/tests/test_request_activity.py",
+      "bytes": 6475,
+      "sha256": "0e85b69c8c6d8999303bc28b82c38927e05f5cc65c6493f649ee709685291cf3"
+    },
+    {
+      "path": "wb-python/tests/test_task_recovery.py",
+      "bytes": 4416,
+      "sha256": "0126626d43ae2f2060d8c5ee2a73ab0dbc4150ee906e23fc0b8ba380184ef8b9"
+    },
+    {
+      "path": "wb-python/tests/test_templates.py",
+      "bytes": 5967,
+      "sha256": "67146aef3afefaaab564609614a301dd4665feb7506a70a36b6118bc2fc3d3d5"
+    },
+    {
+      "path": "wb-python/tests/test_transport.py",
+      "bytes": 10050,
+      "sha256": "22050129af2618c07c4359ebaa44ca8013d3a0b0c796b00a5a4cf71cfcfea6ca"
+    },
+    {
+      "path": "wb-python/tests/test_visit_gateway.py",
+      "bytes": 3040,
+      "sha256": "502dd50c72a73be93a526cdb8040659c0547c36d06037a7040207471b1ce9aca"
+    },
+    {
+      "path": "wb-python/wb_python/__init__.py",
+      "bytes": 898,
+      "sha256": "92b016debe4800f05d905712969698dc10881ae70f7319209a8a8435032e9b84"
+    },
+    {
+      "path": "wb-python/wb_python/__main__.py",
+      "bytes": 4954,
+      "sha256": "77ca1028ec3092f3e93dd310282c7d6a5e27087999925d45eef4de514d065e48"
+    },
+    {
+      "path": "wb-python/wb_python/_files.py",
+      "bytes": 2725,
+      "sha256": "29336ea65fd2a59e2cd8625ff3dccb3719c470ff58a9dc68783bd8dc32f9d67e"
+    },
+    {
+      "path": "wb-python/wb_python/_global_guest.py",
+      "bytes": 14940,
+      "sha256": "4013662e670b37f73d29eb4359dda030b32af80e7233d7755f78ff0be271faa0"
+    },
+    {
+      "path": "wb-python/wb_python/_main_session.py",
+      "bytes": 16057,
+      "sha256": "01acd5a37573d76e4ef984d613a177d1d3cf17f037c3c93156ae821fa661bfdf"
+    },
+    {
+      "path": "wb-python/wb_python/_managed_native.py",
+      "bytes": 15372,
+      "sha256": "f93bd0f43450379a22e69331ab5a2adb17fadd02ca42b57973c5b0d6b10fb67c"
+    },
+    {
+      "path": "wb-python/wb_python/_native.py",
+      "bytes": 8736,
+      "sha256": "4da19ede49298ece78bae26421b00ea2f158e5073ba6216b04fa91fff3a23361"
+    },
+    {
+      "path": "wb-python/wb_python/_study_context.py",
+      "bytes": 3567,
+      "sha256": "cef5d5a158631a9d65cd9d480128c2049a990f9a2f28ed3b38a83996763d3277"
+    },
+    {
+      "path": "wb-python/wb_python/_visit_native.py",
+      "bytes": 15568,
+      "sha256": "15c6644c9406be6171aa90fc18c5b797d0163dd698f75b86d24f6e0b0bee5b0b"
+    },
+    {
+      "path": "wb-python/wb_python/_visit_tools.py",
+      "bytes": 5222,
+      "sha256": "b2ee6feca909c135b69004cadd9d0376c7af4d69913bd409a8143d0fbe35764a"
+    },
+    {
+      "path": "wb-python/wb_python/_websocket.py",
+      "bytes": 8829,
+      "sha256": "696622d8646adc3dcae57eace78b40deb670ef6a519b44ae66a74405609439b0"
+    },
+    {
+      "path": "wb-python/wb_python/activity.py",
+      "bytes": 9805,
+      "sha256": "ceea5d223421e500fe452d9527e35ec4728619a6cfd7319e80e1868d2a48d5a9"
+    },
+    {
+      "path": "wb-python/wb_python/agent_visits.py",
+      "bytes": 41531,
+      "sha256": "1e3d5d552902c46644990c1fbcd2291dbd279cc8b6b51fcc7b015a13efba3514"
+    },
+    {
+      "path": "wb-python/wb_python/api_campaign.py",
+      "bytes": 25070,
+      "sha256": "fe11d07a9b6a9c82bdda7b0a921679116620137dfef3622ea6e981f3999dc54b"
+    },
+    {
+      "path": "wb-python/wb_python/api_cli.py",
+      "bytes": 35338,
+      "sha256": "582be332d527ade5888c088a58ba0081ba7617b36bcafa74e0418d211dcbdb00"
+    },
+    {
+      "path": "wb-python/wb_python/api_context.py",
+      "bytes": 6399,
+      "sha256": "bbf7e05bba5ce477bfd42c508a8dc9c89521f0b6430f9ce0205e4aff60d46112"
+    },
+    {
+      "path": "wb-python/wb_python/api_diagnostics.py",
+      "bytes": 2155,
+      "sha256": "fad96569bf0b9937119c166503801705527d349a330c94b6e2f3eeeefc7c8e8b"
+    },
+    {
+      "path": "wb-python/wb_python/api_runtime.py",
+      "bytes": 73818,
+      "sha256": "8bd74cb292d9902fcdd0a7065a4c85c9cf4de105e7915a7cec2e4e9a76da8245"
+    },
+    {
+      "path": "wb-python/wb_python/api_terminal.py",
+      "bytes": 4655,
+      "sha256": "a9dea02b7d437c92227111722be6338d809f7aa8cb250a549b014590f56c3f31"
+    },
+    {
+      "path": "wb-python/wb_python/api_workbench.py",
+      "bytes": 59727,
+      "sha256": "b31a6a603077d2904884550e1af3ee46ae78856ba254403f903e1638b2f9ebf3"
+    },
+    {
+      "path": "wb-python/wb_python/artifacts.py",
+      "bytes": 3461,
+      "sha256": "f8e23cc4a4ac991ec18ffba69a7ce27f881df9060e66aee77f91b710a11c3cd4"
+    },
+    {
+      "path": "wb-python/wb_python/capacity.py",
+      "bytes": 25866,
+      "sha256": "26becec22b5e5c42ddeef306cf0abd07099f56cfe4284ae131cda841ace6686d"
+    },
+    {
+      "path": "wb-python/wb_python/case_monitor.py",
+      "bytes": 4801,
+      "sha256": "98227917c3ec7422b5061e6b2d634f51749fff7483945cf8ff40c6a10a1b1620"
+    },
+    {
+      "path": "wb-python/wb_python/case_report.py",
+      "bytes": 3754,
+      "sha256": "92115d8614386ac108c98fde31e3eec4d87ffe883ba83bb21e848a5936fa8745"
+    },
+    {
+      "path": "wb-python/wb_python/case_wake.py",
+      "bytes": 20351,
+      "sha256": "18795cae3ba5a03956aa7c5a28ba0224ed5a98ed449edd51545e4bf81a1247ea"
+    },
+    {
+      "path": "wb-python/wb_python/contracts.py",
+      "bytes": 8981,
+      "sha256": "de1af28901c4f9907b1230d85a32c18b155db96962dd2f6f076f39456d72a51a"
+    },
+    {
+      "path": "wb-python/wb_python/delegation.py",
+      "bytes": 5304,
+      "sha256": "c943a8078e8444671a1d0006401e21f4687e8099497398641885a27456293390"
+    },
+    {
+      "path": "wb-python/wb_python/endpoint.py",
+      "bytes": 21284,
+      "sha256": "4ac1f5ae2feaa32ccc3c3fd8966cb47bc5c6b8f769c3434aae51f942b3823b5c"
+    },
+    {
+      "path": "wb-python/wb_python/errors.py",
+      "bytes": 694,
+      "sha256": "ad7a89eba6e4b8d33aafb73fb879307c00c61e5119fdc966bb503de62ec45443"
+    },
+    {
+      "path": "wb-python/wb_python/local.py",
+      "bytes": 2802,
+      "sha256": "3c636627e1b20bc0aff2e49661c4b3046289e269cf642e8a9630ded9c8821434"
+    },
+    {
+      "path": "wb-python/wb_python/main_agents.py",
+      "bytes": 1663,
+      "sha256": "97dea396ed7b21aea0d8c5096556028dfd1f03c39d5dc24c7e9cb0f368e31ca7"
+    },
+    {
+      "path": "wb-python/wb_python/main_tui.py",
+      "bytes": 19799,
+      "sha256": "d5ef8b72399a01a5bf90c03f5e938420d6798182c9f8d484e6b385689323458c"
+    },
+    {
+      "path": "wb-python/wb_python/managed.py",
+      "bytes": 85030,
+      "sha256": "2b655cfc5ae96b16a85a155418b7ca9357b8e7fa28bb6f8cf263d1ef57462bea"
+    },
+    {
+      "path": "wb-python/wb_python/managed_broker.py",
+      "bytes": 20179,
+      "sha256": "e3b5369f631f7f0183056118e57100ea0657c2b67b8838ced0ff3c60244edf0b"
+    },
+    {
+      "path": "wb-python/wb_python/managed_cli.py",
+      "bytes": 3947,
+      "sha256": "38e09580221c38fc2218700d29bedc14147cdf9d01e056417ef706018b152aa7"
+    },
+    {
+      "path": "wb-python/wb_python/notebook_rules.py",
+      "bytes": 11888,
+      "sha256": "ce3f60ad70612da6d8de0a40f17b65a96894af6f88a88cd0345924647f6509fa"
+    },
+    {
+      "path": "wb-python/wb_python/profiles.py",
+      "bytes": 8689,
+      "sha256": "11e0b083a634f01594f04b1d530a9c6417e91861a8bbef4f2a08feaa39d34c49"
+    },
+    {
+      "path": "wb-python/wb_python/receipts.py",
+      "bytes": 2717,
+      "sha256": "d7629fca3966a4955a3ba58c865876aee64e7109c306e45bbc7e6a2fb811f766"
+    },
+    {
+      "path": "wb-python/wb_python/runtime_policy.py",
+      "bytes": 27720,
+      "sha256": "9084377edb11e21f4c7f77165db6f231fd5f297161e8d1de31da2ea87878d6ef"
+    },
+    {
+      "path": "wb-python/wb_python/templates.py",
+      "bytes": 4954,
+      "sha256": "6e2773f2025ebae47940df7814b1d6f4d7a7b7124b5dc467ffb9ec536b72bab4"
+    },
+    {
+      "path": "wb-python/wb_python/visit_gateway.py",
+      "bytes": 5522,
+      "sha256": "da546549dfb5600d246e264c593a3ca38c0c882803d8cc06a2dd6d31b1b0e0c7"
+    },
+    {
+      "path": "wb-python/wb_python/visit_knowledge.py",
+      "bytes": 3706,
+      "sha256": "bcfe9f57771c6668f59f8edea2a795ea73cd54c569f91d913695f58f4d63d4e6"
+    },
+    {
+      "path": "wb-python/wb_python/wire.py",
+      "bytes": 3092,
+      "sha256": "32ed1fc3384233694a24e90830f5239a1d1f08434101dacf1b8c1437f3d33738"
+    },
+    {
+      "path": "wb-python/wb_python/workbench.py",
+      "bytes": 23708,
+      "sha256": "46a18a3c0a3df330da09731579296c4402a8466cef6e2719523a7bf7fb287c4b"
+    },
+    {
+      "path": "wb-python/wb_python/workbench_tools.py",
+      "bytes": 67980,
+      "sha256": "14d99202688b91899fde4e708f9e3b84593aecc5e286f6f80dbc5fdd5af1b7e1"
+    },
+    {
+      "path": "wb-python/wb_python/workspace_discovery.py",
+      "bytes": 13843,
+      "sha256": "981f69f9f52e4b17f165c9f26ad0358c63395a8ee84e4776816a89c8787621c5"
+    },
+    {
+      "path": "wb-python/wb_python/workspace_execution.py",
+      "bytes": 14951,
+      "sha256": "49ad115d895561bc8fe70a73e5ff51031f7b7f9c57f14090d1a6314a3e9d45f3"
+    },
+    {
+      "path": "wb-studio/LICENSE",
+      "bytes": 1068,
+      "sha256": "1757fa550d559f842269318f383b4e3e2d9a4d5174183087618bbdd4016d89c0"
+    },
+    {
+      "path": "wb-studio/README.md",
+      "bytes": 1246,
+      "sha256": "52fbeab08f405109d4778d16fbfddb94479529a65d0ca71a3af51cc2ccc87bf1"
+    },
+    {
+      "path": "wb-studio/create_workspace.py",
+      "bytes": 11588,
+      "sha256": "557cbc4ee4a110e8b9f6ed41b0729b647db4f43db3a28b01a987f65fef70de81"
+    },
+    {
+      "path": "wb-studio/docs/CONTRACT.org",
+      "bytes": 1571,
+      "sha256": "4596a53abb47b3749d20e07aa08e0d9d6d79423468fc5c6ae7418fc11399d711"
+    },
+    {
+      "path": "wb-studio/template.json",
+      "bytes": 351,
+      "sha256": "43fe6aec730695692adb09467b5e373a6a2cad88a6a2a30fa0b8ee624b63bea8"
+    },
+    {
+      "path": "wb-studio/tests/test_generator.py",
+      "bytes": 1501,
+      "sha256": "082df25ac2d5b6efc306ee474546cfa825591fb794920f8dc228f6cee98fa5b2"
+    },
+    {
+      "path": "wb-studio/workspace-templates.json",
+      "bytes": 3943,
+      "sha256": "31da0f38fcdd67e7db97a655f953d4d9b7830d06cece8177ff34b484577d483e"
     },
     {
       "path": "wb-style/AGENTS.md",
@@ -3067,6 +3637,6 @@
       "sha256": "7267dc39ea43194a4209bcd9f36456a8f352b6b7d5446c41fee014852e260e5b"
     }
   ],
-  "file_count": 613,
-  "payload_bytes": 16443159
+  "file_count": 727,
+  "payload_bytes": 16516088
 }

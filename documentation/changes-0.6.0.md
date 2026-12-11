@@ -1,0 +1,22 @@
+# wb-templates 0.6.0 candidate changes
+
+Project direction by Gunwoo Park. This edition is compared with the public 26 November collection at commit `a49049cb13b7de6ca5a9caeb058b080bd2611985`. That collection had nine catalog entries. The scientific program, script import and model names continue to identify their original components. [Prior public source](https://github.com/gwpark-git/wb-templates/tree/a49049cb13b7de6ca5a9caeb058b080bd2611985) · [Current catalog](../templates.json)
+
+| What a reader can do | November public edition | 0.6.0 candidate |
+|---|---|---|
+| Run a Python interface | Six documents described a separately obtained 0.2.0 runtime. | The independently exportable `wb-python` 0.9.0 SDK has source, build metadata, examples and a normal package entry. Local request validation returns a `wb.python.v1` object. Original-receipt recovery and managed interfaces have explicit operator prerequisites. [Installation and worked request](wb-python-preset.md) |
+| Prepare a new working directory | The catalog supplied scientific solvers, plotting/data packages and document templates. | A tenth entry supplies the `wb-studio` 0.4.0 generator. On POSIX with Python 3.11+, it writes a synthetic workspace, local configuration and an inspectable recipe at a fresh destination. [Creation kit](../wb-studio/README.md) |
+| Select the right scientific question | The collection offered numerical regressions, retained measurements and analysis examples. | Three editable roles share one synthetic table. An offline calculation reveals which measurements are missing and how many independent preparations there are. Configured deployments can use a separate assignment or host visit. [Exercise and expected observations](../examples/affiliated-agents/README.md) |
+| Interpret the evidence for a computation | The mBLA release already contained the prescribed-pressure inlet correction. BD–MC shipped retained simulation results and estimator definitions. | The guide routes prescribed-velocity viewer comparisons and pressure-inlet refinement to their respective evidence. The EOS example shows how to select a single edition, model and volume fraction in the retained CSV. The numerical estimates keep their original provenance. [Collection guide](collection-guide/_guide.md) |
+
+## Checks on the selected source
+
+- A copied three-role example produced four preparation-by-lag means (0.75, 0.40, 0.65 and 0.40). The extracted role files were accepted as three distinct Global master definitions. A fresh Studio workspace contained 11 files including the recipe and ten matching pins. Reusing the destination was refused.
+- The installed SDK returned the normalized request and refused an unsupported schema. A wheel built from the independently exported CSV child read two selected numeric columns in the requested order and refused a selected missing or nonfinite value.
+- On Linux with C++17 and GSL, the nine BD–MC v2 fixed-seed cases replayed against the retained fixtures. The exported mBLA Level 3 CMake project passed its unity comparison and four Level 2 tests, including pressure-inlet checks and legacy replay. The offline EOS example returned `4.021022 ± 0.016423` from the matched row. These observations refer to the named fixtures and observables. [BD–MC verification scope](../wb-bd-mc/docs/VALIDATION.md) · [mBLA inlet conditions](../wb-mbla/docs/INLET_VELOCITY.org)
+
+## Upgrading an existing copy
+
+Keep any earlier SDK source and its matching receipts until the selected receiving deployment can read the original records. An interrupted submission should be recovered using its original receipt and owner. Installing a fresh checkout does not recover the earlier deployment's policy, socket or history. The old 0.2.0 manual remains accessible at its published revision. [Historical manual](https://github.com/gwpark-git/wb-templates/tree/a49049cb13b7de6ca5a9caeb058b080bd2611985/wb-python) · [Current SDK](../wb-python/docs/SDK.org)
+
+The original export IDs continue to work. A copied mBLA Level 3 example needs its sibling Level 2 implementation. Choose the complete `mbla-cpp` export for that use. The plotting-only packages retain two distinct imports, `wb_plot_styles` and `wb_style`. The maintained reference and task guides are readable directly as source. Historical rendered example previews identify the documentation and scientific evidence available in their editions. [Export map](collection-guide/_reference.md) · [Citation](../CITATION.cff) · [Rights and notices](../LICENSE_SCOPE.md)

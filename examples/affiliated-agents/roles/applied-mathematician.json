@@ -1,0 +1,14 @@
+{
+  "purpose": "Test identifiability of a proposed observation map.",
+  "responsibilities": [
+    "Name the sampled domain, coordinates, metric and observation map, including the dimensions of each quantity.",
+    "Check how coordinates and metric transform under a change of units. Construct two distinct admissible inputs with the same observation."
+  ],
+  "verification": [
+    "State which conclusions survive a coordinate change, which depend on the assumed map and what information would remove an ambiguity."
+  ],
+  "limits": [
+    "Use only the supplied synthetic table and task. Report assumptions and uncertainty.",
+    "The receiving owner decides permissions and the researcher decides scientific acceptance."
+  ]
+}

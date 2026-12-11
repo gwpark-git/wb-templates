@@ -1,9 +1,40 @@
 #+title: wb-python API and authority contract
-#+author: Gunwoo Park
 #+OPTIONS: ^:nil
 #+language: en
 
-[[file:../README.md::#ai-assistance][AI-generated text]]
+The optional [[file:API_RUNTIME.org][independent OpenAI API runtime]] uses the
+same Profile authority and its separately configured Responses transport.
+
+* Select a Python interface
+:PROPERTIES:
+:CUSTOM_ID: wbpy-runtime-selection
+:END:
+
+The public distribution is =wb-python= 0.9.0 for POSIX Python 3.11+. Install the SDK from this collection or a wheel built from its source distribution. The preceding public GitHub edition supplied the 0.2.0 reader guide. See [[file:SDK.org][installation, ownership and recovery]] for the current interface. Installable scientific children retain their own dependencies and tests.
+
+| Use | Entry and dependency | Authority, observable result and recovery |
+|-----+----------------------+-------------------------------------------|
+| Validate text or discover templates offline | =wb-python validate=, =build_request=, =TemplateCatalog=, base package | Validates explicit input or lists admitted catalog metadata. Missing or unselected IDs refuse. No helper, kernel or model is required. |
+| Use an existing local Profile or ordinary native request | =ProfileAccess=, =Workbench=, base package | The selected Session helper owns the binding. The ordinary native adapter admits 0.171.0, 0.172.0 and 0.175.0. Keep the acknowledged queue/Turn identifiers. A lost acknowledgement leaves acceptance unknown. |
+| Use a restricted Client from a Sandbox or Host | =LocalTransport= or =wb-python-endpoint=, independently installed =wb-client= | The scoped endpoint checks the principal and destination. Client 0.2.3–0.2.5 keep v1. Paired 0.2.4–0.2.5 support v2 lookup by original action/digest. An unsupported read can fall back to its supported subset. Never resend a mutation on fallback. |
+| Open or reattach an enrolled investigation | =wb_python.managed.ManagedStudies= or =wb-managed-study= | The local Session owner controls admission, binding and retirement. Agent Profiles owns applicable Affiliated/Global grants. Dedicated native 0.172.0/0.173.0 routes exercised studies. Use the same activation, Thread, Session and operation on recovery. A stale binding or withdrawn grant refuses the protected operation. |
+| Invite visiting individuals into the current research Thread | =wb_python.agent_visits.VisitRuntime= or =wb-agent-visit= | A current Main or registered Sub admits distinct native workers under the host Profile. Explicit return records each individual's experience and the source investigation account. Discover, invite, ask, status, return and recall use the private commissioned route. An approved reassignment starts a new worker generation from its checkpoint. See [[file:AGENT_VISITS.org][Agent Visits]] and [[file:../compatibility/managed/visit_fixture.py][the credential-free native fixture]]. |
+| Reenter the designated Main | =wb-managed-main=, extra =main-tui= | A qualified Linux gateway verifies the peer and pinned Main. =main_result= retrieves an original admitted operation subject to current readback scope. Ordinary fresh-Thread entry and explicit native resume are separate routes. |
+| Work with Affiliated Agents from the Main | =wb-main-agents=, base package | The dedicated Main client and current activation use the common Session and Agent owners. External application admission is a separate Profile-local decision. [[file:MANAGED_STUDIES.org][Provision and use the Main client]]. |
+| Run a provider-backed Session | =wb-api=, optional =api= extra or operator-supplied compatible OpenAI SDK, =terminal= for multiline input, =runtime-policy= for YAML | The separate API runtime uses the configured provider, Scope and pinned owners. A missing SDK returns =sdk_unavailable= on the live path. Use the task checkpoint to inspect an uncertain result. |
+
+See [[file:REMOTE.org][Client and endpoint]], [[file:MANAGED_STUDIES.org][managed operator]], [[file:RUNTIME_REFERENCE.org][API runtime]] and [[file:../pyproject.toml][dependency ranges]]. Install a Notebook in its own selected environment. The managed Notebook trial used wb-notebook 0.6.0rc2, wb-python 0.4.1 and wb-client 0.2.5. The 0.4.2 Main gateway used a separate operator prefix. Physical Host admission and managed operations on the independent provider runtime require receiving-route evidence.
+
+** Inspect a synthetic workspace initialization
+
+With a separately obtained Session Protocols installation, point =installer= at its reviewed =scripts/install.py=. Run the plan against a new disposable directory. This exercises the installer which owns registry initialization and preserves existing Profiles on upgrade.
+
+#+begin_src sh :eval never
+workspace=$(mktemp -d)
+python3 "$installer" plan --workspace "$workspace" --features profile_gate
+#+end_src
+
+Inspect the returned plan and its selected initial Profile. Applying the reviewed plan, selecting a Profile, authenticating its human Admin and enrolling a managed study are separate operations. The Python package supplies no personal registry or default Thread binding.
 
 * Identities and deterministic operations
 =resolve_session_reference(profile, thread_id, workspace, binding, recovery,
@@ -14,8 +45,8 @@ by a native tree. The dictionaries must come from trusted configured adapters;
 structural agreement does not authenticate arbitrary caller-supplied data.
 
 =build_request({message, optional context, optional schema})= returns immutable
-=RequestSpec=. Message and at most 8 context fragments are explicit UTF8 text,
-bounded together to 64 KiB. Unknown fields, nonfinite JSON and nontext context fail.
+=RequestSpec=. Message and at most8context fragments are explicit UTF8 text,
+bounded together to64KiB. Unknown fields, nonfinite JSON and nontext context fail.
 No function inspects files, variables, environments, notebooks or interpreter
 state to assemble context. Text/code is never evaluated or used as an import/path.
 
@@ -27,15 +58,23 @@ installed Session Protocols helper. =list()= reads its registry projection;
 registry/bindings/owner/receipt authority is preserved. Public errors are sanitized
 =WorkbenchError= objects with =code/message/acceptance_unknown=.
 
+With a compatible Session Protocols helper pin, trusted local callers can use
+=ProfileAccess.recover_profile(profile, confirmation)= after explicit Profile
+selection. It returns bounded recovery metadata without opening a native
+transport. An older pinned helper reports =helper_capability_unavailable=.
+The existing =recovery(profile, thread_id)= requires a matching confirmed
+native Thread.
+
 * Existing native connection and requests
 =Workbench(profiles, socket_path, allowed_threads=..., caller_thread=...,
 enabled_operations=("read",), receipt_log=...)= connects only to an existing
-private same-user Unix socket. Exactly native 0.171.0 and 0.172.0 versions are
-admitted during experimental API initialization; patch/prerelease/future/unknown
-versions refuse. The initial 0.172 observation covers the four selected read
+private same-user Unix socket. A native launch symlink is resolved to the
+operator-selected socket before configuration. Codex 0.171.0, 0.172.0 and
+0.175.0 are admitted during experimental API initialization; patch/prerelease/future/unknown
+versions refuse. The initial0.172 observation covers the four selected read
 method shapes only, not a full schema or write compatibility. Actual scoped
 resume/queue/result/continuity evidence remains separately version-pinned.
-The adapter advertises application clientInfo version 0.2.0. No daemon is launched or configured.
+The adapter advertises application clientInfo version 0.2.1. No daemon is launched or configured.
 Operator operation/Thread subsets restrict access; they confer no underlying wb
 approval. Mutations require explicit caller identity and a private ReceiptLog.
 
@@ -63,7 +102,7 @@ Save/reload via =record(ref)= and =read(content_hash)=. There is no automatic
 retry, latest-Turn guess, queue daemon or mirrored state database.
 Native queue/add may auto-consume/start an accepted input. For an original
 queue-only reference, the API scans the selected Thread's cross-Turn item pages
-once (at most 20 pages of 100 items each) for the exact native userMessage.clientId.
+once (at most20pages/100items each) for the exact native userMessage.clientId.
 Only one matching native Turn is accepted; conflicting queued/history or multiple
 Turn matches refuse. An incomplete bounded scan reports its bound, not uniqueness.
 Recovered reference/observed item ID is appended to the configured ReceiptLog;
@@ -110,9 +149,12 @@ caller handoff. The caller owns saving outcome and setting IDLE/DONE through the
 existing AgentProfile helper when its work ends. Bootstrap failure retains its
 real receipt/invocation for reconciliation and is never silently retried.
 No synthetic choice/default Profile or second manager is introduced.
-See the [[file:./READER_GUIDE.org::#wbpy-application-extension][application workflow]] for explicit selection of both profiles.
+See the [[file:READER_GUIDE.org#wbpy-application-extension][script examples]] for explicit selection of both profiles.
 
 * CLI
+:PROPERTIES:
+:CUSTOM_ID: cli
+:END:
 =wb-python validate= validates JSON from stdin without a workspace. =profiles=
 and =recovery= use explicit =--workspace --helper --helper-sha256=.
 Native operations additionally require =--socket --profile --thread=; mutations
@@ -139,22 +181,19 @@ are identical to the endpoint, including unsupported creation/approval/cancel.
 The optional independently installed =wb_client.Client= can consume this adapter:
 
 #+begin_example
-import os
-
 from wb_client import Client
 from wb_python import LocalTransport
 from wb_python.endpoint import OperatorPolicy
 
-policy = OperatorPolicy.load(os.environ["WB_POLICY"])
-client = Client(LocalTransport(policy))
+client = Client(LocalTransport(OperatorPolicy.load("/operator/private/policy.json")))
 # Explicitly select a permitted Profile and exact existing Thread using Client.
 client.close()  # Releases this connection, never accepted native work.
 #+end_example
 
 The core preset uses only the standard library. The integration example uses
-the optional independent Client and an operator-provided =WB_POLICY= path.
+the optional independent Client.
 No implicit resume, new Session or background task manager is introduced.
-The source distribution's =examples/local_client.py= requires a real trusted policy; it lists permitted
+=examples/local_client.py= requires a real trusted policy; it lists permitted
 Profile names only and is not run automatically.
 
 * Selected template metadata (0.2)
@@ -162,18 +201,94 @@ Profile names only and is not run automatically.
 :CUSTOM_ID: wbpy-api-templates
 :END:
 =TemplateCatalog(exact_catalog, allowed_ids=())= accepts one canonical absolute
-existing =wb.templates.catalog.v1= file and at most 32 explicit template IDs.
+existing =wb.templates.catalog.v1= file and at most32explicit template IDs.
 =list()= returns a tuple of selected metadata dictionaries; =get(id)= returns
 one admitted entry. Empty admission returns an empty tuple without payload I/O;
 unselected get refuses before reading. Missing admitted IDs refuse.
 
-Only the catalog is read, bounded to 262,144 bytes and 128 entries. Duplicate JSON
+Only the catalog is read, bounded to262144bytes/128entries. Duplicate JSON
 fields/IDs, nonfinite JSON, traversal/excluded routes and symlink file/parent
 routes refuse. Child directories/entries are never probed. Returned fields are
 =id,path,entry= and declared =python_import,version,status,redistribution=.
 Other child-specific metadata is not projected. Paths and import names are inert
 metadata; this API neither copies/imports/executes templates nor grants rights.
 No registry is created. Host Client catalog discovery remains unsupported.
-The source distribution's =examples/selected_templates.py= requires the exact catalog and explicit --allow.
+=examples/selected_templates.py= requires the exact catalog and explicit --allow.
 
-See [[file:VALIDATION.org][validation scope]] for observed behavior by environment and edition.
+Earlier source/evidence editions retain their scope; this document change is not new behavior verification.
+
+* Negotiated Notebook capacity (0.3.1)
+
+The independently paired Client 0.2.4 and endpoint share =wb.python.remote.v2= on the existing LocalTransport or fixed-command SSH route. A =wb.python.endpoint-policy.v1= installation keeps its original operation grants and limits. For an explicitly admitted expanded deployment, the operator changes the trusted policy schema to =wb.python.endpoint-policy.v2= and adds =capacity= for that principal. An example in a dedicated Admin policy is ={"role":"Admin"}=. The role in browser data has no effect. File-backed LocalTransport rechecks the trusted policy at every exchange. Mode B requires independent Host review of both the Client and actual restricted endpoint deployment.
+
+=session.capacity= quotes the authenticated destination and the policy revision. =request.prepare= binds an action UUID, ordered canonical UTF-8 request digest, byte count and resume choice. Small requests use inline commit. Larger requests use 32 KiB verified segments on the unchanged 64 KiB framed transport and one commit. A private per-principal SQLite stage under the existing receipt namespace retains at most 16 pending actions and 16 MiB of reservations. Payloads are deleted on commit or discard. Expired incomplete stages are reclaimed at the next staging database operation after 15 minutes. Metadata for consumed commits stays available for reconciliation, up to 100,000 actions per namespace. Reaching a quota refuses another action. No process or cleanup service starts automatically. Enforce operator-controlled directory storage/backup protection.
+
+The default Admin byte ceilings follow the 4 MiB native message bound with up to 8192 parts as a parsing safeguard. JSON escaping, input wrappers, native ACK and page size can lower the effective capacity. Ordinary policies default to 32 KiB message, 16 KiB per fragment, eight fragments and 64 KiB in aggregate. The operator may lower or explicitly configure =message_bytes=, =fragment_bytes=, =fragment_count=, =logical_request_bytes=, =attachment_bytes=, =logical_result_bytes=, or =returned_source_bytes= within the transport ceilings. Attachment and returned-cell-source limits apply at the Notebook owner which knows those types. The shared endpoint independently validates the complete selected text and terminal result. Expanded terminal results are read by immutable digest and 512 KiB pages.
+
+This native adapter exposes no per-Thread token count, provider counter or attested current remaining context. The quote reports =available_input_tokens=null=. An operator may configure =model_window_tokens=, =max_input_tokens=, =reserve_output_tokens= and a verified upper bound =maximum_token_bytes= for the specific destination's tokenizer. These are configuration facts. At commit the endpoint refuses an input whose minimum token count already exceeds the applicable configured input or window-minus-reserve bound. History, model-side tokenization and tools can consume more. Final runtime admission can still fail after an ACK. No token estimate establishes exact occupancy. No provider count or compaction runs on Notebook draft content. A native turn can invoke the runtime's own policies.
+
+Never replay an unknown commit. =request.lookup= checks the same principal, destination, policy and original action. If an ACK record was interrupted, an exact matching native queue UUID, complete content digest and native queue ID can restore the receipt. A moved or no-longer-observable native item without that proof remains unresolved. A transport receipt or complete native ACK does not prove which content the model retained or used.
+
+** Model settings and reconnection (0.3.2)
+
+The optional =model_settings=true= projection on =session.capacity= returns
+=capacity= and =model_settings= in one read. Model and reasoning effort come from
+the authorized Thread's native =thread/read= metadata with turns excluded.
+The native authority reports current configured settings while loaded and may
+report its latest persisted settings while unloaded. Either value may be null.
+Use the native Thread controls to select model or effort. The Notebook request
+uses the native queue's settings at execution. It records no per-turn attestation.
+
+The trusted =capacity= policy optionally accepts =model_contexts=, using the
+Workbench model-context record format. Each exact model ID has =window_tokens=
+and a private source citation, with optional =max_input_tokens= and
+=max_output_tokens=. Register capabilities only for models the operator has
+identified for the endpoint's provider. The status projection exposes numeric
+facts and a source category. It keeps the operator's citation private.
+
+The endpoint takes the tighter of a requested window and the matching model
+window. It limits the requested output reserve to the supported output and
+effective window, then limits selected input to the requested or supported
+maximum and the remaining window after the reserve. A reserve allocates input
+headroom. The native runtime controls generated output. The account's original
+preferences stay on disk when the model changes. Sources and any adjustments
+accompany the effective settings. Transport, per-role and explicitly configured
+byte limits keep their own units. Actual remaining input tokens stay unknown.
+Provider policy, approvals, rate limits and tool budgets belong to their owners.
+
+Staging and commit validate the policy revision including the observed model
+and effort. A changed revision requires a fresh review for a new submission.
+The original authorized destination can still recover an accepted action or
+discard a stale stage. Prior-edition records use their original policy binding.
+V1 callers retain their envelope limits and also honor lower effective endpoint
+ceilings under a v2 deployment policy.
+
+* Local Branch research
+
+In 0.3.3, a trusted Mode A operator can construct
+=LocalTransport(file_backed_policy, branch_research=True)=. For a registered
+Branch, Session Protocols must verify the live native socket, Session, Thread,
+contents process and the current destination grant. Attach, resume and subsequent
+operations on a saved request recheck the selected route. The default local
+transport and stdio endpoint refuse Branch research. Ordinary Profile callers
+keep the current v1/v2 wire and Python interface. Duplicate/Branch management
+is exposed by the operator's Session Protocols helper and local Notebook panel.
+
+* Managed local investigations
+
+Use [[file:MANAGED_STUDIES.org][ManagedStudies and the standalone operator]] for enrolled Main/Sub bindings, dated observations, selected partner delivery, operation readback and verified retirement.
+
+* Resolve a designated Main
+
+With a pinned Session Protocols 0.10.0 helper,
+=ProfileAccess.main_target(profile)= returns the selected Profile's Main
+identity or a designation state. =Workbench.attach_main(profile)= validates
+the native Session and the existing Thread allowlist, and checks whether the
+designation changed during attach. Explicit =resume=True= goes through the
+owner fence at the native effect. Ordinary =attach= also respects the
+configured writer boundary. Independent managed Sub operations remain on
+=ManagedStudies= and its authenticated broker.
+
+* Notebook-specific instructions and documents
+
+See [[file:NOTEBOOK_RULES.org][Persistent Notebook rules]] for authorized managed and visiting worker inputs, reference editions and receiver configuration.

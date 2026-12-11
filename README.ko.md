@@ -39,7 +39,14 @@
 압력, 확산계수, 응력 등 소프트매터 물리량의 공통 검증 계층은 향후 통합할
 예정입니다. 구체적인 결과의 사용 범위는 템플릿별 근거를 확인하십시오.
 
+프로젝트 책임자는 Gunwoo Park입니다. 저자의 서문은 영문판에 수록되어 있습니다. [서문 원문](README.md#before-reading-the-ai-generated-documentation) · [11월 공개판 이후의 변경 사항 — 영어](documentation/changes-0.6.0.md)
+
 ## 작업별 시작점
+
+- **측정값에서 무엇을 알 수 있는지 확인.** 저장소 최상위에서 `python3 -B examples/affiliated-agents/inspect_measurement.py`를 실행하면 4 ms에서 시료 A의 관측값과 누락값이 각각 하나임을 확인할 수 있습니다. 같은 표를 세 과학 역할로 해석합니다. [합성 예제 — 영어](examples/affiliated-agents/README.md)
+- **오프라인 요청 검사.** POSIX와 Python 3.11 이상에서 SDK를 설치하고 `wb-python validate`에 JSON 메시지를 전달합니다. [설치와 예제 — 영어](documentation/wb-python-preset.md)
+- **작업공간 생성.** 새 디렉터리에 합성 설정을 생성하고 파일 해시를 확인합니다. [Studio 생성 도구 — 영어](wb-studio/README.md)
+
 
 - **필터 결과 확인.** 탐색기에서 원본과 재계산을 비교하고, **Site hollow-fibre reference**에서 선택 지점의 농도와 속도를 확인합니다. [mBLA 탐색기 — 영어](wb-mbla/modern-lv2/tools/profile-explorer.html)
 - **기준 계산 재현.** 저장된 사례를 먼저 실행합니다. [BD–MC 빌드 및 검증 — 영어](wb-bd-mc/docs/BUILD_AND_USAGE.md)
@@ -64,7 +71,8 @@ mBLA 회귀 검증. 저장된 CASE2 기준 조건은 공칭 TMP 1.15 kPa, b = 1�
 | [CSV 데이터 I/O — 영어](scientific-io/README.md) | 명시적 열 선택과 유한 수치 검증 | 헤더를 검사하고 명시한 수치 열을 읽습니다. |
 | [Quarto 문서 — 영어](documentation/examples/quarto-comparison/README.md) | 연속형 보고서, 슬라이드 및 소스 편집 안내 | 물리량과 코드 비교 합성 예제 및 로컬 빌드 입력. |
 | [wb-bd-mc (영어)](wb-bd-mc/README.md) | C++17/Python 과학 코드 현대화 예제 | 원본 기능 일부를 검사했습니다. RPY, SD, 후처리의 과학적 검증은 남아 있습니다. |
-| [wb-python (영어)](wb-python/README.md) | Session Profile, 기존 요청, Agent Profile을 사용하는 Python 스크립트 | 상세 안내서, API, 원격 연동 범위 및 검증 근거. |
+| [wb-python (영어)](wb-python/README.md) | 설치 가능한 Python SDK 0.9.0 | 기본 요청 검사는 오프라인입니다. 관리형 작업에는 별도로 설정된 담당 구성 요소가 필요합니다. |
+| [wb-studio (영어)](wb-studio/README.md) | 0.4.0 작업공간 생성 도구 | POSIX, Python 3.11 이상. 생성된 recipe 파일은 자동 실행되지 않습니다. |
 | [wb-mbla (영어)](wb-mbla/README.md) | Level 1과 2 솔버, Level 3 수송 인터페이스, Python/Numba 케이크 탐색, [프로파일 탐색기](wb-mbla/modern-lv2/tools/profile-explorer.html) | 탐색기에서 원래 레퍼런스의 전체 비교 8개와 피복률 요약 3개가 열립니다. [데이터 안내](wb-mbla/modern-lv2/docs/PROFILE_EXPLORER.md) |
 
 [BD–MC 현대화 Level 1–3 — 영어](wb-bd-mc/docs/MODERNIZATION_LEVELS.org)에서
@@ -81,13 +89,7 @@ CASE2 (`b = 1`, 공칭 TMP 1.15 kPa)에서 바로 열립니다. 축방향 200개
 `y/δ_CP`가 표시됩니다. Level 3 제공자 예제를 빌드할 때는 같은 mBLA
 패키지에 Level 2 솔버를 함께 둡니다.
 
-[wb-python 인터페이스 프리셋 — 영어](wb-python/README.md)는
-향후 wb-applications 확장에서 Session Profile과 Agent Profile을 스크립트로
-다루는 기본 도구입니다. 이 공개본에는 매뉴얼과 예제 문서가 들어 있습니다.
-예제를 실행하려면 설정된 Sandbox와 별도 런타임이 필요합니다. 런타임은
-독립 공개를 계획하고 있습니다.
-Jupyter 연동은 wb-applications의 별도 패키지이고, Host용 `wb-client`는
-독립 프로젝트입니다.
+SDK가 반환한 요청 스키마를 확인한 후 실제 작업이 필요할 때 해당 기능을 설정합니다. 기존 결과를 읽으려면 담당 서비스, 선택한 Session Profile과 Thread, 기존 작업의 영수증이 필요합니다. Jupyter, Host Client 또는 대화형 Studio에는 별도의 배포가 필요합니다. [SDK 사용 안내 — 영어](documentation/wb-python-preset.md)
 
 [BD–MC Carnahan–Starling 예제 — 영어](examples/bdmc-eos/README.md)에서 soft-repulsive BD와
 hard-sphere MC의 결과 CSV와 PDF, PNG 및 샘플링 범위를 확인할 수 있습니다.
@@ -188,8 +190,8 @@ Apache 유래 HI는 라이선스, NOTICE를 보존하고 별도 의존성은 자
 
 **저자 및 프로젝트 책임자:** Gunwoo Park. [인용 메타데이터](CITATION.cff)
 
-프로젝트 개요: <https://github.com/gwpark-git/agentic-workbench-knowledge>  
-wb-templates 공개 예정 저장소: <https://github.com/gwpark-git/wb-templates>
+프로젝트 개요: <https://github.com/gwpark-git/agentic-workbench>  
+wb-templates 저장소: <https://github.com/gwpark-git/wb-templates>
 
 ### AI assistance
 

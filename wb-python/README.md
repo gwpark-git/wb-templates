@@ -1,42 +1,15 @@
-# wb-python
+# wb-python 0.9.0
 
-[AI-generated text](#ai-assistance)
+Gunwoo Park directs the Agentic Workbench project. This Python 3.11+ SDK validates a research request offline and reads the result of an authorized operation by its original receipt.
 
-Use wb-python to bring selected Workbench operations into an ordinary Python
-script. A research script can select an existing conversation, submit an
-explicit request when authorized, save its acknowledgement, and return later
-to read the same request's result.
+From the exported SDK directory, install with `python3 -m pip install .` in a fresh environment. Run `python3 -I examples/selected_request.py`. The output includes a normalized request, its digest and `native_work_submitted: false`. Use `wb-python validate` with a JSON object on standard input to validate your own message. A missing message returns an error before any workspace access. Base runtime dependencies are the Python standard library on POSIX. An offline build needs a local copy of the build backend declared in pyproject.toml.
 
-- A **Session Profile** groups persistent work and recovery records. A
-  **Thread** identifies the conversation the script selects.
-- An **Agent Profile** describes an agent's reusable role and invocation
-  procedure. The local Python API can ask an already configured bootstrap
-  to create a child Thread under an existing Session Profile.
-- A **receipt** identifies an acknowledged request after the submitting
-  process exits. Use it to read status and the selected result.
+[Installation, route selection and recovery](docs/SDK.org) · [Reader guide](docs/READER_GUIDE.org) · [API](docs/API.org) · [Security](docs/SECURITY.org) · [Validation](docs/VALIDATION.org)
 
-Start with the [Reader Guide](docs/READER_GUIDE.org). It walks through setup,
-read-only receipt recovery, explicit submission, and recovery after uncertain
-acceptance. The [API reference](docs/API.org) covers native identities and
-method behavior. See also the [operating and data boundaries](docs/SECURITY.org),
-[restricted endpoint](docs/REMOTE.org), and [validation scope](docs/VALIDATION.org).
+A configured deployment adds an authenticated operator, scoped source and host, pinned helpers and a compatible native runtime. Keep public and other editions in separate environments as they share the import name `wb_python`. The source archive includes the guides, examples and fixtures. The wheel supplies the library, commands and license notices.
 
-wb-python runs inside a configured Sandbox on POSIX with Python 3.11 or later.
-The independent wb-client package is the optional Host-side client. The
-separate wb-jupyter package adds IPython commands and uses the Client.
-The documentation in this collection covers wb-python 0.2.0. Installation
-uses a separately obtained, reviewed copy of the wb-python runtime. A standalone
-release is planned. The independently supplied runtime carries its own MIT grant.
+In the complete collection, open three role perspectives (`examples/affiliated-agents/README.md` from the collection root) or the function index (`documentation/collection-guide/_reference.md` from the collection root). These exercises are optional for an independently exported SDK.
 
-See the [collection documentation](../documentation/README.md),
-[MIT license](../LICENSE) and [license scope](../LICENSE_SCOPE.md).
+## AI assistance
 
-## Author and project information
-
-Gunwoo Park directs the [Agentic Workbench project](https://github.com/gwpark-git/agentic-workbench-knowledge)
-and its wb-python preset.
-
-### AI assistance
-
-OpenAI Codex helped select, edit and organize the public reader guide and
-references under Gunwoo Park's direction.
+[Documentation provenance and project credit](documentation/provenance.json)

@@ -1,0 +1,79 @@
+#+title: wb-python SDK — install, choose an interface and recover a result
+#+author: Gunwoo Park, Project Director
+#+language: en
+
+* Start with a local result
+:PROPERTIES:
+:CUSTOM_ID: offline
+:END:
+
+The wb-templates collection owns the executable =wb-python= distribution. Its import name is =wb_python=. A research script can validate explicit text, select catalog metadata, or call a separately authorized workbench operation. The SDK supplies the Python interface. A template supplies reusable inputs or configuration. A running application, a Session Profile and an enrolled specialist each have their own owner. Installing the SDK creates none of these.
+
+From a checkout of wb-templates, start with a new virtual environment on POSIX and Python 3.11 or later. Building the package requires the build backend declared in =wb-python/pyproject.toml=. The base install has no third-party runtime dependencies. The following example uses ordinary Python and has no provider, Client, Notebook, socket, credential or Profile prerequisite.
+
+#+begin_src sh
+sdk_env=$(mktemp -d)
+python3 -m venv "$sdk_env/venv"
+"$sdk_env/venv/bin/python" -m pip install ./wb-python
+"$sdk_env/venv/bin/python" -I ./wb-python/examples/selected_request.py
+printf '%s\n' '{"message":"Count two synthetic observations."}' | "$sdk_env/venv/bin/wb-python" validate
+"$sdk_env/venv/bin/python" -I ./wb-python/examples/selected_templates.py --catalog "$PWD/templates.json" --allow wb-python
+#+end_src
+
+The first example returns a synthetic session reference, the normalized request and its digest, and =native_work_submitted: false=. The CLI returns normalized text with an empty context list. An input without a message is refused before workspace access. The catalog example returns only the selected entry, including =kind= when declared. Catalog access is an explicit metadata read. The SDK does not import the listed child or infer permission from its status. For a detached SDK source copy, install from the child root with =python -m pip install .= and run its =examples/selected_request.py=. An independently obtained catalog is optional. The wheel contains the importable package and console entry points. Use the source distribution or exported child for examples and guides.
+
+* Where the request goes
+:PROPERTIES:
+:CUSTOM_ID: ownership
+:END:
+
+#+begin_example
+Python caller → validated explicit request → selected interface
+  local validation         → normalized value in caller memory
+  ordinary native request  → pinned Profile helper → admitted Thread and native queue
+                            → acknowledgement → private receipt → scoped history/result
+  managed study            → authenticated operator route → Session owner and worker
+                            → original operation → owner ledger → scoped result
+  visit                    → authorized host and source → individual worker
+                            → host answer → explicit cleared return to source
+#+end_example
+
+The Session Profile groups work and handoffs. The native Thread and Session identify an execution. An Agent Profile is a reusable role definition. A registered individual has an edition and source. Membership and assignment are owner decisions. The SDK requests actions within those decisions. A role file, digest, caller-supplied Profile name or receipt is insufficient to authorize a native effect. A default read-only connection can inspect its admitted scope. A write additionally needs the configured native writer, authenticated operation and applicable grants. Returned model text, including code, is data for the caller to inspect.
+
+* Choose the interface and dependencies
+:PROPERTIES:
+:CUSTOM_ID: routes
+:END:
+
+| Goal and entry | Configuration, result and owner | Compatibility and qualification boundary |
+|----------------+---------------------------------+------------------------------------------|
+| Validate a question or inspect a template using =build_request=, =TemplateCatalog= or =wb-python validate= | Explicit strings or an exact catalog and allowed IDs. Produces a validated request or selected metadata. No retained job. | Base Python. The [[file:API.org][API reference]] defines field validation. A successful validation predicts no answer to the question. |
+| Read Profile state, attach, submit once or read the original result using =ProfileAccess=, =Workbench= and =ReceiptLog= | Operator supplies a pinned Session helper, actual workspace, scope, Thread, socket and private receipt directory. Native history owns execution and correlation. A receipt stores the SDK reference. An explicit local bootstrap uses an existing Agent Profile under the receiving owner's authority. | Ordinary native adapter admits 0.171.0, 0.172.0 and 0.175.0. Managed native adapter admits 0.172.0, 0.173.0 and 0.175.0. Admission of a version alone establishes neither a deployed writer nor result delivery. |
+| Use a restricted transport with =LocalTransport= or =wb-python-endpoint= | A trusted endpoint policy selects the principal, allowed operations and disclosed result. The stdio endpoint serves one framed request. A separate compatible wb-client is required for its Client API. | See [[file:REMOTE.org][wire and deployment contract]]. Host SSH trust, actual peer identity and OS isolation require evidence in the receiving deployment. The SDK has no requirement for a separate public applications repository. |
+| Open, observe and retire a managed study through =ManagedStudies= or =wb-managed-study=. Address a designated Main through =wb-main-agents= or =wb-managed-main=. | Existing operator policy, principal, current activation, helper/native pins and enrolled endpoints. The Session owner accepts the original operation, scopes records and checks target identity. Session and Agent owners govern the selected partner and task disclosure. =main-tui= is an optional dependency for the attended gateway. | Main lookup was introduced with Session Protocols 0.10.0. Managed return requires the matching 0.12-generation owner, the explicit parent-intake setting and actual receiving Main. The [[file:MANAGED_STUDIES.org][study guide]] identifies older reader and receipt routes. |
+| Ask an affiliated individual using =wb-agent-visit= or operate the explicitly configured =wb-agent-visit-gateway= | Authorized host discovery supplies eligible individuals. An invitation opens a distinct visit. The caller retains its operation ID and visit ID. Subsequent requests, status, explicit return and source recall observe their own audiences. A direct managed Sub assignment uses a different owner route. | Historical visit commissioning used Session Protocols 0.10.1, Agent Profiles 0.6.0 and Codex 0.175.0. Later owner editions need their actual compatible capabilities, reviewed helper pins and source/host grants. See [[file:AGENT_VISITS.org][visit receipt and recovery]] and [[file:NOTEBOOK_RULES.org][optional scope for Notebook Rules]]. |
+| Run a separately configured provider session with =wb-api= | The =api= extra supplies the declared OpenAI client. The operator supplies authorized provider configuration and credentials. Optional =terminal= adds multiline input, =runtime-policy= adds YAML. Checkpoint inspection and live inference have distinct prerequisites. | [[file:API_RUNTIME.org][Provider guide]] and [[file:RUNTIME_REFERENCE.org][runtime reference]]. Provider access, generic execution, budgets and source grants depend on the receiving environment. |
+
+Public SDK 0.9.0 uses the existing wire contracts. The previous public collection supplied 0.2.0 documentation. The 0.8.1 development SDK and this public edition have different package contents. Use a separate environment for each. Managed compatibility fixtures are supplied for Session Protocols 0.12.1, Agent Profiles 0.7.1 and Codex 0.175.0. A deterministic local provider can exercise the native worker and operator paths without a live provider account.
+
+The [[file:../compatibility/provider/diagnostics.py][provider fixture]] accepts =--plugins PUBLIC_PLUGIN_ROOT=. It constructs a synthetic Session, Agent and User Profile, verifies the configured runtime identity, runs a scripted text turn and refuses a mismatched Environment. The =wb-agent-runtime= value names the SDK implementation's configured identity. This fixture needs no additional runtime plugin or live credentials.
+
+Consult the source distribution's [[file:../pyproject.toml][metadata]] for exact install extras and scripts. Client and Notebook applications install independently. Studio can generate a workspace without the SDK. A generated recipe or role definition alone never launches a live worker.
+
+* Read after an interrupted request
+:PROPERTIES:
+:CUSTOM_ID: recover
+:END:
+
+| Observation | What it establishes | Next action |
+|-------------+---------------------+-------------|
+| Locally validated text and digest | Inputs are well formed. There is no queue or Turn. | Initiate a write only through an authorized route when required. |
+| Ordinary submission acknowledged | A queue ID and client message identify the admitted request. Execution can already have started. | Keep the returned receipt hash. Use the original reference in another process to inspect status, events and any permitted result. |
+| Response lost, or queue no longer visible | Acceptance or correlation may be unknown. An existing receipt can resolve only its particular operation. | Use the applicable read/lookup route. An ambiguous match stays unresolved. Preserve evidence and contact the operator if identity cannot be recovered. Avoid submitting a new request to discover what happened. |
+| Managed Sub archived and handoff frozen | The worker can have released its writer while the return is =AWAITING_PARENT=. | Retain retirement ID. The owner recognizes intake after matching the packet to the actual input and completed Main Turn. A host visit uses its own explicit return instead. |
+| Stale activation, withdrawn grant or wrong Notebook | Reads and writes remain subject to current scope. An old receipt alone supplies no access. | Recover the correct binding or obtain owner review. Preserve the operation and original audience. |
+| Task produced an answer | The receiving caller can inspect the allowed output and its source. | Verify any scientific conclusion against the intended observable and independent evidence. |
+
+For a configured ordinary native workflow, the [[file:./READER_GUIDE.org::#wbpy-sdk-workflow][direct SDK walkthrough]] names the source of each input and the read-only recipe using =examples/receipt_readback.py=. For a managed workflow, follow “Start and recover a study” in [[file:MANAGED_STUDIES.org][the operator guide]] and use the exact Profile, activation, Sub Thread, Session and original submission operation. Read =records= within its admitted scope when reconciling an ID. A scientific role exercise can be worked offline with synthetic samples. Register or invite a real individual only on a separately enrolled host and source.
+
+[[file:SECURITY.org][Security and authorization]] · [[file:VALIDATION.org][Scope of the tests]] · [[file:../documentation/provenance.json][Documentation authorship and editions]]

@@ -9,6 +9,11 @@
 - [Template catalog](../README.md#templates) and [copying contract](../PACKAGING.org)
 - [Validation and reproduction notes](../provenance/VALIDATION.org)
 
+- [Changes in the 0.6.0 collection](changes-0.6.0.md)
+- [Which actions work offline or require an owner?](wb-python-preset.md)
+- [Generate a synthetic workspace](../wb-studio/README.md)
+- [Three questions about one measurement](../examples/affiliated-agents/README.md)
+
 ## Scientific templates
 
 - [mBLA modernization](../wb-mbla/README.md), [inlet velocity validation](../wb-mbla/docs/INLET_VELOCITY.org),
@@ -27,14 +32,11 @@
 | Basic documentation | [Quarto report and slide project](examples/quarto-comparison/README.md), [guide chapter](examples/quarto-comparison/_guide.md), [methods](examples/quarto-comparison/_methods.md), [results](examples/quarto-comparison/_results.md), [source comparison](examples/quarto-comparison/_code.md) | [HTML report](examples/quarto-comparison/report.html), [Reveal.js slides](examples/quarto-comparison/slides.html), [PDF slides](examples/quarto-comparison/slides.pdf) |
 | Python package guide | [Worked request-readback guide](examples/python-package/guide.md), [render instructions](examples/python-package/README.md) | [Formatted Python guide](examples/python-package/preview.html) |
 
-The public previews open without a Workbench runtime. To execute the Python
-request-readback example, use a separately supplied runtime and an existing
-request receipt. The [wb-python manual](../wb-python/README.md) explains setup.
+The retained previews are historical rendered examples from the earlier documentation edition. For the current SDK use its [installation and receipt guide](wb-python-preset.md). To follow the current collection, use the Markdown and Org links above.
 
 ## Build and read the HTML edition
 
-Follow the [README build command](../README.md#build-the-html-site). The
-[formatted collection handbook](collection-guide/report.html) is also bundled.
+Follow the [README build command](../README.md#build-the-html-site) to render the selected documentation with Quarto.
 Open the generated site from its output directory so relative links to PDF, CSV and
 source files resolve. **Source** opens the maintained Markdown or Org file.
 **Edit** in a formatted report, Python guide or slide deck opens the

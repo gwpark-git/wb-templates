@@ -1,0 +1,161 @@
+#+title: A separate investigation on a managed Session Profile
+#+language: en
+
+Gunwoo Park directed the workbench design. [[file:../README.md#ai-assistance][Edition provenance]]
+
+* Work with Affiliated Agents from the Main
+
+The Profile's Main is the primary interaction for selecting an affiliated individual, assigning a question, checking its work and bringing a selected result back to the researcher. External interface requests belong to this same Profile. Its Main handles new or disputed requests and selects the scope within existing grants. The Session and Affiliation owners enforce those decisions. Previously authorized activity can proceed while the Main is idle or disconnected.
+
+The Main's execution environment can use =wb-main-agents= on a commissioned Linux route. Provision a client identity exclusive to this Main and inaccessible to Sub workers, other Mains and Notebook kernels. The operator serves =python -m wb_python.managed_broker= with =--main-profile PROFILE=, an operator-selected private =--policy=, =--socket=, =--principal= and =--client-uid=. Set =origin= to =main=, =profiles= to that one Profile, and =caller= to its enrolled native Main ID. The broker pins the current activation at startup. The Main-only tool environment receives =WB_MAIN_SOCKET=, =WB_MAIN_BROKER_UID=, =WB_MAIN_PRINCIPAL= and =WB_MAIN_ACTIVATION= from its deployment and the actual =CODEX_THREAD_ID= and =CODEX_SESSION_ID= from the execution runtime. The receiving service derives the Profile and activation for every action.
+
+1. In the Main, ask to list the affiliated collaborators. The Agent's =wb-main-agents partners= tool call returns eligible individuals. Select the actual A identifier from that roster.
+2. The Main uses =open= with a fresh operation UUID, purpose and selected partner, then =submit= with the returned Sub Thread/Session, another operation UUID and a message. These commands read JSON on stdin. The returned receipt identifies the native Turn. Save both operation IDs and reconcile an interrupted response using =lookup=.
+3. Use =result= with the original submission ID and Sub identity. Inspect or share the requested output in the Main. Use =retire= for the specific assignment when finished. Administrative grants remain with the policy owner.
+
+The ordinary shared-UID CLI needs an independently authenticated Main-only tool attachment before using this route. The restricted native text TUI does not expose a shell tool. Qualify the actual Main's ability to invoke this client before claiming a given deployment usable. The Python client and common owners require no Notebook installation.
+
+* Start and recover a study
+
+A local operator can start an investigation while the Main Thread is busy or unloaded. The operator and an admitted Notebook share the Session Protocols owner. Each deliberate Start creates a new native Sub with its own execution directory. Opening a view, refreshing status or reconnecting through an earlier binding creates no Thread. A study without a selected partner allocates no specialist.
+
+The following example assumes that the operator has already enrolled =study= and given the local principal access. Choose a stable operation ID for each distinct intent. Save the IDs and the returned activation, Thread and Session in the caller's private receipt store before starting subsequent steps.
+
+#+begin_src python
+from uuid import uuid4
+from wb_python.managed import ManagedStudies
+
+with ManagedStudies.from_policy(policy_path, expected_principal=principal) as studies:
+    info = studies.status("study")
+    activation = info["activation"]
+    creation = str(uuid4())
+    child = studies.open("study", activation, creation, "Count synthetic samples")
+    investigation = ("study", activation, child["thread"], child["session"])
+    send = str(uuid4())
+    receipt = studies.submit(*investigation, send, {"message": "Count the samples a b c d."})
+    # Read the original operation until terminal through the same authority.
+    result = studies.result(*investigation, send)
+#+end_src
+
+=profiles()= lists locally selected names allowed by the lifecycle owner. =status(profile)= reads the owner and returns authorized rows, Profile phase, activation and the Main's eligibility. Native observations require an independent =observe= call for a visible Sub. An inaccessible worker yields a dated unknown status. Use =attach= to revalidate the existing investigation, =lookup(profile, operation)= to inspect a receipt and =result= to retrieve an authorized terminal response. =EXECUTING= following lost acknowledgment requires read-only reconciliation of that original operation. A fresh key represents new work. A lost creation without attributable native identity stays pending for the operator.
+
+Use =records(profile, activation, thread, session, limit=20)= to list recent operation IDs, kinds, states and known native Turn IDs for the selected Sub, most recent admission first. The protected Session Protocols 0.9.2 owner checks principal, destination, history edition and scope. Limits are 1–32. This list contains submit references and the final retirement reference. Terminal response text remains available through the separately authorized =result= operation.
+
+=partners(profile)= lists the operator's currently eligible Affiliated individuals and Global guest roles. To open a fresh specialist investigation, pass an Affiliated row's =individual= (for example =A-0001=) or a Global row's =guest= (for example =P-Count=) as the =partner= argument to =open=. Omitting the argument starts an ordinary investigation. The Global owner allocates a separate invocation, using the native Sub Session as caller and its Thread as runtime. The Affiliated option uses the individual's own membership and assignment history.
+
+=capabilities(profile)= supplies the current activation, permitted actions and the approved settings for a new Sub. Call =open(..., settings={"model": model, "effort": effort})= with a listed combination to request a different configuration. The returned =observed_at_start= identifies the verified native selection. Each Sub pins its settings. To change the configuration, start a new Sub with a fresh operation and include any continuity material you have selected and are authorized to share. A separately granted affiliation default is selected by passing =partner="profile-default"=.
+
+An admitted Profile operator uses =affiliations= to read eligible local rows and revisions, =register_affiliated= to register and enroll on an approved foundation, =set_membership= to enroll or withdraw an existing individual, and =set_affiliation_preferences= to apply local labels and the default. Submit a stable operation ID and the current expected revision where required. Refresh after a conflict. The existing Session owner checks activation and the =manage-affiliations= grant. The Affiliation owner independently checks each catalogue effect.
+
+For a catalogue commissioned through signed Session administration, set ="identity_mode": "session-owner"= inside the private route's =affiliations= object. Initialize the catalogue with the Session owner’s stable workspace ID and grant memberships against its stable Profile ID. The adapter takes both IDs from authorized owner results. The existing path/name catalogue format remains available on routes without this setting. Changing an existing catalogue's identity convention requires reconciling its original identities and grants first.
+
+The new assignment initially reports =PREPARED=. For a Global guest, =instance_state= reports the actual Global owner's lifecycle independently. The first accepted native input must contain the selected role packet, approved Profile sections and the exact submitted text. Verified native readback associates the Turn with that assignment and changes its delivery state to =ACTIVE=. An uncertain first acknowledgment remains =SUBMITTING= until its original operation can be verified. Follow-up and readback recheck current eligibility. A Global guest receives its admitted persona, authority notice, role name, version and selected task. The packet omits Global memories, reviewed lessons and other invocation records.
+
+To close a specific study, supply its binding, a new retirement operation and a completion summary to =retire=. During coordinated Main Parking also pass the approved =shutdown= operation. A pending result identifies an unfinished settlement. The owner fences fresh dispatch before the broker verifies resources, archives the idle Thread, checks its absence from loaded Threads and removes worker access to its old work directory. A receipt lookup after retirement can return the study's completion summary. The accepted research payload has its own current access requirements.
+
+* Operator deployment
+
+The standalone entry =wb-managed-study --policy /private/study.json status= accepts ={"profile":"study"}= on stdin. =profiles= or =overview= accepts an empty object. The in-process class and binary use the same local operator-selected owner, authenticated principal, operation scope, evidence checks and underlying native runtime. A Notebook kernel that can read or mutate broker records cannot serve as that private operator. Use an admitted separate OS principal and a restricted broker transport for such clients.
+
+A dedicated Notebook Sub backend that supports larger reviewed cell context
+can opt in with =StudyServer(..., notebook_cells=True)= and a matching
+=ManagedPeer(..., notebook_cells=True)=. The peer sends the selected text in
+=cell_context= on the original =submit= operation. This field is exclusive
+with =excerpt= and is bounded to 128 KiB UTF-8 within a 384 KiB frame. The
+Notebook validates the selection and disclosure before dispatch. The broker CLI
+enables this contract with =--notebook-cells= and requires =origin="notebook"= and
+a Notebook client UID distinct from the native worker. The receiving
+Sub owner must enforce the selected binding and verify the submitted text in the
+original Turn. Existing brokers and the dedicated Main route use the ordinary
+contract. The standard =ManagedStudies= request-size contract and the Host wire
+are unchanged.
+
+Use a private operator-owned =wb.python.managed-local.v1= JSON file as illustrated in [[file:../compatibility/managed/native_fixture.py][the executable deployment fixture]]. Its required keys are:
+
+- =principal=, =profiles=, =workspace=, =caller= and the fixed =endpoint= identity. Optional =origin= is =operator=, =main= or =notebook=.
+- =profile_helper= with the trusted installed Session Protocols helper =path= and =sha256=. The workspace configuration, policy and current checked head belong to Session Protocols. Optional =main_targets= binds each eligible local Main candidate to operator-selected native =thread=, =session= and =cwd=. The operator's =enroll= and =recover_main= operations cross-check the actual native identity and expected current owner edition. An unrestricted pre-existing CLI cannot register as a managed Sub through this interface.
+- =native_socket= is the canonical private Unix socket, with =native_executable=, =native_sha256=, =worker_uid=, =runtime_home= and =config_sha256= pinning the real local Linux worker. Its UID must be distinct from the lifecycle broker, nonroot and enrolled by the owner. The broker verifies =SO_PEERCRED= and the actual executable through =/proc=. The fixture exercises privilege to assign and revoke ownership of individual native work directories. The account must have those capabilities. Use a protected operator-owned filesystem mount for deployed runtime configuration and executable editions.
+- =native_work_root= is a separately provisioned broker-owned directory. A fresh owner reservation supplies the immutable child directory name. The broker maps that allocation to a private per-Sub worker directory. The private lifecycle workspace remains inaccessible to worker credentials. The ordinary candidate uses =wb-study= permissions with only =:workspace_roots= writable, no network in the tool sandbox, no shell, image tools, web search, goals or delegation. The pinned =provider= and =model= determine where selected text goes. The offline provider observed the built-in =request_user_input= tool. The adapter supplies no autonomous answer to a native review request.
+- =retirement_scope= is =native-only= only on a route with no enlisted external documents, kernels or jobs. For enlisted resources supply ={"helper":{"path":...,"sha256":...},"policy":...}=. That independently authorized resource resolver must verify the exact operation, identity, activation and scope using the actual resource owners, freeze the relevant revisions and old writers, and return pinned owner readbacks. Unverified or dirty resources leave retirement pending. Ordinary browser input supplies no settlement credentials.
+- Optional =profile_context= maps an admitted Profile to at most four required Org sections. Each selection provides =id=, workspace-relative =path=, exact heading line (including stars), =source_sha256= of the file and =section_sha256= of the UTF-8 bytes from that heading up to the next heading at any depth. Only the selected lines and opaque section ID enter the bounded provider packet. The original Sub pins the selection, destination and packet identity. Changed source, removed permission or a new selection blocks old-history use. The operator can open a fresh study with a newly reviewed edition. A/P assignments use the same verified Profile packet alongside separately admitted specialist context.
+- Optional =refresh_profile_context= lists Profiles whose already selected sections may use updated operator-approved digests in the same Sub. Section identities, selectors, subject and destination must match the pinned scope. The next request receives the updated edition while original native-input receipts retain the earlier digests.
+- Optional =study_settings= supplies a =models= map from model names to supported reasoning efforts and may supply =default_effort= for the configured default model. Each model uses the route's already pinned provider. Codex Start must report the selected model, provider and required effort before the broker exposes the binding. Expanded Notebook cell input carries source hashes and a native readback digest. The digest confirms the original native input, while the actual model's available context and scientific correctness require separate evidence.
+- Optional =affiliations= requires the Agent Profiles 0.4.2 proof-bound settlement capability. It supplies an admitted helper =path=, =sha256= and private =policy=. Optional =global_sha256= pins a selected Global owner sibling, with the published compatible 0.4.x and 0.5.0 siblings recognized by default. Each source, destination, membership and assignment grant comes from that owner. The operator must explicitly grant the selected subject its applicable entry and Sub scopes.
+
+- Optional =global_guests= selects the exact protected Agent Profiles 0.5.0 Global helper (=path= and =sha256=) and operator-owned private Global store (=root=). Its =profiles= map selects roles for this authenticated principal and fixed endpoint. For example, the entry for =study= can contain ="P-Count": {"version":1,"sha256":"<full master document digest>","revision":"grant-1","actions":["discover","assign","use","settle"]}=. The edition digest covers canonical UTF-8 JSON with sorted keys and compact separators. The role needs no Affiliated catalogue. A regrant uses a new revision. For controlled offboarding keep =settle= after withdrawing =use=, so the broker can settle the exact original checked assignment. Coordinate operator policy updates under the same Session owner lock used for native effects. Worker and Notebook identities must have no access to the private policy, Global store or broker evidence.
+
+A shared production daemon, unrestricted shell, Notebook kernel with access to owner files, worker-writable configuration, or direct alternate native client can invalidate the qualification. The owner verifies an operator's current route qualification and its pinned evidence at dispatch. Source changes and a successful disposable test do not enroll a production workspace. A terminal native text answer provides no independent evidence of a scientific conclusion.
+
+* Reenter the existing native Main from a Docker Connection session
+
+The normal Docker Connection session can be registered to continue a designated native Main. Session Protocols owns the local Codex launcher registration. The ordinary guest entry opens a fresh Conversation for Profile selection. To return to a particular Conversation, explicitly resume its known native Thread ID. On a separately registered managed entry, the launcher reads the selected Main and verified recovery head from an authenticated operator, then starts the native Codex TUI at that entry. A Python or Notebook investigation continues to use =open= and =attach= through the study broker. The public wb-client contract stays at its existing version. Operator registration and ordinary Profile choice (separately supplied)
+
+In a qualified Linux deployment install =wb-python[main-tui]= in the protected operator prefix. Start the attended =wb-managed-main --policy POLICY --profile PROFILE --socket SOCKET --client-uid CLI_UID= from that prefix. Use the private operator policy with an explicitly pinned =main_targets= entry. The socket directory must be protected against replacement. Linux peer credentials identify the admitted CLI principal. Provision the CLI frontend, Notebook client and native execution account separately. Keep the existing study broker as the Notebook entry. The Main gateway accepts a Profile-specific recovery lookup and a bounded native TUI conversation on its Unix socket. It exposes the original Main history and submits plain text through the same locked lifecycle owner. Other native actions have independent qualification requirements.
+
+The client's =clientUserMessageId= identifies a send across a lost acknowledgment. To reconcile, pass =profile=, original =activation=, =thread=, =session= and =operation= on stdin to the operator's =wb-managed-study --policy POLICY main_result=. A Main turn can finish after ordinary admission has closed. Its settled receipt remains available through the applicable lookup grant. The gateway rechecks the owner for history, delivery and new work. A retired binding stays ineligible. A disconnected UI never parks the Profile. The tested research worker has limited tools and a pinned model. A full coding Main needs an independently qualified execution scope and access to its original files and history before production cutover.
+
+* Verification and compatibility
+
+Run =compatibility/managed/native_fixture.py --binary <selected-Codex> --helper <session_protocols.py> --affiliations <affiliations.py>= in a disposable Linux test environment with the validated package on =PYTHONPATH=. This finite fixture exercises actual native versions 0.172.0 and 0.173.0 with a credential-free synthetic loopback model. It establishes genuine ordinary, Affiliated and Global guest investigations, verifies source exclusion, reads a lost-ack Turn by exact client ID and payload digest, observes Sub replies with the Main active and then unloaded, and checks retirement across direct, v1, v2 and filesystem entry paths. To verify a Global guest on a route with no Affiliated catalogue, pass =--global-owner <agent_profiles.py>= and omit =--affiliations=. The loopback peer determines the reply. A remote model run, physical Host boundary or live deployment requires its own observations.
+
+Frozen v1 wb-client 0.2.3, 0.2.4 and 0.2.5 keep their established wire shapes. The paired v2 capacity checks cover 0.2.4 and 0.2.5. Older wire callers use their existing ordinary subset. An enrolled destination requires the current managed authority at the final effect boundary, even when a caller omits managed fields.
+
+* Initialize a new workspace
+
+Install a reviewed =wb-session-protocols= edition using its normal setup plan.
+Select =profile_gate,startup_summary,parking= for the Workspace, and establish
+the intended Main through the ordinary Profile selection. On Session Protocols
+0.10.0, =main-target --profile NAME= resolves the native Main identity and
+activation. Ordinary Python uses =ProfileAccess.main_target= or
+=Workbench.attach_main=. The latter uses the existing Thread allowlist and
+requires explicit =resume=True= for a native resume. Ordinary clients keep
+their existing =attach= path and wire version. Managed clients select the
+admitted Profile through the broker's =profiles=/=overview= route.
+
+For a new managed Profile, save and verify the ordinary Main handoff, set up
+the operator policy and qualified worker above, then =enroll= the exact native
+Thread/Session against that handoff and confirmed binding. For a separate
+Affiliation catalogue, initialize it through the Agent Profiles owner, create
+or select a Global foundation, and grant the chosen principal the Profile-local
+registration, roster, preference, assignment and result actions it requires.
+Review current membership and selected Org sections for that subject. Start
+the broker with the intended Notebook client UID and a protected Unix socket.
+The receiving Notebook deployment selects this socket and its explicit
+operations. Use =--notebook-cells= only for a paired Notebook route providing
+the selected-cell review and expanded-input contract.
+
+The [[file:../compatibility/managed/native_fixture.py][fresh managed fixture]]
+creates independent owner and worker configuration, a Session Profile and
+checked handoff, pinned native/provider settings, approved context and role
+grants. The [[file:../compatibility/managed/profile_revision_fixture.py][revision fixture]]
+adds member and preference changes, alternate settings, exact request replay,
+and source revision checks. Use both as executable configuration examples
+with the selected installed helper. Their synthetic operator decisions and
+loopback provider are test inputs. A deployment supplies its own private
+policies, source selections, runtime identity and disclosure authorization.
+
+The paired integration was exercised with wb-notebook 0.6.0rc3,
+wb-client 0.2.5 and Notebook 7.4.7. Install the selected wb-python broker and
+the separately approved Notebook package in their respective environments.
+For a Notebook deployment that imports the broker adapter, install the tested
+wb-python version explicitly alongside the base Notebook package and its
+Jupyter dependencies. The wb-notebook 0.6.0rc3 =local= extra still selects
+wb-python 0.4.4. This candidate keeps that application dependency under the
+application owner's release procedure.
+
+* Notebook-specific instructions and documents
+
+See [[file:NOTEBOOK_RULES.org][Persistent Notebook rules]] for authorized managed and visiting worker inputs, reference editions and receiver configuration.
+
+* Receive a finished Sub in the Main
+:PROPERTIES:
+:CUSTOM_ID: parent-intake
+:END:
+
+Commission Session Protocols 0.12.0 and wb-python 0.8.0 on the same protected route. Set the private managed policy's =profiles.<profile>.parent_intake= to =managed-main-v1= and configure the Main's existing =main_targets= entry. Keep the owner grant for =lookup=, =submit= and the exact endpoints. A different principal also needs its source grant's =return_to_main= set to the Main principal. The default for an existing unqualified endpoint preserves its previous lifecycle. Exercise =compatibility/managed/sub_return_fixture.py --native EXECUTABLE --helper SESSION_HELPER= against a disposable local provider before commissioning this mechanism.
+
+Close the instance with its ordinary =retire= operation and a handoff containing only material cleared for the parent. The summary is transmitted verbatim. =AWAITING_PARENT= means the worker is archived, its original results remain addressable and its return is pending. Ask the next question in the Main as usual. The broker supplies the next eligible batch of released reports in owner sequence, then records which completed Main Turn contained them. Repeating the close or reconnecting uses the original operations. If a close is already underway when Parking is requested, complete that return on the OPEN Main first. For coordinated Parking, repeat the consented retirement with its original shutdown and retirement IDs. On the qualified operator route an idle Main can receive a fixed Parking intake Turn while ordinary submissions stay fenced. A busy Main keeps the return pending. Later batches follow on subsequent Main requests. Inspect uncertain native effects with =main_result= and the original operation.
+
+Use =wb-managed-study --policy POLICY inspect_return= on the private operator interface. Supply a JSON object with =profile=, the receiving =activation=, Main =thread= and =session=, and the Sub's =retirement= operation. During the original OPEN activation the response includes the frozen report, digest and matching Main receipt. Parking ends this private Main lookup. For the original Sub operations use =records= and =result= with the source Thread, Session and audience. Notebook-origin results require their original Notebook. A source visit's explicit return uses the Agent Profiles owner.
+
+For admitted recipients needing Main continuity, add =main_dialogue_recipients= to the same principal's grant. Its values are =ordinary= or specific affiliated individual IDs. Configure the matching Main target on the child route and keep its selected model and endpoint aligned with the Main. The managed adapter snapshots completed user questions and final replies at allocation and supplies new completed dialogue on later Sub requests. It excludes tool events, commentary and separately attached context parts. Each delivered cutoff is checked against the Sub's original native input. The private command Notebook's same-store native fork is a distinct implementation. Enabling this projection explicitly authorizes the named recipient to receive the completed Main dialogue.

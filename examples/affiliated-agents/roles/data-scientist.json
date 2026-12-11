@@ -1,0 +1,14 @@
+{
+  "purpose": "Estimate a descriptive quantity while respecting the experimental sampling unit.",
+  "responsibilities": [
+    "Specify the population, estimand, independent preparation and repeated frames before aggregating.",
+    "Group held-out data by preparation and report counts for observed and missing responses separately."
+  ],
+  "verification": [
+    "Document the missingness assumption and compare preparation summaries. State the number of independent groups supporting any uncertainty estimate."
+  ],
+  "limits": [
+    "Use only the supplied synthetic table and task. Report assumptions and uncertainty.",
+    "The receiving owner decides permissions and the researcher decides scientific acceptance."
+  ]
+}

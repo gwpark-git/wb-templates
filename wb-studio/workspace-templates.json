@@ -1,0 +1,194 @@
+{
+  "schema": "wb.studio.workspace-templates.v1",
+  "templates": [
+    {
+      "id": "management",
+      "version": "1.0.0",
+      "name": "Management",
+      "landing": "overview",
+      "navigation": [
+        "overview",
+        "ai",
+        "review",
+        "applications",
+        "knowledge",
+        "publishing",
+        "settings"
+      ],
+      "components": [
+        "sessions",
+        "agents",
+        "activity",
+        "validation"
+      ],
+      "applications": [
+        "applications.all"
+      ],
+      "layout": "monitoring",
+      "summary_panels": [
+        "sessions",
+        "agents",
+        "activity",
+        "validation"
+      ],
+      "console": {
+        "tab": "conversation",
+        "open": true,
+        "height": 250,
+        "font_size": 15
+      },
+      "agent_explorer": true
+    },
+    {
+      "id": "agentic-ai",
+      "version": "1.0.0",
+      "name": "Agentic AI",
+      "landing": "workspace",
+      "navigation": [
+        "ai",
+        "knowledge",
+        "review",
+        "overview",
+        "applications",
+        "publishing",
+        "settings"
+      ],
+      "components": [
+        "agents",
+        "sessions",
+        "sources",
+        "validation"
+      ],
+      "applications": [
+        "applications.all"
+      ],
+      "layout": "explorer",
+      "summary_panels": [
+        "agents",
+        "sessions",
+        "sources",
+        "validation"
+      ],
+      "console": {
+        "tab": "conversation",
+        "open": true,
+        "height": 250,
+        "font_size": 15
+      },
+      "agent_explorer": true
+    },
+    {
+      "id": "research",
+      "version": "1.2.0",
+      "name": "Research",
+      "landing": "workspace",
+      "navigation": [
+        "knowledge",
+        "applications",
+        "review",
+        "ai",
+        "publishing",
+        "overview",
+        "settings"
+      ],
+      "components": [
+        "human-work",
+        "profile-summaries",
+        "sources",
+        "applications"
+      ],
+      "applications": [
+        "applications.all"
+      ],
+      "layout": "review",
+      "summary_panels": [
+        "schedule",
+        "recent-work",
+        "priority-work"
+      ],
+      "console": {
+        "tab": "conversation",
+        "open": true,
+        "height": 250,
+        "font_size": 15
+      },
+      "agent_explorer": true
+    },
+    {
+      "id": "career",
+      "version": "1.2.0",
+      "name": "Career",
+      "landing": "workspace",
+      "navigation": [
+        "knowledge",
+        "review",
+        "ai",
+        "publishing",
+        "overview",
+        "applications",
+        "settings"
+      ],
+      "components": [
+        "human-work",
+        "profile-summaries",
+        "career",
+        "sources"
+      ],
+      "applications": [
+        "applications.all"
+      ],
+      "layout": "reading",
+      "summary_panels": [
+        "schedule",
+        "recent-work",
+        "priority-work"
+      ],
+      "console": {
+        "tab": "conversation",
+        "open": true,
+        "height": 250,
+        "font_size": 15
+      },
+      "agent_explorer": true
+    },
+    {
+      "id": "desktop-publishing",
+      "version": "1.3.0",
+      "name": "Desktop Publishing",
+      "landing": "workspace",
+      "navigation": [
+        "publishing",
+        "knowledge",
+        "review",
+        "ai",
+        "overview",
+        "applications",
+        "settings"
+      ],
+      "components": [
+        "human-work",
+        "profile-summaries",
+        "publishing",
+        "sources"
+      ],
+      "applications": [
+        "publishing.editor",
+        "publishing.presentations",
+        "publishing.documents"
+      ],
+      "layout": "reading",
+      "summary_panels": [
+        "schedule",
+        "recent-work",
+        "priority-work"
+      ],
+      "console": {
+        "tab": "conversation",
+        "open": true,
+        "height": 250,
+        "font_size": 15
+      },
+      "agent_explorer": true
+    }
+  ]
+}

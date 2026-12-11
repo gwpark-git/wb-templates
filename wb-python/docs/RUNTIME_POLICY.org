@@ -1,0 +1,145 @@
+#+title: Runtime Policy 2.0 and sustained execution
+#+language: en
+
+* Authority and selection
+
+The consumer selects a workspace-relative YAML with =wb-api chat --runtime-policy=.
+An optional =--runtime-policy-sha256= binds activation to the exact preflight
+edition. Install the =runtime-policy= extra in the selected Python environment.
+The loader uses PyYAML's safe loader and rejects aliases, duplicate keys,
+non-string keys and malformed mappings. The top-level =schema_version= is
+the string ="2.0"=. The following sections organize the consumer policy.
+
+| Sections | Responsibility |
+|----------+----------------|
+| policy, model, budget, context, output, execution | Identity, model selection, finances, token projection and task control |
+| processing, workspace, workbench, tools | Retrieval, processing units, file and executable boundaries |
+| tasks, persistence, agents, coordination, monitoring | Work state, journals, invocation and coordination |
+| operator, development, safety | Human control, integration and authority boundaries |
+
+The loader pins the exact original alongside the existing configuration pins.
+The human User Profile owns the policy. The existing Scope owns provider and
+filesystem access, reviewed execution, Case grants and administrative ceilings.
+Model capacity comes from the Scope's verified model registry. A policy cannot
+grant a permission that is absent from the Scope. The launcher supplies the
+existing model's accounting rates. Verify alternate model metadata and pricing
+before selecting it. Automatic model selection is currently unavailable.
+
+Use =/policy= to inspect all declared leaf settings, observed values and their
+sources. =runtime-bound= identifies a value used by this runtime.
+=authority-bound= identifies an existing boundary. =no-local-limit= means
+the policy adds no cumulative limit on that dimension. =partial= points to
+the realized interface and its remaining gap. =requires-implementation=
+identifies declarative intent that has no runtime consumer in this edition.
+Scope or human authority conflicts fail validation before activation.
+Evidence of verification is recorded outside the policy.
+
+* Executable fields and precedence
+
+#+begin_example
+schema_version: "2.0"
+model.name                         exact model in the authorized Scope registry
+model.reasoning.default_effort     supported Responses effort label
+model.capabilities.*_tokens        auto, maximum-supported, or the exact registry value
+budget.mode                        enforced | monitor-only | provider-managed
+budget.local_limits.session_usd    null or a nonnegative USD amount
+budget.local_limits.campaign_usd   null or an enforced consumer-level USD amount
+context.hard_limits.request_bytes  null or a positive local transport limit
+context.hard_limits.retained_turns null or a positive per-request history cap
+output.mode                        adaptive | fixed
+output.initial_max_tokens          adaptive, auto, maximum-supported, or integer
+output.maximum_tokens              auto, maximum-supported, or integer
+execution.mode                     interactive | sustained-agentic
+execution.slice.*                  null, auto, adaptive, maximum-supported, or integer
+operator.interaction.input_length_limit null or a positive byte limit
+#+end_example
+
+This is a field reference. Use the complete human-owned consumer YAML as the
+input. The =context.conversation.fixed_retained_turn_limit= alias must agree
+with =context.hard_limits.retained_turns=. Financial enforcement and
+=budget.reservation.block_execution_on_local_estimate= must agree. Positive
+administrative limits without a working consumer fail explicitly where the
+resolver declares null-only terms. Unsupported declarative fields are reported
+individually by inspection. Their presence does not enable the feature.
+
+- =null= leaves the dimension free of an additional local policy limit.
+- =auto= resolves a verified capability when the bound field has such a source.
+- =adaptive= permits an operation to use observed demand and available
+  resources. Output begins with a capacity-derived reservation, responds to
+  observed output, and grows on confirmed output exhaustion within provider
+  context and the verified output ceiling.
+- =maximum-supported= selects the verified maximum where one exists. The
+  default sustained call-count settings have no imposed per-slice count when
+  no applicable Scope count ceiling exists. The same rule applies to duration.
+  Local execution can proceed until it completes, the operator interrupts, or
+  the infrastructure reports a resource limit.
+
+Any authorized Scope ceiling limits the YAML value. The current local operator
+can adjust supported execution fields with =/limits= and select an allowed
+budget mode with =/budget= when the policy grants live changes. Changes preserve
+the current turn. =/limits reset= restores the active policy launch baseline.
+A changed YAML file is a new authority edition. Recover the task in a fresh
+Session using the reviewed edition. The running Session refuses new processing
+if an authority-bearing file differs from its checked edition.
+
+* Sustained execution
+:PROPERTIES:
+:CUSTOM_ID: sustained-execution
+:END:
+
+Plain Ctrl+S submits an ordinary interactive request. Use =/run= with Ctrl+X,
+then Ctrl+S to explicitly start a sustained objective. =--sustained= arms
+the first submission. =/mode interactive= disarms the next submission.
+The sustained-capable mode leaves reporting, polling and stopping under the
+runtime lifecycle throughout the active objective.
+
+The campaign uses the existing Session journal. The model uses =wb_campaign=
+to register tasks with acceptance criteria and prerequisites and to inspect
+the scheduled item. Successful tools issue receipts bound to the active item
+and the result digest. A verification records those receipts against the
+criterion. Use =milestone= for a verified group and =finish= only after
+objective coverage is checked. The runtime requires a fully verified nonempty
+backlog and a successful final model response before recording completion.
+Semantic and scientific quality still depend on the actual applicable
+verification procedure.
+
+A report or =wb_task_checkpoint= can record progress at any time. After a
+text-only response the runtime passes the current objective, task, evidence
+locators and continuation reason into the next cycle. Independent ready items
+continue when another item is blocked. With a Case reception grant and an
+exact waiting task, the runtime can observe the existing Case deterministically.
+It starts a new model cycle after a relevant peer event. Unrelated messages and
+unchanged snapshots invoke no model. A Case-independent Session has no remote
+notification route until a Case grant is selected. Ctrl+C always suspends the
+campaign and disarms continuation. If material progress stalls after a
+reassessment, the campaign suspends with a reason.
+
+Confirmed provider output exhaustion can grow the allocation. A completed
+function call in partial output is kept only when its provider status and JSON
+arguments indicate completion. The runtime applies the normal tool-grant
+checks. Incomplete calls are not executed. Provider context recovery requires
+a reduced request. A temporary rate refusal with a usable =Retry-After=
+can resume once per cycle. Billing refusal and uncertain operations suspend
+and preserve evidence. Uncertain remote or tool side effects require local
+reconciliation before attempting work again.
+
+* Status and restart
+
+Use =/status= for active items, milestone count, pending operations, suspension
+reason, verified scope and context accounting. The journal distinguishes model
+responses, tool completion, checkpoints, reassessment, campaign state and
+final verification. The compact runtime state records only the selected
+structured operation. Use the existing Workbench task owner for substantive
+development evidence and integration.
+
+Use =--task-checkpoint SESSION_UUID= for a prior semantic checkpoint.
+With a sustained-capable policy it opens an editable draft for Ctrl+S.
+Use =--resume-campaign SESSION_UUID= when the prior Session has a structured
+campaign. Its incremental hash chain is replayed and linked to the new Session.
+The runtime refuses ambiguous prior tool or provider operations. A selected
+parked checkpoint can restore its working copies to the new Session on explicit
+submission. The runtime verifies each base manifest and applies the current
+source grant. Original copies keep their owner. Partial model history and
+pending remote operations stay in the prior Session. Legacy task checkpoints
+and structured campaigns are recoverable without reopening the native Codex Thread.
+

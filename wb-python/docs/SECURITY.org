@@ -1,8 +1,5 @@
 #+title: wb-python boundaries and non-guarantees
-#+author: Gunwoo Park
 #+language: en
-
-[[file:../README.md::#ai-assistance][AI-generated text]]
 
 * Scope and authorization
 The existing wb Profile/AgentProfile/request/approval/native authorities remain
@@ -35,6 +32,25 @@ Native results expose selected agent messages; reasoning and raw tool bodies
 are omitted. Returned code remains inert and requires separate authorized review
 and execution. No reverse Host tool or persistent Host-browsing MCP is added.
 
+For the independent API runtime, the operator-selected provider scope controls
+which ordinary workspace paths and text may enter model output. File reads and
+directory enumeration open components relative to a project directory descriptor
+with symlink following disabled. Protected prefixes are checked before access;
+file bodies must be regular and single-linked. Checks for selected credential
+formats supplement the existing data classification and provider policy.
+
+Session workfiles and candidates use the registered working area. Approved check
+helpers use an operator-selected interpreter, exact source hash and fixed argv.
+The optional generic execution binding uses a locally verified Linux Bubblewrap
+namespace. It stages eligible provider-visible source into the selected
+Session's working copy, exposes that copy and its read-only base, and clears
+the environment. It mounts selected system runtime paths and provides a new
+network and PID namespace. A missing driver disables executable commands.
+The operator and Scope can set explicit deadlines. Command output is saved
+in the assigned Session and checked in pages before disclosure.
+The sandbox and existing network policy continue to govern mounts and external
+connections.
+
 * Transport and evidence
 The Unix WebSocket implementation verifies the case-sensitive RFC nonce accept,
 client masking, server framing, fragmentation/control/UTF8 and bounded messages.
@@ -59,12 +75,10 @@ size and SHA256 checks. Requests cannot supply paths or register artifacts.
 Native text alone does not authorize arbitrary file download or code execution.
 
 * Publication and deployment
+Distribute only source, guides, synthetic examples/tests and license/notices.
 Keep operator configuration, Profiles, native history, receipts and outputs
-within the authorized workspace. Review the exact independent Client copy
-before Host import or execution. Use a Host-owned environment and package copy
-outside Sandbox-writable paths. The [[file:REMOTE.org][restricted endpoint guide]] describes the
-separate deployment boundary. The [[file:../../LICENSE_SCOPE.md][collection license scope]] covers
-the documentation in this collection.
+outside source. No Git/repository/remote/port/mount/credential/config changes,
+installation or publication is performed merely by importing this package.
 
 * Optional local consumers (0.2)
 :PROPERTIES:
@@ -83,4 +97,12 @@ These same-user file checks do not establish hostile-owner OS confinement.
 The separate Client's structured-code parser keeps code/dependencies inert and
 labels validation as agent-reported; exact hashes establish byte identity only.
 
-See [[file:VALIDATION.org][validation scope]] for the checked scenarios.
+Earlier source/evidence editions retain their scope; this document change is not new behavior verification.
+
+* Derived Profile admission
+
+Branch research requires file-backed local opt-in and a live Session Protocols
+admission for the exact writers and evidence. A selected Profile name, endpoint
+policy or matching workspace path alone cannot establish confinement. Authorize
+the native execution environment, contents handler and each enabled kernel in
+the deployment. The standard shared Notebook server is outside the pilot.

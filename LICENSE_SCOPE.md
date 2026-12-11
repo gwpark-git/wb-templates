@@ -7,7 +7,8 @@ the license and notices applicable to its contents.
 
 | Material | Grant and attribution | Exceptions and standalone copies |
 |---|---|---|
-| Collection guides, templates and `wb-python` documentation | Root MIT for authored material directed by Gunwoo Park | `wb-python` is a documentation entry. Its independently distributed runtime has its own package grant. |
+| Collection guides, workspace scaffold and synthetic three-role example | Root MIT for project-owned material directed by Gunwoo Park | The independently copyable [Studio kit](wb-studio/README.md) carries its own license. |
+| `wb-python` SDK | [MIT](wb-python/LICENSE) for the selected first-party SDK | Carry the package [notice](wb-python/NOTICE.md) with a detached copy. Optional dependencies retain their own terms. |
 | `wb-bd-mc` | [Package MIT](wb-bd-mc/LICENSE) preserves the original 2020 and current attribution | The combined package and its wheels carry this grant. [Notices](wb-bd-mc/NOTICE.md) cover retained Apache-2.0 HI, PCG32 and other sources. |
 | `wb-mbla` | [Root MIT](LICENSE) for the new authored adaptation where the [mBLA scope](wb-mbla/LICENSE) applies it | Inherited C++ and fixtures have separate scope. Keep the [third-party notices](wb-mbla/THIRD_PARTY_NOTICES.org) and level-specific scope files. CMake installation and detached export carry the shared MIT text as `LICENSE.NEW`. |
 | mBLA profile explorer | Authored viewer and retained renderer notices | React terms and the original reference data are described in the [profile explorer data guide](wb-mbla/modern-lv2/docs/PROFILE_EXPLORER.md). The data are outside the shared MIT grant. |
@@ -22,3 +23,5 @@ rights. NumPy, SciPy, Matplotlib, cycler and cmcrameri retain their actual terms
 Authentic batlow data come from installed cmcrameri, not vendored data or an AI
 substitute. The documentation examples embed font subsets in rendered artifacts.
 The cited paper's CC BY notice does not license separate source/data/model files.
+
+Gunwoo Park holds the rights to his mBLA and BD–MC projects and directs selection of this source edition. Historical origin notes identify the scope known at the time of those editions. The grants and third-party notices shipped with each selected component govern reuse.

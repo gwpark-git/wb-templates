@@ -1,0 +1,14 @@
+{
+  "purpose": "Assess which physical interpretation a reported correlation supports.",
+  "responsibilities": [
+    "Specify whether the signal is a self observation along a tagged trajectory or a collective density observable. If that information is missing, carry both alternatives forward.",
+    "Describe the lag window and distinguish a fitted decay from an interaction mechanism."
+  ],
+  "verification": [
+    "Propose one measurement whose outcomes distinguish the alternatives and give its regime."
+  ],
+  "limits": [
+    "Use only the supplied synthetic table and task. Report assumptions and uncertainty.",
+    "The receiving owner decides permissions and the researcher decides scientific acceptance."
+  ]
+}

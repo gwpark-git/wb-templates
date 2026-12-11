@@ -31,6 +31,25 @@ at all three concentrations. At $\phi=0.30$, the soft results were 40.06% and
 16.60% below CS for the two amplitudes. The hard-sphere MC result at the same
 concentration was 1.19% above CS.
 
+### Read one archived measurement offline
+
+From the example directory, run the following with Python 3. It reads the supplied CSV without running a simulation.
+
+```sh
+python3 - <<'PYTHON'
+import csv
+
+with open("equation_of_state.csv", newline="") as source:
+    rows = [r for r in csv.DictReader(source)
+            if r["edition"] == "new" and r["model"] == "Hard-sphere MC"
+            and float(r["phi"]) == 0.30]
+row, = rows
+print(f"Z = {float(row['Z']):.6f} ± {float(row['Z_SE']):.6f}")
+PYTHON
+```
+
+Expected stdout is `Z = 4.021022 ± 0.016423`. The three filters identify one group with four independent replicas. A different edition or model selects a different estimate. The hard-sphere sweep counts trials. Transport requires a dynamical observable and a physical clock.
+
 ## Matched conditions and estimators
 
 The main groups used $N=216$ in periodic cubic boxes with nominal volume
@@ -77,8 +96,8 @@ remain unresolved. This example uses existing runs.
 
 **Author and Project Director:** Gunwoo Park.
 
-Project overview: <https://github.com/gwpark-git/agentic-workbench-knowledge>  
-wb-templates repository (planned): <https://github.com/gwpark-git/wb-templates>
+Project overview: <https://github.com/gwpark-git/agentic-workbench>  
+wb-templates repository: <https://github.com/gwpark-git/wb-templates>
 
 ### AI assistance
 

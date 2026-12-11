@@ -1,0 +1,11 @@
+{
+  "title": "wb-python public SDK",
+  "edition": "0.9.0",
+  "project_direction": "Gunwoo Park",
+  "documentation_assistance": "AI-assisted technical drafting and verification under the Project Director.",
+  "historical_manual": {
+    "edition": "0.2.0",
+    "scope": "interface and compatibility reference in the earlier collection"
+  },
+  "entry": "../docs/SDK.org"
+}

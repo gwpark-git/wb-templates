@@ -51,7 +51,14 @@ beschreibt den Ablauf. Eine gemeinsame Validierungsschicht für Druck,
 Diffusivität und Spannung in weicher Materie ist geplant. Ob ein bestimmtes
 Ergebnis verwendbar ist, ergibt sich aus den Prüfbelegen der jeweiligen Vorlage.
 
+Gunwoo Park leitet das Projekt. Seine Einführung steht im englischen Original. [Vorwort](README.md#before-reading-the-ai-generated-documentation) · [Änderungen gegenüber der November-Ausgabe, englisch](documentation/changes-0.6.0.md)
+
 ## Mit einer Aufgabe beginnen
+
+- **Eine Messreihe beurteilen.** Führen Sie im Stammverzeichnis `python3 -B examples/affiliated-agents/inspect_measurement.py` aus. Bei 4 ms hat Präparation A einen vorhandenen und einen fehlenden Messwert. Drei Fachrollen untersuchen dieselbe Tabelle. [Beispiel mit synthetischen Daten](examples/affiliated-agents/README.md)
+- **Eine Anfrage offline prüfen.** Installieren Sie das SDK auf einem POSIX-System mit Python ab 3.11 und übergeben Sie `wb-python validate` eine JSON-Nachricht. [Installation und Beispiel](documentation/wb-python-preset.md)
+- **Einen Arbeitsbereich anlegen.** Erzeugen Sie die synthetische Konfiguration in einem neuen Verzeichnis und prüfen Sie die Dateihashes. [Studio-Werkzeug](wb-studio/README.md)
+
 
 - **Ein wissenschaftliches Ergebnis prüfen.** Öffnen Sie den [mBLA Profile Explorer](wb-mbla/modern-lv2/tools/profile-explorer.html) und vergleichen Sie Archiv und Nachrechnung in beiden Schnitten. **Site hollow-fibre reference** zeigt gespeicherte Konzentrations- und Strömungsprofile durch einen gewählten Punkt.
 - **Einen älteren Löser wieder in Betrieb nehmen.** Folgen Sie der [BD–MC-Anleitung zu Build und Verifikation](wb-bd-mc/docs/BUILD_AND_USAGE.md), um eine erhaltene Rechnung vor Änderungen auszuführen.
@@ -64,15 +71,7 @@ Ergebnis verwendbar ist, ergibt sich aus den Prüfbelegen der jeweiligen Vorlage
 Die [Funktionsreferenz](documentation/collection-guide/_reference.md)
 verweist für jeden Bereich auf Implementierung, Konfiguration, Eingaben und Prüfungen.
 
-Die [Vorlage für die wb-python-Schnittstelle](wb-python/README.md)
-unterstützt den skriptgesteuerten Umgang mit Session Profiles und Agent Profiles
-in künftigen wb-applications-Erweiterungen. Eine eigenständige
-Veröffentlichung der Laufzeitkomponente ist vorgesehen. Diese Sammlung enthält
-das Handbuch und das Beispiel. Für die Ausführung sind eine konfigurierte
-Sandbox und die separat bereitgestellte Laufzeitkomponente erforderlich.
-Die Jupyter-Integration bleibt ein
-separates Paket in wb-applications. Der Host-Client `wb-client` ist ein
-eigenständiges Projekt.
+Das installierte SDK gibt das Schema der geprüften Nachricht aus. Zum Lesen eines vorhandenen Ergebnisses brauchen Sie zusätzlich einen konfigurierten Dienst, das gewählte Session Profile und den Thread sowie den Beleg für die ursprüngliche Anfrage. Jupyter, Host-Client und interaktives Studio haben eigene Bereitstellungsverfahren. [SDK-Anleitung](documentation/wb-python-preset.md)
 
 ## Validierungsbeispiele
 
@@ -93,7 +92,8 @@ Vergleich der Gleichgewichtszustandsgleichung. Gezeigt sind ursprüngliche und w
 | [CSV-Datenein- und -ausgabe](scientific-io/README.md) | Gezielte Spaltenauswahl und Prüfung auf endliche Zahlenwerte | CSV-Prüfung anhand der Kopfzeile und explizite Auswahl numerischer Daten. |
 | [Quarto-Dokumentation](documentation/examples/quarto-comparison/README.md) | Durchgehender Bericht, Präsentation und Anleitung zum Bearbeiten der Quellen | Vergleiche mit synthetischen Daten für physikalische Größen und deren Quellen, mit lokalen Build-Eingaben. |
 | [wb-bd-mc](wb-bd-mc/README.md) | Beispiel für wissenschaftliche Modernisierung mit C++17 und Python | Ausgewählte Prüfungen des ursprünglichen Verhaltens. Die wissenschaftliche Validierung von RPY, SD und Nachbearbeitung steht aus. |
-| [wb-python](wb-python/README.md) | Python-Skripte für Session Profiles, bestehende Anfragen und Agent Profiles | Vollständige Anleitung, API, Remote-Schnittstelle und Prüfnachweise auf Englisch. |
+| [wb-python](wb-python/README.md) | Installierbares Python-SDK 0.9.0 | Die lokale Anfrageprüfung läuft offline. Verwaltete Vorgänge setzen die konfigurierten Dienste voraus. |
+| [wb-studio](wb-studio/README.md) | Generator 0.4.0 für synthetische Arbeitsbereiche | POSIX und Python ab 3.11. Die erzeugte Konfiguration startet keinen Dienst. |
 | [wb-mbla](wb-mbla/README.md) | Löserpakete für Level 1 und 2, eine Transportschnittstelle für Level 3, eine Filterkuchensuche mit Python/Numba und ein [Offline Profile Explorer](wb-mbla/modern-lv2/tools/profile-explorer.html) | Der Explorer öffnet den dokumentierten Referenzvergleich mit allen acht vollständigen Fällen und drei Übersichten zur Abdeckung. Siehe [Anleitung zum Profile Explorer](wb-mbla/modern-lv2/docs/PROFILE_EXPLORER.md). |
 
 [BD–MC Modernization Levels 1–3](wb-bd-mc/docs/MODERNIZATION_LEVELS.org) erläutert
@@ -220,8 +220,8 @@ dokumentieren die jeweiligen Ursprünge.
 **Autor und Projektleiter (Project Director):** Gunwoo Park.
 [Zitationsmetadaten](CITATION.cff)
 
-Projektübersicht: <https://github.com/gwpark-git/agentic-workbench-knowledge>  
-Repository für wb-templates (geplant): <https://github.com/gwpark-git/wb-templates>
+Projektübersicht: <https://github.com/gwpark-git/agentic-workbench>  
+Repository für wb-templates: <https://github.com/gwpark-git/wb-templates>
 
 ### KI-Einsatz bei der Dokumentation
 

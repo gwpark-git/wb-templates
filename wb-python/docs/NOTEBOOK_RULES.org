@@ -1,0 +1,56 @@
+#+title: Using persistent Notebook rules with managed studies and visiting agents
+#+language: en
+
+* Write a rule
+
+In the Workbench Notebook extension, right-click and choose /Set as Rule Cell/ on an ordinary Markdown cell. Write the standing instruction and any explicit reference declarations. For example:
+
+#+begin_example
+Pair observations by sample ID. Report how many matched pairs enter the estimate.
+wb-ref "methods/Paired measurements.org"
+#+end_example
+
+Send the next question through the connected study or its visiting agents. Edits take effect on a new operation after the Notebook saves. Saving also writes other pending notebook edits. /Deactivate Rule Cell/ keeps the marker for reactivation. /Remove Rule designation/ leaves the source in place. The active badge persists after Save and reopen. Use /Set as Rule Cell/ again to reactivate. Choose /Inspect active Notebook Rules and references/ in the Command Palette to review every active source in notebook order. The same editing commands are available in the Workbench category of the Command Palette. Marked code cells still run in the current kernel when Run is selected. Use Markdown for bare declarations. Rule collection reads source only, in notebook order. The effective instructions can include a deliberate one-turn exception. A worker should ask about unresolved conflicting standing instructions.
+
+A declaration occupies an entire line beginning in column one. Its path is a single JSON string. Prefix the keyword with a backslash to quote an example as prose. A =wb-ref= document supplies knowledge. An explicit =wb-instruction-ref= incorporates authorized document text into the standing instructions. Relative paths start at the saved notebook's parent on its local Contents drive. Absolute names require an exact configured mapping. Internal text, Markdown and Org files are supported. Output, arbitrary filesystem browsing and transitive references are outside the reader interface.
+
+* Commission the local route
+
+Use a dedicated authenticated Notebook account, a managed study socket admitting notebook cells, and a distinct authorized visiting socket when required. Configure the Notebook server's =configure_study_server(..., notebook_cells=True, notebook_path="studies/pairs.ipynb")=. The packaged managed configuration reads =WB_RULE_NOTEBOOK_PATH=. The operator maps the same saved notebook in private broker policy. Choose the real Contents drive root under the execution workspace and a stable notebook identifier. Choose a byte budget within the deployed native transport and model capacity. Each entry below authorizes a particular Profile, recipient, model and provider. Use the actual registered individual identifier in production.
+
+#+begin_src json
+{
+  "root": "/srv/example/workspace/notebooks",
+  "path": "studies/pairs.ipynb",
+  "id": "paired-study",
+  "max_bytes": 1048576,
+  "audiences": [
+    {"profile": "field", "recipient": "ordinary", "model": "study-model", "provider": "study",
+     "files": {"studies/methods/Paired measurements.org": "current"}},
+    {"profile": "field", "recipient": "source/A-0001", "model": "study-model", "provider": "study",
+     "files": {"studies/methods/Paired measurements.org": "current"}}
+  ]
+}
+#+end_src
+
+Put that object under =notebook_rules[execution_profile]= in the managed route. For visits place it under =hosts[execution_profile].notebook_rules[commissioned_endpoint]= in the visit runtime policy. The Notebook application owns the UI and authenticated Contents boundary. wb-python reads the approved local mapping in the worker's broker and rechecks the Session owner's path restrictions. Configure a separate audience for each local Affiliated Agent (its requested partner ID) or visitor (source Profile/individual ID). Omitting a document or audience denies its use. A 64-hex SHA-256 pins an exact whole-file edition. The explicit value =current= admits the current bytes at that logical path. For example, an optional =absolute_paths= object can map an authorized absolute name to its exact drive-relative file key. Existing section-only grants are insufficient authority for a whole-file entry.
+
+* Execution and readback
+
+The frontend and receiver compare a digest over ordered marked cell IDs, states and source. Managed workers receive the complete allowed document slices for this adapter (whole files) in the model input. The managed owner registers an execution Sub for the effective notebook edition, reuses it on subsequent calls of that edition and records the originating operation. Different editions have independent execution histories. Returning to the identical edition can resume that edition’s worker. Supply still-authorized task context explicitly when carrying a discussion to a different edition. Read the result using the requesting Sub and original operation ID. The underlying execution Thread is also returned in the submit receipt. Registered Subs remain visible to the Session owner's ordinary inventory and Parking procedure.
+
+Each visitor receives its own current ordered instructions, instruction-document bytes and a reference inventory. Its =wb_notebook_read= tool accepts an opaque reference ID, first line and count. The reply includes edition, extent, text and digest. A changed context starts a fresh worker generation within the same logical visit. An explicit return uses the existing per-individual experience and source account forms. Only user-cleared narratives belong in these fields. Notebook text is never automatically added to a source Profile. Retrying an accepted task uses its existing operation. Inspect the original result after losing an acknowledgement.
+
+The operator can also supply a list of notebook policies under the same route key. Each path and ID must be unique. Pass the corresponding list of Contents paths as notebook_path in configure_study_server. Two notebooks can share an initiating Sub while retaining separate managed execution and visiting histories. A new copy can be commissioned alongside its original. First use of imported active rules requires adoption of their displayed source. A copy, Save As, or unmapped move needs its own mapping. Non-local Contents backends need a resolver for their storage authority. The plain Client connection and an unbound kernel magic have no authenticated notebook origin. Use the managed panel on the commissioned service. Pass the example's WB_RULE_NOTEBOOK_PATH to its kernels (also for a programmatically commissioned service). Both forms of the ask magic then direct the researcher to the panel before contacting a client. Keep independent magic Client endpoints outside the service's grants. The kernel setting is user guidance. The broker enforces access. The frontend's selection does not confer authority on older or external clients.
+
+* Distribution
+
+The optional rule transport ships with wb-python. Existing unmanaged Python clients can use their ordinary request API. Commissioned study and visitor policies require the rule-aware receiver. Session Protocols 0.11.0 checks the initiating Sub at native dispatch. Agent Profiles 0.7.0 worker rotation uses the =refresh-notebook= action of the Agent Profiles owner. Pin that owner edition in the existing visit configuration. Installation does not grant document access. See [[file:AGENT_VISITS.org][agent visits]] and [[file:MANAGED_STUDIES.org][managed study operation]] for the existing runtime and authority setup.
+
+* Authenticated saved inline rules on a separate service account
+
+When the Jupyter receiver owns the saved files, set =forward_saved_rule_rows=True= on its existing authenticated study connection and =authenticated_rule_rows=true= on the matching private wb-python Notebook route. The example server configuration reads =WB_AUTHENTICATED_RULE_ROWS= for this choice. Keep the path, stable Notebook ID, recipient, model and provider mappings on the broker. This option requires an empty file grant. The receiver verifies adoption and the saved cells. The broker independently verifies the ordered rows and exact revision. Document-enabled connections continue to use their existing authorized reader.
+
+On a qualified profile-first route, the newly allocated Notebook Sub can run the matching saved edition directly. A changed edition uses an independently identifiable history. Returning to the original operation retains its Notebook audience. Closing the generation queues its parent-facing handoff. The Main can inspect the status and the released summary. Its report carries source-operation identifiers, while the actual rule and restricted result use the original Notebook access checks.
+
+In the Notebook panel, open *Notebook Sub history*, then *Close current Notebook Sub*. Fill in *Handoff summary* and choose *Save notebook and close Sub*. A queued message means the designated Main will receive the report on its next ordinary question through the managed Main connection. The retirement ID lets the operator check the receiving Turn with =inspect_return=.

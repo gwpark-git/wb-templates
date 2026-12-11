@@ -7,7 +7,7 @@ project. The aim is to make it possible to reuse an old calculation or a familia
 figure routine while keeping the assumptions, inputs and checks needed to
 understand the result.
 
-Park describes this problem in his [Agentic Workbench project letter](https://github.com/gwpark-git/agentic-workbench-knowledge).
+Park describes this problem in his [Agentic Workbench project letter](https://github.com/gwpark-git/agentic-workbench).
 His research codes were tested for particular questions, and he reused his own
 Python analysis and visualization routines over many years. When a new question
 comes up, the useful parts can outlast the context in which they were written.
@@ -56,10 +56,17 @@ the solver needs a fresh property calculation. The same interface could
 support a future ML surrogate after its training data, validity range and
 predictions are independently validated.
 
+## From the catalog to the result
+
+Choose a catalog ID → export its child → supply its declared dependencies and inputs → run the chosen operation → compare its named output with a scoped reference. A physical claim also needs the appropriate observable, units, boundary conditions and uncertainty. For example, the mBLA pressure-inlet fixture measures inlet reconstruction error against a clean analytical solution. Its prescribed-velocity viewer fixture compares recorded profiles under a different boundary condition. The [functional reference](_reference.md) connects these tasks to code and inputs.
+
 ## Choose a template
 
 | If you want to… | Start here | What you can reuse |
 |-----------------|------------|--------------------|
+| Check a request on your machine | [Install and run the SDK](../wb-python-preset.md) | Validate a JSON message and inspect the normalized request offline. Reading a prior native result requires a retained receipt and configured owner. |
+| Create a synthetic workspace | [Studio creation kit](../../wb-studio/README.md) | Generate files in a fresh directory, then inspect the configuration and recipe pins. Applications are provisioned separately. |
+| Decide how much a measurement supports | [Three scientific perspectives](../../examples/affiliated-agents/README.md) | Inspect a synthetic table and compare three reproducible lines of inquiry. A live assignment additionally needs eligible individuals and a trusted owner. |
 | Make related figures in color and monochrome | [Plot styles](../../plot-styles/README.md) | A Matplotlib style with shared geometry, line weights and typography, plus synthetic layout and legend examples. |
 | Reuse the appearance of Park's publication plotting scripts | [wb-style](../../wb-style/README.md) | A standalone `wb_style` preset for ticks, spines, typography, markers and dash patterns, with a neutral CSV example. |
 | Read a measurement table with explicit column choices | [Scientific CSV I/O](../../scientific-io/README.md) | Header inspection and numeric validation for selected CSV columns. The caller supplies units and physical interpretation. |
@@ -73,13 +80,11 @@ Copy the whole mBLA package for Level 3 so its provider example can build
 against the Level 2 solver. The documentation index has separate editable
 presets for [a research report and slides or a Python package guide](../README.md#documentation-families).
 
-The [wb-python package documentation](../../wb-python/README.md) covers the interface preset for future
-wb-applications integrations that script Session Profile and Agent Profile
-operations. The public catalog entry contains the manual and references.
-Running the worked request-readback example requires a separately supplied
-wb-python runtime and a configured Sandbox. The optional `wb-jupyter`
-application belongs to `wb-applications`; `wb-client` is the separate
-Host-side client.
+## Start with a synthetic measurement
+
+Run `python3 -B examples/affiliated-agents/inspect_measurement.py` from the collection root. At 4 ms preparation A has one observed and one missing frame. A reader treating the blank as zero obtains a different mean. The three roles ask about the *same* table. Which signal was correlated? Is a latent pair identifiable from its mean? How many independent preparations support the estimate? Compare your answers and follow the optional host or Sub route in the [exercise](../../examples/affiliated-agents/README.md).
+
+For a workspace that can hold user-selected work, choose an unused directory beneath an existing parent and run `python3 wb-studio/create_workspace.py --workspace /tmp/my-new-wb-study` from the collection root on POSIX with Python 3.11+. Open the generated instructions and recipe, then compare the listed digests with the files. If the destination already exists, choose another name. Generating this scaffold starts no application and enrolls no role. [Studio guide](../../wb-studio/README.md)
 
 ## Worked use cases
 
@@ -103,6 +108,8 @@ the JCP archive comparison and the internal coupling benchmark.
 The inlet axial velocity validation describes the reconstruction from
 the second-order pressure FDM under prescribed inlet pressure.
 [Inlet axial velocity report](../../wb-mbla/docs/INLET_VELOCITY.org)
+
+For a prescribed-pressure question, use the pressure-inlet input and analytical refinement in the inlet report. The three-point default applies to the *inlet axial velocity reconstructed from pressure*. The pressure equation itself already uses second-order finite differences. Setting `inlet_velocity_order=1` replays the earlier velocity stencil. The eight full viewer cases prescribe the velocity directly. A separate pressure-inlet coverage summary retains the historical reconstruction. If the Level 3 example lacks its Level 2 provider dependency, export the whole `mbla-cpp` child into a fresh directory. [Level 3 unity test](../../wb-mbla/modern-lv3/README.md)
 
 To inspect a compatible file, select **Open profile data**. The
 [data guide](../../wb-mbla/modern-lv2/docs/PROFILE_EXPLORER.md) explains the
@@ -136,8 +143,10 @@ to use consistent axes and switch between color and monochrome. Use
 from Park's original plotting scripts. The [collection plotting example](../../README.md#try-plotting)
 generates its own synthetic CSV and writes PNG, PDF and rendering metadata.
 
+As a small input for column selection, use [the synthetic measurement CSV](../../examples/affiliated-agents/measurement.csv). Select `lag_ms` and `separation_um` for two finite numeric columns in that requested order. Selecting `correlation` with its blank response triggers the package’s numeric error. Decide explicitly how to handle missingness before including that column. The plotting style leaves this decision to the caller. [CSV contract](../../scientific-io/docs/CSV.org)
+
 To communicate the result, copy the [Quarto comparison example](../examples/quarto-comparison/README.md).
-Use its report to explain quantities, cases and acceptance criteria in full, and
+Rendering the supplied project requires Quarto and a new output directory. Regenerating its figure additionally requires Python, Matplotlib and the selected plot-styles package. Use its report to explain quantities, cases and acceptance criteria in full, and
 its slides to show the selected figure and link back to the report. Replace the
 synthetic data and source comparison with the inputs from your own study.
 

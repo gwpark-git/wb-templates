@@ -10,6 +10,8 @@ assumptions, examples, tests and provenance, then adapt it to your problem.
 [Deutsch](README.de.md) / [한국어](README.ko.md) / [Catalog](templates.json) / [Copying contract](PACKAGING.org) /
 [License scope](LICENSE_SCOPE.md)
 
+**Project direction by Gunwoo Park.** The current collection includes computational software, a Python SDK and a workspace generator. Start with a synthetic measurement you can inspect offline. [Three-role example](examples/affiliated-agents/README.md) · [Changes since the November edition](documentation/changes-0.6.0.md)
+
 [Documentation](documentation/README.md) /
 [Collection guide](documentation/collection-guide/_guide.md) /
 [Report and Python guide previews](documentation/README.md#documentation-families)
@@ -63,6 +65,9 @@ template's own evidence when deciding whether a particular result is ready for u
 
 ## Start with a task
 
+- **Check a measurement before assigning work.** Run `python3 -B examples/affiliated-agents/inspect_measurement.py` from the repository root. Read the row for preparation A at 4 ms and compare the three questions about missingness, units and the physical observable. [Worked example](examples/affiliated-agents/README.md)
+- **Validate a request offline.** Install the Python 3.11+ SDK on POSIX and validate a JSON message. Inspect its schema before considering a connected operation. [SDK quickstart](documentation/wb-python-preset.md)
+- **Create a workspace.** Generate a synthetic configuration and inspect its file pins in a new directory. [Studio creation kit](wb-studio/README.md)
 - **Inspect a scientific result.** Open the [mBLA regression](wb-mbla/modern-lv2/tools/profile-explorer.html)
   to compare the archive and replays at both stored sections. Select **Site
   hollow-fibre reference** for saved concentration and flow through a probe point.
@@ -77,13 +82,7 @@ template's own evidence when deciding whether a particular result is ready for u
 The [functional reference](documentation/collection-guide/_reference.md)
 links implementation, configuration, inputs and checks for each area.
 
-The [wb-python interface preset](wb-python/README.md) supports
-scripted use of Session Profiles and Agent Profiles for future
-wb-applications integrations. This edition includes the manual and worked
-example. A configured Sandbox and separately supplied runtime are required
-to run the Python example. A standalone runtime release is planned.
-The Jupyter integration remains a separate wb-applications package.
-The Host-side `wb-client` has its own project.
+With the SDK installed locally, `wb-python validate` reads request JSON from stdin. A managed receipt requires a configured owner, selected Profile/Thread and the original operation. A browser, Client or Notebook deployment has its own setup. [SDK installation and worked request](documentation/wb-python-preset.md)
 
 ## Validation examples
 
@@ -104,7 +103,8 @@ Equilibrium equation of state. Original and repeat runs of LAMMPS soft-cosine BD
 | [CSV data I/O](scientific-io/README.md) | Explicit column selection and finite numeric validation | Header-aware CSV inspection and explicit numeric selection. |
 | [Quarto documentation](documentation/examples/quarto-comparison/README.md) | Continuous report, slide deck and source editing guide | Synthetic physical-quantity and source comparisons, with local build inputs. |
 | [wb-bd-mc](wb-bd-mc/README.md) | C++17/Python scientific modernization example | Selected checks of original behavior. RPY, SD and post-processing await scientific validation. |
-| [wb-python](wb-python/README.md) | Python scripting for Session Profiles, existing requests and Agent Profiles | Reader guide, API and verification reference. Obtain the runtime separately to run the example. |
+| [wb-python](wb-python/README.md) | Installable 0.9.0 Python SDK for work requests and Profile interfaces | Base validation is offline. Native operations require the named owner and deployment. |
+| [wb-studio](wb-studio/README.md) | 0.4.0 workspace creation kit | Runs locally with Python 3.11+ on POSIX. The generated recipe is inert. |
 | [wb-mbla](wb-mbla/README.md) | Level 1 and 2 solver packages, Level 3 transport interface, Python/Numba cake search and [offline profile explorer](wb-mbla/modern-lv2/tools/profile-explorer.html) | The explorer opens the recorded reference comparison, with all eight full cases and three coverage summaries. See the [data guide](wb-mbla/modern-lv2/docs/PROFILE_EXPLORER.md). |
 
 [BD–MC Modernization Levels 1–3](wb-bd-mc/docs/MODERNIZATION_LEVELS.org) covers
@@ -214,8 +214,8 @@ Gunwoo Park authored the original paper plotting scripts and style. The examples
 
 **Author and Project Director:** Gunwoo Park. [Citation metadata](CITATION.cff)
 
-Project overview: <https://github.com/gwpark-git/agentic-workbench-knowledge>  
-wb-templates repository (planned): <https://github.com/gwpark-git/wb-templates>
+Project overview: <https://github.com/gwpark-git/agentic-workbench>  
+wb-templates repository: <https://github.com/gwpark-git/wb-templates>
 
 ### AI assistance
 

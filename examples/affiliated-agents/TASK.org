@@ -1,0 +1,26 @@
+#+title: What can these two preparations tell us?
+#+language: en
+
+* Shared assignment
+Use measurement.csv. Each synthetic preparation was made independently at
+volume fraction 0.10. Frame numbers identify repeated frames within one
+preparation. For each frame the observer evaluated a dimensionless
+correlation at the stated lag and spatial separation. A blank is a missing
+observation. The instrument operator omitted the correlation definition.
+
+1. Colloidal Scientist. Specify two definitions under which the numbers
+   could have been reported. What measurement would distinguish them?
+2. Applied Mathematician. Express the separation in nm and in units of a
+   0.5 µm reference length. Give the relevant distance rule in each coordinate.
+   Suppose the reported correlation were the equally weighted average of two
+   unreported component correlations. Can you recover those components?
+3. Data Scientist. Estimate the equally weighted mean preparation response
+   at each lag. Decide how to treat the blank. Describe a held-out split and
+   the uncertainty you can justify.
+
+* Reader's worksheet
+- Input and role selected:
+- Command or calculation performed:
+- Observation and scope:
+- Assumption that could change the answer:
+- Follow-up measurement or missing prerequisite:

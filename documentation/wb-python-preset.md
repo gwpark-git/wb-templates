@@ -1,63 +1,35 @@
-# wb-python interface preset
+# Use the wb-python SDK
 
-[AI-generated text](#ai-assistance)
+The November public collection documented a separately supplied wb-python 0.2.0 runtime. This collection includes the source and build metadata for the 0.9.0 SDK. Install the `wb-python` project, import `wb_python`, or invoke `wb-python` from its environment. Start with one local question before connecting a workspace. [SDK entry](../wb-python/README.md) · [SDK interface guide](../wb-python/docs/SDK.org)
 
-[Complete wb-python manual and reference](../wb-python/README.md)
+## Validate a request
 
-The `wb-python` preset gives Python scripts access to selected Workbench
-operations. It provides a reusable integration base for future
-`wb-applications` packages that need to work with profiles and native threads
-without building a new session registry.
+On POSIX with Python 3.11+ and the build requirements from the included `pyproject.toml`, run the following from the collection root in your chosen virtual environment. For an offline installation, provide the build requirements locally. The base SDK has no third-party runtime dependency.
 
-| Script task | Preset interface | Scope |
+```sh
+python3 -m pip install --no-index --no-build-isolation ./wb-python
+printf '%s\n' '{"message":"Compare repeat measurements","context":[]}' | wb-python validate
+```
+
+The second command prints the normalized request and exits successfully.
+
+```json
+{"schema":"wb.python.v1","message":"Compare repeat measurements","context":[]}
+```
+
+It creates no native receipt. Add `"schema":"future"` to the input and the command exits with status 3, error code `unsupported_schema` and `acceptance_unknown: false`. Use a supported schema and validate again. If installation fails in an offline environment, check the local Python and build-backend versions against the [package metadata](../wb-python/pyproject.toml).
+
+## Choose an operating interface
+
+| Task | Inputs and owner | Observable outcome and recovery |
 |---|---|---|
-| Inspect Session Profiles | `ProfileAccess.list()` uses the existing workspace's approved Profile helper. | Read metadata for authorized profiles. Access to the helper and workspace comes from the local operator. |
-| Reuse an existing conversation | `Workbench.attach(..., resume=False)` checks a selected profile and native thread reference. | Attachment can be read-only. Explicit resume and request submission use the configured local runtime. |
-| Select an Agent Profile for a task | `Workbench.create_session(profile, agent_profile, task)` uses the configured local bootstrap. | Use an explicitly selected existing Agent Profile. This operation can start a native session and requires the configured bootstrap and the operator's authorization. |
-
-A **Session Profile** groups work and recovery records in a workspace.
-An **Agent Profile** supplies the persona and invocation settings for an
-agent. Both stay under the existing Workbench lifecycle. Returned code and
-messages are available for inspection as text.
-
-The maintained preset lives in `wb-templates` and is planned for an independent
-release. This collection includes the manual, API reference and a worked
-readback guide. For execution, obtain the full runtime separately and follow
-the Sandbox setup in the [Reader Guide](../wb-python/docs/READER_GUIDE.org). `wb-client`
-is a separate project for Host-side access and its own release.
+| Inspect Profiles or attach to a Thread | Approved workspace, pinned Profile helper, selected Profile and native Thread. For native readback the operator supplies the socket and allowed scope. | Check the selected identity before work. A denied or stale binding requires the appropriate owner to resolve it. [Reader guide](../wb-python/docs/READER_GUIDE.org) |
+| Recover an existing result | Keep the original receipt, receipt directory, helper digest, selected Profile, native Thread, allowed caller and socket. Run the package example with those original values. | Status and events can be read first. A terminal operation may have a result. An uncertain submission warrants original-ID readback before another effect. [Read-only example](../wb-python/examples/receipt_readback.py) |
+| Request help from another role | A compatible managed installation with an admitted assignment or a host/source visit grant determines eligible roles and sources. A role file is an editable definition. | Verify who actually received the task. Recover the host's answer by operation ID. A visit return and a managed Sub handoff have different recipients. [Three-role example](../examples/affiliated-agents/README.md) |
+| Select an API provider or a remote client | Use the SDK guide to select declared optional dependencies, provider credentials or the jointly configured endpoint and client. | Check the actual environment and authorized operation. SDK installation alone creates no provider or endpoint. [Interface guide](../wb-python/docs/SDK.org) · [Remote contract](../wb-python/docs/REMOTE.org) |
 
 ## Jupyter integration in wb-applications
 
-`wb-applications` owns the separate `wb-jupyter` package. It carries its own
-reader's guide, dependency declarations, tests and clean first-use notebook.
-Select it when a workflow needs the IPython `%wb` and `%%wb` commands.
-These commands use a configured `wb-client` to select an existing Profile
-and Thread, submit explicit requests, and inspect the result. Inside the
-Sandbox, the configured Client can use `wb-python`'s local transport.
+Notebook, Host Client and interactive Studio deployments supply their own runtime, application configuration and access policy. A script can use the local SDK without a browser. The [workspace creation kit](../wb-studio/README.md) writes files for inspection before any separately configured deployment.
 
-The notebook starts in an unconfigured mode. Reviewing returned text and
-inserting an unexecuted cell are distinct actions in the supported
-Lab/Kernel configuration.
-
-A standalone release of `wb-jupyter` is under consideration. For most
-Host-facing wb-applications packages, the release plan is individual
-distribution after security review.
-
-[Read a retained Workbench request from a Python script](examples/python-package/guide.md) /
-[Formatted preview](examples/python-package/preview.html)
-
-[Python package guide source and other documentation formats](README.md#documentation-families)
-
-[Collection guide](collection-guide/_guide.md) / [Functional reference](collection-guide/_reference.md)
-
-## Author and project information
-
-**Author and Project Director:** Gunwoo Park.
-
-Project overview: <https://github.com/gwpark-git/agentic-workbench-knowledge>  
-wb-templates repository (planned): <https://github.com/gwpark-git/wb-templates>
-
-### AI assistance
-
-OpenAI Codex assisted with drafting and editing this documentation under
-Gunwoo Park's direction.
+[Functional reference](collection-guide/_reference.md) · [Release comparison](changes-0.6.0.md) · [Documentation provenance](../provenance/DOCUMENTATION_PROVENANCE.json)

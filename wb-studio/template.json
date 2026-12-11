@@ -1,0 +1,12 @@
+{
+  "schema": "wb.studio.creation-template.v1",
+  "id": "wb-studio",
+  "version": "0.4.0",
+  "entry": "README.md",
+  "cli": "create_workspace.py",
+  "dependencies": {
+    "scaffold": "POSIX Python >=3.11, standard library"
+  },
+  "workspace_templates": "workspace-templates.json",
+  "execution": "Creates fixed synthetic inputs in a new directory."
+}

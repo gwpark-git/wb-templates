@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="700" viewBox="0 0 1220 700" role="img" aria-labelledby="title desc">
+<title id="title">wb Python: Host, Docker Sandbox and inference provider</title>
+<desc id="desc">Ordinary Host Python optionally uses restricted SSH to the Sandbox Endpoint. Sandbox Python uses Client and LocalTransport locally. Existing wb owns Agentic AI runtime, Profile/Thread, policy and native state. An external inference provider is outside the Sandbox. Only explicitly selected request/context crosses the application interface; returned code stays inert. No Jupyter dependency or reverse Host tool is shown.</desc>
+<metadata>Project-owned MIT asset. No third-party graphics or fonts bundled.</metadata>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8" fill="#34455a" /></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff" />
+<text x="24" y="34" font-family="Arial,sans-serif" fill="#172737" font-size="21px" font-weight="700">wb Python — execution and data boundaries</text>
+<rect x="20" y="65" width="300" height="530" rx="9" fill="#f4f7fa" stroke="#7d91a7" stroke-width="1.5" />
+<text x="33" y="92" font-family="Arial,sans-serif" fill="#172737" font-size="16px" font-weight="600">HOST</text>
+<rect x="355" y="65" width="570" height="530" rx="9" fill="#f4f7fa" stroke="#7d91a7" stroke-width="1.5" />
+<text x="368" y="92" font-family="Arial,sans-serif" fill="#172737" font-size="16px" font-weight="600">DOCKER SANDBOX</text>
+<rect x="960" y="140" width="240" height="270" rx="9" fill="#fff5de" stroke="#ad8840" stroke-width="1.5" />
+<text x="973" y="167" font-family="Arial,sans-serif" fill="#172737" font-size="16px" font-weight="600">EXTERNAL INFERENCE</text>
+<text x="973" y="190" font-family="Arial,sans-serif" fill="#172737" font-size="15px">Provider used by existing</text>
+<text x="973" y="213" font-family="Arial,sans-serif" fill="#172737" font-size="15px">Agentic AI runtime</text>
+<text x="973" y="236" font-family="Arial,sans-serif" fill="#172737" font-size="15px">Not a model process</text>
+<text x="973" y="259" font-family="Arial,sans-serif" fill="#172737" font-size="15px">inside the Sandbox</text>
+<rect x="40" y="135" width="260" height="105" rx="9" fill="#fff" stroke="#6d8298" stroke-width="1.4" />
+<text x="53" y="162" font-family="Arial,sans-serif" fill="#172737" font-size="16px" font-weight="600">Ordinary Host Python</text>
+<text x="53" y="185" font-family="Arial,sans-serif" fill="#172737" font-size="15px">wb-client + SSHTransport</text>
+<text x="53" y="208" font-family="Arial,sans-serif" fill="#172737" font-size="15px">Actual route/account unverified</text>
+<rect x="40" y="325" width="260" height="100" rx="9" fill="#fff" stroke="#6d8298" stroke-width="1.4" />
+<text x="53" y="352" font-family="Arial,sans-serif" fill="#172737" font-size="16px" font-weight="600">Host-held data</text>
+<text x="53" y="375" font-family="Arial,sans-serif" fill="#172737" font-size="15px">Not implicitly read/transferred</text>
+<text x="53" y="398" font-family="Arial,sans-serif" fill="#172737" font-size="15px">No reverse Host tool</text>
+<rect x="390" y="115" width="495" height="90" rx="9" fill="#e6f3ec" stroke="#548c6e" stroke-width="1.5" />
+<text x="403" y="142" font-family="Arial,sans-serif" fill="#172737" font-size="16px" font-weight="600">Ordinary Sandbox Python</text>
+<text x="403" y="165" font-family="Arial,sans-serif" fill="#172737" font-size="15px">wb-client + LocalTransport (local verified path)</text>
+<text x="403" y="188" font-family="Arial,sans-serif" fill="#172737" font-size="15px">No notebook/browser dependency</text>
+<rect x="445" y="260" width="440" height="105" rx="9" fill="#fff" stroke="#6d8298" stroke-width="1.4" />
+<text x="458" y="287" font-family="Arial,sans-serif" fill="#172737" font-size="16px" font-weight="600">Restricted Endpoint</text>
+<text x="458" y="310" font-family="Arial,sans-serif" fill="#172737" font-size="15px">In-process locally; fixed stdio remotely</text>
+<text x="458" y="333" font-family="Arial,sans-serif" fill="#172737" font-size="15px">Existing reviewed operator policy</text>
+<rect x="390" y="420" width="495" height="130" rx="9" fill="#fff" stroke="#6d8298" stroke-width="1.4" />
+<text x="403" y="447" font-family="Arial,sans-serif" fill="#172737" font-size="16px" font-weight="600">Existing wb Agentic AI runtime</text>
+<text x="403" y="470" font-family="Arial,sans-serif" fill="#172737" font-size="15px">Current implementation: Codex adapter</text>
+<text x="403" y="493" font-family="Arial,sans-serif" fill="#172737" font-size="15px">Profile / Thread / approval / native history</text>
+<text x="403" y="516" font-family="Arial,sans-serif" fill="#172737" font-size="15px">Receipts hold references, not new task state</text>
+<path d="M300,200 L445,292" stroke="#34455a" stroke-width="1.7" fill="none" marker-end="url(#arrow)" stroke-dasharray="7 5" />
+<text x="310" y="247" font-family="Arial,sans-serif" fill="#172737" font-size="14px">Explicit selected</text>
+<text x="310" y="266" font-family="Arial,sans-serif" fill="#172737" font-size="14px">text/context only</text>
+<path d="M595,205 L595,260" stroke="#34455a" stroke-width="1.7" fill="none" marker-end="url(#arrow)" />
+<text x="615" y="239" font-family="Arial,sans-serif" fill="#172737" font-size="14px">local exchange</text>
+<path d="M600,365 L600,420" stroke="#34455a" stroke-width="1.7" fill="none" marker-end="url(#arrow)" />
+<path d="M885,474 L960,342" stroke="#34455a" stroke-width="1.7" fill="none" marker-end="url(#arrow)" />
+<text x="901" y="433" font-family="Arial,sans-serif" fill="#172737" font-size="14px">Inference</text>
+<text x="901" y="451" font-family="Arial,sans-serif" fill="#172737" font-size="14px">under existing policy</text>
+<path d="M445,338 L300,285" stroke="#34455a" stroke-width="1.7" fill="none" marker-end="url(#arrow)" stroke-dasharray="7 5" />
+<text x="27" y="286" font-family="Arial,sans-serif" fill="#172737" font-size="14px">Returned results/code remain inert</text>
+<text x="22" y="627" font-family="Arial,sans-serif" fill="#172737" font-size="15px">Solid local path: observed Sandbox scope. Dashed Host SSH path: conditional and unverified.</text>
+<text x="22" y="654" font-family="Arial,sans-serif" fill="#172737" font-size="15px">Existing same-user/mount permissions still apply. This diagram grants no policy, deployment or OS isolation.</text>
+<text x="22" y="680" font-family="Arial,sans-serif" fill="#172737" font-size="14px">Project-owned MIT diagram</text>
+</svg>

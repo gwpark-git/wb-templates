@@ -6,3 +6,4 @@ authors:
   - family-names: Park
     given-names: Gunwoo
 abstract: "Reusable scientific templates directed by Gunwoo Park. No software DOI or released software version is claimed by this metadata."
+version: "0.6.0"

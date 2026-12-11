@@ -3,7 +3,7 @@
 #+options: ^:nil
 #+language: en
 
-[[file:../README.md::#ai-assistance][AI-generated text]]
+[[file:../documentation/provenance.json][Edition provenance]]
 
 * Choose the operation your script needs
 :PROPERTIES:
@@ -22,9 +22,9 @@ an exact request without keeping the original Python process running.
 | Use the restricted Client API in the Sandbox | Independent =wb-client= with =LocalTransport= | An existing operator policy and admitted scope |
 | Plan Host-side readback | Independent =wb-client= with a reviewed fixed-command transport | A reviewed Host copy and an approved, verified deployment |
 
-The current adapter admits native Codex versions 0.171.0 and 0.172.0. See
+The current adapter admits native Codex versions 0.171.0, 0.172.0 and 0.175.0. See
 [[file:VALIDATION.org][validation scope]] for the operations actually checked.
-wb-python 0.2.0 requires ordinary Python on POSIX. The core package uses the
+wb-python 0.9.0 requires ordinary Python on POSIX. The core package uses the
 standard library, and a source build uses setuptools. A notebook and the
 independent Client are optional.
 
@@ -35,8 +35,8 @@ independent Client are optional.
 Start in a writable directory inside the Sandbox with Python 3.11 or later and
 venv and pip available. Obtain the complete reviewed wb-python source or wheel
 from the operator. Keep the package and your actual work data in locations
-already approved for the environment. This collection contains the manual and
-its references. A separately supplied runtime provides the commands below.
+already approved for the environment. The wb-python child of this collection supplies the installable source,
+its references and the commands below. See [[file:SDK.org][the SDK guide]] for the offline example.
 
 #+begin_src bash
 read -r -p 'Reviewed wb-python source directory or wheel: ' WB_PYTHON_SOURCE

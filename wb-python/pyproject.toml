@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wb-python"
+version = "0.9.0"
+description = "Python SDK for selected wb research interfaces, Profiles and requests"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE", "NOTICE.md"]
+authors = [{name = "Gunwoo Park"}]
+dependencies = []
+
+[project.optional-dependencies]
+api = ["openai==3.60.0"]
+main-tui = ["tornado>=6.6.1,<7"]
+terminal = ["prompt-toolkit==3.0.52"]
+runtime-policy = ["PyYAML==6.0.3"]
+
+[project.scripts]
+wb-python = "wb_python.__main__:main"
+wb-managed-main = "wb_python.main_tui:main"
+wb-agent-visit = "wb_python.agent_visits:main"
+wb-agent-visit-gateway = "wb_python.visit_gateway:main"
+wb-main-agents = "wb_python.main_agents:main"
+wb-managed-study = "wb_python.managed_cli:main"
+wb-python-endpoint = "wb_python.endpoint:main"
+wb-api = "wb_python.api_cli:main"
+
+[tool.setuptools]
+packages = ["wb_python"]
