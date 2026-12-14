@@ -6,14 +6,17 @@ build-backend = "setuptools.build_meta"
 # Distribution identity, supported Python baseline and direct runtime dependencies.
 [project]
 name = "wb-plot-styles"
-version = "0.2.0"
+version = "0.2.1"
 description = "Researcher-derived appearance-only plotting presets and examples"
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.24", "matplotlib>=3.6", "cmcrameri>=1.10"]
 
 # Ship the project MIT grant and preserve the separate upstream notices.
 license = "MIT AND LicenseRef-Matplotlib"
-license-files = ["LICENSE", "THIRD_PARTY_NOTICES/*.txt"]
+license-files = ["LICENSE", "NOTICE.md", "THIRD_PARTY_NOTICES/*.txt"]
+
+[project.optional-dependencies]
+notebook = ["ipywidgets>=8,<9"]
 
 # Identify the package modules independently of the JSON data resource.
 [tool.setuptools]

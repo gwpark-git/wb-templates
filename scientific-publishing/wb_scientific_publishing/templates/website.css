@@ -1,0 +1,10 @@
+:root { --scientific-accent: #20536a; --scientific-highlight: #d4aa72; }
+body { font-family: "DejaVu Sans", Arial, sans-serif; line-height: 1.65; }
+main { max-width: 58rem; }
+h1,h2,h3 { color: var(--scientific-accent); font-weight: 500; }
+figure img { max-width: 100%; }
+figcaption { color: #48535a; }
+pre { border-left: 3px solid var(--scientific-highlight); }
+a { color: var(--scientific-accent); }
+#quarto-header .navbar { background-color: var(--scientific-accent); }
+#quarto-header .navbar-brand, #quarto-header .nav-link { color: #ffffff; }

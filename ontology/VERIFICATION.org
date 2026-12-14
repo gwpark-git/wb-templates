@@ -1,0 +1,42 @@
+#+title: Checking two independent ontologies with one Plugin
+#+language: en
+
+[[file:README.md::Documentation provenance][AI-generated text]]
+
+* What to run
+
+Set =plugin= to the absolute physical directory of a reviewed wb-ontology
+0.1.0 package. With Python 3.11 or later on POSIX, from this child run
+
+#+begin_src sh :eval never
+python3 -IB check.py --plugin "$plugin"
+#+end_src
+
+The [[file:check.py][check script]] executes only the explicitly selected local Plugin through
+its Python entrypoint. Inspect the selected Python code first. The command
+uses temporary directories, consumes invented inputs, makes no model calls
+and requires no live workspace, service or credentials. A successful result
+reports 38 checks including four expected refusals. The number includes
+individual CLI calls. Read the assertions and the [[file:practice.md][worksheet]] for their meaning.
+
+| Case | Expected independent observation | Useful failure |
+|------+-----------------------------------+----------------|
+| Blank | Zero entries. The seven named views are selectable. | Initialization invents a real observation. |
+| Review | 5 statements, 13 non-advisory uses, 14 total uses. Loss of one route preserves another. | Losing the second route still shows complete evidence, or an objection disappears. |
+| Mapping and memory | Reverse direction is absent. Three cutoffs separate earlier knowledge, later correction and withdrawal. | A later interpretation silently changes an earlier result. |
+| Older project | Two original files retain their bytes. The earlier reference still points to line 1 after the second selects line 2. | The original is overwritten or a changed item is hidden. |
+| Archive | The second round has east 1 + 2 and west 4 slots. Only two actual slips connect the selected reel to its bay. | An earlier 3 is added, a synthetic direct edge appears or review roles are required. |
+
+The refusal controls select a mismatched definition and records, an existing
+destination, an absent archive view and a reversed packing relationship.
+Repeat the original command after correcting an input or choosing a fresh
+destination. Recheck the underlying owner record after an actual change.
+
+* Where the evidence ends
+
+Files, paths, revisions, roles and observations in this child are synthetic.
+The checks demonstrate local mechanics. They cannot establish that the issuer
+was authenticated, a stock count is physically correct, a real data conversion
+is appropriate or a scientific connection exists. Owner decisions stay local.
+The Plugin's own tests exercise its parser, store and independent inputs.
+Keep test evidence for each installed edition and deployment separately.

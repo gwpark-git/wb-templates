@@ -1,0 +1,40 @@
+{
+  "schema": "wb.notebook.plan.v1",
+  "notebook": "5006b7a676931dd7196c7595618ce5979dd0e274305dacc57fe40c2351ab3b6d",
+  "records": "9a0e5cfafa44f627f0db4e7b024428db02a455f0e2d034e96d8bcb7ff2f65aaa",
+  "title": "Test a fitted slope",
+  "purpose": "learning",
+  "mode": "custom",
+  "coverage": "selection",
+  "introduction": "A synthetic example. Inspect the readings before opening the original question.",
+  "sections": [
+    {
+      "id": "measure",
+      "title": "Change the interval",
+      "level": 1,
+      "pieces": [
+        {
+          "cell": "series",
+          "role": "result"
+        }
+      ],
+      "see": [
+        "interpret"
+      ]
+    },
+    {
+      "id": "interpret",
+      "title": "What changes?",
+      "level": 1,
+      "pieces": [
+        {
+          "cell": "ask"
+        },
+        {
+          "cell": "explain",
+          "query": "ask"
+        }
+      ]
+    }
+  ]
+}

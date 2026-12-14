@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="284" viewBox="0 0 1040 284" role="img" aria-labelledby="title description">
+  <title id="title">The conversion check and the reuse decision</title>
+  <desc id="description">A manual count or a parser log, together with the input, output and restrictions, can support review of a conversion. A separate date-order objection keeps the reuse question open.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#435469"/></marker>
+    <style>text{font-family:system-ui,sans-serif;fill:#162f43;font-size:18px}.head{font-size:21px;font-weight:650}.note{font-size:16px}.line{fill:none;stroke:#435469;stroke-width:2;marker-end:url(#arrow)}</style>
+  </defs>
+  <rect width="1040" height="284" rx="14" fill="#f3f6fa"/>
+  <g text-anchor="middle">
+    <text class="head" x="146" y="34">Either route</text>
+    <rect x="30" y="50" width="232" height="52" rx="7" fill="#fff" stroke="#708292"/>
+    <text x="146" y="83">Hand count</text>
+    <rect x="30" y="124" width="232" height="52" rx="7" fill="#fff" stroke="#708292"/>
+    <text x="146" y="157">Parser log</text>
+    <path d="M262 76H302V111H358" class="line"/>
+    <path d="M262 150H302V111H358" class="line"/>
+    <rect x="360" y="62" width="286" height="100" rx="9" fill="#d2ece8" stroke="#22746c"/>
+    <text x="503" y="100" class="head">Check conversion</text>
+    <text x="503" y="132">One route is enough</text>
+    <path d="M646 111H719" class="line"/>
+    <rect x="722" y="62" width="288" height="100" rx="9" fill="#fff1d9" stroke="#9e640f"/>
+    <text x="866" y="100" class="head">Reuse date format?</text>
+    <text x="866" y="132">Disputed</text>
+    <path d="M503 205V165" class="line"/>
+    <path d="M866 205V165" class="line"/>
+    <text x="503" y="228" class="head">Always required</text>
+    <text x="503" y="253" class="note">Input, output and field restrictions</text>
+    <text x="866" y="228" class="head">Open objection</text>
+    <text x="866" y="253" class="note">Day and month may be reversed</text>
+  </g>
+</svg>

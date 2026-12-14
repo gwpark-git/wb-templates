@@ -17,7 +17,7 @@ import stat
 EXCLUDED = frozenset({
     ".git", ".work", "external_references", "build", "runs", ".venv", "venv", "__pycache__",
     ".pytest_cache", ".mypy_cache", ".ruff_cache", ".DS_Store",
-    "wb-templates-public",
+    "wb-templates-public", "node_modules", ".ipynb_checkpoints", "dist",
 })
 
 

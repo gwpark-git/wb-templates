@@ -1,0 +1,4 @@
+# Dependencies for generating the optional synthetic figures and reference deck.
+numpy==2.2.4
+matplotlib==3.10.1
+python-pptx==1.0.2

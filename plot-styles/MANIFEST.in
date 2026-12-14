@@ -1,0 +1,10 @@
+include LICENSE
+include NOTICE.md
+include README.md
+include REFERENCES.md
+include THIRD_PARTY_NOTICES/Matplotlib-3.10.7-LICENSE.txt
+include THIRD_PARTY_NOTICES/cmcrameri-1.10-LICENSE.txt
+include docs/DEVELOPER.org
+include examples/render_examples.py
+include provenance.json
+include tests/test_styles.py

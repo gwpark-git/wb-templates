@@ -1,0 +1,246 @@
+#+title: Org-first scientific publishing — user guide
+#+language: en
+
+* Start with a saved Jupyter Notebook
+Use the [[file:NOTEBOOK.org][Notebook reading guide]] to group questions, answers and saved results.
+The optional =wb-publish notebook= commands produce local, portable HTML
+from a saved Notebook. For an Org-led publication continue below.
+
+* Everyday workflow
+Keep scientific knowledge in Org. Add one WB_PUBLISH subtree to express intent.
+Ask the current Workbench agent to inspect that source within named directories,
+prepare a plan, resolve ordinary instructions and show the proposed selection.
+Review scientific adaptations and substantial selection before using them.
+Generation and rendering are separate commands; a public visibility label never
+authorizes deployment. Local demonstrations are already authorized by their task.
+
+The command line does not call a language model. The current interactive agent
+interprets free text and records decisions in the plan. An unresolved instruction
+blocks generation. A decision string records an interpretation; it is not proof
+that the requested teaching change was performed or that a scientist approved it.
+The plan and rendered result remain reviewable.
+
+* Minimal Org convention
+#+begin_example
+#+title: A diffusion lesson
+* WB_PUBLISH :noexport:
+- application :: scientific-lecture
+- audience :: Graduate students
+- outputs :: revealjs, pptx
+- include :: Background, Model, Results
+- exclude :: Preliminary interpretation
+- emphasis :: Physical interpretation
+- duration :: 30 minutes
+- execution :: disabled
+- deployment :: none
+- visibility :: private
+- reference-pptx :: assets/my-reference.pptx
+** Additional instructions
+- Explain the observable before discussing the method.
+* Background
+The scientific explanation stays here.
+* Model
+\[ \langle X^2(t)\rangle = 2Dt. \]
+* Results
+#+caption: An explicitly labelled saved figure.
+[[file:assets/diffusion.png]]
+
+* Preliminary interpretation :private:
+This subtree is excluded from generated scientific content.
+#+end_example
+
+One designated subtree per document is allowed. Its name is case-insensitive;
+=:noexport:= is recommended for compatibility with ordinary Org exporters.
+The publisher removes the subtree even if its tag is omitted. Literal Org
+blocks and drawers are respected when locating headings and instructions.
+
+Lists of choices use comma-separated text (quote names containing commas), or
+JSON arrays in a sidecar. Unknown fields, conflicting duplicate fields, invalid
+booleans and unsupported outputs produce coded errors. Repeated identical
+fields are harmless. A sidecar explicitly overrides embedded deterministic
+fields and records those overrides. It can also contain =agent-instructions=.
+Ordinary prose/bullets in the subtree are free-form agent instructions.
+They are never passed to a shell or Quarto as configuration.
+
+Supported fields:
+| Field | Meaning |
+|-------+---------|
+| application | scientific-lecture, research-presentation, research-website |
+| outputs | revealjs, pptx, html; website requires html |
+| title, audience, depth | Publication title and agent planning context |
+| include, exclude | Exact heading title, heading path, or CUSTOM_ID |
+| emphasis, duration | Agent planning context; not automatic slide timing |
+| sources | Explicit additional Org/Markdown/notebook paths, relative to main input |
+| handoffs | Explicit completed interactive-task capture manifests; checked provenance |
+| bibliography | Explicit bibliography paths, relative to main input |
+| reference-pptx | An explicitly scoped local reference presentation |
+| interactive | Descriptive intent; exact live is rejected |
+| incremental | true/false; Reveal list fragments |
+| supplementary-notes | true/false; selected material also rendered as HTML notes |
+| visibility | private by default; public is a label, not release approval |
+| execution | disabled only |
+| deployment | none only |
+| footer-text, footer-url, footer-link-text | Optional plain label and HTTPS hyperlink in Reveal.js footer |
+| provenance-display | inline (default), or source links merged into presenter notes |
+
+Reveal.js templates can display reusable project branding with these bullets:
+#+begin_example
+- footer-text :: Research Workbench — Template
+- footer-url :: https://github.com/gwpark-git/agentic-workbench-knowledge
+- footer-link-text :: agentic-workbench-knowledge
+- provenance-display :: notes
+#+end_example
+The footer includes the title slide. These are Reveal.js layout settings;
+PowerPoint branding still belongs to its reference presentation. Notes mode puts
+source-map links in the existing speaker notes rather than the scientific body.
+The independent source map, source hashes and package evidence remain intact.
+Org subtitle metadata is retained alongside author and language.
+
+Include selects a heading and its descendants. Exclude removes a subtree after
+include. Source order is preserved. Duplicate titles require a full path or a
+CUSTOM_ID. For repeated paths across documents, use distinct CUSTOM_IDs; v0.1
+does not accept a file-qualified selector. Unknown selectors are errors.
+Private/noexport/secret subtrees cannot be selected. Changing level is an
+explicit plan/sidecar change; the authoritative document is not duplicated.
+
+* Explicit command stages
+Install the Python package locally or put the chosen template on PYTHONPATH.
+There is no global =wb= command. Use absolute paths for your Quarto installation.
+In these examples SOURCE_ROOT, WORK and TEMPLATE denote chosen directories;
+WORK must be outside SOURCE_ROOT. They are placeholders for caller paths.
+
+#+begin_src sh
+python -m wb_scientific_publishing --quarto /path/to/quarto inspect \
+  --root SOURCE_ROOT --source SOURCE_ROOT/lesson.org
+python -m wb_scientific_publishing --quarto /path/to/quarto plan \
+  --root SOURCE_ROOT --source SOURCE_ROOT/lesson.org --output WORK/plan.json
+#+end_src
+
+The plan command prints a readable preview. The current agent reads it and
+resolves free instructions through a JSON object mapping each exact instruction
+to an explanation of its treatment. Rerun plan with =--decisions= pointing to
+that scoped JSON file. Free-form instructions are not silently discarded.
+An optional =--instructions= sidecar supports read-only Org sources. Copy a
+[[file:../presets/README.md][publication preset]] into a declared source root
+to use it as a sidecar. =--interactions= supplies the contract
+below. Use repeated =--root= and =--exclude-root= for bounded access.
+
+#+begin_src sh
+python -m wb_scientific_publishing --quarto /path/to/quarto generate \
+  --root SOURCE_ROOT --plan WORK/plan.json --output WORK/publication
+python -m wb_scientific_publishing --quarto /path/to/quarto render \
+  --package WORK/publication
+python -m wb_scientific_publishing validate --package WORK/publication
+python -m wb_scientific_publishing package \
+  --package WORK/publication --output WORK/publication.zip
+python -m wb_scientific_publishing preview --package WORK/publication --port 8000
+#+end_src
+
+Preview is an ordinary static HTTP server, not =quarto preview=, so it cannot
+trigger computation or a rebuild. It stops with Ctrl-C. Default binding is
+127.0.0.1; =--host 0.0.0.0= is available when a separately configured sandbox
+port mapping is desired. It serves the generated project or its static _site,
+never the original source directory. No persistent service is installed.
+
+* Plan review and agent adaptation
+The plan retains sections as Pandoc AST blocks, source heading/line/hash,
+assets, citations, declared alternatives, diagnostics and agent transformations.
+Use =adapt_section(plan, section_id, markdown, reason, quarto)= for an explicit
+source-located summary or explanation. The adaptation is marked as requiring
+researcher review; it grants no execution or publication permission.
+New assets go through scoped source planning. Unrecorded block changes are
+rejected. Plan changes should be reviewed for meaning, citations and balance.
+There is no claim of autonomous scientific correctness or semantic validation.
+
+* Interactive and computational material
+Static content consists of saved figures/tables/math. Client-side HTML uses a
+local, self-contained declared asset and an image alternative:
+#+begin_src json
+[
+  {"section":"Interactive observable", "html":"assets/plot.html",
+   "static":"assets/plot.png", "caption":"A synthetic precomputed plot"}
+]
+#+end_src
+
+The HTML is sandboxed with scripts allowed but no same-origin privilege,
+network connections, nested frames, forms or external resources. A parent CSP
+also limits frame navigation. Precomputed JavaScript runs in the reader's
+browser as the declared client-side feature. This is distinct from computational
+execution of Org source blocks, Python notebook cells or solver backends.
+PPTX receives its declared static image. HTML with external scripts or a missing
+fallback is rejected. This conservative mode can reject full Plotly/Bokeh exports
+that need their external libraries; prepare a self-contained reviewed export.
+Live kernels/backends are intentionally unsupported.
+
+The notebook reader imports Markdown, inert source code and selected saved PNG
+or plain-text outputs. It never starts Jupyter. Tracebacks and interactive HTML
+outputs block import and require separate asset/static declarations. Notebook
+attachments, widget state, SVG/rich MIME precedence and arbitrary raw cells are
+outside the supported subset. Use explicit saved images for those cases.
+
+The optional =import_verified_artifact= bridge accepts an existing wb_interactive
+client, completed task ID, artifact ID and scientific-review record locator.
+It verifies descriptor size/hash and imports bytes with a provenance receipt;
+it does not submit or start tasks. The interface's existing 1MiB artifact limit
+is unchanged. Byte integrity is separate from scientific verification: the
+caller supplies that review. Larger files can be explicit scoped local inputs.
+Future application-produced plots use this bridge or that same file contract,
+so this application does not duplicate a solver or plot worker.
+
+* Editing and preserving personal work
+Version0.2 adds completed-task/figure capture from the available interactive
+applications. See [[file:INTERACTIVE_HANDOFF.org][the interactive handoff guide]] for the notebook API,
+CLI capture, native schema preservation and additive handoffs directive.
+
+Generated QMD is ordinary readable text. Managed render checks its prepared
+input hashes; changing it requires a new reviewed plan and generation into a new
+package. This prevents a filter/engine from being smuggled into a routine render.
+For manual QMD design work, copy the project to a separate editing directory and
+run Quarto there explicitly after reviewing its configuration; this is outside
+the managed package's verified-input contract. Do not edit the recorded package
+in place and assume its previous validation applies.
+
+For rapid PowerPoint refinement, copy =project/publication.pptx= to a separate
+manually maintained presentation. Text, native tables and OfficeMath objects
+remain editable where Pandoc supports them; plots remain images. Regeneration
+preserves the old package and never merges changes from PowerPoint. A reference
+PPTX governs theme/layouts; it is not a round-trip synchronization mechanism.
+Org owns scientific knowledge; a separately edited PPTX owns manual visual work.
+
+* Supported Org subset and diagnostics
+Pandoc handles heading hierarchy, ordinary lists/tables, inline/display math,
+captioned images, code blocks, citations and notes blocks. Author, language and
+title metadata are selected; arbitrary export settings are not adopted.
+Heading hierarchy remains in source provenance; slide presets flatten selected
+headings to slide level two and website pages use one selected heading per page.
+Internal #CUSTOM_ID and unambiguous heading links are remapped. Local document
+links become source-map references with hashes; explicitly linked asset types
+are copied by content hash. Remote links remain hyperlinks; remote images are
+rejected. Bibliographies may be BibLaTeX or CSL JSON; only cited entries are
+packaged, including entries from explicitly added source documents.
+
+Captioned Org images must form a separate paragraph (blank line after the
+image). A caption left as a RawBlock is rejected rather than silently lost.
+#+INCLUDE/CALL/BIND/MACRO/SETUPFILE and raw HTML/LaTeX/Org exports are blocking
+diagnostics. ATTR_*/OPTIONS/RESULTS/exporter metadata and custom blocks produce
+review diagnostics. Org Babel result associations, agenda/TODO behavior,
+complex macros, transclusions and exporter-specific cross-reference extensions
+are not reproduced. Malformed/ambiguous links need adaptation. See the plan
+diagnostics and inspect converted content before treating it as complete.
+
+* Reproducibility and privacy limits
+New package paths preserve previous builds. Selected assets use content hashes.
+Package manifests record tool versions, template hashes, source locators/hashes,
+selection, appearance and generated-input hashes. Same-input generation is
+byte-equivalent; rendered ZIP/PPTX/HTML timestamps may differ, so compare semantic
+content rather than assuming every render is bitwise identical.
+
+The process's scoped readers/no-follow checks and inert source conversion are
+application safeguards, not an OS-enforced hostile-user sandbox. Use read-only
+Docker source mounts, a separate writable output mount and the existing network
+policy for deployment. Root scope order matters for portable root0/root1 IDs.
+Control manifests and the Quarto installation are operator-owned records;
+hashes detect changes, not authenticity against an attacker who can rewrite both.
+No automated privacy classifier can establish that all selected text is public.
+The package includes the review plan and instructions; share only reviewed
+rendered outputs or _site when appropriate. No upload or deployment command exists.

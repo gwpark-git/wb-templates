@@ -1,18 +1,19 @@
 ---
 title: "wb-templates"
 subtitle: "Documentation and verification"
-date: 2026-11-26
+date: 2026-12-12
 author: "Gunwoo Park"
 format:
   revealjs:
-    theme: simple
+    theme: reader.scss
+    css: software-notices.css
     embed-resources: true
     html-math-method: mathml
     slide-number: true
     hash: true
     scroll-activation-width: 0
     controls-tutorial: false
-    footer: "wb-templates 0.5.0, 2026-11-26"
+    footer: "wb-templates comparison example, 2026-12-12"
     template-partials: [title-slide.html]
     include-after-body: slide-navigation.html
 ---
@@ -60,3 +61,7 @@ sh render.sh /tmp/wb-comparison-updated
 ```
 
 {{< include _publication-info.md >}}
+
+{{< include _software-notices.md >}}
+
+{{< include _digests.md >}}

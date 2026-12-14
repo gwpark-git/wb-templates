@@ -1,0 +1,168 @@
+{
+  "schema": "wb.ontology.records.v1",
+  "project": "collection",
+  "audience": "archive team",
+  "template": "archive@1",
+  "scopes": {},
+  "items": [
+    {
+      "id": "r1",
+      "kind": "reel",
+      "label": "Interview",
+      "owner": "registrar",
+      "source": "register",
+      "revision": "2",
+      "limit": "Selected rooms only.",
+      "scope": "project"
+    },
+    {
+      "id": "r2",
+      "kind": "reel",
+      "label": "Field recording",
+      "owner": "registrar",
+      "source": "register",
+      "revision": "2",
+      "limit": "Selected rooms only.",
+      "scope": "project"
+    },
+    {
+      "id": "c1",
+      "kind": "carton",
+      "label": "Small",
+      "owner": "registrar",
+      "source": "register",
+      "revision": "2",
+      "limit": "Selected rooms only.",
+      "scope": "project"
+    },
+    {
+      "id": "c2",
+      "kind": "carton",
+      "label": "Medium",
+      "owner": "registrar",
+      "source": "register",
+      "revision": "2",
+      "limit": "Selected rooms only.",
+      "scope": "project"
+    },
+    {
+      "id": "c3",
+      "kind": "carton",
+      "label": "Large",
+      "owner": "registrar",
+      "source": "register",
+      "revision": "2",
+      "limit": "Selected rooms only.",
+      "scope": "project"
+    },
+    {
+      "id": "east",
+      "kind": "bay",
+      "label": "East",
+      "owner": "registrar",
+      "source": "register",
+      "revision": "2",
+      "limit": "Selected rooms only.",
+      "scope": "project"
+    },
+    {
+      "id": "west",
+      "kind": "bay",
+      "label": "West",
+      "owner": "registrar",
+      "source": "register",
+      "revision": "2",
+      "limit": "Selected rooms only.",
+      "scope": "project"
+    }
+  ],
+  "links": [
+    {
+      "id": "a",
+      "subject": "r1",
+      "predicate": "packed",
+      "object": "c1",
+      "owner": "registrar",
+      "source": "slip-a",
+      "revision": "2",
+      "limit": "Selected rooms only.",
+      "scope": "project"
+    },
+    {
+      "id": "b",
+      "subject": "r2",
+      "predicate": "packed",
+      "object": "c2",
+      "owner": "registrar",
+      "source": "slip-b",
+      "revision": "2",
+      "limit": "Selected rooms only.",
+      "scope": "project"
+    },
+    {
+      "id": "c",
+      "subject": "c1",
+      "predicate": "stored",
+      "object": "east",
+      "owner": "registrar",
+      "source": "slip-c",
+      "revision": "2",
+      "limit": "Selected rooms only.",
+      "scope": "project"
+    },
+    {
+      "id": "d",
+      "subject": "c2",
+      "predicate": "stored",
+      "object": "east",
+      "owner": "registrar",
+      "source": "slip-d",
+      "revision": "2",
+      "limit": "Selected rooms only.",
+      "scope": "project"
+    },
+    {
+      "id": "e",
+      "subject": "c3",
+      "predicate": "stored",
+      "object": "west",
+      "owner": "registrar",
+      "source": "slip-e",
+      "revision": "2",
+      "limit": "Selected rooms only.",
+      "scope": "project"
+    }
+  ],
+  "tables": {
+    "allocation": [
+      {
+        "bay": "east",
+        "carton": "c1",
+        "slots": 3,
+        "round": "first"
+      },
+      {
+        "bay": "east",
+        "carton": "c1",
+        "slots": 1,
+        "round": "second"
+      },
+      {
+        "bay": "east",
+        "carton": "c2",
+        "slots": 2,
+        "round": "second"
+      },
+      {
+        "bay": "west",
+        "carton": "c3",
+        "slots": 4,
+        "round": "second"
+      }
+    ]
+  },
+  "questions": [],
+  "aliases": [],
+  "bridges": [],
+  "history": []
+}

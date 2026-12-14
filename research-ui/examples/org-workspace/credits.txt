@@ -1,0 +1,7 @@
+Calibration notebook
+Project direction and authorship of Agentic Workbench by Gunwoo Park.
+
+OpenAI Codex assisted with the synthetic example, implementation, English text and testing under the Project Director's direction. The exact model revision was not independently verified. All inputs are invented for learning. The text editor does not measure a calibration or execute any supplied code.
+
+Rubric for reuse
+Keep the project MIT license and third-party notices. The reader uses local React and MathJax modules for the controls and equations. The example's data model and event handlers illustrate one host. No provider, server or storage permission is implied.

@@ -1,0 +1,307 @@
+#+title: Research UI — inert reading, mathematical notation and source-bound context
+#+date: 2026-12-14
+#+language: en
+
+* Ownership and inspected source
+This child owns reusable presentation tokens, an inert Org parser/view and
+selection types/helpers, plus the shared math view. The consuming application owns
+resource retrieval, authentication/authorization, durable references, UI persistence,
+comments/context preview/provider queues, clipboard actions and any execution.
+No direct API/fetch call, database, provider integration or execution operation
+exists in this package. Authorized workspace image bytes load only from a
+consuming-application resolver returning a same-origin URL.
+
+The Project Director supplied the colors from the first 60 lines of his
+stylesheet. The template uses seven declared values.
+paper#faf9f5, ink#182e36, muted#4e6267, line#d6dcd7, accent#28656a, amber#82542e and
+violet#625477. No site layout, source page, private text, image or font was copied.
+New viewer/layout code is independently written for this contract. No external
+design/mockup implementation was used. Direct MathJax/React library APIs retain
+their independent licensing; their availability confers no extra tool authority.
+
+* Color and interaction contract
+paper-and-ink.tokens.json owns the colors. tools/generate_theme.py produces
+src/paper-and-ink.css with namespaced --wb-* variables; src/styles.css scopes its
+reader/math rules and imports those variables. It does not change system/user
+settings, install a font or import remote CSS. Interactions use restrained native
+details folds, source/rendered tabs, one search field and contextual selection.
+Line actions appear on hover/focus and remain visible on small screens; keyboard
+focus is explicit. This is a reusable starting point, not measured usability.
+
+* Org parser and source coordinates
+parseOrg(text) returns title, original source lines, preamble blocks, nested
+sections, flat headings and warnings. Recognized blocks are paragraph, table,
+source/example/export, drawer, keyword, list, rule and display math. TODO words
+include common defaults and declared #+TODO/SEQ_TODO keywords. Tables retain cell
+offsets and row lines. Body text and source slices remain escaped strings.
+
+Headings prefer CUSTOM_ID over ID in the leading property drawer. A unique
+explicit ID supplies native referenceHeadingId; duplicate IDs are diagnosed and
+fall back to heading-l<original-line> without pretending the duplicate is stable.
+Heading fallback IDs are local navigation aids, not invented native Org IDs sent
+to the backend. Section lineEnd includes descendants until the next same/higher
+heading. All source line bounds are one-based and inclusive. Empty/trailing lines
+follow Python str.splitlines semantics for CRLF/CR/LF; raw source offsets retain
+original delimiters between lines. The raw-byte source version is supplied by
+the backend and is never recomputed or invented by this component.
+
+OrgViewer supports Read/Source tabs, source search capped at 200 matching lines,
+native folds, source-line clicks/shift ranges and ordinary selection spanning
+rendered blocks. makeLineReference uses '\n'.join(original selected lines), not
+rendered prose/table/SVG text. Equations supply their original TeX quote instead.
+Range capture maps visible text leaves to exact original source spans.
+makeTextReference converts raw UTF16 offsets to LF Unicode codepoint text_start/
+text_end and an exact source quote. Markup crossed by a selection remains in its
+source quote; MathJax does not invent subexpression coordinates. Unmappable
+selections visibly fall back to source-line selection. Use selected text/Add Comment
+confirm the exact draft; Ctrl/Cmd Alt M and per-region buttons support keyboard use.
+focusLocator opens/scolls the relevant source span/equation without creating a
+new reference. Optional focusSourceVersion refuses a known version mismatch.
+The caller must resolve stale/unresolved states against the actual backend.
+
+#+INCLUDE, #+CALL, code results, exports, raw HTML and arbitrary metadata remain
+visible inert source; no Babel or shell code runs. Org links use onFollowLink,
+never direct local file URLs. HTTP(S)/mailto links require an explicit user click.
+Unsafe schemes remain diagnostics. Bare file image links use an optional injected
+resolver, rejecting external/unsafe image URLs. This is partial Org reading,
+not an agenda or complete exporter.
+The original Source view remains available for unsupported syntax. Source/ref
+selection carries no authority to disclose content or execute a command.
+
+* Optional source editor and application annotation slots
+No source save exists without onSaveSource(text,version). The consuming app must
+check exact authorization, version and backups. The editor retains rejected/conflict
+drafts, never executes source code, and emits optional onDirtyChange for app
+navigation guards; beforeunload protects a dirty mounted editor. It stores no
+research source in browser preferences.
+
+Double-click of ordinary rendered content emits onAnnotate with its original
+paragraph/block, heading line or entire equation. Link clicks, annotation UI,
+source editor and property/comment drawers retain their ordinary interactions.
+renderAnnotations({lineStart,lineEnd,heading}) runs once after each block/heading
+line outside summary content. The host owns persistent comments, source-native
+annotation representation, stale/ambiguous references, AI context and the composer.
+The renderer never silently retargets a source-version mismatch.
+
+* Shared reference types and drag semantics
+ReferenceDraft is {object_id,source_version,locator,quote?}. Locators support whole
+object{}, line_start/line_end with optional native heading_id/equation_id and
+LF Unicode codepoint text_start/text_end, slide_id
+or a region descriptor. Helpers construct line/object/slide/equation drafts; they
+do not make a server authorization claim. makeLineReference rejects noninteger,
+reversed or out-of-range source spans. The server validates the exact registered
+object, source version, quote, bounds and native IDs before persistence or context
+preview; this client is not the trust boundary.
+
+Reference drag uses application/x-wb-reference-ids only, with at most128unique
+opaque strings of at most160characters and no control characters. Malformed
+JSON, wrong shapes, oversize lists or generic text/plain drops produce no IDs.
+Merging retains source order. IDs are still untrusted until the backend checks
+that the user may resolve them. No arbitrary dropped text becomes an attachment.
+
+* Math extraction and deterministic identities
+extractEquations(text,{format}) recognizes inline $...$/\(...\), display
+$$...$$/\[...\], and equation/equation*, align/align*, alignat/alignat*, gather/
+gather*, multline/multline*, eqnarray/eqnarray* and displaymath environments.
+Escaped delimiters do not start/end equations. Inline dollar math cannot span a
+newline or start/end with whitespace. Org source/example/export blocks, drawers,
+comments/keywords and text-mode fenced code are excluded. Source/title prose and
+equations are not interpreted as instructions.
+
+Equation keeps exact latex, source including delimiters, raw offsets, original
+lineStart/lineEnd, display/environment, label and diagnostics. latex is the exact
+inner string for delimiters; a display environment retains its entire original
+begin/end form. Whitespace and raw CRLF are not trimmed before identity or storage.
+Comments are ignored only while locating labels; original TeX remains unchanged.
+
+A single safe unique label matching [A-Za-z0-9_:.-]{1,128} yields id='label:'+label.
+Duplicate labels diagnose and fall back rather than silently choosing a target.
+Fallback id='tex:'+FNV1a32(UTF8(exact original latex),8lowercasehex)+':'+occurrence.
+FNV initializes2166136261 and applies ((hash XOR byte)*16777619) modulo2^32.
+Occurrence is one-based per identical latex in document order, including inline
+and display expressions. A hash is an address aid, not an authenticated signature;
+the server also binds object/version/lines/quote. Fixture org-math.org and its
+expected JSON pin labels, occurrences, UTF8 vectors and exact locations for backend
+cross-language verification. makeEquationReference emits equation_id plus source
+lines and original latex quote. Backend quote comparison may normalize line endings
+while retaining the original stored quote/source version.
+
+* Default local MathJax rendering
+math-config.json declares MathJax3.2.2, SVG output, fixed base/ams/configmacros/
+noundefined packages, ams numbering, local font cache and finite limits. The
+renderer imports local installed modules, never the CDN/browser startup loader.
+No autoload, require, HTML/URL or remote graphics package is enabled. Original
+Quarto/Reveal or other publication math remains inside its existing isolated
+publication pipeline; this reader never typesets a foreign iframe a second time.
+
+MathDocumentProvider shares label/ref context across separately rendered blocks.
+MathJax's compile phase resolves forward references; tests inspect actual SVG
+glyphs for '(1)', not a fabricated reference placeholder. MathText renders plain
+escaped text and math, not Markdown/HTML. MathView allows whole-equation selection
+by click/Enter/Space; no subexpression identity/selection is claimed. The application
+can copy original latex, comment or add the resulting source-bound draft to a basket.
+
+SafeMathMacros allows at most32short names with at most512character definitions
+and zero-to-four explicit arguments. Definitions with forbidden commands, invalid
+placeholders, recursion or cycles are rejected. resolvedMathConfig returns the
+actual deterministic serializable macro configuration with engine/version/packages/
+limits. No project macro is inferred or changed silently.
+
+Inputs are limited to16000characters per equation and256equations per document;
+MathJax maxMacros=1000 and maxBuffer=20000 bound expansion. Unsupported macros,
+unresolved refs, disabled commands and rendering errors produce visible diagnostics
+while preserving original TeX. Unsupported macros may remain visibly represented
+by MathJax's noundefined text rather than being silently omitted. Diagnostics are
+readable content, not proof that mathematical meaning is valid.
+
+Generated MathJax SVG is converted into an explicit inert node/attribute allowlist
+and then React elements. No dangerouslySetInnerHTML, raw HTML insertion, DOMParser
+or source-HTML execution is used. Script/foreignObject/image elements, event/style
+attributes, external hrefs and unsafe paint URLs are discarded. SVG IDs and local
+references are namespaced per math document to avoid cross-document collisions;
+canonical equation IDs remain source-derived and independent of those DOM IDs.
+The output tree is bounded to30000nodes per equation. No font files are fetched:
+the selected SVG renderer uses bundled path data. Strong browser/OS isolation,
+content authorization and application CSP are independent consuming obligations.
+
+* Verification and limits
+Unit/SSR tests exercise nested Org/native IDs/TODO/source blocks/drawers/tables,
+canonical CRLF source quotes, bounded reference drag, generated color consistency,
+escaped hostile HTML, real local MathJax inline/display/align/forward refs, safe
+macro configuration, disabled commands, unsupported diagnostics, finite inputs and
+inert SVG/internal references. Browser tests owned by the application must verify
+fold/search/focus/selection gestures, clipboard/context workflows, backend stale
+references and the actual bundled/no-network rendering path. Neither test agreement
+nor node counts establish human usability, scientific correctness or a complete
+hostile-input security certification.
+
+No private research content is distributed in fixtures. No service, hook, external
+provider, native session attachment, code execution or publication is added by this
+package. Dependency license notices remain separate from new generic MIT material.
+Actual validation commands/source/package hashes stay in consumer evidence outside
+this reusable child.
+
+Direction and project-owned source: Gunwoo Park.
+
+* 2026-11-19 extension limits
+Emphasis spanning separate math fragments, full Org agenda/export semantics,
+macros/includes/call execution, arbitrary embedded HTML and complete list/table
+grammars are unsupported. Original Source view is the fallback. Inline parsing
+has finite recursion/work budgets and does not import external implementations.
+The existing MathJax runtime/license and equation-ID algorithm are unchanged.
+
+* Optional Org reader controls
+In Read, Headings navigates multi-heading documents and Find in source
+steps through the first 200 matching lines with Enter or Shift+Enter.
+The application can supply =editorHasSearch= alongside =renderSourceEditor=
+when its editor searches the active draft. This hides the saved-text search
+during that edit. A host can supply =saveRef= for its own Save control.
+The ref exposes the same viewer action as the editor, including the dirty,
+pending and version checks. It confers no write grant. The application owns
+the source identity, receipt validation and write operation. The viewer
+reports refusal in its notice and retains the draft. Resolution of the
+action alone does not establish a successful write.
+
+* Tool frame
+:PROPERTIES:
+:CUSTOM_ID: tool-frame
+:END:
+=ToolFrame= composes title, actions, notice, children and footer. =OrgToolFrame=
+adds the existing reader, a controlled =annotationMode=, =commentsAt(range)=
+and an optional =composer=. Render trusted components and ordinary text.
+The host owns the object identifier, source version, user identity, focus,
+commands, order of notes, storage, updates and access control. Neither frame
+imports an application service. See [[file:../tests/tool-frame.test.ts][rendering checks]].
+
+Use =atPassage(reference, objectId, version, range)= to match the first
+source line to a displayed block. Ranges are inclusive and one-based.
+Validate the quote, offsets and equation separately against the source
+edition. A match here only chooses placement. A current draft can sit
+beside its block. A stale one stays in a separate review area. The host
+decides whether to retain earlier notes and how to reconcile conflicts.
+In =hidden= mode the frame suppresses the comment list. The host implements
+the unresolved and marker projections and supplies callbacks for every edit.
+
+* Optional Org workspace
+:PROPERTIES:
+:CUSTOM_ID: org-workspace
+:END:
+Version 0.2.0 adds separate entry points. The existing base entry and
+reference identifiers remain unchanged. The [[file:../examples/org-workspace/README.md][calibration example]] shows a
+complete host with one document. An adapter may omit unused entry points.
+
+** Editor and passage
+The [[file:../src/org-workspace/OrgReader.tsx][reader]] composes the tool frame. Put =wb-org-reader= on the
+container, then load both stylesheets. Keep one stable host and an initial
+snapshot per editor. Supply =id= for the object, =name= for display, =text=
+normalized to LF and =version= for that exact edition. The example uses
+SHA-256 of UTF-8 text. Supply =same= for a synchronous comparison against
+the live buffer. =listen= and =connect= return teardown functions. The
+host maps =go= and =follow= to a validated location. A line jump carrying
+an old version must fail. Changing layout never approves navigation.
+
+=refreshDelay= uses 350 ms for short buffers and 1,000 ms above 8,000 UTF-16
+code units. A negative value requests manual refresh above 80,000 units,
+2,000 lines or 240 math markers. The reader pauses during a selection,
+a comment draft or a hidden view. Check total input limits before mounting.
+The sample Jupyter adapter accepts up to 600,000 units and 14,000 lines.
+The optional [[file:../src/org-workspace/notes.ts][passage sidecar]] holds up to 64 notes within 1 MiB. Verify the
+object, version, range, original quote and equation. Preserve rejected
+editions separately. The host owns transfer of quotes and the notes file.
+
+** Text commands, organizer and storage
+[[file:../src/org-workspace/tools.d.ts][Text tools]] prepare selections, local timestamps, fold ranges, one
+literal entry and insertion snippets without loading the React view.
+Use =locate= only on the current parsed edition. Ambiguous names fail.
+=foldPlan= proposes edits to display ranges. A host maps those ranges to
+its own editor without changing source. After insertion, restore focus
+only once the dialog closes. Use native editor undo for the transaction.
+=starter= supplies a dated template. =capture= serializes a task,
+deadline, meeting, note or reading note. =parseEntry= accepts only one
+generated entry. Pasted text must be reviewed before any target change.
+
+[[file:../src/org-workspace/agenda.ts][Agenda rows]] use active dates and open tasks. The day is local to the
+browser. An inactive timestamp does not schedule an item. Verify date
+warnings against the text. Do not rely on recurrence expansion, calendar
+synchronization or a complete Emacs agenda. The reader shows the first
+100 matching entries in the current file. The organizer displays up to
+300 across the chosen group with a limit of 32 registered files and
+2,400,000 UTF-16 units per combined read. Narrow the group for detail.
+The agenda omits =ARCHIVE= and =COMMENT= trees. A =noexport= tag alone
+hides the subtree from the reading copy. It can still appear in the agenda. =showOrganizer= in the
+[[file:../src/org-workspace/dialogs.d.ts][dialog interface]] needs an authorized host registry and explicit target
+operations. A group filters registered inputs. Global combines available
+registrations. Neither increases access. Before writing, check the exact
+target and version again, show the addition and verify the saved readback.
+Preserve the draft on error. Keep source, notes and credentials out of
+registration lists, URLs and logs.
+
+** Static copy and print preview
+[[file:../src/org-workspace/export.d.ts][plan]] parses the source, binding an opaque handle to one edition. It
+lists eligible figures without loading them. The host resolves ordinary
+paths under its own policy. Omit the resolver for a text-only edition.
+=printHTML= accepts this handle, visibility options and a map of approved
+PNG data URLs. Decode and re-encode selected local images in the host
+before release to the renderer. The limits are 24 images and 30 million
+data URL characters in total. Check the returned omission notes.
+=ARCHIVE=, =COMMENT= and =noexport= subtrees are omitted. Source and author visibility
+default to off. This is a reading copy, not a private-data detector.
+Review prose, diagrams and link destinations before sharing.
+
+[[file:../src/org-workspace/print-dialog.d.ts][showExport]] owns preview and invalidation. The preview uses an isolated
+frame with same-origin document inspection and print dialogs enabled.
+Scripts cannot run there. The only preview input is the paired renderer.
+Changes to export options invalidate the preview. A changed editor requires
+a new snapshot. The host provides =image=, =same=, =download= and =print=.
+Browser printing requires a local print implementation. A static export
+can retain math and tables without any editor or backend.
+
+** Implementation and verification
+The declarations beside the JavaScript modules describe the host inputs.
+For the corresponding code see [[file:../src/org-workspace/tools.js][text transformations]], [[file:../src/org-workspace/dialogs.js][dialog and agenda actions]], [[file:../src/org-workspace/export.js][static output]] and [[file:../src/org-workspace/print-dialog.js][preview invalidation]].
+
+The package lock pins build and test dependencies. Typecheck the example
+against the public declarations. Run the [[file:../tests/org-workspace.test.ts][workspace]] and [[file:../tests/passage-notes.test.ts][passage]] cases
+alongside parser, math, selection, frame and safety cases. Check independent
+browser and application workflows after any dialog or focus change. A
+synthetic browser check cannot establish filesystem or deployment rights.

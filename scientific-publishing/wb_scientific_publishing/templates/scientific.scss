@@ -1,0 +1,21 @@
+/*-- scss:defaults --*/
+$body-bg: #ffffff;
+$body-color: #20272c;
+$presentation-heading-color: #20536a;
+$link-color: #20536a;
+$font-family-sans-serif: "DejaVu Sans", "Arial", sans-serif;
+$presentation-font-size-root: 30px;
+/*-- scss:rules --*/
+.reveal h1, .reveal h2 { font-weight: 500; text-transform: none; }
+.reveal p, .reveal li { line-height: 1.32; }
+.reveal figure img { max-height: 340px; object-fit: contain; }
+.reveal figure { margin: 0.4em 0; }
+.reveal figcaption { font-size: 0.62em; }
+.reveal a { text-decoration: underline; text-underline-offset: 0.12em; }
+.reveal pre { font-size: 0.55em; }
+.reveal p:has(a[href^="source-map.html"]) { font-size: 0.45em; color: #59636a; }
+.reveal .footer { left: 72px; right: 90px; bottom: 16px; width: calc(100% - 162px) !important; max-width: none; font-size: 14px; }
+.wb-publication-footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.25em 1.5em; color: #59636a; }
+.wb-publication-footer > span, .wb-publication-footer > a { min-width: 0; overflow-wrap: anywhere; }
+.wb-publication-footer a { color: #20536a; text-decoration: none; }
+.reveal .subtitle { font-size: 0.65em; color: #59636a; }

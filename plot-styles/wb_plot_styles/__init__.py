@@ -11,7 +11,7 @@ from matplotlib import colors, font_manager
 from cycler import cycler
 import numpy as np
 
-__version__ = "0.2.0"
+__version__ = "0.2.1"
 PRESETS = ("personal",)
 COLOR_MODES = ("color", "monochrome")
 

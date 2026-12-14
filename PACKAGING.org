@@ -15,6 +15,21 @@ copy the whole mBLA package so the example can build against its Level 2 solver.
 
 Export IDs and folder names can differ. The =bd-mc= selector copies =wb-bd-mc/=, and =mbla-cpp= copies =wb-mbla/= with its Level 2 sibling for Level 3. A detached mBLA child receives =LICENSE.NEW= alongside its own grant and notices. If the destination already exists, preserve it and select a fresh path. A changed file hash calls for comparing with a trusted copy of the exact edition. The [[file:documentation/collection-guide/_reference.md][functional reference]] lists selectors, kinds, edition markers and dependencies.
 
+* Ontology and the worked comparison
+
+Export =ontology= to copy only the Template, the two invented projects,
+the guides and checks. Supply the separate wb-ontology 0.1.0 Plugin
+for execution on Python 3.11 or later on POSIX. No Plugin code is installed
+by the export. For the offline lesson, keep the [[file:methods/ontology-decisions/views/report.html][report]], linked slides,
+data, license, Template notice and third-party notices together in =methods/ontology-decisions/views/=.
+To rebuild it, use the whole collection and the [[file:methods/ontology-decisions/README.md][exercise instructions]].
+
+* Reuse an interactive component
+
+The IDs =research-ui=, =agent-interface=, =scientific-publishing= and =plot-styles= each select a source folder. Work on a copy, keeping the README, license and notices alongside the examples. The [[file:documentation/changes-0.8.0.md][task routes]] distinguish the Python wheels from the Node build and optional renderer. Only the public plotting edition of =wb-style= belongs here. The [[file:methods/README.md][worked methods]] are collection examples with local grants, outside the single-child selector.
+
+Check the unmodified copy first. A local build, environment, new file or executable bit can change the payload. The self-check covers paths, sizes and hashes. Use a trusted source for the digest of the manifest and preserve executable bits. Confirm [[file:LICENSE_SCOPE.md][separate reuse conditions]] before circulating inherited scientific materials.
+
 * Maintained documentation
 Place concise explanations at meaningful source, script and configuration
 units. Keep user-facing technical documentation and exact data-field

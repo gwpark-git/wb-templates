@@ -1,0 +1,89 @@
+#+title: Publication plan and package contracts, version 1
+#+language: en
+
+* Plan: wb.publication.v1
+The JSON plan is the format-neutral intermediate representation. Its main
+fields are settings, title/language/author, sources, sections, assets, references,
+citations, agent_instructions, interactions, transformations, diagnostics,
+instruction_override, pandoc-api-version and content_sha256.
+
+Each section has id, title, path, level, original line (nullable for Markdown
+and notebooks), custom_id, source, source_sha256, blocks and
+selected_blocks_sha256. Blocks use the recorded Pandoc AST API, not a new
+scientific document grammar. =section-<hash>= IDs depend on source ID and heading
+path. Source IDs have the form root0/relative/path. Roots are supplied again at
+generation, never inferred from an absolute path inside an untrusted plan.
+Source and asset bytes are rechecked before writing output.
+
+Assets contain id, source, sha256, name, bytes, media_type, and optionally
+inline_data for saved notebook PNG bytes. Hash-derived names prevent basename
+collisions. No unused original documents or full bibliographies are bundled.
+Only explicit references are read; added documents are not recursively crawled.
+
+Agent instructions contain instruction and resolution. Transformations record
+actor, operation, reason and affected source section when content is adapted.
+Human review remains a workflow step; a JSON field does not grant approval.
+Scientific conclusions are never inferred by the deterministic generator.
+
+* Package layout
+#+begin_example
+publication/
+  PLAN.md
+  publication-plan.json
+  publication-manifest.json
+  BUILD.md
+  render-log.json
+  validation.json
+  project/
+    _quarto.yml
+    publication.qmd                  # slide presets
+    lecture-notes.qmd                # optional supplementary selected content
+    index.qmd, section-<hash>.qmd     # website preset
+    scientific.scss, website.css
+    publication-csp.html
+    source-map.html
+    references.json                 # selected CSL entries
+    assets/<content-hash>.<extension>
+    slides.html, publication.pptx, notes.html
+    _site/                          # website artifacts only
+#+end_example
+
+The manifest records source_refs, assets, settings, generated_by, Quarto/Pandoc
+versions, appearance, content_sha256, generated_inputs, template_sha256,
+execution/deployment restrictions and observed rendered paths. Optional
+attachments record explicitly imported rendered presentations. No original
+private source payload or absolute developer path is required for rendering.
+Source locators enable a researcher to resolve original knowledge separately.
+
+Managed render rejects changed registered inputs and unknown extra inputs.
+Its version must match the recorded Quarto version. It uses fixed argv and
+=--no-execute=; arbitrary source configuration is never promoted into project
+settings. Direct hand-edited Quarto projects are a separate reviewed workflow.
+Version0.2 adds interactive_handoffs to plans/manifests. It identifies explicitly
+declared wb.publication.handoff.v1 captures with source/task/artifact hashes,
+native scientific context and upstream approval/provenance. Plan sources also
+bind every capture member. The optional interactive-handoffs.json package file
+carries that same summary and is checked at validation. See
+[[file:INTERACTIVE_HANDOFF.org][the capture contract]] for immutable evidence versus editable Org.
+The manifest is not a cryptographic trust root: an adversarial package owner
+can replace both bytes and hashes. Do not render an untrusted downloaded package
+without independent intake and the normal sandbox restrictions.
+
+Validation reports actual output existence, mathematical object counts, native
+PPTX notes/images/slides, local links/fragments, prepared-input integrity,
+citations and instruction leakage heuristics. It reports unrendered packages
+as FAIL. Visual and scientific checks have their own evidence and limitations.
+
+Archives omit only generated .quarto/.cache scratch and normalize ZIP member
+timestamps. Unchanged package bytes produce identical archive bytes. Packaging
+does not authorize a public license or external redistribution.
+
+* Independent saved Notebook contracts
+The [[file:NOTEBOOK.org::#evidence][Notebook reader]] writes =wb.notebook.inventory.v1=,
+=wb.notebook.outline.v1= and =wb.notebook.plan.v1=. Optional reviewed
+inputs use =wb.notebook.events.v1=, =wb.notebook.panels.v1= and
+=wb.notebook.release.v1=. The private reader's =wb.notebook.selection.v1=
+maps passages to the source. Both extraction and rendering produce
+=wb.notebook.edition.v1= with hashes of their generated members.
+Use =notebook check= on these directories. The publication package
+commands above use their own manifests.

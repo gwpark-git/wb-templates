@@ -1,0 +1,119 @@
+#+title: Registered scientific adapters — additive 0.2.0 interface contract
+#+date: 2026-11-18
+#+language: en
+
+* Operational interoperability without a universal scientific model
+The common wrapper discovers capabilities, validates inputs, dispatches fixed
+trusted adapters, manages asynchronous state/cancellation, verifies artifact IDs
+and bytes, and records provenance. Adapter implementations own native scientific
+parameters, units, coordinates, seeds, model assumptions and result structures.
+Applications own domain-specific controls and views. Neither particle traces
+nor sampled CFD fields are converted into an invented universal array schema.
+
+Built-in synthetic computation and inert recipe generation retain their v1 task
+requests. Edition 0.2.0 adds explicit operator-only adapter registration and
+read-only resource binding; previous 0.1.0 wheels/evidence identify their earlier
+implementation. No task field may select an import target, executable, command,
+root, member path, arbitrary expression or host-code execution mode.
+
+* Adapter registration and capability manifest
+A trusted top-level importable class has a JSON =manifest= and an
+=execute(parameters, context)= method. Register it via
+=LocalClient(..., adapters=(ApprovedAdapter,), allowed_operations=("operation",),
+resources=operator_resources)=. This is operator code/configuration, not a task.
+The client captures module/class identity, source/support-file hashes and import
+root privately; the fixed worker loads only that captured, hash-checked choice.
+It never performs automatic entry-point discovery or provider installation.
+
+The manifest has exactly operation, parameters, resources, result_kind and
+scientific_scope. Operation is a short token and cannot override a built-in.
+Parameters map names to bounded number/integer rules or finite enum choices;
+units, descriptions and recommended defaults may remain metadata. Current
+requests supply every parameter explicitly. Enum equality preserves JSON type:
+true is not silently accepted as integer 1. Resources map adapter aliases to
+an expected kind and fixed member list. scientific_scope may describe native
+schema, method, units, unsupported capabilities and validation limits.
+
+=capabilities()= returns those safe manifests with available, unconfigured or
+disabled status. It omits import targets and resource roots. Availability means
+the adapter is enabled and some configured resource satisfies its required kind
+and members; it is not a solver-health, scientific-validity or dataset-authenticity
+certificate. File reads and optional expected hashes are checked during execution.
+
+* Opaque resource references
+Operator resources have short ID -> {kind, root, files, optional sha256 mapping}.
+root is a selected local directory; files is an explicit bounded list of canonical
+relative members. A resource request is only
+=inputs={"resources":{"baseline":"approved-id"}}=, with exactly the aliases
+declared by the adapter. Its policy must be execution=sandbox and
+data_access=registered-read-only. The request cannot enlarge the operator's
+capabilities or file allowlist.
+
+AdapterContext exposes =read_bytes(alias, member)=, =read_json(alias, member)=
+and bounded =progress(fraction)=. Trusted adapter code chooses a fixed declared
+member; raw request parameters do not become filesystem names. Resources are
+read-only, at most 16 MiB per file, with canonical/no-follow routes, lstat and
+post-open fstat regular-file checks, O_NONBLOCK and optional exact expected hashes.
+A misconfigured FIFO is rejected without blocking. No source resource is edited,
+rebuilt, recopied into public code or overwritten by the adapter.
+
+The private task's operator.json contains configured roots/import identities and
+must remain private. Its submission hash is checked before dispatch. Public
+status/results/logs do not return those roots. Provenance contains opaque IDs,
+approved relative member names, kinds, byte counts and actual read hashes. Metadata
+and relative names can themselves be confidential; the operator still decides
+which information may leave the execution environment.
+
+* Lifecycle, output and failure
+Registered operations use the same task schema and state transitions, cooperative
+cancellation, capacity guard and terminal envelope as built-ins. context.progress
+checks cancellation; adapters must call it during longer work. A malicious or
+noncooperating trusted adapter cannot be safely constrained by Python callbacks:
+it requires external time/resource/process controls. This MVP registers only
+bounded read-only scientific inspections and the unrelated small mock example.
+
+execute returns (native_result, payloads), where each payload is
+=(short_id, permitted_media_type, bytes)=. Before writing any artifact the core
+validates finite JSON result size <=1 MiB, one to eight unique IDs, allowed MIME
+and <=1 MiB per payload. Oversize, duplicate-ID and nonfinite-output fault
+fixtures fail before artifact writes. Result retrieval rechecks member/hash/size.
+Unknown fields, parameters, resource refs, policy mismatch and disabled operations
+fail before task creation. Structured integrity and resource errors remain their
+specific safe codes rather than being swallowed by JSON-decoding wrappers.
+
+Provenance binds normalized parameters/policy, core source hashes, adapter/support
+source hashes and actual resource hashes. A supplied root is not logged; raw
+exceptions, environment/credentials, original execution logs and full native
+input files are not echoed. Adapter-specific code must whitelist scientific
+metadata and disclose what it did. Succeeded read-only inspection does not mean
+a new solver ran, a stochastic ensemble is independent or an output was approved.
+
+* Adding an unrelated package
+The executable source example consists of =examples/mock_science.py= (a tiny
+independent package with no workbench import), =mock_adapter.py= (its explicit
+wrapper), and =third_package_demo.py= (an ordinary client). With this child
+installed, run from its copied source:
+
+#+begin_src sh :eval never
+python3 -B examples/third_package_demo.py --output /tmp/new-unrelated-package-demo
+#+end_src
+
+It creates explicitly synthetic scalar input under a new operator-selected
+directory, registers MockScaleAdapter, discovers its native manifest, submits
+factor=2 against opaque resource ID sample and retrieves scaled=6 plus hashes.
+No core or existing Application source change is needed. Contract tests use the
+same class plus deliberate invalid-output fixtures, independently of expensive
+scientific packages. A real external package supplies its own tested science,
+wrapper and provenance; registering it is a trust decision, not automatic approval.
+
+* Actual security boundary
+Registered adapter classes are trusted executable Python. The context API is a
+cooperative access boundary, not a mechanism that prevents malicious registered
+code or a same-UID agent reading other mounted files. Dynamic imports are supplied
+only by the operator, hash-checked and never exposed as task-selectable strings.
+No remote transport, server authentication, OS filesystem/network sandbox, hook,
+container or private-data mount is configured by registration. Strong isolation
+still requires separate identities/containers, minimal read-only mounts, a dedicated
+writable output store, egress restrictions and independently reviewed deployment.
+
+Gunwoo Park directed the new generic implementation.

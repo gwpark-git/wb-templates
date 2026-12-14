@@ -1,0 +1,22 @@
+/* Apply to the host container. Layout and the editor remain host-owned. */
+.wb-org-reader .wb-tool-bar {display:flex; flex-wrap:wrap; gap:5px; align-items:center; padding-bottom:8px; border-bottom:1px solid var(--wb-line)}
+.wb-org-reader .wb-tool-bar > span {flex-basis:100%}
+.wb-org-reader .wb-tool-bar label {display:flex; align-items:center; gap:6px; margin:0; font-size:13px}
+.wb-org-reader button,.wb-org-reader select,.wb-org-reader input,.wb-org-reader textarea {color:var(--wb-ink);background:white; border:1px solid var(--wb-line);border-radius:4px;padding:4px 8px;cursor:pointer;font:13px/1.35 var(--wb-org-font,system-ui)}
+.wb-org-reader button:disabled {opacity:.55;cursor:default}
+.wb-org-reader :is(.wb-tool-bar,.wb-margin-editor,.wb-quotation) button:enabled:hover {color:white; background:var(--wb-accent)}
+.wb-org-reader .wb-org-toolbar {margin:8px 0;gap:6px;font-size:13px}
+.wb-org-reader :focus-visible {outline:2px solid var(--wb-accent);outline-offset:1px}
+.wb-org-reader small {color:var(--wb-muted);font-size:13px}
+.wb-org-reader .wb-reader-alert {padding:8px;background:#ffedc9;color:#583b0e}
+.wb-org-reader .wb-org-section {scroll-margin-top:12px}
+.wb-org-reader .wb-quotation,.wb-org-reader .wb-older-notes,.wb-org-reader .wb-margin-editor,.wb-org-reader .wb-margin-comment {border-left:3px solid var(--wb-accent);margin:10px 0;background:#eaf1ec;padding:10px 14px}
+.wb-org-reader .wb-margin-editor textarea {box-sizing:border-box;display:block;width:100%;margin:7px 0;cursor:text;resize:vertical;font-size:15px}
+.wb-org-reader :is(.wb-quotation,.wb-margin-comment,.wb-margin-editor) button {margin:2px 3px;padding:4px 6px;border:1px solid var(--wb-line);background:#fff;font-size:13px}
+.wb-org-reader :is(.wb-margin-comment,.wb-older-notes) p,.wb-org-reader blockquote,.wb-org-reader .wb-quotation pre {margin:6px 0;white-space:pre-wrap;max-height:12em;overflow:auto;color:inherit;overflow-wrap:anywhere;user-select:text}
+.wb-org-reader .wb-org-toolbar input {background:white;color:var(--wb-ink);cursor:text}
+.wb-org-reader .wb-org pre {color:var(--wb-ink)}
+.wb-org-reader .wb-ag-preview{padding:10px 0;max-height:215px;overflow:auto}
+.wb-org-reader .wb-ag-preview button{display:block;width:100%;text-align:left;margin:3px 0}
+.wb-org-reader .wb-ag-preview button span{display:inline-block;min-width:215px;color:var(--wb-accent)}
+.wb-org-reader button[aria-pressed=true]{color:white;background:var(--wb-accent)}

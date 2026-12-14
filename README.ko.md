@@ -4,12 +4,20 @@
 
 [mBLA 대화형 검증 열기 (영어)](wb-mbla/modern-lv2/tools/profile-explorer.html)
 
+**Workbench를 설치하시나요?** `wb-templates`를 한 번만 선택하세요. 검토한 wb Plugin Installer 0.4.0이 나란히 둔 Plugins 모음이 하나면 자동으로 찾습니다. 찾지 못하거나 후보가 여러 개면 `--plugins /absolute/path`로 확인한 Plugins 폴더를 지정하세요. Plugins 안의 `wb-plugin-installer/references/first-use.org`에 영문 안내가 있습니다. 필수 도구와 [짧은 실습(영문)](ontology/practice.md)부터 시작하려면 `minimum`, 일반 플러그인 구성과 제공된 템플릿을 준비하려면 `normal`을 선택하세요. 마지막에 `doctor`로 확인합니다. 응용 프로그램까지 필요하면 `wb-applications`를 선택하세요. 개별 템플릿만 복사할 때는 해당 설명서를 따르면 됩니다.
+
 **Agentic Workbench(wb)**의 재사용 과학 템플릿입니다.
 전제, 예제, 테스트, 출처를 갖춘 작은 과학 도구를 복사한 뒤,
 자신의 문제에 맞춰 사용합니다.
 
 [English](README.md) / [Deutsch](README.de.md) / [목록](templates.json) / [복사 계약 — 영어](PACKAGING.org) /
 [라이선스 범위 — 영어](LICENSE_SCOPE.md)
+
+**저장한 질문에서 시작해 보세요.** [노트북을 읽기용 문서로 만들거나](scientific-publishing/docs/NOTEBOOK.org), [Org 화면에서 식의 원문을 찾고](research-ui/examples/org-workspace/README.md), [계산을 기다리는 동안 다른 작업을 이어갈 수 있습니다](agent-interface/README.md). [0.8.0 변경 사항](documentation/changes-0.8.0.md) · [짧은 실습](methods/README.md). 상세 안내는 영어입니다.
+
+**어떤 기록을 빼도 될까요?** 03/04는 4월 3일일까요, 3월 4일일까요? [오프라인 실습](methods/ontology-decisions/views/report.html) · [요약 슬라이드](methods/ontology-decisions/views/slides.html) · [표로 따라 해 보기](methods/ontology-decisions/README.md) · [0.7.0 변경 사항](documentation/changes-0.7.0.md). 상세 자료는 영어입니다.
+
+**데이터에서 보고서까지** — [4 ms 측정값과 압력값을 확인](documentation/collection-guide/_guide.md)한 후 [기존 Quarto 양식](documentation/examples/quarto-comparison/README.md)을 사용해 보세요. 마지막 표에서 짧은 식별자와 전체 파일 해시를 대조할 수 있습니다. [12월 11일 이후 변경 사항](documentation/changes-0.6.1.md)
 
 [문서 목차 — 영어](documentation/README.md) /
 [상세 가이드 — 영어](documentation/collection-guide/_guide.md) /
@@ -71,7 +79,11 @@ mBLA 회귀 검증. 저장된 CASE2 기준 조건은 공칭 TMP 1.15 kPa, b = 1�
 | [CSV 데이터 I/O — 영어](scientific-io/README.md) | 명시적 열 선택과 유한 수치 검증 | 헤더를 검사하고 명시한 수치 열을 읽습니다. |
 | [Quarto 문서 — 영어](documentation/examples/quarto-comparison/README.md) | 연속형 보고서, 슬라이드 및 소스 편집 안내 | 물리량과 코드 비교 합성 예제 및 로컬 빌드 입력. |
 | [wb-bd-mc (영어)](wb-bd-mc/README.md) | C++17/Python 과학 코드 현대화 예제 | 원본 기능 일부를 검사했습니다. RPY, SD, 후처리의 과학적 검증은 남아 있습니다. |
-| [wb-python (영어)](wb-python/README.md) | 설치 가능한 Python SDK 0.9.0 | 기본 요청 검사는 오프라인입니다. 관리형 작업에는 별도로 설정된 담당 구성 요소가 필요합니다. |
+| [온톨로지 — 영어](ontology/README.md) | 판단의 근거를 비교하거나 다른 개념 체계로 보관 공간을 집계합니다. | `ontology` 1.0.0을 복사합니다. 직접 계산하려면 wb-plugins의 wb-ontology 0.1.0과 POSIX 환경의 Python 3.11 이상이 필요합니다. |
+| [research-ui](research-ui/README.md) | Org 편집 화면과 원문 연결 | 예제에서 측정 기록을 수정하고 날짜가 있는 항목을 복사한 뒤 문서로 내보냅니다. 최초 빌드에는 Node가 필요합니다. |
+| [agent-interface](agent-interface/README.md) | 비동기 작업과 산출물 | ID로 작업을 조회합니다. 설치할 때 서비스는 시작되지 않습니다. |
+| [scientific-publishing](scientific-publishing/README.md) | Notebook과 Org 기반 Quarto 문서 | 계산을 다시 실행하지 않고 숫자 예제를 오프라인으로 살펴봅니다. 렌더링에는 Quarto를 따로 설치합니다. |
+| [wb-python (영어)](wb-python/README.md) | 설치 가능한 Python SDK 0.10.0 | 기본 요청 검사는 오프라인입니다. 관리형 작업에는 별도로 설정된 담당 구성 요소가 필요합니다. |
 | [wb-studio (영어)](wb-studio/README.md) | 0.4.0 작업공간 생성 도구 | POSIX, Python 3.11 이상. 생성된 recipe 파일은 자동 실행되지 않습니다. |
 | [wb-mbla (영어)](wb-mbla/README.md) | Level 1과 2 솔버, Level 3 수송 인터페이스, Python/Numba 케이크 탐색, [프로파일 탐색기](wb-mbla/modern-lv2/tools/profile-explorer.html) | 탐색기에서 원래 레퍼런스의 전체 비교 8개와 피복률 요약 3개가 열립니다. [데이터 안내](wb-mbla/modern-lv2/docs/PROFILE_EXPLORER.md) |
 
@@ -100,6 +112,29 @@ hard-sphere MC의 결과 CSV와 PDF, PNG 및 샘플링 범위를 확인할 수 �
 [상세 가이드 — 영어](documentation/collection-guide/_guide.md).
 [기능별 참조 — 영어](documentation/collection-guide/_reference.md)에는
 각 도구의 구현, 설정, 데이터 형식과 검증 문서가 연결되어 있습니다.
+
+## 복사, 검증, 적용
+
+설치하거나 빌드하기 전에 원본에서 아래 명령으로 파일을 확인하세요. 확인한 원본은 그대로 두고 나머지 작업은 별도 사본에서 진행하세요.
+
+```sh
+python3 -B tools/verify_manifest.py
+copies="$(mktemp -d)"
+python3 -B tools/export_template.py --template plot-styles --destination "$copies/plot-styles"
+```
+
+독립 복사본에도 라이선스, 고지, 테스트, 출처를 보존합니다. 선택한 하위 패키지의
+의존성 설치는 별도 단계입니다. 출력은 새 경로여야 하며 링크, 특수 파일은
+거부합니다.
+
+[검증 및 재현 — 영어](provenance/VALIDATION.org)에 검사 범위와 실행 명령이 있습니다. 선택한 하위 안내의 테스트를 실행하십시오. 실행 확인, 회귀, 물리적 일관성,
+과학적 수용은 다른 근거입니다. 폰트, TeX 환경 차이가 있으며 출판 그림과 픽셀 동일성은
+주장하지 않습니다. 스타일은 단위를 추론하거나 데이터를 변환하거나 물리 모델을
+선택하거나 모사기를 검증하지 않습니다.
+
+Org는 일반 텍스트입니다. Markdown `#`, `##`는 Org `*`, `**`에
+대응하고, `[[file:path][label]]`은 로컬 링크입니다. 하위 기술 문서는 대부분
+영어입니다.
 
 ## HTML 문서 빌드
 
@@ -148,26 +183,6 @@ with style_context(color_mode="monochrome") as rendering:
 공통 `personal` 스타일에서 `color`(기본: 실제 batlow 색상) 또는
 `monochrome`(검은색과 구별되는 선 종류)을 선택합니다. 그림 크기, 글자, 선 두께는
 공유합니다. 저자, 연도 정보는 출처 기록에 보존합니다. 프로젝트별 크기는 표현 override로 명시합니다.
-
-## 복사, 검증, 적용
-
-```sh
-python3 tools/verify_manifest.py
-python3 tools/export_template.py --template plot-styles --destination /tmp/my-new-plot-styles
-```
-
-독립 복사본에도 라이선스, 고지, 테스트, 출처를 보존합니다. 선택한 하위 패키지의
-의존성 설치는 별도 단계입니다. 출력은 새 경로여야 하며 링크, 특수 파일은
-거부합니다.
-
-[검증 및 재현 — 영어](provenance/VALIDATION.org)에 검사 범위와 실행 명령이 있습니다. 선택한 하위 안내의 테스트를 실행하십시오. 실행 확인, 회귀, 물리적 일관성,
-과학적 수용은 다른 근거입니다. 폰트, TeX 환경 차이가 있으며 출판 그림과 픽셀 동일성은
-주장하지 않습니다. 스타일은 단위를 추론하거나 데이터를 변환하거나 물리 모델을
-선택하거나 모사기를 검증하지 않습니다.
-
-Org는 일반 텍스트입니다. Markdown `#`, `##`는 Org `*`, `**`에
-대응하고, `[[file:path][label]]`은 로컬 링크입니다. 하위 기술 문서는 대부분
-영어입니다.
 
 ## 저자, 라이선스
 

@@ -1,0 +1,18 @@
+{
+  "schema": "wb.ui.theme.v1",
+  "id": "paper-and-ink",
+  "label": "Paper & Ink",
+  "colors": {
+    "paper": "#faf9f5",
+    "ink": "#182e36",
+    "muted": "#4e6267",
+    "line": "#d6dcd7",
+    "accent": "#28656a",
+    "amber": "#82542e",
+    "violet": "#625477"
+  },
+  "source": {
+    "locator": "research-site/app/globals.css:5-24",
+    "scope": "Selected authored color values only; no private website content, layout, images, fonts or runtime copied"
+  }
+}

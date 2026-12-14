@@ -1,0 +1,28 @@
+#+title: Research presentation title
+#+subtitle: Research Workbench presentation template
+#+author: Researcher name
+#+language: en
+
+* WB_PUBLISH :noexport:
+- application :: research-presentation
+- outputs :: revealjs
+- audience :: Scientific seminar
+- footer-text :: Research Workbench — Template
+- footer-url :: https://github.com/gwpark-git/agentic-workbench-knowledge
+- footer-link-text :: agentic-workbench-knowledge
+- provenance-display :: notes
+- execution :: disabled
+- deployment :: none
+- visibility :: private
+
+* Scientific question
+Replace this placeholder with a source-grounded research question.
+
+* Physical framework
+State assumptions and observables before discussing implementation.
+
+* Evidence and limits
+Distinguish published findings, ongoing work and proposed research.
+
+* Outlook
+State the next scientific question and the evidence needed to answer it.

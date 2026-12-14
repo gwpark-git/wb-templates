@@ -1,0 +1,28 @@
+#+title: Synthetic diffusion project
+#+bibliography: references.json
+* WB_PUBLISH :noexport:
+- application :: research-website
+- outputs :: html
+- title :: A reproducible diffusion demonstration
+- execution :: disabled
+- deployment :: none
+* Project overview
+This site is a synthetic, locally generated scientific publishing demonstration.
+It illustrates how a model, a numerical approximation and its evidence can be
+presented together. No external publication or new scientific result is claimed.
+* Research background
+Diffusion smooths concentration gradients. A single spatial eigenmode of the
+diffusion equation has a known time-dependent amplitude [cite:@synthetic-note].
+* Methods
+\[ u(x,t)=\sin(\pi x)\exp(-D\pi^2t). \]
+The separate demo preparation step creates saved figures. The publishing stage
+consumes those figures without executing the source document.
+* Figures and results
+#+caption: Synthetic analytical diffusion observables; no empirical data.
+[[file:figures/diffusion.png]]
+
+See [[*Methods][the mathematical model]] and the linked presentation for numerical verification.
+* References and reproducibility
+The source-map page records source locations and hashes. The publication package
+also contains a machine-readable plan, validation report and rebuild instructions.
+The reference is an explicitly synthetic internal demonstration note [cite:@synthetic-note].

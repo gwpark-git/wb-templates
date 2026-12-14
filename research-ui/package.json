@@ -1,0 +1,41 @@
+{
+  "name": "@wb/research-ui",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Org reader and editing tools, local math, agenda, capture and print views with host-supplied actions",
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": "./src/index.ts",
+    "./styles.css": "./src/styles.css",
+    "./tokens.json": "./paper-and-ink.tokens.json",
+    "./math-config.json": "./math-config.json",
+    "./org-tools": "./src/org-workspace/tools.js",
+    "./org-reader": "./src/org-workspace/OrgReader.tsx",
+    "./org-reader.css": "./src/org-workspace/reader.css",
+    "./org-dialogs": "./src/org-workspace/dialogs.js",
+    "./org-export": "./src/org-workspace/export.js",
+    "./org-print": "./src/org-workspace/print-dialog.js"
+  },
+  "peerDependencies": {
+    "react": ">=18 <20",
+    "react-dom": ">=18 <20"
+  },
+  "dependencies": {
+    "mathjax-full": "3.2.2"
+  },
+  "devDependencies": {
+    "react": "19.2.6",
+    "react-dom": "19.2.6",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "typescript": "5.9.3",
+    "esbuild": "0.28.2",
+    "tsx": "4.21.0"
+  },
+  "scripts": {
+    "example": "node examples/org-workspace/build.mjs",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  }
+}

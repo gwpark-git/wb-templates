@@ -1,0 +1,148 @@
+#+title: Building a project with an existing or independent definition
+#+language: en
+
+[[file:README.md::Documentation provenance][AI-generated text]]
+
+* Begin with the first useful record
+
+Use the blank project and shell in [[file:README.md][the introduction]]. A Template
+describes what is permitted. Your draft supplies what is actually known.
+In this invented example the editor has checked a first register and
+can point to its exact locator.
+
+#+begin_src sh :eval never
+python3 -IB - "$work/draft.json" <<'PY'
+from pathlib import Path
+import json
+import sys
+p = Path(sys.argv[1])
+d = json.loads(p.read_bytes())
+d["items"].append(dict(id="register", kind="material", label="Incoming register",
+    owner="editor", scope="project", source="register list", locator="row 1",
+    revision="1", limit="Inspect the supplied columns only."))
+p.write_text(json.dumps(d, indent=2), encoding="utf-8")
+PY
+python3 -IB "$tool" validate reference/template.json --records "$work/draft.json"
+python3 -IB "$tool" revise "$work/start" "$work/one" --records "$work/draft.json"
+python3 -IB "$tool" show "$work/one" register
+python3 -IB "$tool" diff "$work/start" "$work/one"
+#+end_src
+
+Look for =added= containing =register=. There are no relationships yet.
+Add a procedure as a second item. To describe its input, add a link with
+its own identity, source, owner, revision, scope and limit. Set the subject
+to the procedure, the predicate to =uses= and the object to =register=.
+Use [[file:reference/records.json][the worked records]] for a complete example. A question
+can cite that statement as one entry with a role and reason. Missing
+conditions belong in separate uses. Preserve objections in their own
+words. Validate a draft before creating a new edition.
+
+** Beside an accumulated project
+
+Choose source records you are entitled to use. Leave notebooks, original
+data, decisions and logs where their owners keep them. Identify one audience
+allowed to see the entire proposed extract. Preserve the original wording
+where required. Use references for large or protected sources. Verify the
+source version and locator locally before relying on them.
+
+1. Choose a new directory beside the original records and set up an empty
+   project as above. Make a separate draft. Do not initialize over the project.
+2. Select stable local keys. Record a source with its issuer, version, purpose
+   and limit. A repeated title or file hash cannot resolve disputed identity.
+   Add a local scope for each purpose that needs its own meaning or history.
+3. Enter only reviewed relationships. For an older decision preserve its
+   actual evidence and uncertainty. Try =show=, a first =matrix= and a loss
+   that should leave one conclusion unchanged.
+4. For a correction update your separate draft. Preserve the original entry
+   when a new identity is needed. Append an event with a later =recorded=
+   order and the actual =effective= order. Test one cutoff on each side.
+5. Keep the prior edition. Run =revise= to a fresh destination, compare the
+   pair with =diff= and recheck the question. A changed owner or audience
+   requires separate review. Preserve the original files and verify their
+   bytes independently. The Plugin never imports a tree or checks a live grant.
+
+* Change the method
+
+You may keep the supplied review method, change it or begin from an empty
+definition. Decide which question a new view should answer. For example,
+to count uses of each input by role, copy [[file:reference/template.json][the review definition]] and
+add this entry named =by_role= to =views=.
+
+#+begin_src json
+{
+  "title": "Which roles are recorded for each input?",
+  "from": "uses",
+  "group": ["ref", "role"]
+}
+#+end_src
+
+The following example performs that edit and advances both version selectors.
+It preserves the original review project and every existing record.
+
+#+begin_src sh :eval never
+python3 -IB - "$work" <<'PY'
+from pathlib import Path
+import json
+import sys
+p = Path(sys.argv[1])
+t = json.loads((p / "register/template.json").read_bytes())
+r = json.loads((p / "register/records.json").read_bytes())
+t["views"]["by_role"] = dict(title="Which roles are recorded for each input?",
+                              group=["ref", "role"], **{"from": "uses"})
+t["version"] = "1.1"
+r["template"] = "review@1.1"
+for name, data in [("custom", t), ("matched", r)]:
+    (p / (name + ".json")).write_text(json.dumps(data, indent=2))
+PY
+python3 -IB "$tool" revise "$work/register" "$work/custom" --template "$work/custom.json" --records "$work/matched.json"
+python3 -IB "$tool" matrix "$work/custom" by_role
+python3 -IB "$tool" diff "$work/register" "$work/custom"
+#+end_src
+
+Expect four uses of =terms= as a limit. No evidence role changed. The
+difference report flags a Template change. A changed definition under the
+same version is refused. Recheck all critical decisions when changing
+which roles, endpoint pairs or restrictions are required.
+
+* Design a genuinely different Template
+
+Begin with a new identifier and version. Keep the =operational= domain and
+the two versioned JSON formats. Define the smallest set of kinds and
+ordered relationships for your purpose. Choose a distinct use and a
+counterexample for each. No review term or matrix name is mandatory.
+
+The [[file:archive/template.json][archive definition]] starts with a reel, carton and bay. Packing and
+shelving are different statements. An allocation is a typed observation
+about a bay, carton, slot count and round. The key permits one observation
+per carton per round. It does not impose a physical inventory policy.
+
+| Choice | Archive example | What to decide for your project |
+|--------+-----------------+---------------------------------|
+| kinds and predicates | reel → carton and carton → bay | Name each endpoint and write one invalid reversal. |
+| roles and questions | Empty | Use no evidence logic if a direct inventory answers the question. |
+| tables | allocation with integers and typed references | Specify the unit of one row, column types and uniqueness rule. |
+| views | locator, stock, occupancy | Select, filter, project or group. Check one hand calculation. |
+| observations | [[file:archive/records.json][Two rounds, three cartons]] | Declare the cutoff, exclusions and independent verification. |
+
+Try these two withdrawals in the storage example.
+
+#+begin_src sh :eval never
+python3 -IB "$tool" matrix "$work/storage" occupancy --without c
+python3 -IB "$tool" matrix "$work/storage" occupancy --without c1
+#+end_src
+
+The shelving slip =c= and the allocation table are separate observations.
+Withdrawing just that slip leaves the totals at 3 and 4. Withdrawing
+carton =c1= makes its allocation unusable. The east total falls to 2.
+The stock view still counts all catalogued cartons because its definition
+does not filter by state. Each count needs its own population statement.
+
+Construct and validate the definition alone first. Use =init= with a new
+project and audience. Then fill the arrays in a draft. Try =walk= for
+a recorded direction and =matrix= for an original question. If the result
+requires a new calculation, use the Plugin's local Python interface to
+read validated data and maintain the calculation at its proper owner.
+Do not place Python expressions, paths to execute or authorization policies
+inside the Template. See =references/contract.org= and
+=references/operations.org= in the separately distributed Plugin for the
+complete field and command reference.

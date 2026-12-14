@@ -1,6 +1,6 @@
 # Use the wb-python SDK
 
-The November public collection documented a separately supplied wb-python 0.2.0 runtime. This collection includes the source and build metadata for the 0.9.0 SDK. Install the `wb-python` project, import `wb_python`, or invoke `wb-python` from its environment. Start with one local question before connecting a workspace. [SDK entry](../wb-python/README.md) · [SDK interface guide](../wb-python/docs/SDK.org)
+The November public collection documented a separately supplied wb-python 0.2.0 runtime. This collection includes the source and build metadata for the 0.10.0 SDK. Install the `wb-python` project, import `wb_python`, or invoke `wb-python` from its environment. Start with one local question before connecting a workspace. [SDK entry](../wb-python/README.md) · [SDK interface guide](../wb-python/docs/SDK.org)
 
 ## Validate a request
 

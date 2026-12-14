@@ -1,0 +1,130 @@
+#+title: Scientific publishing 0.1.0 — implementation and verification status
+#+language: en
+#+date: 2026-11-18
+
+* Implemented
+Current layout follow-up:0.2.1 adds optional HTTPS footer branding for Reveal.js,
+subtitle metadata and source-map provenance merged into presenter notes. A real
+application-derived deck was checked slide by slide, including footer clipping
+and overlap. These additions preserve the earlier0.2 evidence's own edition.
+
+Current follow-up edition:0.2.0. [[file:INTERACTIVE_HANDOFF.org][Completed interactive API capture]] adds
+caller-figure/native-artifact export, the handoffs Org directive, checked task
+provenance in plans/packages and an optional existing-store CLI capture. The
+earlier verified0.1.0 evidence below retains its own scope.
+
+- Structural Org intent extraction, Pandoc scientific-content AST, Markdown and
+  saved-notebook adapters; private/noexport filtering and scoped dependencies.
+- Reviewable source-located plan, explicit current-agent instruction decisions
+  and recorded content adaptation; no autonomous model service.
+- Nonexecuting QMD/Quarto generation, Reveal.js, configurable native PPTX,
+  supplementary HTML and multipage static websites.
+- Notes, equations, figures, tables, selected citations, internal links and source
+  maps; declared self-contained client-side HTML with static PPTX alternatives.
+- Generic CSS/SCSS and a 16:9 reference PPTX builder; optional personal-color API
+  integration without vendoring source-derived private presets.
+- Prepared-input guards, source/asset hashes, reproducible archives, static
+  preview and optional completed-artifact import through wb_interactive.
+- Isolated application composition descriptor and three presets. No existing
+  collection catalog, shared dispatcher or worker lifecycle was changed.
+
+* Verified edition
+Python 3.13.5 on Linux aarch64; Quarto 1.11.9 with Pandoc 3.10; system Chromium
+156.0.8078.79 through Playwright 1.65.2. Optional python-pptx 1.0.2 and authentic
+cmcrameri 1.10 were used. These are actual local checks, not broad platform support.
+
+The 26-test suite executed without skips. It includes actual Org→Reveal.js,
+Org→PPTX and HTML rendering, native OfficeMath/notes inspection, inert source and
+notebook effects, deterministic generation and archive bytes, citations,
+privacy/selector/path failures, missing assets, injection and changed-input guards.
+Two temporary faults (scope bypass and private-subtree filter bypass) were
+detected by outcome assertions. Production source was not mutated for this check.
+
+The application produced three complete synthetic demonstrations and an extra
+introductory selection from the same lecture Org. Actual final outputs:
+| Preset | Selected sections | Reveal slides | PPTX slides | Additional output |
+|--------+-------------------+---------------+-------------+-------------------|
+| scientific-lecture | 6 | 7 | 7 | supplementary HTML notes |
+| research-presentation | 9 | 10 | 11 | saved notebook PNG/code |
+| research-website | 5 pages | linked research deck | not requested | static _site |
+| introductory lecture | 3 | 4 | not requested | same source, different selection |
+
+Pandoc can split content differently in PPTX; cross-format slide counts need
+not match. Cross-format mathematical objects and content, not identical layout,
+are the supported contract.
+
+Real Chromium checks visited 21 slides, loaded their images/math and exercised
+the slider. No tested viewport overflow, page error or external HTTP request was
+observed. The website passed desktop/mobile width checks and loaded its attached
+presentation. Temporary preview servers stopped. This covers the demonstration
+content at the tested sizes, not arbitrary future slide layouts.
+
+The optional interface integration ran against an actual completed inert
+plot_recipe task using wb_interactive0.2.0. Import left its task store unchanged,
+verified bytes and neither submitted nor started a task. Scientific validity of
+a solver result was not tested by this inert-recipe case.
+
+* Experimental and limited
+- Agent adaptations require human scientific review; their provenance does not
+  establish correctness, balance or faithful interpretation.
+- Conservative Org mappings, custom blocks, complex cross-references and rich
+  notebook/widget exports need adaptation as documented in USER_GUIDE.org.
+- Client-side JavaScript is sandboxed and offline-oriented; arbitrary exported
+  visualization frameworks are not certified compatible.
+- PowerPoint native structures were inspected. There was no PowerPoint or
+  LibreOffice installation for visual proofing. Final PPTX typography, overflow
+  and OfficeMath display need review in the intended presentation software.
+- A separately edited PPTX/QMD copy is not synchronized back into Org; managed
+  render preserves its generated-input contract and rejects unreviewed changes.
+- Hashes are integrity/reproduction records, not an authenticity mechanism
+  against an operator who can modify both manifests and project files.
+
+* Planned, outside this version
+Live computational backends, widget servers, remote model services, automatic
+deployment, universal application dispatch and automatic PowerPoint round trips
+are not implemented. Future plot applications can supply reviewed artifacts
+through the existing interface or explicit scoped file inputs. External release
+requires its own authorization and rights/content review.
+
+* Version0.2 integration checks
+The expanded suite contains35 behavior/integration checks, retaining the original
+actual-render tests and adding completed-task capture, native schema preservation,
+forbidden client operations, changed snapshots/figures and package-provenance
+consistency. API capture does not execute returned Python or wait for a new task.
+
+The actual reference application's completed synthetic integral and both its plot
+API and scientific-app plot_series helper were consumed. A registered unrelated
+toy adapter demonstrated native result reuse too. These are not BD–MC/FEM/FVM
+baseline validity checks. The clean publication notebook executed five code cells
+with zero errors, generated Reveal.js/PPTX and explicitly stopped its kernel.
+Kernel TCP was loopback and emitted the existing unencrypted-transport warning;
+no frontend server or host port was started. Consumer evidence owns exact final
+source hashes, artifacts and browser observations for this follow-up edition.
+
+* Development corrections
+The first execution exposed Org caption paragraph rules and unresolved heading
+links. Captions now have readable blocking diagnostics, and unambiguous Org
+heading links are mapped through Pandoc's parsed structure. A browser assertion
+was corrected for Quarto's normalized link URLs; the actual attachment loaded.
+A privacy fault test initially used an underscore sentinel that Org parsed as
+markup. It now observes an unambiguous plain token and detects the intended fault.
+Earlier failed receipts are retained by the consumer; only the final suite and
+final three demos establish this edition's passing result.
+
+* Repeating the checks
+Use =tests/run.py= and the application's =run_demos.py=, =verify_browser.py= and
+=verify_artifact_bridge.py= with new external work directories. Tests write their
+actual results and source hashes; they do not require private research sources.
+The consumer owns machine-specific logs and generated packages outside this
+portable source. No independent expert review or public release is claimed.
+
+* Version 0.3.0 saved Notebook editions
+See the [[file:NOTEBOOK.org][reading guide]] and [[file:../tests/test_notebook.py][synthetic regression suite]]. Exercise
+the same test runner as above. The new path was exercised with Python
+3.13.5, Quarto 1.8.26 and Pandoc 3.6.3. In a separate browser check,
+move the example's fit from 0–3 s to 3–5 s and verify 2 and 3.5 m/s.
+Repeat with scripts off for the static initial plot. Changing one file,
+changing the evidence packet or changing the output membership must be
+detectable. Earlier published test counts apply to their own editions.
+This package does not certify third-party widgets, scientific results,
+execution backends or external release.

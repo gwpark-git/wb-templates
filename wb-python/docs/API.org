@@ -10,7 +10,7 @@ same Profile authority and its separately configured Responses transport.
 :CUSTOM_ID: wbpy-runtime-selection
 :END:
 
-The public distribution is =wb-python= 0.9.0 for POSIX Python 3.11+. Install the SDK from this collection or a wheel built from its source distribution. The preceding public GitHub edition supplied the 0.2.0 reader guide. See [[file:SDK.org][installation, ownership and recovery]] for the current interface. Installable scientific children retain their own dependencies and tests.
+The public distribution is =wb-python= 0.10.0 for POSIX Python 3.11+. Install the SDK from this collection or a wheel built from its source distribution. The preceding public GitHub edition supplied the 0.2.0 reader guide. See [[file:SDK.org][installation, ownership and recovery]] for the current interface. Installable scientific children retain their own dependencies and tests.
 
 | Use | Entry and dependency | Authority, observable result and recovery |
 |-----+----------------------+-------------------------------------------|
@@ -292,3 +292,56 @@ configured writer boundary. Independent managed Sub operations remain on
 * Notebook-specific instructions and documents
 
 See [[file:NOTEBOOK_RULES.org][Persistent Notebook rules]] for authorized managed and visiting worker inputs, reference editions and receiver configuration.
+
+* One Notebook cell and one saved passage
+:PROPERTIES:
+:CUSTOM_ID: application-link
+:END:
+Use [[file:../wb_python/application.py][ApplicationLink]] only in trusted backend code. The optional caller uses
+wb-client 0.2.5 when sending or inspecting. Base package imports do not
+depend on the Client. The Host API, endpoint wire and legacy receipt
+format are unchanged. This source capability needs an explicit check
+before use. Neither an SDK version number nor an installed launcher is
+sufficient.
+
+Supply a private owned directory outside all drives, a stable principal,
+unique target identity, live generation, Profile, Thread and native session
+IDs, registered document ID, anchor and relative notebook. Bind the target
+to one site and drive. Supply a fresh principal-bound =client()= context
+manager, =authorize(actor, permission)= for read or send, and =passage()=
+returning the full saved edition and exact selected text. The authorizer
+must verify both resources, target, audience, current activation and
+permission to retain and later show earlier editions. Use immutable owner
+references and recheck on every request. Changing the binding hides earlier
+rows. Preserve a permitted historical reader before a switch.
+
+| Method | Effect | Check on return |
+|--------+--------+-----------------|
+| preview(actor, cell, kind, source) | Read the exact passage and prepare an action UUID and review digest | Show both inputs and recipient. The digest confers no rights. |
+| send(actor, cell, kind, source, action, review) | Recompute the review, commit correlation to disk, then submit once through v2 | Reuse of a reserved key refuses. A transport error may follow acceptance. |
+| history(actor, before=cursor) | Read authorised references in reverse insertion order | Follow before for older pages. A row alone proves only reservation. |
+| inspect(actor, action) | Query the owner by saved handle or recover by action and request digest | Validate original native correlation, status and inert terminal text. No automatic replay. |
+
+The cell is the message and the excerpt is its single context fragment.
+The local limits are 32 KiB and 16 KiB, respectively, subject to tighter
+receiver budgets. No automatic file, output, tool trace or history upload
+occurs here. Model context, Main recognition and scientific adoption require
+their own evidence.
+
+The private =application-links.sqlite3= beside the selected receipt area
+retains scoped pending associations, exact reviewed texts and checked
+acknowledgements. Protect it and its SQLite sidecars as research data.
+The stored hash detects accidental mismatches. It cannot authenticate a
+hostile writer. Result text still comes from the authoritative receiver.
+Use a trusted local filesystem with SQLite locking and exclude untrusted
+writers, including kernels. This is a local correlation record. No new
+scheduler, runtime listener or Session registry is created.
+
+An acknowledged handle can still be read with attach, status and result
+rights after submission is removed. An unreturned acknowledgement needs
+the receiver's existing capacity and lookup operations, which currently
+check submit authority. If unavailable, keep the pending row for owner
+reconciliation. Never restore rights merely to satisfy the UI. When
+disabling the writer, keep the authorised reader, original endpoint
+records, private link state and document versions together. Restore into
+an isolated location, verify each identity and recheck current policy.

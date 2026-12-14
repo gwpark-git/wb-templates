@@ -1,0 +1,780 @@
+{
+  "cases": [
+    {
+      "changed": [],
+      "check": "review",
+      "complete": true,
+      "missing": [],
+      "reached": [],
+      "reuse": "conflict",
+      "routes": [
+        "manual",
+        "parser"
+      ],
+      "withdrawn": false
+    },
+    {
+      "changed": [],
+      "check": "review",
+      "complete": true,
+      "missing": [
+        "log"
+      ],
+      "reached": [
+        "release",
+        "repeat"
+      ],
+      "reuse": "conflict",
+      "routes": [
+        "parser"
+      ],
+      "withdrawn": false
+    },
+    {
+      "changed": [],
+      "check": "review",
+      "complete": true,
+      "missing": [
+        "rerun"
+      ],
+      "reached": [
+        "release",
+        "repeat"
+      ],
+      "reuse": "conflict",
+      "routes": [
+        "manual"
+      ],
+      "withdrawn": false
+    },
+    {
+      "changed": [
+        "repeat"
+      ],
+      "check": "unresolved",
+      "complete": false,
+      "missing": [
+        "log",
+        "rerun"
+      ],
+      "reached": [
+        "release",
+        "repeat"
+      ],
+      "reuse": "conflict",
+      "routes": [],
+      "withdrawn": false
+    },
+    {
+      "changed": [
+        "repeat"
+      ],
+      "check": "unresolved",
+      "complete": false,
+      "missing": [
+        "raw"
+      ],
+      "reached": [
+        "release",
+        "repeat"
+      ],
+      "reuse": "conflict",
+      "routes": [],
+      "withdrawn": false
+    },
+    {
+      "changed": [
+        "repeat"
+      ],
+      "check": "unresolved",
+      "complete": false,
+      "missing": [
+        "log",
+        "raw"
+      ],
+      "reached": [
+        "release",
+        "repeat"
+      ],
+      "reuse": "conflict",
+      "routes": [],
+      "withdrawn": false
+    },
+    {
+      "changed": [
+        "repeat"
+      ],
+      "check": "unresolved",
+      "complete": false,
+      "missing": [
+        "raw",
+        "rerun"
+      ],
+      "reached": [
+        "release",
+        "repeat"
+      ],
+      "reuse": "conflict",
+      "routes": [],
+      "withdrawn": false
+    },
+    {
+      "changed": [
+        "repeat"
+      ],
+      "check": "unresolved",
+      "complete": false,
+      "missing": [
+        "log",
+        "raw",
+        "rerun"
+      ],
+      "reached": [
+        "release",
+        "repeat"
+      ],
+      "reuse": "conflict",
+      "routes": [],
+      "withdrawn": false
+    },
+    {
+      "changed": [
+        "intake-step",
+        "repeat",
+        "review-step"
+      ],
+      "check": "unresolved",
+      "complete": false,
+      "missing": [
+        "terms"
+      ],
+      "reached": [
+        "intake-step",
+        "release",
+        "repeat",
+        "review-step"
+      ],
+      "reuse": "conflict",
+      "routes": [
+        "manual",
+        "parser"
+      ],
+      "withdrawn": false
+    },
+    {
+      "changed": [
+        "intake-step",
+        "repeat",
+        "review-step"
+      ],
+      "check": "unresolved",
+      "complete": false,
+      "missing": [
+        "log",
+        "terms"
+      ],
+      "reached": [
+        "intake-step",
+        "release",
+        "repeat",
+        "review-step"
+      ],
+      "reuse": "conflict",
+      "routes": [
+        "parser"
+      ],
+      "withdrawn": false
+    },
+    {
+      "changed": [
+        "intake-step",
+        "repeat",
+        "review-step"
+      ],
+      "check": "unresolved",
+      "complete": false,
+      "missing": [
+        "rerun",
+        "terms"
+      ],
+      "reached": [
+        "intake-step",
+        "release",
+        "repeat",
+        "review-step"
+      ],
+      "reuse": "conflict",
+      "routes": [
+        "manual"
+      ],
+      "withdrawn": false
+    },
+    {
+      "changed": [
+        "intake-step",
+        "repeat",
+        "review-step"
+      ],
+      "check": "unresolved",
+      "complete": false,
+      "missing": [
+        "log",
+        "rerun",
+        "terms"
+      ],
+      "reached": [
+        "intake-step",
+        "release",
+        "repeat",
+        "review-step"
+      ],
+      "reuse": "conflict",
+      "routes": [],
+      "withdrawn": false
+    },
+    {
+      "changed": [
+        "intake-step",
+        "repeat",
+        "review-step"
+      ],
+      "check": "unresolved",
+      "complete": false,
+      "missing": [
+        "raw",
+        "terms"
+      ],
+      "reached": [
+        "intake-step",
+        "release",
+        "repeat",
+        "review-step"
+      ],
+      "reuse": "conflict",
+      "routes": [],
+      "withdrawn": false
+    },
+    {
+      "changed": [
+        "intake-step",
+        "repeat",
+        "review-step"
+      ],
+      "check": "unresolved",
+      "complete": false,
+      "missing": [
+        "log",
+        "raw",
+        "terms"
+      ],
+      "reached": [
+        "intake-step",
+        "release",
+        "repeat",
+        "review-step"
+      ],
+      "reuse": "conflict",
+      "routes": [],
+      "withdrawn": false
+    },
+    {
+      "changed": [
+        "intake-step",
+        "repeat",
+        "review-step"
+      ],
+      "check": "unresolved",
+      "complete": false,
+      "missing": [
+        "raw",
+        "rerun",
+        "terms"
+      ],
+      "reached": [
+        "intake-step",
+        "release",
+        "repeat",
+        "review-step"
+      ],
+      "reuse": "conflict",
+      "routes": [],
+      "withdrawn": false
+    },
+    {
+      "changed": [
+        "intake-step",
+        "repeat",
+        "review-step"
+      ],
+      "check": "unresolved",
+      "complete": false,
+      "missing": [
+        "log",
+        "raw",
+        "rerun",
+        "terms"
+      ],
+      "reached": [
+        "intake-step",
+        "release",
+        "repeat",
+        "review-step"
+      ],
+      "reuse": "conflict",
+      "routes": [],
+      "withdrawn": false
+    },
+    {
+      "changed": [],
+      "check": "review",
+      "complete": true,
+      "missing": [
+        "caution"
+      ],
+      "reached": [
+        "release"
+      ],
+      "reuse": "conflict",
+      "routes": [
+        "manual",
+        "parser"
+      ],
+      "withdrawn": true
+    },
+    {
+      "changed": [],
+      "check": "review",
+      "complete": true,
+      "missing": [
+        "caution",
+        "log"
+      ],
+      "reached": [
+        "release",
+        "repeat"
+      ],
+      "reuse": "conflict",
+      "routes": [
+        "parser"
+      ],
+      "withdrawn": true
+    },
+    {
+      "changed": [],
+      "check": "review",
+      "complete": true,
+      "missing": [
+        "caution",
+        "rerun"
+      ],
+      "reached": [
+        "release",
+        "repeat"
+      ],
+      "reuse": "conflict",
+      "routes": [
+        "manual"
+      ],
+      "withdrawn": true
+    },
+    {
+      "changed": [
+        "repeat"
+      ],
+      "check": "unresolved",
+      "complete": false,
+      "missing": [
+        "caution",
+        "log",
+        "rerun"
+      ],
+      "reached": [
+        "release",
+        "repeat"
+      ],
+      "reuse": "conflict",
+      "routes": [],
+      "withdrawn": true
+    },
+    {
+      "changed": [
+        "repeat"
+      ],
+      "check": "unresolved",
+      "complete": false,
+      "missing": [
+        "caution",
+        "raw"
+      ],
+      "reached": [
+        "release",
+        "repeat"
+      ],
+      "reuse": "conflict",
+      "routes": [],
+      "withdrawn": true
+    },
+    {
+      "changed": [
+        "repeat"
+      ],
+      "check": "unresolved",
+      "complete": false,
+      "missing": [
+        "caution",
+        "log",
+        "raw"
+      ],
+      "reached": [
+        "release",
+        "repeat"
+      ],
+      "reuse": "conflict",
+      "routes": [],
+      "withdrawn": true
+    },
+    {
+      "changed": [
+        "repeat"
+      ],
+      "check": "unresolved",
+      "complete": false,
+      "missing": [
+        "caution",
+        "raw",
+        "rerun"
+      ],
+      "reached": [
+        "release",
+        "repeat"
+      ],
+      "reuse": "conflict",
+      "routes": [],
+      "withdrawn": true
+    },
+    {
+      "changed": [
+        "repeat"
+      ],
+      "check": "unresolved",
+      "complete": false,
+      "missing": [
+        "caution",
+        "log",
+        "raw",
+        "rerun"
+      ],
+      "reached": [
+        "release",
+        "repeat"
+      ],
+      "reuse": "conflict",
+      "routes": [],
+      "withdrawn": true
+    },
+    {
+      "changed": [
+        "intake-step",
+        "repeat",
+        "review-step"
+      ],
+      "check": "unresolved",
+      "complete": false,
+      "missing": [
+        "caution",
+        "terms"
+      ],
+      "reached": [
+        "intake-step",
+        "release",
+        "repeat",
+        "review-step"
+      ],
+      "reuse": "conflict",
+      "routes": [
+        "manual",
+        "parser"
+      ],
+      "withdrawn": true
+    },
+    {
+      "changed": [
+        "intake-step",
+        "repeat",
+        "review-step"
+      ],
+      "check": "unresolved",
+      "complete": false,
+      "missing": [
+        "caution",
+        "log",
+        "terms"
+      ],
+      "reached": [
+        "intake-step",
+        "release",
+        "repeat",
+        "review-step"
+      ],
+      "reuse": "conflict",
+      "routes": [
+        "parser"
+      ],
+      "withdrawn": true
+    },
+    {
+      "changed": [
+        "intake-step",
+        "repeat",
+        "review-step"
+      ],
+      "check": "unresolved",
+      "complete": false,
+      "missing": [
+        "caution",
+        "rerun",
+        "terms"
+      ],
+      "reached": [
+        "intake-step",
+        "release",
+        "repeat",
+        "review-step"
+      ],
+      "reuse": "conflict",
+      "routes": [
+        "manual"
+      ],
+      "withdrawn": true
+    },
+    {
+      "changed": [
+        "intake-step",
+        "repeat",
+        "review-step"
+      ],
+      "check": "unresolved",
+      "complete": false,
+      "missing": [
+        "caution",
+        "log",
+        "rerun",
+        "terms"
+      ],
+      "reached": [
+        "intake-step",
+        "release",
+        "repeat",
+        "review-step"
+      ],
+      "reuse": "conflict",
+      "routes": [],
+      "withdrawn": true
+    },
+    {
+      "changed": [
+        "intake-step",
+        "repeat",
+        "review-step"
+      ],
+      "check": "unresolved",
+      "complete": false,
+      "missing": [
+        "caution",
+        "raw",
+        "terms"
+      ],
+      "reached": [
+        "intake-step",
+        "release",
+        "repeat",
+        "review-step"
+      ],
+      "reuse": "conflict",
+      "routes": [],
+      "withdrawn": true
+    },
+    {
+      "changed": [
+        "intake-step",
+        "repeat",
+        "review-step"
+      ],
+      "check": "unresolved",
+      "complete": false,
+      "missing": [
+        "caution",
+        "log",
+        "raw",
+        "terms"
+      ],
+      "reached": [
+        "intake-step",
+        "release",
+        "repeat",
+        "review-step"
+      ],
+      "reuse": "conflict",
+      "routes": [],
+      "withdrawn": true
+    },
+    {
+      "changed": [
+        "intake-step",
+        "repeat",
+        "review-step"
+      ],
+      "check": "unresolved",
+      "complete": false,
+      "missing": [
+        "caution",
+        "raw",
+        "rerun",
+        "terms"
+      ],
+      "reached": [
+        "intake-step",
+        "release",
+        "repeat",
+        "review-step"
+      ],
+      "reuse": "conflict",
+      "routes": [],
+      "withdrawn": true
+    },
+    {
+      "changed": [
+        "intake-step",
+        "repeat",
+        "review-step"
+      ],
+      "check": "unresolved",
+      "complete": false,
+      "missing": [
+        "caution",
+        "log",
+        "raw",
+        "rerun",
+        "terms"
+      ],
+      "reached": [
+        "intake-step",
+        "release",
+        "repeat",
+        "review-step"
+      ],
+      "reuse": "conflict",
+      "routes": [],
+      "withdrawn": true
+    }
+  ],
+  "endpoints": {
+    "log": 2,
+    "terms": 0
+  },
+  "files": {
+    "question.json": "644847d345c5d8d7b42a866c15defecd2dee53a8a0abf51366dcaa7ffb40420a",
+    "records.json": "2647cda69b5f6f8598421ca121ad99c82d4cb51f041cb6b373b1d569b2a9b7d9",
+    "template.json": "c3420355e84de4b5cd88ff80d1ebba89963f51de3f280e36e9d96f4ab8758713"
+  },
+  "policies": {
+    "rows": [
+      {
+        "cost": 0,
+        "keep": [],
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "tests": [
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "cost": 1,
+        "keep": [
+          "log"
+        ],
+        "passes": [
+          true,
+          false,
+          false
+        ],
+        "tests": [
+          false,
+          true,
+          false
+        ]
+      },
+      {
+        "cost": 1,
+        "keep": [
+          "rerun"
+        ],
+        "passes": [
+          true,
+          false,
+          false
+        ],
+        "tests": [
+          true,
+          false,
+          false
+        ]
+      },
+      {
+        "cost": 2,
+        "keep": [
+          "log",
+          "rerun"
+        ],
+        "passes": [
+          true,
+          true,
+          false
+        ],
+        "tests": [
+          true,
+          true,
+          false
+        ]
+      }
+    ],
+    "winners": [
+      [
+        [
+          "log"
+        ],
+        [
+          "rerun"
+        ]
+      ],
+      [
+        [
+          "log",
+          "rerun"
+        ]
+      ],
+      []
+    ]
+  },
+  "switches": [
+    "log",
+    "rerun",
+    "raw",
+    "terms",
+    "caution"
+  ],
+  "totals": {
+    "claims": 13,
+    "coverage": 1,
+    "methods": 1,
+    "relations": 5,
+    "relevance": 14,
+    "reuse": 1
+  },
+  "version": "0.1.0"
+}

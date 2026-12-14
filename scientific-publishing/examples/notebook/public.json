@@ -1,0 +1,22 @@
+{
+  "schema": "wb.notebook.plan.v1",
+  "notebook": "5006b7a676931dd7196c7595618ce5979dd0e274305dacc57fe40c2351ab3b6d",
+  "records": null,
+  "title": "A changing slope",
+  "purpose": "demonstration",
+  "mode": "custom",
+  "coverage": "selection",
+  "introduction": "A synthetic prose example for a release review.",
+  "sections": [
+    {
+      "id": "scope",
+      "title": "The problem",
+      "level": 1,
+      "pieces": [
+        {
+          "cell": "intro"
+        }
+      ]
+    }
+  ]
+}

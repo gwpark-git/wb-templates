@@ -4,11 +4,19 @@
 
 [Open mBLA interactive validation](wb-mbla/modern-lv2/tools/profile-explorer.html)
 
+**Setting up the Workbench?** Choose `wb-templates` once. The reviewed wb Plugin Installer 0.4.0 finds a unique sibling Plugins collection. Otherwise give `--plugins /absolute/path` to the reviewed Plugins directory. See `wb-plugin-installer/references/first-use.org` in Plugins. Choose `minimum` for the essentials and the [short exercise](ontology/practice.md), or `normal` for the regular Plugins and the supplied Templates. Finish with `doctor`. For Applications as well, choose `wb-applications` instead. Copying a single Template on its own still follows its own guide.
+
 Reusable scientific templates from **Agentic Workbench (wb)**. Copy a small working scientific kit with its
 assumptions, examples, tests and provenance, then adapt it to your problem.
 
-[Deutsch](README.de.md) / [한국어](README.ko.md) / [Catalog](templates.json) / [Copying contract](PACKAGING.org) /
+[German](README.de.md) / [Korean](README.ko.md) / [Catalog](templates.json) / [Copying contract](PACKAGING.org) /
 [License scope](LICENSE_SCOPE.md)
+
+**Work from a saved question.** [Turn a notebook into a reading](scientific-publishing/docs/NOTEBOOK.org), [find an equation in a two-pane Org view](research-ui/examples/org-workspace/README.md) or [follow a job without blocking the next question](agent-interface/README.md). [What changed in 0.8.0](documentation/changes-0.8.0.md) · [Short exercises](methods/README.md)
+
+**Which records can we afford to lose?** Does 03/04 mean 3 April or 4 March? [Try the offline worksheet](methods/ontology-decisions/views/report.html), [view the slides](methods/ontology-decisions/views/slides.html) or [follow the example by hand](methods/ontology-decisions/README.md). [What changed in 0.7.0](documentation/changes-0.7.0.md)
+
+**From data to a report.** [Check a 4 ms measurement and recover a pressure value](documentation/collection-guide/_guide.md). Start with an existing [Quarto style](documentation/examples/quarto-comparison/README.md). Its last table connects short labels to full file hashes. [Changes since 11 December](documentation/changes-0.6.1.md)
 
 **Project direction by Gunwoo Park.** The current collection includes computational software, a Python SDK and a workspace generator. Start with a synthetic measurement you can inspect offline. [Three-role example](examples/affiliated-agents/README.md) · [Changes since the November edition](documentation/changes-0.6.0.md)
 
@@ -103,7 +111,11 @@ Equilibrium equation of state. Original and repeat runs of LAMMPS soft-cosine BD
 | [CSV data I/O](scientific-io/README.md) | Explicit column selection and finite numeric validation | Header-aware CSV inspection and explicit numeric selection. |
 | [Quarto documentation](documentation/examples/quarto-comparison/README.md) | Continuous report, slide deck and source editing guide | Synthetic physical-quantity and source comparisons, with local build inputs. |
 | [wb-bd-mc](wb-bd-mc/README.md) | C++17/Python scientific modernization example | Selected checks of original behavior. RPY, SD and post-processing await scientific validation. |
-| [wb-python](wb-python/README.md) | Installable 0.9.0 Python SDK for work requests and Profile interfaces | Base validation is offline. Native operations require the named owner and deployment. |
+| [Ontology](ontology/README.md) | Compare evidence for a decision or count archive space using a different vocabulary. | Export `ontology` 1.0.0. To compute the views, supply wb-ontology 0.1.0 from wb-plugins and Python 3.11+ on POSIX. |
+| [research-ui](research-ui/README.md) | Org workspace and source references | Edit an invented calibration note, copy a dated entry and export the reading. Supply Node to build the example once. |
+| [agent-interface](agent-interface/README.md) | Local tasks and typed artifacts | Follow an asynchronous example by job ID. No service is started on installation. |
+| [scientific-publishing](scientific-publishing/README.md) | Saved Notebook and Org to Quarto | Keep code inert and inspect a numerical example offline. Rendering needs a separate Quarto installation. |
+| [wb-python](wb-python/README.md) | Installable 0.10.0 Python SDK for work requests and Profile interfaces | Base validation is offline. Native operations require the named owner and deployment. |
 | [wb-studio](wb-studio/README.md) | 0.4.0 workspace creation kit | Runs locally with Python 3.11+ on POSIX. The generated recipe is inert. |
 | [wb-mbla](wb-mbla/README.md) | Level 1 and 2 solver packages, Level 3 transport interface, Python/Numba cake search and [offline profile explorer](wb-mbla/modern-lv2/tools/profile-explorer.html) | The explorer opens the recorded reference comparison, with all eight full cases and three coverage summaries. See the [data guide](wb-mbla/modern-lv2/docs/PROFILE_EXPLORER.md). |
 
@@ -120,6 +132,29 @@ starting at CASE2 (`b = 1`, nominal TMP 1.15 kPa). Both profiles stay visible.
 Select from 200 axial stations or 400 samples at the outlet; the radial probe
 shows `y/R`, `r/R` and `y/δ_CP`. To build the Level 3 provider example, keep
 it with the Level 2 solver in the same mBLA package.
+
+## Copy, verify and adapt
+
+Before installing or building, run these checks in the clean collection. Keep that copy intact. Use a separate working copy for the remaining commands.
+
+```sh
+python3 -B tools/verify_manifest.py
+copies="$(mktemp -d)"
+python3 -B tools/export_template.py --template plot-styles --destination "$copies/plot-styles"
+```
+
+An independent copy retains its license, notices, tests and provenance.
+Install the selected child's declared dependencies separately. Choose a new destination. The copy tool accepts regular source files.
+
+[Validation and reproduction](provenance/VALIDATION.org) describes the tested behavior and replay commands. Run the chosen child's documented
+tests. A smoke test, regression, physical consistency check and scientific
+acceptance establish different things. Fonts/TeX may differ; no pixel identity
+with published figures is claimed. Styles do not infer units, transform data,
+select a physical model or validate a solver.
+
+Org files are plain text. Markdown `#`/`##` correspond to Org
+`*`/`**`, and `[[file:path][label]]` is a local link. The collection
+provides its README in English, German and Korean. Technical guides use English.
 
 ## Build the HTML site
 
@@ -173,26 +208,6 @@ The common `personal` style has two presentation modes: `color` (default,
 authentic batlow cycle) and `monochrome` (black with distinct line styles).
 Geometry, text and line widths are shared. Source author/year information stays
 in provenance. Use explicit appearance overrides for project-specific sizes.
-
-## Copy, verify and adapt
-
-```sh
-python3 tools/verify_manifest.py
-python3 tools/export_template.py --template plot-styles --destination /tmp/my-new-plot-styles
-```
-
-An independent copy retains its license, notices, tests and provenance.
-Install the selected child's declared dependencies separately. Choose a new destination. The copy tool accepts regular source files.
-
-[Validation and reproduction](provenance/VALIDATION.org) describes the tested behavior and replay commands. Run the chosen child's documented
-tests. A smoke test, regression, physical consistency check and scientific
-acceptance establish different things. Fonts/TeX may differ; no pixel identity
-with published figures is claimed. Styles do not infer units, transform data,
-select a physical model or validate a solver.
-
-Org files are plain text. Markdown `#`/`##` correspond to Org
-`*`/`**`, and `[[file:path][label]]` is a local link. The collection
-provides its README in English, German and Korean. Technical guides use English.
 
 ## Attribution and licensing
 

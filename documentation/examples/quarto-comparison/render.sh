@@ -26,10 +26,12 @@ destination=$destination_parent/$(basename -- "$destination")
 # mkdir refuses to replace an existing build. The project config pins render targets.
 mkdir -- "$destination"
 cp "$source_root/_quarto.yml" "$source_root/report.qmd" "$source_root/slides.qmd" \
+   "$source_root/reader.scss" "$source_root/software-notices.css" "$source_root/LICENSE" "$source_root/THIRD_PARTY_NOTICES.md" \
    "$source_root/slide-navigation.html" "$source_root/title-slide.html" "$source_root"/_*.md "$destination"
 for folder in data figures models; do
     cp -R "$source_root/$folder" "$destination/"
 done
 cd -- "$destination"
 quarto render --no-execute
+python3 -IB "$source_root/tools/reader_slides.py" site/slides.html
 printf '%s\n' "$destination/site/report.html" "$destination/site/slides.html"

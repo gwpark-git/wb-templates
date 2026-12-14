@@ -1,0 +1,5 @@
+#+title: Example procedure index
+#+language: en
+
+* Choose a procedure
+Before comparing the duration of two runs, inspect the definition of the clock.

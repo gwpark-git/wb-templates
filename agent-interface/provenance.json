@@ -1,0 +1,33 @@
+{
+  "schema": "wb.template.provenance.v1",
+  "asset": "wb-agent-interface",
+  "version": "0.2.0",
+  "date": "2026-11-18",
+  "author_and_direction": "Gunwoo Park",
+  "new_code_and_documentation": "Directed by Gunwoo Park",
+  "source_kind": "New generic implementation under current researcher direction",
+  "runtime_dependencies": "Python >=3.11 standard library; POSIX local adapter",
+  "operations": [
+    "integrate_decay",
+    "plot_recipe"
+  ],
+  "agent_provider_dependency": false,
+  "jupyter_dependency": false,
+  "network_transport": "planned; not implemented",
+  "security_scope": "Strict operation/metadata/policy and artifact boundaries, not an OS sandbox or hostile same-UID isolation",
+  "scientific_scope": "Synthetic exponential integral and inert metadata-only plot recipe",
+  "source_example": {
+    "date": "2026-12-13",
+    "operation": "free_diffusion",
+    "path": "examples/wb_diffusion_demo",
+    "scope": "Independent unbounded paths. Self motion only. No interacting or periodic system.",
+    "registration": "Review and register explicitly. The source archive includes the example. The wheel contains only wb_interactive.",
+    "direction": "Gunwoo Park",
+    "assistance": "OpenAI Codex assisted with the example, tests, packaging and documentation."
+  },
+  "private_research_assets_included": false,
+  "license": "MIT",
+  "public_release": "Not performed",
+  "registered_adapters": "Explicit operator-provided importable classes and read-only opaque resource registry; no task-selected imports/paths",
+  "capability_discovery": "Safe available/unconfigured/disabled manifests"
+}

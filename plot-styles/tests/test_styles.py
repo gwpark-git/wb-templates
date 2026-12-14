@@ -11,6 +11,34 @@ from wb_plot_styles.helpers import HandlerXoffset, draw_matrix_legend
 
 class PresetBehavior(unittest.TestCase):
     """Check actual rc state, artists, color resources and the finite appearance API."""
+    def test_notebook_canvas_color_and_export(self):
+        from io import BytesIO
+        from PIL import Image
+        from wb_plot_styles.notebook import notebook_style
+
+        before = dict(matplotlib.rcParams)
+        with notebook_style() as rendering:
+            fig, ax = plt.subplots()
+            try:
+                np.testing.assert_allclose(fig.get_size_inches(), [6.4, 4])
+                self.assertEqual(fig.dpi, rendering["display_dpi"])
+                self.assertEqual(fig.canvas.get_width_height(), (640, 400))
+                self.assertEqual(ax.get_aspect(), "auto")
+                np.testing.assert_allclose(ax.plot([1, 2])[0].get_color(), batlow_colors(.2))
+                self.assertEqual(ax.plot([1, 2], color="#123456")[0].get_color(), "#123456")
+                with BytesIO() as data:
+                    fig.savefig(data, format="png")
+                    data.seek(0)
+                    with Image.open(data) as image:
+                        self.assertAlmostEqual(image.info["dpi"][0], 300, places=1)
+            finally:
+                plt.close(fig)
+        with notebook_style(color_mode="monochrome", overrides={"figsize": [5, 3]}):
+            self.assertEqual(matplotlib.rcParams["figure.figsize"], [5, 3])
+            self.assertEqual(matplotlib.rcParams["axes.prop_cycle"].by_key()["color"][0], "black")
+        self.assertEqual(dict(matplotlib.rcParams), before)
+        self.assertEqual(plot_defaults()["figsize"], [6, 6])
+
     def test_one_common_style_and_removed_year_selectors_fail_before_mutation(self):
         """Require one public preset and preserve rcParams for obsolete selectors."""
         self.assertEqual(PRESETS, ("personal",))

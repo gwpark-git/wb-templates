@@ -1,0 +1,44 @@
+#+title: Single-mode diffusion: a synthetic verification example
+#+bibliography: references.json
+* WB_PUBLISH :noexport:
+- application :: research-presentation
+- outputs :: revealjs, pptx
+- title :: Single-mode diffusion verification
+- sources :: methods.md
+- exclude :: Private discussion
+- audience :: Scientific seminar
+- duration :: 15 minutes
+- reference-pptx :: reference.pptx
+- execution :: disabled
+- deployment :: none
+* Motivation
+This synthetic example separates a known physical model, its reduced numerical
+approximation, and a verification criterion. It is not a report of research results.
+* Governing model
+On a unit interval with homogeneous Dirichlet boundaries,
+\[ \partial_t u=D\partial_{xx}u,\quad u(x,0)=\sin(\pi x). \]
+An exact eigenmode has amplitude
+\[ a(t)=\exp(-D\pi^2t). \]
+* Results
+#+caption: Synthetic Euler approximations and exact amplitude with D pi-squared = 1.
+[[file:figures/convergence.png]]
+
+The error decreases with time-step refinement; see the [[*Validation][verification criterion]].
+* Validation
+#+caption: Absolute error at t = 1 for the reduced scalar amplitude equation.
+| Time step | Absolute error | Observed order |
+|-----------+----------------+----------------|
+|       0.1 |      0.0192010 |              - |
+|      0.05 |      0.0093935 |           1.03 |
+|     0.025 |      0.0046470 |           1.02 |
+These values are recomputed by the separate synthetic demo preparation script.
+They verify first-order time discretization for this case, not a general PDE solver.
+* Discussion
+The spatial eigenmode is prescribed analytically. No spatial mesh convergence,
+heterogeneous diffusivity or experimental comparison has been established
+[cite:@synthetic-note].
+* Open questions
+- How does spatial discretization contribute an independent error?
+- Which observables would be appropriate for an experimental validation?
+* Private discussion :noexport:
+DO_NOT_PUBLISH_PRIVATE_SENTINEL

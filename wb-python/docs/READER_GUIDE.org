@@ -24,7 +24,7 @@ an exact request without keeping the original Python process running.
 
 The current adapter admits native Codex versions 0.171.0, 0.172.0 and 0.175.0. See
 [[file:VALIDATION.org][validation scope]] for the operations actually checked.
-wb-python 0.9.0 requires ordinary Python on POSIX. The core package uses the
+wb-python 0.10.0 requires ordinary Python on POSIX. The core package uses the
 standard library, and a source build uses setuptools. A notebook and the
 independent Client are optional.
 

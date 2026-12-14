@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.26">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Gunwoo Park">
+
+<title>Which records can we afford to lose?</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+width: 0.8em;
+margin: 0 0.8em 0.2em -1em;  vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+
+
+
+
+<style type="text/css">
+#software-notices table {
+width: 100%; table-layout: fixed; border-collapse: collapse;
+text-align: left; line-height: 1.48;
+}
+#software-notices th, #software-notices td {
+border: 0; padding: .6em .7em; vertical-align: middle;
+overflow-wrap: anywhere; word-break: normal;
+}
+#software-notices thead th {
+text-align: center; border-bottom: 1px solid #87939b; font-weight: 700;
+}
+#software-notices tr > :first-child { width: 22%; font-weight: 700; }
+#software-notices tbody tr:nth-child(even) > td {
+background: rgba(108,124,138,.09);
+print-color-adjust: exact; -webkit-print-color-adjust: exact;
+}
+#software-notices td code { white-space: normal; overflow-wrap: anywhere; font-size: .92em; }
+#software-notices tr { break-inside: avoid; }
+.reveal #software-notices table { font-size: .56em; line-height: 1.32; }
+.reveal #software-notices td { text-align: left; }
+@media (max-width: 680px) {
+#software-notices tr > :first-child { width: 29%; }
+}
+
+#file-hashes { margin-top: 1.15em; font-size: .86rem; }
+#file-hashes p { margin: .25em 0; }
+#file-hashes table { font-size: .79rem; line-height: 1.35; }
+#file-hashes th, #file-hashes td { padding: .42em .36em; text-align: left; }
+#file-hashes col { width: auto !important; }
+#file-hashes thead th { text-align: left; }
+#file-hashes tr > :first-child { width: 12%; }
+#file-hashes tr > :nth-child(2) { width: 18%; }
+#file-hashes td code { font-size: 1em; background: transparent; padding: 0; color: inherit; }
+@media (min-width: 1000px) {
+body:not(.reveal-viewport) #file-hashes td code { font-size: 12px; }
+}
+.reveal #file-hashes { margin-top: 18px; }
+.reveal #file-hashes p { font-size: 18px; margin: 0 0 4px; }
+.reveal #file-hashes table { font-size: 14px; line-height: 1.18; }
+.reveal #file-hashes td code { font-size: 15px; white-space: normal; }
+@media (max-width: 680px) {
+#file-hashes tr > :first-child { width: 23%; }
+#file-hashes tr > :nth-child(2) { width: 25%; }
+}
+</style>
+<style type="text/css">
+:root{color-scheme:light;--ink:#172e3b;--green:#006454;--gold:#864308;--rule:#bfd2d2}
+*{box-sizing:border-box}
+html{background:#f3f5f2;color:var(--ink);font:17px/1.58 system-ui,sans-serif}
+body{max-width:54rem;margin:0 auto;background:white;padding:2.6rem clamp(1.05rem,5vw,4.2rem) 4rem;border-top:.45rem solid var(--green)}
+h1,h2,.lead{font-family:Georgia,serif;text-wrap:balance}
+h1{font-size:clamp(2.1rem,5vw,3.8rem);line-height:1.04;letter-spacing:-.03em;margin:0}
+.subtitle{margin:.8rem 0 .25rem;font-weight:600}
+h2{font-size:clamp(1.65rem,3vw,2.1rem);line-height:1.18;margin:2.2rem 0 .5rem;border-top:1px solid var(--rule);padding-top:1rem}
+h3{margin:2rem 0 .5rem}
+.byline p,.fine,#names{font-size:.87rem;color:#425962;margin:.25rem 0}
+.lead p{font-size:1.42rem;line-height:1.35;margin-bottom:.3rem}
+a{color:var(--green);text-decoration-thickness:.075em;text-underline-offset:.18em}
+a:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid #af5100;outline-offset:3px}
+code{font-size:.9em;overflow-wrap:anywhere}
+img{display:block;width:100%;height:auto}
+figure{margin:1rem 0}
+.statement{background:#e8f4f1;text-align:center;padding:.1rem .7rem;border-radius:.45rem;color:var(--green)}
+.panel{margin:1.25rem 0;padding:1.15rem;border:1px solid #9dbbb5;background:#f6faf8;border-radius:.6rem;box-shadow:0 .25rem 0 #e4efea}
+fieldset{border:none;padding:0;margin:0;min-width:0}
+legend,.scale label,#counts,#best{font-weight:680}
+legend{margin-bottom:.55rem}
+label,button{cursor:pointer;line-height:1.35}
+.options{display:grid;grid-template-columns:repeat(3,1fr);gap:.42rem}
+.options label,button,#goals label{padding:.52rem .55rem;border-radius:.35rem;display:flex;align-items:center;gap:.45rem;font-size:.92rem;border:1px solid #bbccc7;background:white}
+#goals label{margin-bottom:.35rem}
+label:has(input:checked){background:#e0eee9;border-color:var(--green)}
+.options label:has(input:checked){background:#fff1df;border-color:#ac6328}
+input{accent-color:var(--green)}
+input:not([type=range]){width:1.1rem;height:1.1rem;flex:none;margin:0}
+button{color:white;background:var(--green);font:600 .92rem system-ui;justify-content:center;border-color:var(--green)}
+button:hover{background:#00473e}
+.decision-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:1.1rem 0 0}
+.decision-grid>div{border-top:2px solid var(--green);padding:.5rem .1rem}
+.decision-grid>div+div{border-color:var(--gold)}
+.kicker{font-size:.82rem;font-weight:620}
+.decision-grid strong{display:block;color:var(--green);font-size:1.18rem;line-height:1.2;margin:.4rem 0}
+.decision-grid p{margin:0;font-size:.94rem}
+.decision-grid strong.warning,#reuse{color:var(--gold)}
+#counts{margin:.7rem 0 .2rem}
+.fine{border-top:1px solid var(--rule);padding-top:.6rem;margin-top:.7rem}
+table{width:100%;border-collapse:collapse;line-height:1.38;font-size:.93rem;margin:.9rem 0}
+td,th{padding:.55rem .5rem;text-align:left;overflow-wrap:anywhere;border-bottom:1px solid #d6e0df}
+thead{background:#e9efee}
+.preferred{color:#004f40;background:#d3eee3;font-weight:700}
+.scale label{display:flex;justify-content:space-between}
+.scale output{color:var(--green)}
+.scale input{width:100%;margin:.65rem 0;cursor:pointer}
+.scale p{margin:0 0 1.15rem}
+.bars{padding:.2rem 0 .9rem;border-bottom:1px solid var(--rule)}
+.bars figcaption{font-size:1.02rem;font-weight:700}
+.barhead,.barrow{display:grid;grid-template-columns:1fr 1.5fr 1.5fr;gap:.7rem;align-items:center;font-size:.87rem;margin-top:.6rem}
+.barhead{font-size:.79rem;color:#425962}
+.barrow span{display:flex;align-items:center;font-variant-numeric:tabular-nums;gap:.42rem}
+.barrow i{background:#5b7189;width:calc((100% - 1.4rem) * var(--v));height:.92rem}
+.barrow span:last-child i{background:var(--green)}
+#software-notices td,#file-hashes code{overflow-wrap:anywhere}
+@media(max-width:680px){
+html{font-size:16px}
+body{padding-top:1.5rem}
+.options{grid-template-columns:repeat(2,1fr)}
+.decision-grid{grid-template-columns:1fr;gap:.25rem}
+.panel{padding:.83rem}
+.options label,button{font-size:.86rem;min-height:44px;padding:.42rem}
+td,th{padding:.47rem .33rem;font-size:.87rem}
+.barhead,.barrow{grid-template-columns:1fr 1fr 1.15fr}
+}
+@media print{
+html,body{background:white;margin:0;font-size:10pt;padding:0}
+h1,h2,h3{break-after:avoid}
+.panel,figure,tr{break-inside:avoid}
+.panel,.barrow i{print-color-adjust:exact}
+button{display:none}
+}
+a[href^="#"],.byline a{display:inline-block}
+@media (max-width:680px){
+.statement span{white-space:nowrap}
+.statement p{font-size:.91rem}
+}
+</style>
+</head>
+
+<body>
+
+
+<header id="title-block-header">
+<h1 class="title">Which records can we afford to lose?</h1>
+<p class="subtitle">Ontology, change impact and a small optimization problem</p>
+
+</header>
+
+
+<div class="byline">
+<p>Gunwoo Park · Agentic Workbench · <a href="slides.html#/question">Short overview</a> · <a href="#credits">About this example</a></p>
+</div>
+<div class="lead">
+<p>A colleague converts dates in a register. Both copies have the same number of rows. Does <strong>03/04</strong> mean 3 April or 4 March?</p>
+</div>
+<p>Counting rows can help you check the conversion. It cannot settle the calendar convention for another register. We will separate these decisions and see which records each one needs.</p>
+<p><a href="#map">1 · Read a map</a>  <a href="#test">2 · Try a loss</a>  <a href="#scale">3 · Explore scale</a>  <a href="#choose">4 · Compare choices</a>  <a href="#next">Try it yourself</a></p>
+<h2 id="map">1  Read one arrow as a sentence</h2>
+<div class="statement">
+<p><strong>Conversion</strong>  → <em>uses</em> →  <span class="object"><strong>Incoming register</strong></span></p>
+</div>
+<p>An <strong>ontology</strong> defines what you can name and what a connection means. Here a procedure may use a material. A <strong>map</strong> draws the statements an editor has recorded using that vocabulary. The editor still has to check each statement against its source.</p>
+<p>Now ask what a colleague needs. The arrows below follow the evidence toward two decisions. The <strong>first</strong> needs the input and output records, the rule about permitted columns and at least one check. The hand count records a manual check. The parser log records a program’s reading of the rows. The <strong>second</strong> also has an unresolved objection about day and month order.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img role="img" aria-label="Either the hand count or the parser log can support a check. Both need common records. A separate date-order objection applies to reuse." src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDQwIiBoZWlnaHQ9IjI4NCIgdmlld0JveD0iMCAwIDEwNDAgMjg0IiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUgZGVzY3JpcHRpb24iPgogIDx0aXRsZSBpZD0idGl0bGUiPlRoZSBjb252ZXJzaW9uIGNoZWNrIGFuZCB0aGUgcmV1c2UgZGVjaXNpb248L3RpdGxlPgogIDxkZXNjIGlkPSJkZXNjcmlwdGlvbiI+QSBtYW51YWwgY291bnQgb3IgYSBwYXJzZXIgbG9nLCB0b2dldGhlciB3aXRoIHRoZSBpbnB1dCwgb3V0cHV0IGFuZCByZXN0cmljdGlvbnMsIGNhbiBzdXBwb3J0IHJldmlldyBvZiBhIGNvbnZlcnNpb24uIEEgc2VwYXJhdGUgZGF0ZS1vcmRlciBvYmplY3Rpb24ga2VlcHMgdGhlIHJldXNlIHF1ZXN0aW9uIG9wZW4uPC9kZXNjPgogIDxkZWZzPgogICAgPG1hcmtlciBpZD0iYXJyb3ciIG1hcmtlcldpZHRoPSI3IiBtYXJrZXJIZWlnaHQ9IjciIHJlZlg9IjYiIHJlZlk9IjMiIG9yaWVudD0iYXV0byI+PHBhdGggZD0iTTAgMEw2IDNMMCA2WiIgZmlsbD0iIzQzNTQ2OSIvPjwvbWFya2VyPgogICAgPHN0eWxlPnRleHR7Zm9udC1mYW1pbHk6c3lzdGVtLXVpLHNhbnMtc2VyaWY7ZmlsbDojMTYyZjQzO2ZvbnQtc2l6ZToxOHB4fS5oZWFke2ZvbnQtc2l6ZToyMXB4O2ZvbnQtd2VpZ2h0OjY1MH0ubm90ZXtmb250LXNpemU6MTZweH0ubGluZXtmaWxsOm5vbmU7c3Ryb2tlOiM0MzU0Njk7c3Ryb2tlLXdpZHRoOjI7bWFya2VyLWVuZDp1cmwoI2Fycm93KX08L3N0eWxlPgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iMTA0MCIgaGVpZ2h0PSIyODQiIHJ4PSIxNCIgZmlsbD0iI2YzZjZmYSIvPgogIDxnIHRleHQtYW5jaG9yPSJtaWRkbGUiPgogICAgPHRleHQgY2xhc3M9ImhlYWQiIHg9IjE0NiIgeT0iMzQiPkVpdGhlciByb3V0ZTwvdGV4dD4KICAgIDxyZWN0IHg9IjMwIiB5PSI1MCIgd2lkdGg9IjIzMiIgaGVpZ2h0PSI1MiIgcng9IjciIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzcwODI5MiIvPgogICAgPHRleHQgeD0iMTQ2IiB5PSI4MyI+SGFuZCBjb3VudDwvdGV4dD4KICAgIDxyZWN0IHg9IjMwIiB5PSIxMjQiIHdpZHRoPSIyMzIiIGhlaWdodD0iNTIiIHJ4PSI3IiBmaWxsPSIjZmZmIiBzdHJva2U9IiM3MDgyOTIiLz4KICAgIDx0ZXh0IHg9IjE0NiIgeT0iMTU3Ij5QYXJzZXIgbG9nPC90ZXh0PgogICAgPHBhdGggZD0iTTI2MiA3NkgzMDJWMTExSDM1OCIgY2xhc3M9ImxpbmUiLz4KICAgIDxwYXRoIGQ9Ik0yNjIgMTUwSDMwMlYxMTFIMzU4IiBjbGFzcz0ibGluZSIvPgogICAgPHJlY3QgeD0iMzYwIiB5PSI2MiIgd2lkdGg9IjI4NiIgaGVpZ2h0PSIxMDAiIHJ4PSI5IiBmaWxsPSIjZDJlY2U4IiBzdHJva2U9IiMyMjc0NmMiLz4KICAgIDx0ZXh0IHg9IjUwMyIgeT0iMTAwIiBjbGFzcz0iaGVhZCI+Q2hlY2sgY29udmVyc2lvbjwvdGV4dD4KICAgIDx0ZXh0IHg9IjUwMyIgeT0iMTMyIj5PbmUgcm91dGUgaXMgZW5vdWdoPC90ZXh0PgogICAgPHBhdGggZD0iTTY0NiAxMTFINzE5IiBjbGFzcz0ibGluZSIvPgogICAgPHJlY3QgeD0iNzIyIiB5PSI2MiIgd2lkdGg9IjI4OCIgaGVpZ2h0PSIxMDAiIHJ4PSI5IiBmaWxsPSIjZmZmMWQ5IiBzdHJva2U9IiM5ZTY0MGYiLz4KICAgIDx0ZXh0IHg9Ijg2NiIgeT0iMTAwIiBjbGFzcz0iaGVhZCI+UmV1c2UgZGF0ZSBmb3JtYXQ/PC90ZXh0PgogICAgPHRleHQgeD0iODY2IiB5PSIxMzIiPkRpc3B1dGVkPC90ZXh0PgogICAgPHBhdGggZD0iTTUwMyAyMDVWMTY1IiBjbGFzcz0ibGluZSIvPgogICAgPHBhdGggZD0iTTg2NiAyMDVWMTY1IiBjbGFzcz0ibGluZSIvPgogICAgPHRleHQgeD0iNTAzIiB5PSIyMjgiIGNsYXNzPSJoZWFkIj5BbHdheXMgcmVxdWlyZWQ8L3RleHQ+CiAgICA8dGV4dCB4PSI1MDMiIHk9IjI1MyIgY2xhc3M9Im5vdGUiPklucHV0LCBvdXRwdXQgYW5kIGZpZWxkIHJlc3RyaWN0aW9uczwvdGV4dD4KICAgIDx0ZXh0IHg9Ijg2NiIgeT0iMjI4IiBjbGFzcz0iaGVhZCI+T3BlbiBvYmplY3Rpb248L3RleHQ+CiAgICA8dGV4dCB4PSI4NjYiIHk9IjI1MyIgY2xhc3M9Im5vdGUiPkRheSBhbmQgbW9udGggbWF5IGJlIHJldmVyc2VkPC90ZXh0PgogIDwvZz4KPC9zdmc+Cg==" style="width:100.0%" alt="Either the hand count or the parser log can support a check. Both need common records. A separate date-order objection applies to reuse."></p>
+<figcaption>Either the hand count or the parser log can support review. The common requirements apply to both. The date objection affects reuse.</figcaption>
+</figure>
+</div>
+<h2 id="test">2  What if a record goes missing?</h2>
+<p>Predict the result. Take away the hand count, then the parser log. Restore them and remove only the column rule. Do the two surviving checks give the colleague everything they need?</p>
+<div class="panel" id="loss-panel" hidden>
+  <fieldset>
+    <legend>Assume these records are missing</legend>
+    <div class="options">
+      <label><input type="checkbox" value="log">Hand count</label>
+      <label><input type="checkbox" value="rerun">Parser log</label>
+      <label><input type="checkbox" value="raw">Input register</label>
+      <label><input type="checkbox" value="terms">Column rule</label>
+      <label><input type="checkbox" value="caution">Date objection</label>
+      <button type="button" id="reset">Restore all</button>
+    </div>
+  </fieldset>
+  <div aria-live="polite" aria-atomic="true" id="results">
+    <div class="decision-grid">
+      <div><span class="kicker">01 · Can I check this conversion?</span>
+        <strong id="answer"></strong><p id="reason"></p>
+      </div>
+      <div><span class="kicker">02 · Can I reuse the dates?</span>
+        <strong id="reuse"></strong><p id="objection"></p>
+      </div>
+    </div>
+    <p id="counts"></p><p id="names"></p>
+  </div>
+  <div class="fine">Saved observations · The controls leave the records untouched.</div>
+</div>
+<p>A <strong>matrix</strong> puts comparable records in rows and columns. Read across a row for the effect of one trial. Read down the last column to compare the number of changed status labels. The register also has two questions about column names, so four questions are in scope.</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Missing</th>
+<th style="text-align: right;">Questions reached</th>
+<th style="text-align: right;">Status labels changed</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Hand count</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Both check records</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Column rule</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Objection record</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Reached</strong> means a chain of declared dependencies leads to the question. The hand count can disappear and still leave a way to review the conversion. The second question remains disputed even if someone loses the objection. A new statement from the responsible person would be needed to settle it.</p>
+<p><strong>Read the raw result.</strong> With only the hand count missing, <code>result.reached</code> lists six records, including three statements and the hand count itself. The two question keys appear in <code>result.changes</code>. One loses a route. Compare each question’s status before and after the trial. Neither label changes. These trials use the corrected hand count in the saved question. The separate history table lets you investigate a later withdrawal.</p>
+<h2 id="scale">3  What becomes hard to see?</h2>
+<p>On the map of five statements the hand count occurs twice as an endpoint. The column rule never appears as an endpoint. Now look at the questions that rely on each one.</p>
+<figure class="bars" aria-labelledby="bars-title">
+  <figcaption id="bars-title">Same two records, different counts</figcaption>
+  <div class="barhead"><span>Record</span><span>Links touching it</span><span>Questions reached</span></div>
+  <div class="barrow"><strong>Hand count</strong><span><i style="--v:0.5"></i>2</span><span><i style="--v:0.5"></i>2</span></div>
+  <div class="barrow"><strong>Column rule</strong><span><i style="--v:0"></i>0</span><span><i style="--v:1"></i>4</span></div>
+</figure>
+<p>Counting neighbours misses the shared rule. The links describe the conversion. A separate list says which conditions each question requires. <strong>Relevance</strong> is the part a record plays in answering a particular question. Advice from the records desk helps explain the headings. It cannot give permission to move data.</p>
+<p>With ten items there are at most 90 directed pairs of distinct items for one kind of arrow. With 100 there are 9,900. Each item could point to any of the other items. These are possible pairs. Most may have no connection.</p>
+<div class="panel scale" id="scale-panel" hidden>
+  <label for="items">Items on the map <output id="item-label" for="items">10</output></label>
+  <input type="range" min="2" max="100" step="1" value="10" id="items">
+  <p id="pairs" aria-live="polite"></p>
+  <label for="failures">Inputs you can withhold <output id="loss-label" for="failures">5</output></label>
+  <input type="range" min="1" max="20" step="1" value="5" id="failures">
+  <p id="subsets" aria-live="polite"></p>
+  <div class="fine">These two counts use different assumptions. Neither estimates runtime.</div>
+</div>
+<p>Testing combinations grows faster. Each input has two states, present or absent. Five inputs give 32 cases, including the intact case. Ten give 1,024. In a larger project, start with shared conditions, critical changes and plausible joint failures. Record what you left untested.</p>
+<h2 id="choose">4  Which simplification meets the goal?</h2>
+<p>Count one unit for each <strong>check record kept</strong>. Choose between the latest hand count, the parser log, both or neither. Start again with the original records. Test each failure separately. Losing one check leaves the other one intact. Keep the underlying conversion fixed.</p>
+<div class="panel" id="choice-panel" hidden>
+  <fieldset id="goals">
+    <legend>What must the review survive?</legend>
+    <label><input type="radio" name="goal" value="0" checked>Ordinary use with no further loss</label>
+    <label><input type="radio" name="goal" value="1">The loss of either check record</label>
+    <label><input type="radio" name="goal" value="2">Any one loss among the checks and the column rule</label>
+  </fieldset>
+  <div aria-live="polite" aria-atomic="true">
+    
+<table class="choices caption-top">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" scope="col">Keep</th>
+<th data-quarto-table-cell-role="th" scope="col">Count</th>
+<th data-quarto-table-cell-role="th" scope="col">Result</th>
+</tr>
+</thead>
+<tbody id="policies">
+</tbody>
+</table>
+
+    <p id="best"></p>
+  </div>
+  <div class="fine">This comparison always starts from the four policies, independently of the switches above.</div>
+</div>
+<p>For ordinary review either single record suffices. To survive losing either check record, keep <strong>both</strong>. If the column rule can also disappear, <strong>no choice</strong> guarantees review. The editor could investigate preserving a controlled copy of the rule with its owner.</p>
+<p>This is a small optimization problem. We supplied the goal, the choices and their cost, then compared every allowed choice. The Plugin evaluated the evidence for each case. The lesson counted the records. Neither a time saving nor a lower error rate has been measured. Two checks may even repeat the same mistake.</p>
+<h2 id="next">Try it on your own work</h2>
+<p>Pick one decision someone will revisit. Describe an input and the action that uses it. Name one shared requirement and one real alternative. Predict what would change if each were unavailable. Compare your prediction with the source owner and retain any disagreement.</p>
+<p>For a figure, “Can I still view it?”, “Can I reproduce it?” and “Do I accept the interpretation?” are separate questions. The researcher owns the scientific relationships and enters them directly. A shared symbol, method or numerical result supplies no such link.</p>
+<p>For a short, one-off task a checklist may be enough. Keep a structured record when someone will need the reason, the original revision or the conditions under which an alternative works.</p>
+<h2 id="credits">Check the observations</h2>
+<p>This offline worksheet uses invented records. The displayed date is an illustration. No actual register was processed. Gunwoo Park directed the work. OpenAI Codex assisted with the English lesson and its checks.</p>
+<p>For the review definition use <code>c3420355</code>, for its records <code>2647cda6</code> and for the saved cases <code>79b80e64</code>. The table below expands each identifier.</p>
+<p>In a copy of wb-templates, open <code>methods/ontology-decisions/README.md</code> for the commands. The <code>replay.py</code> exercise checks all 32 cases and the policy table against wb-ontology 0.1.0. The five switches select saved cases. The scale sliders calculate counts. The controls send no data. Save a copy only if you choose. <a href="observations.json" download="observations.json">Download the observations</a> · <a href="THIRD_PARTY_NOTICES.md">Renderer notices</a></p>
+<div id="software-notices">
+<h3 id="software-citations-and-license-records">Software citations and license records</h3>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Material</th>
+<th style="text-align: left;">Citation or notice to retain</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Worksheet and Template</td>
+<td style="text-align: left;">Gunwoo Park, wb-templates. Keep the <a href="LICENSE">MIT grant</a> and <a href="NOTICE.md">ontology 1.0.0 notice</a>. Compare the selected inputs and observations with the file identities below.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">wb-ontology</td>
+<td style="text-align: left;">Gunwoo Park, wb-plugins, 0.1.0. Keep its MIT license and NOTICE.md when copying the program. The worksheet includes the observations. Obtain the Python runtime separately.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Verification and display</td>
+<td style="text-align: left;">CPython 3.13.5 uses the PSF license. Posit Software, Quarto 1.8.26, uses MIT for its own code. Check the separate terms for included tools such as Pandoc. The wb comparison style is MIT.</td>
+</tr>
+</tbody>
+</table>
+<div id="file-hashes">
+<p><strong>File identities</strong></p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>File</th>
+<th>Full SHA-256</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>20292136</code></td>
+<td><code>reference/reading.svg</code></td>
+<td><code>2029213666e8f322c1c4f4f4fd08376c026986c2514c3004702a20a7700dd5d3</code></td>
+</tr>
+<tr class="even">
+<td><code>2647cda6</code></td>
+<td><code>reference/records.json</code></td>
+<td><code>2647cda69b5f6f8598421ca121ad99c82d4cb51f041cb6b373b1d569b2a9b7d9</code></td>
+</tr>
+<tr class="odd">
+<td><code>644847d3</code></td>
+<td><code>reference/question.json</code></td>
+<td><code>644847d345c5d8d7b42a866c15defecd2dee53a8a0abf51366dcaa7ffb40420a</code></td>
+</tr>
+<tr class="even">
+<td><code>79b80e64</code></td>
+<td><code>observations.json</code></td>
+<td><code>79b80e647c96ecf55dff4e77bc26a4cf394d6fb7e0690d02bcb37aedc1208dd2</code></td>
+</tr>
+<tr class="odd">
+<td><code>c3420355</code></td>
+<td><code>reference/template.json</code></td>
+<td><code>c3420355e84de4b5cd88ff80d1ebba89963f51de3f280e36e9d96f4ab8758713</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<script id="observations" type="application/json">{"cases":[{"changed":[],"check":"review","complete":true,"missing":[],"reached":[],"reuse":"conflict","routes":["manual","parser"],"withdrawn":false},{"changed":[],"check":"review","complete":true,"missing":["log"],"reached":["release","repeat"],"reuse":"conflict","routes":["parser"],"withdrawn":false},{"changed":[],"check":"review","complete":true,"missing":["rerun"],"reached":["release","repeat"],"reuse":"conflict","routes":["manual"],"withdrawn":false},{"changed":["repeat"],"check":"unresolved","complete":false,"missing":["log","rerun"],"reached":["release","repeat"],"reuse":"conflict","routes":[],"withdrawn":false},{"changed":["repeat"],"check":"unresolved","complete":false,"missing":["raw"],"reached":["release","repeat"],"reuse":"conflict","routes":[],"withdrawn":false},{"changed":["repeat"],"check":"unresolved","complete":false,"missing":["log","raw"],"reached":["release","repeat"],"reuse":"conflict","routes":[],"withdrawn":false},{"changed":["repeat"],"check":"unresolved","complete":false,"missing":["raw","rerun"],"reached":["release","repeat"],"reuse":"conflict","routes":[],"withdrawn":false},{"changed":["repeat"],"check":"unresolved","complete":false,"missing":["log","raw","rerun"],"reached":["release","repeat"],"reuse":"conflict","routes":[],"withdrawn":false},{"changed":["intake-step","repeat","review-step"],"check":"unresolved","complete":false,"missing":["terms"],"reached":["intake-step","release","repeat","review-step"],"reuse":"conflict","routes":["manual","parser"],"withdrawn":false},{"changed":["intake-step","repeat","review-step"],"check":"unresolved","complete":false,"missing":["log","terms"],"reached":["intake-step","release","repeat","review-step"],"reuse":"conflict","routes":["parser"],"withdrawn":false},{"changed":["intake-step","repeat","review-step"],"check":"unresolved","complete":false,"missing":["rerun","terms"],"reached":["intake-step","release","repeat","review-step"],"reuse":"conflict","routes":["manual"],"withdrawn":false},{"changed":["intake-step","repeat","review-step"],"check":"unresolved","complete":false,"missing":["log","rerun","terms"],"reached":["intake-step","release","repeat","review-step"],"reuse":"conflict","routes":[],"withdrawn":false},{"changed":["intake-step","repeat","review-step"],"check":"unresolved","complete":false,"missing":["raw","terms"],"reached":["intake-step","release","repeat","review-step"],"reuse":"conflict","routes":[],"withdrawn":false},{"changed":["intake-step","repeat","review-step"],"check":"unresolved","complete":false,"missing":["log","raw","terms"],"reached":["intake-step","release","repeat","review-step"],"reuse":"conflict","routes":[],"withdrawn":false},{"changed":["intake-step","repeat","review-step"],"check":"unresolved","complete":false,"missing":["raw","rerun","terms"],"reached":["intake-step","release","repeat","review-step"],"reuse":"conflict","routes":[],"withdrawn":false},{"changed":["intake-step","repeat","review-step"],"check":"unresolved","complete":false,"missing":["log","raw","rerun","terms"],"reached":["intake-step","release","repeat","review-step"],"reuse":"conflict","routes":[],"withdrawn":false},{"changed":[],"check":"review","complete":true,"missing":["caution"],"reached":["release"],"reuse":"conflict","routes":["manual","parser"],"withdrawn":true},{"changed":[],"check":"review","complete":true,"missing":["caution","log"],"reached":["release","repeat"],"reuse":"conflict","routes":["parser"],"withdrawn":true},{"changed":[],"check":"review","complete":true,"missing":["caution","rerun"],"reached":["release","repeat"],"reuse":"conflict","routes":["manual"],"withdrawn":true},{"changed":["repeat"],"check":"unresolved","complete":false,"missing":["caution","log","rerun"],"reached":["release","repeat"],"reuse":"conflict","routes":[],"withdrawn":true},{"changed":["repeat"],"check":"unresolved","complete":false,"missing":["caution","raw"],"reached":["release","repeat"],"reuse":"conflict","routes":[],"withdrawn":true},{"changed":["repeat"],"check":"unresolved","complete":false,"missing":["caution","log","raw"],"reached":["release","repeat"],"reuse":"conflict","routes":[],"withdrawn":true},{"changed":["repeat"],"check":"unresolved","complete":false,"missing":["caution","raw","rerun"],"reached":["release","repeat"],"reuse":"conflict","routes":[],"withdrawn":true},{"changed":["repeat"],"check":"unresolved","complete":false,"missing":["caution","log","raw","rerun"],"reached":["release","repeat"],"reuse":"conflict","routes":[],"withdrawn":true},{"changed":["intake-step","repeat","review-step"],"check":"unresolved","complete":false,"missing":["caution","terms"],"reached":["intake-step","release","repeat","review-step"],"reuse":"conflict","routes":["manual","parser"],"withdrawn":true},{"changed":["intake-step","repeat","review-step"],"check":"unresolved","complete":false,"missing":["caution","log","terms"],"reached":["intake-step","release","repeat","review-step"],"reuse":"conflict","routes":["parser"],"withdrawn":true},{"changed":["intake-step","repeat","review-step"],"check":"unresolved","complete":false,"missing":["caution","rerun","terms"],"reached":["intake-step","release","repeat","review-step"],"reuse":"conflict","routes":["manual"],"withdrawn":true},{"changed":["intake-step","repeat","review-step"],"check":"unresolved","complete":false,"missing":["caution","log","rerun","terms"],"reached":["intake-step","release","repeat","review-step"],"reuse":"conflict","routes":[],"withdrawn":true},{"changed":["intake-step","repeat","review-step"],"check":"unresolved","complete":false,"missing":["caution","raw","terms"],"reached":["intake-step","release","repeat","review-step"],"reuse":"conflict","routes":[],"withdrawn":true},{"changed":["intake-step","repeat","review-step"],"check":"unresolved","complete":false,"missing":["caution","log","raw","terms"],"reached":["intake-step","release","repeat","review-step"],"reuse":"conflict","routes":[],"withdrawn":true},{"changed":["intake-step","repeat","review-step"],"check":"unresolved","complete":false,"missing":["caution","raw","rerun","terms"],"reached":["intake-step","release","repeat","review-step"],"reuse":"conflict","routes":[],"withdrawn":true},{"changed":["intake-step","repeat","review-step"],"check":"unresolved","complete":false,"missing":["caution","log","raw","rerun","terms"],"reached":["intake-step","release","repeat","review-step"],"reuse":"conflict","routes":[],"withdrawn":true}],"endpoints":{"log":2,"terms":0},"files":{"question.json":"644847d345c5d8d7b42a866c15defecd2dee53a8a0abf51366dcaa7ffb40420a","records.json":"2647cda69b5f6f8598421ca121ad99c82d4cb51f041cb6b373b1d569b2a9b7d9","template.json":"c3420355e84de4b5cd88ff80d1ebba89963f51de3f280e36e9d96f4ab8758713"},"policies":{"rows":[{"cost":0,"keep":[],"passes":[false,false,false],"tests":[false,false,false]},{"cost":1,"keep":["log"],"passes":[true,false,false],"tests":[false,true,false]},{"cost":1,"keep":["rerun"],"passes":[true,false,false],"tests":[true,false,false]},{"cost":2,"keep":["log","rerun"],"passes":[true,true,false],"tests":[true,true,false]}],"winners":[[["log"],["rerun"]],[["log","rerun"]],[]]},"switches":["log","rerun","raw","terms","caution"],"totals":{"claims":13,"coverage":1,"methods":1,"relations":5,"relevance":14,"reuse":1},"version":"0.1.0"}</script>
+<script>// Show saved observations. No project data or code is fetched. MIT license.
+(() => {
+  "use strict";
+  const get = id => document.getElementById(id);
+  const show = (id, value) => { get(id).textContent = value; };
+  const observations = JSON.parse(get("observations").textContent);
+  // A local file URL can have a separate origin. Build the download from the same cases.
+  const link = document.querySelector("a[download]");
+  link.addEventListener("click", () => {
+    const data = new Blob([JSON.stringify(observations, null, 2) + "\n"], {type: "application/json"});
+    link.href = URL.createObjectURL(data);
+  }, {once: true});
+  const boxes = Array.from(get("loss-panel").querySelectorAll('input[type="checkbox"]'));
+  const questions = {repeat: "conversion check", release: "date reuse",
+    "intake-step": "intake key", "review-step": "review key"};
+  const labels = keys => keys.map(k => questions[k]).join(", ") || "none";
+  function display() {
+    const mask = boxes.reduce((m, b) => b.checked ? m | (1 << observations.switches.indexOf(b.value)) : m, 0);
+    const state = observations.cases[mask];
+    const missing = new Set(state.missing);
+    const routes = ["No route remains.", state.routes[0] === "manual" ?
+      "Only the hand count remains." : "Only the parser log remains.", "Both routes remain."];
+    let detail = routes[state.routes.length];
+    if (missing.has("raw")) detail += " Both checks need the original input.";
+    if (missing.has("terms")) detail += " The permitted columns are unknown.";
+    if (state.complete) detail += " A colleague must still perform the check.";
+    show("answer", state.complete ? "Ready for review" : "Evidence incomplete");
+    show("reason", detail);
+    get("answer").classList.toggle("warning", !state.complete);
+    show("reuse", state.reuse === "conflict" ? "Still disputed" : state.reuse);
+    show("objection", state.withdrawn ? "The objection record is gone. No one has settled the date order." :
+      "The editor still needs the second register’s date convention.");
+    show("counts", state.reached.length + " of 4 questions reached · " + state.changed.length +
+      (state.changed.length === 1 ? " status label changed" : " status labels changed"));
+    show("names", "Reached — " + labels(state.reached) + ". Changed — " + labels(state.changed) + ".");
+  }
+  boxes.forEach(b => b.addEventListener("change", display));
+  get("reset").addEventListener("click", () => {
+    boxes.forEach(b => { b.checked = false; });
+    display();
+  });
+
+  function sizes() {
+    const n = get("items").valueAsNumber, m = get("failures").valueAsNumber;
+    const fmt = n => n.toLocaleString("en-US");
+    show("item-label", n);
+    show("loss-label", m);
+    show("pairs", n + " × " + (n - 1) + " = " + fmt(n * (n - 1)) + " possible directed pairs.");
+    show("subsets", fmt(2 ** m) + " combinations including the intact case. Testing one loss at a time takes " +
+      fmt(m) + (m === 1 ? " trial." : " trials."));
+  }
+  ["items", "failures"].forEach(id => get(id).addEventListener("input", sizes));
+
+  function solve() {
+    const goal = Number(get("goals").querySelector(":checked").value);
+    const {rows, winners} = observations.policies;
+    const names = ["Neither", "Hand count", "Parser log", "Both"];
+    const body = get("policies");
+    body.replaceChildren();
+    rows.forEach((row, i) => {
+      const best = winners[goal].some(list => list.join() === row.keep.join());
+      const tr = document.createElement("tr");
+      const cells = [names[i], row.cost, best ? "Minimum" : row.passes[goal] ? "Works" : "Falls short"];
+      cells.forEach((value, k) => {
+        const cell = document.createElement(k === 0 ? "th" : "td");
+        if (k === 0) cell.scope = "row";
+        cell.textContent = value;
+        tr.appendChild(cell);
+      });
+      if (best) tr.classList.add("preferred");
+      body.appendChild(tr);
+    });
+    show("best", [
+      "Keep one. Either record is sufficient, so the two choices tie.",
+      "Keep both. Each can stand in for the other if just one is lost.",
+      "No feasible choice. Both checks depend on the same column rule."
+    ][goal]);
+  }
+  get("goals").addEventListener("change", solve);
+  display();
+  sizes();
+  solve();
+  ["loss-panel", "scale-panel", "choice-panel"].forEach(id => { get(id).hidden = false; });
+})();
+</script>
+
+
+
+
+
+</body></html>

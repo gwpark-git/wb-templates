@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "asset": "wb-plot-styles",
-  "version": "0.2.0",
-  "date": "2026-11-18",
+  "version": "0.2.1",
+  "date": "2026-11-30",
   "researcher": "Gunwoo Park",
   "new_implementation": "Later reusable adaptation, examples, tests and documentation under Gunwoo Park's direction",
   "dependencies": {
@@ -26,7 +26,8 @@
   },
   "rights": {
     "project_owned_plotting_and_adaptations": "MIT, same grant as wb-templates",
-    "third_party": "Matplotlib gallery and separately obtained dependencies retain their terms"
+    "third_party": "Matplotlib gallery and separately obtained dependencies retain their terms",
+    "public_release": "not performed"
   },
   "scientific_transformations": "none in style API; examples explicitly synthetic",
   "pixel_equivalence": "not claimed",
@@ -38,12 +39,13 @@
       "color",
       "monochrome"
     ],
-    "scope": "The personal preset supports color and monochrome on the same geometry."
+    "scope": "One common style; no author/year selection. Old selectors are not supported in 0.2.0. Source years are retained only as provenance."
   },
   "default_decisions": {
     "personal": "Common existing personal geometry, text, line and tick settings; researcher-directed unified style.",
     "color": "Authentic batlow .2/.7 cycle.",
     "monochrome": "Black lines; solid/dashed/dashdot/dotted cycle distinguishes multiple curves. Explicit caller colors and styles remain possible.",
+    "notebook": "Notebook-specific display geometry and typography selected during the November 30 Notebook review; standard personal settings remain available.",
     "dpi300": "Retained explicit raster-export fallback, not an original recovered dpi."
   },
   "style_origin": "Researcher-authored Python plotting/helper scripts.",
@@ -58,6 +60,7 @@
     "checked_version": "1.10",
     "license": "MIT; actual notice in THIRD_PARTY_NOTICES/cmcrameri-1.10-LICENSE.txt"
   },
+  "private_lineage": "Retained by development owner outside distribution",
   "linestyle_reference": {
     "official_docs": "https://matplotlib.org/devdocs/gallery/lines_bars_and_markers/linestyles.html",
     "verified_source": "https://github.com/matplotlib/matplotlib/blob/v3.10.7/galleries/examples/lines_bars_and_markers/linestyles.py",

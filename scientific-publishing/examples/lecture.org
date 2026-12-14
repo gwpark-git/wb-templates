@@ -1,0 +1,54 @@
+#+title: Brownian dynamics — from observable to numerical method
+#+language: en
+#+bibliography: references.json
+* WB_PUBLISH :noexport:
+- application :: scientific-lecture
+- audience :: Graduate students
+- outputs :: revealjs, pptx
+- title :: Brownian dynamics: models and observables
+- include :: Physical background, Overdamped dynamics, Mean square displacement, Interactive observable, Numerical integration, Conceptual questions
+- exclude :: Private discussion
+- emphasis :: Physical interpretation and numerical stability
+- duration :: 25 minutes
+- interactive :: client-side
+- visibility :: private
+- execution :: disabled
+- deployment :: none
+- incremental :: true
+- supplementary-notes :: true
+- reference-pptx :: reference.pptx
+** Additional instructions
+- Introduce the stochastic model before its numerical discretization.
+- Use saved figures and add conceptual questions; do not run the code example.
+* Physical background
+Brownian dynamics describes resolved particle coordinates through an effective
+stochastic model. Unresolved degrees of freedom enter through mobility and noise.
+The model and observable must be distinguished [cite:@synthetic-note].
+#+begin_notes
+Ask which length and time scales have been eliminated by this model.
+The example is synthetic and is not a new experimentally verified result.
+#+end_notes
+* Overdamped dynamics
+For a free particle with constant diffusivity in one spatial dimension,
+\[ dX = \sqrt{2D}\,dW, \qquad \langle (dW)^2\rangle=dt. \]
+There is no deterministic force in this example.
+* Mean square displacement
+\[ \langle [X(t)-X(0)]^2\rangle = 2Dt. \]
+#+caption: Analytical curves for synthetic diffusivities. These are not sampled trajectories.
+[[file:figures/diffusion.png]]
+* Interactive observable
+Vary diffusivity in a saved client-side demonstration.
+The static PowerPoint panel shows the corresponding analytical curves.
+* Numerical integration
+For this additive-noise free-particle model, the grid-point increment is
+\[ X_{n+1}=X_n+\sqrt{2D\Delta t}\,\xi_n, \quad \xi_n\sim N(0,1). \]
+#+begin_src python
+# Inert teaching example: publication never runs this cell.
+raise RuntimeError("PUBLICATION_CODE_MUST_NOT_EXECUTE")
+#+end_src
+* Conceptual questions
+- Which measurable quantities test this stochastic model?
+- Why does refining a time step differ from increasing an ensemble size?
+- What changes when diffusivity depends on position?
+* Private discussion :private:
+DO_NOT_PUBLISH_PRIVATE_SENTINEL: unfinished private interpretation.

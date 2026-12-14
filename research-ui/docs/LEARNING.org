@@ -1,0 +1,94 @@
+#+title: Learning composition — reusable IDs, drafts and attributed excerpts
+#+date: 2026-11-20
+#+language: en
+
+* Scope and ownership
+This source foundation documents [[file:../src/learning.ts][learning.ts]] and composes the existing
+[[file:CONTRACT.org][research-ui contract]]; it is not another learning app, provider, store,
+controller or notebook engine. The consuming application owns authorized source
+retrieval, Org saves/CAS, question drafts/recovery, conversations, references,
+Profile/Conversation bindings, dispatch, execution and actual verification.
+The helpers make no API/provider/filesystem call and execute no source text.
+
+wb's composable tools keep researcher text, scientific source meaning, AI
+explanation and tool observations distinct. This is a generic implementation
+contract, not a scientific curriculum, required lesson form or proof of learning.
+Only synthetic examples belong in reusable source. Consumer Profiles, requests,
+operator paths, evidence and scientific baselines stay outside the package.
+
+* Small exported contract
+| Export | Purpose and boundary |
+|--------+----------------------|
+| LearningTopic | id,title,reference_ids plus optional org_entry_id,conversation_id,notebook_id; links only, no note/question/answer bodies |
+| LearningScope / LearningPreferences | selected_id/topics per bounded owner key; actual authorization is application-owned |
+| validateLearningScope | Known fields, at most32topics, stable unique learning IDs, selected membership, title≤160characters and at most40distinct saved reference IDs |
+| validateLearningPreferences | At most30bounded scope keys and60,000UTF8serialized bytes; rejects forbidden object keys/prototypes; no source registration lookup |
+| createLearningTopic | New stable learning-UUID identity; attaching an ordinary Org ID later need not change the UI key |
+| updateLearningTopic | Validated update of an existing ID; missing/removed topic stays absent and selected topic does not change |
+| prepareLearningPrompt | Append labelled original text to the existing draft; default16,000characters, no send or silent truncation |
+| appendLearningQuote | Append an attributed literal excerpt to a NOTE DRAFT; never save, endorse or rewrite the earlier note |
+
+IDs validate shape, not access/existence. The current helper accepts exact Org
+entry/conversation ID shapes and bounded notebook IDs. Consumer validators may
+have different limits: use the stricter applicable bound and document the
+receiving contract rather than claim frontend/backend validator equivalence.
+For example, a Studio topic can associate40references, immediate chat sends8
+and ordinary managed Org capture writes accept30; no implicit truncation follows.
+No helper clears a draft after a provider acknowledgement or persists UI state.
+
+* One practical composition
+Use an ordinary Org note/TeX preview for personal thought, an attributed AI
+transcript and ONE existing question composer. Direct questions need no source,
+prediction, quiz, category, rubric or completion form. Optional Explain/Hint/
+Review prepares editable question text; nothing sends until explicit Send.
+A source statement, tentative own attempt, generated explanation and actual tool
+observation retain visibly distinct origins and inspectable original text.
+
+Render TeX with the existing local math view and retain raw TeX/copy/fallback.
+Do not copy rendered SVG text or invent subexpression coordinates. A person can
+explicitly append an attributed explanation to their note draft and then Save.
+appendLearningQuote preserves the earlier note string; it escapes potentially
+structural *, #+ and comma-start lines with one protective comma inside an Org
+example block. Removing only the added comma reverses this source escaping.
+Some partial readers display it; it is not a paraphrase or a stored user original.
+The result is bounded at90,000UTF8bytes; over-limit input refuses unchanged.
+
+A selected notebook is an opaque association. Reuse one existing notebook host;
+opening/selecting/attaching does not Start/Run or load generated code. Actual
+execution, saved cell source, computed output and retained earlier results have
+separate identities and evidence. No scientific validity follows from a link.
+
+* Required consumer safeguards
+- Scope current references, selection, conversation and question draft by the
+  actual workspace/Profile/view/object/topic owner. Preserve earlier unassigned
+  references separately instead of attaching them to every new focus.
+- Capture origin owner and draft revision before asynchronous work. A late A
+  receipt can update A only; it cannot select A, erase newer typing, mutate B's
+  refs/notebook or steal focus. A missing origin topic is not recreated silently.
+- Keep question drafts, Org drafts and canonical saved sources distinct. Explain
+  browser-local recovery/storage failure/capacity; never call recovery a backup.
+- Treat streaming deltas as provisional unsaved text. A complete saved-message
+  receipt alone acknowledges submission. Lost/unknown outcomes keep drafts and
+  require history inspection; never retry or guess ownership automatically.
+- Keep Prepare, Save, Send, Queue, Start, Run and Validate separate. Reading
+  source or classifying metadata grants no tool authority or wider disclosure.
+
+The pure helpers support these invariants but do not enforce asynchronous React
+ownership, backend CAS, transport, UI focus or permissions. A host must implement
+and verify those boundaries; importing this file is not acceptance evidence.
+
+* Reuse and verification handoff
+Use the [[file:../src/learning.ts][helper]] and [[file:CONTRACT.org][reader contract]] with callbacks and storage
+provided by the consuming application. The [[file:../examples/org-workspace/README.md][offline Org exercise]] demonstrates
+the frame without granting a working account or access to a service.
+
+For an authorized host acceptance task, check exact draft preservation, source/
+AI/tool distinction, one composer/host, A/B late receipt isolation, conflicts,
+recovery failures and zero automatic tool operations. Pure helper tests and a
+build cannot prove browser continuity, learning outcomes, scientific truth or
+assistive-technology conformance. This documentation-only task executes none of
+those recipes. Existing test sources remain with their owner; no new tests,
+dependencies, operator/native installation or publication are introduced here.
+
+Project-owned material follows [[file:../LICENSE][MIT LICENSE]]; dependencies retain their
+own notices. No human review or efficacy certification is inferred.

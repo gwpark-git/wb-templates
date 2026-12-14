@@ -51,7 +51,7 @@ They do not reproduce scientific calculations. For CSV parsing use the separate
 ranges remain explicit standard Matplotlib/user choices.
 
 [Developer/API](docs/DEVELOPER.org) / [Provenance](provenance.json) /
-[Attribution](NOTICE.md) / [MIT license](LICENSE)
+[Attribution](NOTICE.md) / [MIT license](LICENSE) / [Technical reference](docs/DEVELOPER.org)
 
 Project-owned style and adaptations use the collection MIT grant. The Matplotlib
 and cmcrameri notices carry their upstream terms.
@@ -59,3 +59,48 @@ and cmcrameri notices carry their upstream terms.
 Gunwoo Park authored the original scripts and style and directed the reusable adaptation.
 
 [Style/paper and batlow references](REFERENCES.md). The actual checked cmcrameri1.10 MIT notice is retained in [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES/cmcrameri-1.10-LICENSE.txt).
+
+## Jupyter Notebook figures and sliders
+
+Use `notebook_style()` for inline plots. The 6.4 × 4 inch canvas has an 8:5
+figure ratio and displays at 100 dpi. Export stays at 300 dpi. The axes retain
+their scientific aspect unless the author sets one explicitly. Create the
+figure and artists inside the context. Keep meaningful explicit colors. The
+default line cycle uses the personal Batlow samples at 0.2 and 0.7. For more
+ordered curves sample distinct positions with `batlow_colors`. For a continuous
+scalar field pass a Matplotlib colormap built from those samples to the artist.
+
+```python
+import matplotlib.pyplot as plt
+from wb_plot_styles.notebook import notebook_style
+
+with notebook_style():
+    fig, ax = plt.subplots()
+    ax.plot([0, 1, 2], [0, 1, 4])
+    ax.set(xlabel="Time (s)", ylabel="Signal (a.u.)")
+    plt.show()
+```
+
+With the optional `notebook` extra and a widget-enabled Notebook, use
+`interactive_plot(draw, controls)`. It places native controls above a
+width-responsive image and redraws with the same style on each change. The
+standard inline Matplotlib backend suffices. The author runs the cell to
+display the controls.
+
+```python
+import numpy as np
+from ipywidgets import IntSlider
+from wb_plot_styles.notebook import interactive_plot
+
+def draw(ax, a):
+    x = np.linspace(0, 2 * np.pi, 160)
+    ax.plot(x, np.sin(a * x))
+    ax.set(xlabel="x (rad)", ylabel="sin(a x)", ylim=(-1.1, 1.1))
+
+interactive_plot(draw, {"a": IntSlider(description="a", min=1, max=4, value=1)})
+```
+
+Pass `color_mode="monochrome"` for black lines, or
+`overrides={"figsize": [5, 4]}` for another canvas. Scrolling enabled on a
+cell can limit the entire output to a fixed height. Use Notebook's
+*Disable Scrolling for Outputs* on that cell to restore natural height.

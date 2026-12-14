@@ -6,6 +6,8 @@ project:
     - slides.qmd
   output-dir: site
   resources:
+    - LICENSE
+    - THIRD_PARTY_NOTICES.md
     - data/comparison.csv
     - figures/comparison.pdf
     - models/reference.py

@@ -1,0 +1,8 @@
+{
+  "application": "research-presentation", "outputs": ["revealjs", "pptx"],
+  "audience": "Scientific seminar", "execution": "disabled", "deployment": "none",
+  "footer-text": "Research Workbench · Template",
+  "footer-url": "https://github.com/gwpark-git/agentic-workbench-knowledge",
+  "footer-link-text": "agentic-workbench-knowledge",
+  "provenance-display": "notes"
+}

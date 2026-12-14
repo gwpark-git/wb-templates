@@ -1,14 +1,14 @@
 {
   "schema": "wb.templates.catalog.v1",
   "name": "wb-templates",
-  "version": "0.6.0",
+  "version": "0.8.0",
   "templates": [
     {
       "id": "plot-styles",
       "path": "plot-styles",
       "entry": "README.md",
       "rights": "MIT for project-owned plotting source; retained third-party notices",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "style": "personal",
       "color_modes": [
         "color",
@@ -51,22 +51,23 @@
       "entry": "README.md",
       "rights": "MIT for first-party sources; renderer library notices accompany built HTML.",
       "kind": "template",
-      "version": "published-parent-a49049c",
+      "version": "2026-12-12",
       "status": "Included source"
     },
     {
       "id": "wb-python",
       "path": "wb-python",
       "entry": "README.md",
-      "version": "0.9.0",
+      "version": "0.10.0",
       "kind": "sdk",
       "rights": "MIT; see LICENSE and NOTICE.md",
       "python_import": "wb_python",
       "status": "Included POSIX Python 3.11+ SDK",
       "managed_compatibility": {
-        "wb-session-protocols": "0.12.1",
+        "wb-session-protocols": "0.12.2",
         "wb-agent-profiles": "0.7.1",
-        "codex": "0.175.0"
+        "codex": "0.175.0",
+        "optional_link_client": "0.2.5"
       }
     },
     {
@@ -107,6 +108,73 @@
       "kind": "scaffold",
       "rights": "MIT",
       "status": "Included offline workspace generator"
+    },
+    {
+      "id": "ontology",
+      "path": "ontology",
+      "entry": "README.md",
+      "python_import": null,
+      "version": "1.0.0",
+      "capabilities": [
+        "operational-ontology",
+        "relationship-and-relevance-views",
+        "storage-inventory"
+      ],
+      "status": "Included source and two worked examples",
+      "rights": "MIT for the child. See NOTICE.md.",
+      "kind": "template"
+    },
+    {
+      "id": "agent-interface",
+      "path": "agent-interface",
+      "entry": "README.md",
+      "version": "0.2.0",
+      "python_import": "wb_interactive",
+      "status": "Included source",
+      "capabilities": [
+        "async-local-tasks",
+        "registered-adapters",
+        "typed-artifacts",
+        "metadata-only-recipes",
+        "free-diffusion-example"
+      ],
+      "kind": "template",
+      "rights": "MIT for project source. See LICENSE and NOTICE.md for the component and its dependencies."
+    },
+    {
+      "id": "research-ui",
+      "path": "research-ui",
+      "entry": "README.md",
+      "version": "0.2.0",
+      "status": "Included source",
+      "color_schemes": [
+        "paper-and-ink"
+      ],
+      "capabilities": [
+        "source-bound-org-reader",
+        "org-tool-frame",
+        "local-mathjax",
+        "equation-references",
+        "reference-selection",
+        "editor-refresh-and-outline",
+        "passage-notes",
+        "agenda-and-capture",
+        "insertion-previews",
+        "static-org-export-and-print-preview"
+      ],
+      "example": "examples/org-workspace/README.md",
+      "kind": "template",
+      "rights": "MIT for project source. See LICENSE and NOTICE.md for the component and its dependencies."
+    },
+    {
+      "id": "scientific-publishing",
+      "path": "scientific-publishing",
+      "entry": "README.md",
+      "version": "0.4.0",
+      "python_import": "wb_scientific_publishing",
+      "status": "Included source",
+      "kind": "template",
+      "rights": "MIT for project source. See LICENSE and NOTICE.md for the component and its dependencies."
     }
   ]
 }

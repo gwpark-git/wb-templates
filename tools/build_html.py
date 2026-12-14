@@ -39,6 +39,8 @@ RENDER_PROVENANCE = f"{DOCUMENTATION_KIT}/RENDER_PROVENANCE.json"
 
 
 PARTIALS = {
+    # The Org demo builds its stylesheet, script and notices in a separate directory.
+    "research-ui/examples/org-workspace/index.html",
     BASIC_READER,
     f"{DOCUMENTATION_KIT}/title-slide.html",
     f"{DOCUMENTATION_KIT}/slide-navigation.html",
@@ -102,7 +104,9 @@ class Page(HTMLParser):
 
 def resolve(page, url):
     """Resolve a local URL against its page inside a portable distribution."""
-    parsed = urlsplit(url)
+    # A same-directory Org search such as README.md::Heading has no URL scheme.
+    local_search = re.match(r"[\w.-]+\.(?:md|org)::", url, re.ASCII | re.IGNORECASE)
+    parsed = urlsplit("./" + url if local_search else url)
     if parsed.scheme.lower() in {"http", "https", "mailto", "data"} or (parsed.netloc and not parsed.scheme):
         return None
     raw = unquote(parsed.path)
@@ -130,6 +134,13 @@ def revise_page(name, page, pages, routes, files):
                 raise ValueError(f"Target is not selected: {target}")
             source_link = "data-source-link" in attrs or "download" in attrs
             destination = routes.get(target, target) if tag == "a" and not source_link else target
+            if destination in pages and locator and not fragment:
+                # Promote a plain heading only when the rendered page confirms the anchor.
+                heading = locator.removeprefix("*").strip()
+                if re.fullmatch(r"[A-Za-z0-9 -]+", heading):
+                    anchor = "-".join(heading.lower().split())
+                    if anchor in pages[destination].ids:
+                        fragment = anchor
             if destination in pages and fragment and not fragment.startswith("/"):
                 if unquote(fragment) not in pages[destination].ids:
                     raise ValueError(f"Unknown anchor {fragment!r} in {destination}")
@@ -203,7 +214,15 @@ def render_reader_previews(quarto, selected):
 def documentation_routes(selected):
     """Assign same-directory HTML destinations to Markdown and Org sources."""
     routes = {name: str(PurePosixPath(name).with_suffix(".html"))
-              for name in selected if PurePosixPath(name).suffix in {".md", ".org"}}
+              for name in selected if PurePosixPath(name).suffix in {".md", ".org"}
+              # Keep intentional export test data and demo inputs as sources.
+              # The demonstration generates its figures in its own work directory.
+              and name not in {
+                  "research-ui/tests/fixtures/org-math.org",
+                  "scientific-publishing/examples/lecture.org",
+                  "scientific-publishing/examples/research.org",
+                  "scientific-publishing/examples/website.org",
+              }}
     occupied = {name.casefold() for name in selected}
     for route in (*routes.values(), "index.html"):
         if route.casefold() in occupied:

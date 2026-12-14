@@ -1,0 +1,73 @@
+#+title: Scientific publishing — minimal architecture and decisions
+#+language: en
+#+date: 2026-11-18
+
+* Responsibilities
+Research documents own knowledge. The current Workbench agent interprets intent
+and may edit a source-located plan. This template parses and validates that plan,
+generates readable QMD, invokes fixed Quarto commands and validates artifacts.
+The template carries three reusable presets and synthetic demonstrations.
+
+* Additive composition
+Existing wb_interactive owns asynchronous task/resource/artifact contracts.
+This template does not duplicate its worker or change its 1MiB payload limit.
+An optional bridge imports explicitly selected verified artifacts into a
+publication input bundle. Larger rendered packages use a publication manifest.
+No new top-level framework, global wb command or sibling-template mutation.
+
+Version0.2 consumes the completed reference/scientific application APIs through
+their existing client. Explicit capture freezes selected native result artifacts
+and caller-held/saved figures; the handoffs Org field binds that snapshot to
+planning. Native result schemas and scientific constraints remain unchanged.
+Only result/artifact reads occur during capture; notebook execution and synthetic
+preparation are separate, explicitly invoked demonstration steps.
+
+* Content and intent
+Pandoc's Org/Markdown readers provide the content AST. A bounded structural Org
+scanner extracts only the WB_PUBLISH subtree, respecting literal blocks.
+Publishing bullets are not shell commands. Deterministic fields configure the
+pipeline; free-form instructions are returned to the current agent for explicit
+source-located decisions, not silently interpreted by keyword heuristics.
+
+A lightweight JSON plan retains selected AST blocks, heading/file locators,
+assets, citations, proposed transformations and target alternatives. It is
+independent of Reveal.js/PPTX and is reviewed before generation. Source bytes
+are never overwritten. Unsupported constructs produce diagnostics.
+
+* Execution and privacy
+Rendering is document generation only. Generated source code blocks are inert,
+Quarto computation is disabled, and source YAML/filter/include commands are not
+adopted. Source roots and individual dependencies are operator-selected; paths
+and symlinks cannot enlarge that boundary. Generated outputs have their own root.
+Client-side interaction is a declared asset with a static PPTX alternative;
+live backends, deployment and computational execution are separate contracts.
+
+* Reproduction and verification
+Record source/template/tool identities, selected content and actual render
+results. Compare semantic content when container/ZIP timestamps differ.
+Tests observe malformed directives, scope escapes, missing assets, hidden
+instructions, code nonexecution, citation/math preservation and repeated builds.
+Three demonstrations must render before completion is claimed.
+
+Cross-document link identity retains both the source file and its fragment.
+Several links to different custom-ID sections of one document must not collapse
+into the last recorded destination. The documentation composer resolves these
+identities to the corresponding selected page and section; source access and
+execution boundaries are unchanged. This fragment correction was added with a
+two-destination regression and actual website navigation checks on2026-11-20.
+
+* Concurrent ownership
+Only scientific-publishing source children and the task's private work root
+are writable. Personal plot-style and Jupyter task infrastructure are read-only.
+Shared catalog registration is staged for its integrator.
+
+* Saved Notebook editions in 0.3.0
+The [[file:NOTEBOOK.org][Notebook reading protocol]] uses a dedicated adapter for cell identity,
+optional evidence projections and saved outputs. A single block resolver
+handles original, query, semantic and custom organization. The reader
+uses the shared path policy, Pandoc walks and fixed command runner with
+a fresh Quarto project. Numeric panels have a bounded schema and a fixed
+client. Application owners supply the selected evidence and scientific
+data. This package has no privileged reader for those sources.
+The existing Org publication plan and completed-task capture remain
+separate. No changes to the Notebook service or kernel are needed.

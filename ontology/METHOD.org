@@ -1,0 +1,117 @@
+#+title: What survives when evidence changes?
+#+language: en
+
+[[file:README.md::Documentation provenance][AI-generated text]]
+
+* Start from the next decision
+
+The [[file:reference/records.json][invented register]] preserves a conversion and a proposed reuse.
+Imagine losing the latest hand count. The parser log lets the editor
+inspect the conversion. It cannot settle whether a new register uses
+day first or month first. [[file:reference/reading.svg][The drawing]] shows why those two answers
+can coexist. Keep the two questions distinct when adapting this example.
+
+| Question | Shared evidence | Alternatives | What still matters |
+|----------+-----------------+--------------+--------------------|
+| repeat | Declared input and output, plus field restrictions | Hand count or parser log | Earlier count is background. The desk can advise. |
+| release | The prior check and field restrictions | No substitute for that check | The date convention remains disputed. |
+| intake-step | The submitted key and restrictions | None | Preserve the incoming spelling. |
+| review-step | The reviewed key and restrictions | None | Consult the receiving owner. |
+
+The [[file:reference/template.json][definition]] names concepts, materials, procedures, records,
+policies and advisory roles. A procedure can use a material. Reversing
+the arrow would express a different claim. A correction can revise
+a record. A cycle of corrections would prevent a consistent order.
+The optional companion rule can retain an unresolved target without
+inventing an item. Every statement has a source, revision and limit.
+A statement supported by an explicit question can carry that question's
+objections into a new reading.
+
+* Select a matrix by purpose
+
+Use the shell and project in [[file:README.md][the walkthrough]]. Read the =result= section.
+Run =python3 -IB "$tool" matrix "$work/register" NAME=, substituting
+one of these names. For =impact= append =--without log=.
+
+| Name | One row means | Worked result | What to check next |
+|------+---------------+---------------+--------------------|
+| relations | One recorded directed statement | 5 statements | Check subject, predicate, object, witness, current availability and limit. |
+| claims | A non-advisory use of an entry in one question | 13 uses | A limit or challenge is relevant without supporting a conclusion. |
+| relevance | Any declared use including advice | 14 uses | The additional desk entry is advisory. Missing advice cannot invalidate evidence. |
+| impact | A question reached by the chosen loss | 2 questions for the hand count | Check surviving routes and whether the assessment actually changed. |
+| methods | A recorded comparison between source and receiver | 1 transfer | Row reconciliation can travel. Interpretation of a date needs another check. |
+| coverage | One question with five assessed dimensions | 1 assessment | The other 3 questions are unassessed in this view. |
+| reuse | A proposed action, its disposition and its reason | 1 conditional proposal | Recheck the new convention and the intended use with the owner. |
+
+The two uses of a record are not independent confirmations. A question may
+be missing from a view because it lacks a method comparison or because a
+filter excluded its rows. Check =unassessed= against the full question list.
+A coverage row describes implementation, interaction, continuity,
+documentation and verification. The supplied words name local judgments.
+They are neither a score nor the result of a software quality test.
+
+** Follow an interruption
+
+First predict the outcomes. Try these commands and compare the two lists of
+available routes. Inspect =evidence_complete=, =status= and the path at each
+affected question.
+
+#+begin_src sh :eval never
+python3 -IB "$tool" impact "$work/register" --without log
+python3 -IB "$tool" impact "$work/register" --without log --without rerun
+python3 -IB "$tool" impact "$work/register" --without desk
+python3 -IB "$tool" show "$work/register" repeat --without terms
+python3 -IB "$tool" matrix "$work/register" coverage --without log
+python3 -IB "$tool" context "$work/register" repeat --budget 15
+python3 -IB "$tool" context "$work/register" repeat
+#+end_src
+
+The first loss leaves the parser route. The joint loss takes both routes.
+The second question still has a challenge even when evidence is incomplete.
+Losing the desk appears in the advisory field with no proof path. A budget
+of 15 bytes cannot hold the required preview. Without the field restriction
+both technical routes remain, yet the evidence is incomplete. Without the
+latest hand count the coverage observation becomes incomplete even though
+the alternative route leaves the original question open for review. The final command recovers
+the intact reading with both routes. The preview cites selected records.
+It never reads the original register.
+
+* A new question in a Session Profile
+
+An existing Session Profile may own an enduring purpose and a series of
+decisions. Use local scopes to describe those purposes in a permitted
+extract. A scope in this file neither creates a Profile nor grants access.
+A separate edition is required for a different audience.
+
+#+begin_src sh :eval never
+python3 -IB "$tool" find "$work/register" key
+python3 -IB "$tool" find "$work/register" key --within submission
+python3 -IB "$tool" compare "$work/register" intake review
+python3 -IB "$tool" compare "$work/register" review intake
+python3 -IB "$tool" history "$work/register" intake --known 1 --effective 1
+python3 -IB "$tool" history "$work/register" intake --known 3 --effective 1
+python3 -IB "$tool" history "$work/register" intake --known 5 --effective 4
+python3 -IB "$tool" ask "$work/register" reference/question.json
+#+end_src
+
+One word names two possible keys. Only the submission context selects the
+incoming key. The recorded comparison permits checking the labels and keeps
+the keys distinct. There is no reverse comparison. At the first cutoff the
+old count was known. At the second, a correction already applies to that
+same period. The last cutoff shows a withdrawal from this series.
+
+The [[file:reference/question.json][new question]] asks about the next register in the review scope.
+Its explicit missing receipt remains unresolved. It also cites the
+illustrative statement whose witness is the disputed reuse question.
+The inherited objection remains visible alongside the missing input.
+The question is never added to the project. Preserve it as a new record
+only after reviewing its purpose, authority, sources and limitations.
+
+* What a researcher decides
+
+Which terms, assumptions or criteria matter is the researcher's choice.
+A shared symbol, numerical technique, measurement or equation form cannot
+supply an unstated scientific relationship. Leave scientific links in the
+researcher's own directly entered records. Use this operational method to
+organize checks and inspection steps. No entry, result or graph path can
+approve a connection or carry it into a new purpose.

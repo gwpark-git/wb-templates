@@ -1,0 +1,83 @@
+{
+  "schema": "wb.ontology.template.v1",
+  "id": "archive",
+  "version": "1",
+  "domain": "operational",
+  "title": "Find a recording and count storage slots",
+  "kinds": {
+    "reel": "A physical recording.",
+    "carton": "A labelled container.",
+    "bay": "A storage location."
+  },
+  "predicates": {
+    "packed": {
+      "meaning": "Each recorded packing slip identifies a reel and a carton.",
+      "pairs": [
+        [
+          "reel",
+          "carton"
+        ]
+      ],
+      "witness": "forbidden"
+    },
+    "stored": {
+      "meaning": "A shelving slip names a carton and a bay.",
+      "pairs": [
+        [
+          "carton",
+          "bay"
+        ]
+      ],
+      "witness": "forbidden"
+    }
+  },
+  "roles": {},
+  "tables": {
+    "allocation": {
+      "fields": {
+        "bay": "kind:bay",
+        "carton": "kind:carton",
+        "slots": "integer",
+        "round": "text"
+      },
+      "key": [
+        "carton",
+        "round"
+      ]
+    }
+  },
+  "views": {
+    "locator": {
+      "title": "Where was each carton shelved?",
+      "from": "links",
+      "where": {
+        "predicate": "stored"
+      },
+      "columns": [
+        "subject",
+        "object",
+        "source",
+        "state"
+      ]
+    },
+    "occupancy": {
+      "title": "How many slots were allocated in each bay in round two?",
+      "from": "table.allocation",
+      "where": {
+        "round": "second",
+        "availability": "observed"
+      },
+      "group": [
+        "bay"
+      ],
+      "total": "slots"
+    },
+    "stock": {
+      "title": "How many catalog entries are in each category?",
+      "from": "items",
+      "group": [
+        "kind"
+      ]
+    }
+  }
+}

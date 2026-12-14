@@ -3,9 +3,9 @@
 **Author and Project Director:** Gunwoo Park
 
 Project overview:  
-<https://github.com/gwpark-git/agentic-workbench-knowledge>
+<https://github.com/gwpark-git/agentic-workbench>
 
-wb-templates repository (planned):  
+wb-templates repository:  
 <https://github.com/gwpark-git/wb-templates>
 
 ### AI assistance {#ai-assistance}

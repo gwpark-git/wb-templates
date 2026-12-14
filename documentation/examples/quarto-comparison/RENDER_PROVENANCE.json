@@ -1,11 +1,11 @@
 {
   "document": "wb-templates-documentation",
-  "edition": "2026-11-26",
+  "edition": "2026-12-12",
   "quarto": "1.8.26",
   "format_verification": {
-    "pdf_pages": 6,
-    "local_pdf_links": 4,
-    "reveal_slides": 6,
+    "pdf_pages": 7,
+    "local_pdf_links": 7,
+    "reveal_slides": 7,
     "project_overview_links": 1,
     "package_repository_links": 1
   },
@@ -16,31 +16,39 @@
   "render_command": "sh render.sh /path/to/new-build-directory",
   "source_sha256": {
     "LICENSE": "1757fa550d559f842269318f383b4e3e2d9a4d5174183087618bbdd4016d89c0",
-    "README.md": "0c9f983b2a619c6f5c34c8161ddaf1ca530818e4efd6174ab5f71bf30e9a71b0",
-    "_quarto.yml": "8ccbd5c36821835a2bae0441fa14ffccf36ec8d25860314a0328e42d62606df3",
-    "report.qmd": "c0e575a96188e4c56fdc0381a18422c404f628f9039678a148552757f7b74743",
-    "slides.qmd": "a13dc360f1bfb283a8506c266200cbd5b357ba6812c865fbd9064e2b96a8385c",
-    "slide-navigation.html": "b0237bc724b9ffc284852cc62c1ae6528af02c92f7b617c77f7073ff45ca5614",
-    "title-slide.html": "539fbbf7011732c79a8cea01a4a102ea7aa67aed44f31c398baac637d304b048",
-    "render.sh": "5e79ad5b80d2e4d363efccb5eb83c4b732b913a0f21d56342df18f85662f1f3d",
+    "README.md": "ffe00c4f351a5edc3287f14725cbf723e614bc12c944009ef4cf0dbdcb8ea666",
+    "THIRD_PARTY_NOTICES.md": "b239b8ce42a6819c5c76eac83d40f5a0f1c0e70d48aa4f758ec8d30cb7f24696",
+    "_code.md": "9463eec3c922c1018a1203d58ce04841ee89b1d245b14c1e9fcb4c465c6958ca",
+    "_digests.md": "80203b9e7e2faba49a2a1305a2b7cc35fb1bdd8ce8ef63468d4c76c4c97ef9b7",
     "_guide.md": "60c7acb783fd7024ebf067d192ca4f82a1b69f7ff7afb8110a90121596e509b7",
     "_methods.md": "11741891236dc0c7d944397283c3482610f5770c0549682983abfe99b44cec83",
+    "_publication-info.md": "e12f078d4437e0f7cb0e7032fdd9e9d233dee7a57f16be1b900e468f94d33698",
+    "_quarto.yml": "df18ec8377bf9f1c4c175ea96297b328c8ae23499f7d397b239f390e899b5030",
     "_results.md": "66f662ccef866f02474ae828221eb800fa0c1ada61db4bb4b32820e84db93870",
-    "_code.md": "9463eec3c922c1018a1203d58ce04841ee89b1d245b14c1e9fcb4c465c6958ca",
     "_review.md": "5c6f6506952081bdcd18ad9df1a32c809fac185ea77306dc4dabffbf98dd0338",
-    "models/reference.py": "f3e3891c46a46e86ecee059a7db1ed6498814eac4ba404b0025217826bd00be6",
+    "_software-notices.md": "52710002815ac49e99604b703f4dd6ac3d6de843befc7ecf9aff2d8745c0d254",
+    "data/comparison.csv": "7c6bd982f613375c9e2d1e491cc987f40abec1586d6604c3d909956bebc03620",
+    "figures/comparison.pdf": "b977120be8844a7146191432a6c0506762575e71bb6be2de7d2e159c9c65f22a",
+    "figures/comparison.png": "ee6f49784143beb13094328a72c0e49dbcfaf3d37331c82ed53342c536a5cc4c",
     "models/candidate.py": "efe527600938fa8d9708916c666f5f4d4702b043a25cf25595b3fa143cd39fed",
+    "models/reference.py": "f3e3891c46a46e86ecee059a7db1ed6498814eac4ba404b0025217826bd00be6",
+    "reader.scss": "379a05dc22b4eff21fc81501c6390554aaf89847a8c01aac7488ec22a1e0cc86",
+    "render.sh": "452f9bf57b54172412ec05edca142fb9b8abf7f268c0afc48a4b2541c436c36b",
+    "report.qmd": "06936c4c5eab1e112191bf2360b9342254f8941467da677efcb2644456c52026",
+    "slide-navigation.html": "d5d9c90639aab2c65b5ec991d6915f3e582d050c77e10409a0d9a3a48937208a",
+    "slides.qmd": "365c0ab2e077268f7884e2881965bfb84c9ad54b5017f0003f8a17fc68ef7575",
+    "software-notices.css": "65a3904dd9c2719d799bc9d0501ca33342012bc70fc6ee0ff7e0b9c5d503440e",
+    "title-slide.html": "539fbbf7011732c79a8cea01a4a102ea7aa67aed44f31c398baac637d304b048",
+    "tools/digest_table.py": "5d8f8a2cadba2c05b299466b893893b3b0c3e7ae05587c5724e0edc4e25571a2",
     "tools/make_example.py": "fd12c0f17234127d59d2a9ac576c168128a9898ebb8747de10cd804f134fe6ef",
     "tools/portable_pdf.py": "b530901caf563672d49ae794b8077e3d82648051972bb40642759fef0513c05f",
-    "data/comparison.csv": "7c6bd982f613375c9e2d1e491cc987f40abec1586d6604c3d909956bebc03620",
-    "figures/comparison.png": "ee6f49784143beb13094328a72c0e49dbcfaf3d37331c82ed53342c536a5cc4c",
-    "figures/comparison.pdf": "b977120be8844a7146191432a6c0506762575e71bb6be2de7d2e159c9c65f22a",
-    "THIRD_PARTY_NOTICES.md": "c4f87528ff600b9415310bc743897748a7187381c021d96f10bef3ef9d1f10df",
-    "_publication-info.md": "9ffba3bba7910a72eed4cb9de7a879c5f21066904ecc377a78ab2c68fdede705"
+    "tools/reader_slides.py": "8b96533c3c6434f7d55529d986edc186099add894480b76b4bc3e1f14fa6cbea"
   },
   "output_sha256": {
-    "report.html": "7019fc5e1ba5dace1cc2fec107c29d4fb78e0291c0b5f4ffc42d2137b268099e",
-    "slides.html": "a543a8dc932a50fbf48e0492c70d94fb950c1b3aff952fc5cdda36004542e2d7",
-    "slides.pdf": "995dd04a0bd03636fc5616da5022e25bf3d8b49ece64ac525a55af4a1d606897"
-  }
+    "report.html": "1c16e4637b501e57074e2a4a90856e168194275c3e6f864051e40329d0adee5f",
+    "slides.html": "c7249f8e14effb772dc6afab563b20bc89a2f119d6c17e30a785f756a6e69ee7",
+    "slides.pdf": "83a2988506c707dabdd83e86f94543cb1ee303b40a644032e221ba1d251ba2db"
+  },
+  "packaging_revision": "2026-12-14",
+  "packaging_scope": "Retain the 12 December example and its printed PDF. Align notices, use local fonts and remove optional presentation plugins. The seven printed pages match at 100 dpi in the checked environment. No model or data changes."
 }

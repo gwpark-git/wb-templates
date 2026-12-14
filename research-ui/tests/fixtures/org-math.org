@@ -1,0 +1,32 @@
+#+title: Synthetic reading and equation selection
+* TODO Reference calculation
+:PROPERTIES:
+:CUSTOM_ID: reference-calculation
+:END:
+The inline relation $D=k_B T\mu$ is illustrative only.
+
+\begin{equation}
+F=\zeta U\label{eq:force}
+\end{equation}
+
+The recorded reference is $\eqref{eq:force}$.
+\[
+\Omega=\frac{F}{6\pi\eta aU}
+\]
+
+$$x^2+y^2$$
+Repeated expression: $q$ and $q$.
+
+#+begin_src python
+fake = "$not_a_rendered_equation$"
+#+end_src
+
+** Output table
+| item | value |
+|------+-------|
+| A    |     1 |
+| B    |     2 |
+
+#+begin_export html
+<script>alert("never execute")</script>
+#+end_export

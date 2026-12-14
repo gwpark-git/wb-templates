@@ -1,0 +1,19 @@
+#+name: review_case
+| Question | Edition | Purpose     | Scope   |
+|----------+---------+-------------+---------|
+| Q1       | r1      | preparation | private |
+
+#+name: review_steps
+| Number | Criterion | State    | Note | Resume |
+|--------+-----------+----------+------+--------|
+| 1      | layout    | open     | -    | -      |
+| 2      | delivery  | open     | -    | -      |
+| 3      | layout    | deferred | n1   | page-4 |
+| 4      | delivery  | recorded | n2   | -      |
+
+#+name: review_inputs
+| Criterion | Role       | Source | Edition | Locator    |
+|-----------+------------+--------+---------+------------|
+| layout    | requires   | draft  | v2      | page-4     |
+| layout    | objections | review | v1      | comment-2  |
+| delivery  | limits     | terms  | v1      | section-2  |

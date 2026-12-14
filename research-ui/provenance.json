@@ -1,0 +1,49 @@
+{
+  "schema": "wb.ui.provenance.v1",
+  "asset": "@wb/research-ui",
+  "version": "0.2.0",
+  "date": "2026-12-14",
+  "direction": "Gunwoo Park",
+  "new_code_and_documentation": "Directed by Gunwoo Park",
+  "theme_source": {
+    "locator": "Project Director's stylesheet, first 60 lines (retained by author)",
+    "excerpt_sha256": "6bfb74d587f54fcd7cbd84032cd97855f302cd4756ea6b26fbb4761124a6b947",
+    "adopted": "seven color values only; no website content/layout/runtime copied"
+  },
+  "math": {
+    "package": "mathjax-full",
+    "version": "3.2.2",
+    "license": "Apache-2.0",
+    "license_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "source_modified": false,
+    "loading": "local bundle; fixed TeX packages; no CDN/autoload/require/html/URL extensions",
+    "config": "math-config.json"
+  },
+  "private_research_content_bundled": false,
+  "publication": "not performed",
+  "tool_frame": {
+    "date": "2026-12-13",
+    "scope": "Shared controls and Org comment positions adapted from the wb Studio document view. The consumer owns identity, actions, notes and storage.",
+    "math": "Corrected the local delimiter lookup. Original TeX, identifiers, renderer version and safety restrictions retained.",
+    "direction": "Gunwoo Park",
+    "assistance": "OpenAI Codex assisted with implementation, documentation and tests."
+  },
+  "org_extension": {
+    "date": "2026-11-19",
+    "implementation": "Independent wb-owned Org/source/annotation callback extension; no external source/design copied",
+    "dependencies_added": false,
+    "api_boundaries": "Application owns path authorization, source writes, annotation persistence and provider context.",
+    "math_id_algorithm_changed": false
+  },
+  "workspace": {
+    "purpose": "Independent Org task, annotation and reading workflows with injected host operations.",
+    "implementation": "Adapted from the wb Notebook Org companion 0.2.2 under the project MIT license.",
+    "integration": "Optional entry points. Existing base frame and reference IDs retained.",
+    "permissions_added": false,
+    "runtime_dependencies_added": false,
+    "build_tools_added": [
+      "esbuild 0.28.2 for the standalone example"
+    ],
+    "assistance": "OpenAI Codex assisted with the adaptation, examples, documentation and tests under the Project Director’s direction."
+  }
+}

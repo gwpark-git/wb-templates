@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wb-scientific-publishing"
+version = "0.4.0"
+description = "Scoped Org-first scientific publication planning and Quarto rendering"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE", "NOTICE.md"]
+authors = [{name = "Gunwoo Park"}]
+dependencies = []
+
+[project.scripts]
+wb-publish = "wb_scientific_publishing.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["wb_scientific_publishing*"]
+
+[tool.setuptools.package-data]
+wb_scientific_publishing = ["templates/*"]

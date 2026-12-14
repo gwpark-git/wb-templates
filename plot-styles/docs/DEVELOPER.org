@@ -37,15 +37,23 @@ numeric/color rc allowlists, tick direction and legend.frameon. Invalid values,
 unknown modes and nonappearance keys fail before state mutation. Backend, TeX
 execution, physical quantities, scales, limits or transforms are not overrides.
 
-* Attribution
-The original paper style was authored by Gunwoo Park. The adapter, synthetic
-examples and explanatory documentation were prepared under Gunwoo Park’s direction.
-See REFERENCES.md for Matplotlib, color and paper citations.
+* Migration and provenance
+Version 0.2.0 deliberately removes the earlier author/year API and aliases.
+Retain common =personal= calls; replace an edition selection with =color_mode=
+and explicit figsize/text overrides when desired. Earlier environment snapshots
+retain old behavior; this interface does not silently reinterpret a year name.
+The independent =wb-style= package provides source-derived single-axis defaults;
+there is no runtime dependency between the two packages. Detailed private source
+lineage is retained by the development owner outside the public distribution.
+Original paper scripts/style were researcher-authored by Gunwoo Park, not AI.
+Gunwoo Park directed the reusable adaptation, examples, tests and documentation.
+See REFERENCES.md for actual paper and color-resource citations and obligations.
 
 * Verification and boundaries
 Tests check actual line/errorbar/scatter behavior, common geometry, raw data,
 nested/error restoration, explicit overrides, invalid modes/old selectors and
-legend artist geometry. No pixel identity, scientific validity or host-data isolation claim
+legend artist geometry. Detached wheel/example verification is recorded by the
+consumer. No pixel identity, scientific validity or host-data isolation claim
 follows. [[file:../LICENSE][MIT]] covers project-owned style and adaptations. The Matplotlib and cmcrameri notices record upstream terms.
 
 * Implementation and example units
@@ -93,3 +101,14 @@ and does not configure Matplotlib. The example's =rendering.json= contains
 =synthetic=, a =vertical= context and =presets= in color-mode order. Each
 context exposes the mode, defaults, selected and requested font, text engine,
 version and notes. Generated PNG/PDF files represent the synthetic display.
+
+* Notebook presentation in 0.2.1
+=wb_plot_styles.notebook.notebook_style= layers the owner JSON Notebook geometry
+and display DPI on the ordinary personal color or monochrome context. The
+standalone API retains the common 6×6 geometry. Figure and axes aspect are
+independent. Explicit figure size overrides take precedence. Entering and
+leaving the context restores the caller's rcParams. The optional
+=interactive_plot(draw, controls)= passes one Axes and the current named widget
+values to the caller on each change. A native VBox contains the controls and
+inline PNG in document flow. No kernel extension, figure file or widget backend
+is required. The optional widget manager must be available to the frontend.

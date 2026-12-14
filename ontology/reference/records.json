@@ -1,0 +1,414 @@
+{
+  "schema": "wb.ontology.records.v1",
+  "template": "review@1.0",
+  "project": "registers",
+  "audience": "internal reviewers",
+  "scopes": {
+    "intake": {
+      "purpose": "Preserve submitted labels.",
+      "limit": "Original spelling only."
+    },
+    "review": {
+      "purpose": "Inspect normalized columns.",
+      "limit": "No permission to amend the original."
+    }
+  },
+  "items": [
+    {
+      "id": "raw",
+      "kind": "material",
+      "label": "Incoming register",
+      "owner": "data editor",
+      "scope": "project",
+      "revision": "1",
+      "limit": "A check on the supplied demonstration only.",
+      "source": "register/raw"
+    },
+    {
+      "id": "clean",
+      "kind": "material",
+      "label": "Converted register",
+      "owner": "data editor",
+      "scope": "project",
+      "revision": "1",
+      "limit": "A check on the supplied demonstration only.",
+      "source": "register/clean"
+    },
+    {
+      "id": "convert",
+      "kind": "procedure",
+      "label": "Normalize dates",
+      "owner": "data editor",
+      "scope": "project",
+      "revision": "1",
+      "limit": "A check on the supplied demonstration only.",
+      "source": "register/convert"
+    },
+    {
+      "id": "old",
+      "kind": "record",
+      "label": "Earlier hand count",
+      "owner": "data editor",
+      "scope": "project",
+      "revision": "1",
+      "limit": "A check on the supplied demonstration only.",
+      "source": "register/old"
+    },
+    {
+      "id": "log",
+      "kind": "record",
+      "label": "New hand count",
+      "owner": "data editor",
+      "scope": "project",
+      "revision": "1",
+      "limit": "A check on the supplied demonstration only.",
+      "source": "register/log"
+    },
+    {
+      "id": "rerun",
+      "kind": "record",
+      "label": "Independent parsing log",
+      "owner": "data editor",
+      "scope": "project",
+      "revision": "1",
+      "limit": "A check on the supplied demonstration only.",
+      "source": "register/rerun"
+    },
+    {
+      "id": "terms",
+      "kind": "policy",
+      "label": "Only named columns may travel",
+      "owner": "data editor",
+      "scope": "project",
+      "revision": "1",
+      "limit": "A check on the supplied demonstration only.",
+      "source": "register/terms"
+    },
+    {
+      "id": "caution",
+      "kind": "record",
+      "label": "Ambiguous day and month order",
+      "owner": "data editor",
+      "scope": "project",
+      "revision": "1",
+      "limit": "A check on the supplied demonstration only.",
+      "source": "register/caution"
+    },
+    {
+      "id": "desk",
+      "kind": "role",
+      "label": "Local records desk",
+      "owner": "data editor",
+      "scope": "project",
+      "revision": "1",
+      "limit": "A check on the supplied demonstration only.",
+      "source": "register/desk"
+    },
+    {
+      "id": "meaning",
+      "kind": "concept",
+      "label": "Row identity",
+      "owner": "data editor",
+      "scope": "project",
+      "revision": "1",
+      "limit": "A check on the supplied demonstration only.",
+      "source": "register/meaning"
+    },
+    {
+      "id": "intake-key",
+      "kind": "concept",
+      "label": "Key in the submitted register",
+      "owner": "data editor",
+      "scope": "intake",
+      "revision": "1",
+      "limit": "A check on the supplied demonstration only.",
+      "source": "register/intake-key"
+    },
+    {
+      "id": "review-key",
+      "kind": "concept",
+      "label": "Key in the review sheet",
+      "owner": "data editor",
+      "scope": "review",
+      "revision": "1",
+      "limit": "A check on the supplied demonstration only.",
+      "source": "register/review-key"
+    }
+  ],
+  "links": [
+    {
+      "id": "input",
+      "subject": "convert",
+      "predicate": "uses",
+      "object": "raw",
+      "owner": "data editor",
+      "scope": "project",
+      "revision": "1",
+      "limit": "A check on the supplied demonstration only.",
+      "source": "instructions/input"
+    },
+    {
+      "id": "output",
+      "subject": "convert",
+      "predicate": "produces",
+      "object": "clean",
+      "owner": "data editor",
+      "scope": "project",
+      "revision": "1",
+      "limit": "A check on the supplied demonstration only.",
+      "source": "instructions/output"
+    },
+    {
+      "id": "fix",
+      "subject": "log",
+      "predicate": "revises",
+      "object": "old",
+      "owner": "data editor",
+      "scope": "project",
+      "revision": "1",
+      "limit": "A check on the supplied demonstration only.",
+      "source": "instructions/fix"
+    },
+    {
+      "id": "recheck",
+      "subject": "log",
+      "predicate": "checks",
+      "object": "convert",
+      "witness": "rerun",
+      "owner": "data editor",
+      "scope": "project",
+      "revision": "1",
+      "limit": "A check on the supplied demonstration only.",
+      "source": "instructions/recheck"
+    },
+    {
+      "id": "example",
+      "subject": "meaning",
+      "predicate": "illustrates",
+      "object": "clean",
+      "witness": "release",
+      "owner": "data editor",
+      "scope": "project",
+      "revision": "1",
+      "limit": "A check on the supplied demonstration only.",
+      "source": "instructions/example"
+    }
+  ],
+  "questions": [
+    {
+      "owner": "data editor",
+      "scope": "project",
+      "revision": "1",
+      "limit": "A check on the supplied demonstration only.",
+      "id": "repeat",
+      "text": "Can a colleague check the conversion?",
+      "uses": [
+        {
+          "ref": "input",
+          "role": "requires",
+          "reason": "Keep the declared input."
+        },
+        {
+          "ref": "output",
+          "role": "requires",
+          "reason": "Keep the declared output."
+        },
+        {
+          "ref": "terms",
+          "role": "limits",
+          "reason": "Check the permitted columns."
+        },
+        {
+          "ref": "log",
+          "role": "route",
+          "reason": "Inspect the hand count.",
+          "route": "manual"
+        },
+        {
+          "ref": "rerun",
+          "role": "route",
+          "reason": "Inspect the parser log.",
+          "route": "parser"
+        },
+        {
+          "ref": "old",
+          "role": "context",
+          "reason": "The prior count explains the correction."
+        },
+        {
+          "ref": "desk",
+          "role": "advisory",
+          "reason": "Who can explain the old column headings?",
+          "restriction": "Advice cannot authorize transfer."
+        }
+      ],
+      "reading": "Inspect a complete route before proceeding.",
+      "method": "Read the selected log and the field restrictions.",
+      "source": "decisions/repeat"
+    },
+    {
+      "owner": "data editor",
+      "scope": "project",
+      "revision": "1",
+      "limit": "A check on the supplied demonstration only.",
+      "id": "release",
+      "text": "Can the same dates be used for a second register?",
+      "uses": [
+        {
+          "ref": "repeat",
+          "role": "requires",
+          "reason": "The original check must remain inspectable."
+        },
+        {
+          "ref": "terms",
+          "role": "limits",
+          "reason": "Keep the receiving purpose explicit."
+        },
+        {
+          "ref": "caution",
+          "role": "objections",
+          "reason": "A different date convention challenges direct reuse."
+        }
+      ],
+      "reading": "The date convention remains disputed.",
+      "source": "decisions/release"
+    },
+    {
+      "owner": "data editor",
+      "scope": "intake",
+      "revision": "1",
+      "limit": "A check on the supplied demonstration only.",
+      "id": "intake-step",
+      "text": "Which key was recorded at intake?",
+      "uses": [
+        {
+          "ref": "intake-key",
+          "role": "requires",
+          "reason": "Use the submitted spelling."
+        },
+        {
+          "ref": "terms",
+          "role": "limits",
+          "reason": "Retain the purpose restriction."
+        }
+      ],
+      "source": "decisions/intake-step"
+    },
+    {
+      "owner": "data editor",
+      "scope": "review",
+      "revision": "1",
+      "limit": "A check on the supplied demonstration only.",
+      "id": "review-step",
+      "text": "Which key was recorded at review?",
+      "uses": [
+        {
+          "ref": "review-key",
+          "role": "requires",
+          "reason": "Use the reviewed spelling."
+        },
+        {
+          "ref": "terms",
+          "role": "limits",
+          "reason": "Return to the receiving owner."
+        }
+      ],
+      "source": "decisions/review-step"
+    }
+  ],
+  "tables": {
+    "transfers": [
+      {
+        "question": "repeat",
+        "source": "input",
+        "receiver": "output",
+        "task": "Check row count",
+        "first_difference": "The receiver changes the date format.",
+        "reusable": "The reconciliation procedure",
+        "remaining": "Inspect ambiguous dates separately."
+      }
+    ],
+    "checks": [
+      {
+        "question": "repeat",
+        "source": "log",
+        "implementation": "observed",
+        "interaction": "declared",
+        "continuity": "partial",
+        "documentation": "observed",
+        "verification": "observed",
+        "boundary": "Only the original sheet was checked."
+      }
+    ],
+    "decisions": [
+      {
+        "question": "release",
+        "source": "caution",
+        "action": "Use the convention in a second register",
+        "disposition": "conditional",
+        "reason": "The owner must resolve date order before reuse."
+      }
+    ]
+  },
+  "aliases": [
+    {
+      "term": "key",
+      "within": "submission",
+      "ref": "intake-key",
+      "use": "Identity of the incoming row",
+      "limit": "Submitted version only."
+    },
+    {
+      "term": "key",
+      "within": "inspection",
+      "ref": "review-key",
+      "use": "Identity of the reviewed row",
+      "limit": "Review sheet only."
+    }
+  ],
+  "bridges": [
+    {
+      "origin": "intake",
+      "target": "review",
+      "topic": "Row identity",
+      "left": "intake-key",
+      "right": "review-key",
+      "relation": "distinct",
+      "basis": "log",
+      "allowed": "Compare the two column labels.",
+      "limit": "No identity mapping was established."
+    }
+  ],
+  "history": [
+    {
+      "identity": "count",
+      "scope": "intake",
+      "recorded": 1,
+      "effective": 1,
+      "state": "available",
+      "item": "old",
+      "meaning": "First count retained.",
+      "limit": "Check the stated period."
+    },
+    {
+      "identity": "count",
+      "scope": "intake",
+      "recorded": 3,
+      "effective": 1,
+      "state": "available",
+      "item": "log",
+      "meaning": "An earlier count was corrected.",
+      "limit": "Check the stated period."
+    },
+    {
+      "identity": "count",
+      "scope": "intake",
+      "recorded": 5,
+      "effective": 4,
+      "state": "withdrawn",
+      "item": "log",
+      "meaning": "The owner withdrew the count from this series.",
+      "limit": "Check the stated period."
+    }
+  ]
+}

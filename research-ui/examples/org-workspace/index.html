@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data:; frame-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Calibration notebook · wb</title>
+  <link rel="stylesheet" href="desk.css">
+</head>
+<body>
+  <header>
+    <div><p class="eyebrow">wb &nbsp; / &nbsp; Research UI &nbsp; / &nbsp; Org</p>
+      <h1>Calibration notebook</h1>
+      <p class="byline"><a href="credits.txt">AI-generated text</a> · Project direction by <strong>Gunwoo Park</strong></p>
+      <p>Change a measurement, follow the equation or capture a question. Your edits stay in this tab.</p>
+    </div>
+    <nav aria-label="Example actions">
+      <button id="open">Show reader</button>
+      <button id="capture">Capture</button>
+      <button id="source">Download Org</button>
+      <button id="export">Export</button>
+    </nav>
+  </header>
+  <p id="status" role="status">Opening the synthetic example…</p>
+  <main data-layout="side">
+    <section id="editor"><label for="notes">Org source</label>
+      <textarea id="notes" spellcheck="false" autocomplete="off"></textarea>
+    </section>
+    <section aria-label="Org reading pane" id="reader" class="wb-org-reader"></section>
+  </main>
+  <footer>
+    <span>Download changes before closing the tab.</span>
+    <span>Local example · <a href="NOTICES.txt">Software notices</a></span>
+  </footer>
+  <script defer src="desk.js"></script>
+</body>
+</html>

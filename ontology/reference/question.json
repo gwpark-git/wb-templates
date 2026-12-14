@@ -1,0 +1,25 @@
+{
+  "scope": "review",
+  "text": "Can we review the next register with the current evidence?",
+  "limit": "The next receipt is still missing.",
+  "uses": [
+    {
+      "ref": "example",
+      "role": "requires",
+      "reason": "Inspect the disputed example."
+    },
+    {
+      "ref": "terms",
+      "role": "limits",
+      "reason": "Use only the selected fields."
+    },
+    {
+      "ref": "need:receipt",
+      "role": "requires",
+      "reason": "A fresh receipt must identify the next register."
+    }
+  ],
+  "needs": [
+    "need:receipt"
+  ]
+}

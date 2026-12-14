@@ -20,6 +20,28 @@ the original Level 1/2 and inner-kernel evidence editions. The
 pressure-inlet checks and the two prescribed-velocity spot replays. The
 reference study gives the scientific context. [JCP 2026 article](https://doi.org/10.1063/5.0336005)
 
+### Can I inspect the concentration across the fibre halfway along it?
+
+Choose a full CASE1 or CASE2 record and display wall volume fraction.
+Move the axial probe towards the middle. The circle follows the wall.
+The square can move towards the axis only at the outlet.
+
+![Circle on the wall at a selected axial station. Square on the outlet section at z/L = 1.](cylinder-profiles.svg)
+
+*Full CASE1 and CASE2 records with wall volume fraction selected. The 200
+wall stations and 400 outlet samples trace two lines. Their counts give
+no radial field at the other stations.* A coverage summary alone cannot
+supply those samples. To explore both directions through an interior point,
+use the **Site hollow-fibre reference** below. That choice changes the
+dataset and the physical case.
+
+For a raw C++ outlet file, first recover the wall distance from the
+[sidecar units](SCIENTIFIC_GUIDE.org). Multiply the first column of
+`.Rout` by the radius in metres. The explorer already displays `y/R`.
+Applying the conversion again would move the samples to the wrong scale.
+
+### Read the controls and residuals
+
 1. Select a case from the measured summary or the **Case** list. The paired
    CASE1 and CASE2 (`b = 1`) rows show stored mean TMP (kPa), along with archive
    and replay mean permeate velocities (µm/s). Nominal TMP identifies the run.

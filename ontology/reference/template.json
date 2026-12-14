@@ -1,0 +1,170 @@
+{
+  "schema": "wb.ontology.template.v1",
+  "id": "review",
+  "version": "1.0",
+  "domain": "operational",
+  "title": "Review a procedure before reuse",
+  "kinds": {
+    "concept": "An explicit meaning at a selected scope.",
+    "material": "A source or output identified by its owner.",
+    "procedure": "An operation with a declared purpose.",
+    "record": "A selected observation, decision or objection.",
+    "policy": "A stated condition on a use.",
+    "role": "A person or team who can advise without determining the outcome."
+  },
+  "predicates": {
+    "uses": {
+      "meaning": "This operation reads the named input.",
+      "pairs": [
+        [
+          "procedure",
+          "material"
+        ]
+      ]
+    },
+    "produces": {
+      "meaning": "The procedure lists this output.",
+      "pairs": [
+        [
+          "procedure",
+          "material"
+        ]
+      ]
+    },
+    "revises": {
+      "meaning": "The newer record explicitly revises the older one.",
+      "pairs": [
+        [
+          "record",
+          "record"
+        ]
+      ],
+      "strict": true
+    },
+    "checks": {
+      "meaning": "This record documents one check on the operation.",
+      "pairs": [
+        [
+          "record",
+          "procedure"
+        ]
+      ],
+      "witness": "required"
+    },
+    "illustrates": {
+      "meaning": "The owner cites this material to illustrate a distinction.",
+      "pairs": [
+        [
+          "concept",
+          "material"
+        ]
+      ],
+      "witness": "required",
+      "carry": true
+    },
+    "mentions": {
+      "meaning": "This source lists an optional companion without implying delivery.",
+      "pairs": [
+        [
+          "material",
+          "material"
+        ]
+      ],
+      "optional": true
+    }
+  },
+  "roles": {
+    "requires": "require",
+    "limits": "limit",
+    "objections": "challenge",
+    "route": "alternative",
+    "context": "context",
+    "advisory": "advice"
+  },
+  "minimum": [
+    "requires",
+    "limits"
+  ],
+  "tables": {
+    "transfers": {
+      "fields": {
+        "question": "question",
+        "source": "ref",
+        "receiver": "ref",
+        "task": "text",
+        "first_difference": "text",
+        "reusable": "text",
+        "remaining": "text"
+      },
+      "key": [
+        "question",
+        "source",
+        "receiver",
+        "task"
+      ],
+      "bound": "question"
+    },
+    "checks": {
+      "fields": {
+        "question": "question",
+        "source": "ref",
+        "implementation": "text",
+        "interaction": "text",
+        "continuity": "text",
+        "documentation": "text",
+        "verification": "text",
+        "boundary": "text"
+      },
+      "key": [
+        "question"
+      ],
+      "bound": "question"
+    },
+    "decisions": {
+      "fields": {
+        "question": "question",
+        "source": "ref",
+        "action": "text",
+        "disposition": "text",
+        "reason": "text"
+      },
+      "key": [
+        "question"
+      ],
+      "bound": "question"
+    }
+  },
+  "views": {
+    "relations": {
+      "title": "Which directed statements were recorded?",
+      "from": "links"
+    },
+    "claims": {
+      "title": "What bears on a particular reading?",
+      "from": "uses",
+      "where": {
+        "advisory": false
+      }
+    },
+    "relevance": {
+      "title": "How does each input or adviser bear on each question?",
+      "from": "uses"
+    },
+    "impact": {
+      "title": "Which readings need review after the selected loss?",
+      "from": "impact"
+    },
+    "methods": {
+      "title": "What part of a method can be carried across?",
+      "from": "table.transfers"
+    },
+    "coverage": {
+      "title": "Which parts were actually checked?",
+      "from": "table.checks"
+    },
+    "reuse": {
+      "title": "Which use was considered, under what conditions?",
+      "from": "table.decisions"
+    }
+  }
+}

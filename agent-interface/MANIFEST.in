@@ -1,0 +1,5 @@
+include LICENSE NOTICE.md README.md README.ko.md provenance.json MANIFEST.in
+include docs/ADAPTERS.org docs/ARCHITECTURE.org
+include examples/mock_adapter.py examples/mock_science.py examples/third_package_demo.py
+include examples/wb_diffusion_demo/__init__.py examples/wb_diffusion_demo/solver.py examples/wb_diffusion_demo/README.md
+include tests/test_adapters.py tests/test_free_diffusion.py tests/test_interface.py

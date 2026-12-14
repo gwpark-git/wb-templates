@@ -9,16 +9,21 @@ diff and a linked CSV. Edit the report and slides in a copied folder.
 
 ## Render the example
 
-Install Quarto in your chosen environment and make `quarto` available on
+Install Python 3.10 or later and Quarto 1.8.26 in your chosen environment and make `quarto` available on
 `PATH`. From this template folder, with an existing parent for the build:
 
 ```sh
-sh render.sh /tmp/wb-comparison-build
+sh render.sh /tmp/comparison-example
 ```
 
 Choose a fresh build path on each run. Open `site/report.html` for the
 continuous document with outline and code-copy controls. Open
 `site/slides.html` for the presentation. Both render from local assets.
+The [local theme](reader.scss) includes News Cycle and Lato. Rendering
+works offline with these files and the specified Quarto installation.
+The [reader formatter](tools/reader_slides.py) removes optional speaker, menu,
+search, zoom and export plugins from this build. Use the arrow keys to
+navigate. A different Quarto build may need a fresh review of its assets.
 To save a presentation PDF, open `site/slides.html?print-pdf` in Chromium,
 print with background graphics, and turn off printer headers and footers.
 
@@ -50,6 +55,46 @@ figure formats beneath the new destination. Compare them with your intended
 model and copy the named outputs into your working copy before rerendering.
 The bundled case uses synthetic polynomials throughout.
 
+## Software citations and license records
+
+Start with the [worked table](_software-notices.md) and [shared style](software-notices.css).
+Keep this section at the end of each analysis. The report and slides include the same
+source. For a dense report, use a short table in the deck and link each condensed
+claim to the full record. Keep the last page readable when printed.
+
+Use **Material** for the recognizable name. In **Citation or notice to retain**,
+write a short explanation of who supplied which part, how the analysis used it,
+which edition the reader can identify, and which attribution or notice travels
+with it. Point to the actual citation file, license, notice, import record or
+retained input. Distinguish the upstream snapshot from the derivative run.
+Use a short identifier in the prose and put the [full file list](_digests.md)
+in smaller type immediately after the notices. Begin with eight hex digits
+and extend colliding prefixes until each identifies one distinct value in
+the document. Repeated references share the same ID. Recheck after each
+edit. Keep full, copyable values for verification, manifests and commands.
+A document prefix alone cannot establish file integrity or select a unique
+repository object. A digest identifies bytes and grants no permission.
+
+The optional [table helper](tools/digest_table.py) reads a JSON object mapping
+plain display names to verified lowercase SHA-256 strings on standard input.
+It formats supplied values and never opens a named input file. After a model edit, recompute its hash, update `_digests.md` and change the matching short ID in `_software-notices.md`. Match the print footer in `slide-navigation.html` to the edition in `slides.qmd`. For example,
+in a working copy with Python 3.11+, generate the example from the model.
+
+```sh
+python3 -c 'import hashlib,json,pathlib; p=pathlib.Path("models/candidate.py"); print(json.dumps({p.name:hashlib.sha256(p.read_bytes()).hexdigest()}))' | python3 -B tools/digest_table.py
+```
+
+Compare the result with `_digests.md`. Update the inline IDs and appendix
+together, preserving the file-to-material relationship in print. Include the
+same list in separate deliverables and check readability and copy accuracy.
+
+Check the installed editions for build tools and distinguish them from embedded
+libraries, fonts and data. Replace these examples with the materials actually
+used. State unknowns and separate release review. Preserve required license
+texts as adjacent files. Test the order, labels, links, wrapping, alternating
+row backgrounds, copied identifiers and print output. Preserve the two columns
+when reusing this pattern in a notebook or a standalone analysis view.
+
 ## Edit the report or slides
 
 Use **Edit** in either rendered view to see which files to open. In the
@@ -63,7 +108,7 @@ For portable PDF links, use the optional Python 3.11+ helper with `pypdf`
 available. Pass the exact local deck URL used for printing and a new output.
 
 ```sh
-python3 tools/portable_pdf.py /tmp/wb-comparison-build/site/slides.html \
+python3 tools/portable_pdf.py /tmp/comparison-example/site/slides.html \
   /tmp/slides.browser.pdf /tmp/slides.pdf
 ```
 
@@ -75,8 +120,8 @@ links resolve in PDF readers that support relative file links. See
 
 **Author and Project Director:** Gunwoo Park. [License](LICENSE)
 
-Project overview: <https://github.com/gwpark-git/agentic-workbench-knowledge>  
-wb-templates repository (planned): <https://github.com/gwpark-git/wb-templates>
+Project overview: <https://github.com/gwpark-git/agentic-workbench>  
+wb-templates repository: <https://github.com/gwpark-git/wb-templates>
 
 ### AI assistance
 

@@ -1,0 +1,10 @@
+/* Generated from paper-and-ink.tokens.json by tools/generate_theme.py. */
+:root {
+  --wb-paper: #faf9f5;
+  --wb-ink: #182e36;
+  --wb-muted: #4e6267;
+  --wb-line: #d6dcd7;
+  --wb-accent: #28656a;
+  --wb-amber: #82542e;
+  --wb-violet: #625477;
+}

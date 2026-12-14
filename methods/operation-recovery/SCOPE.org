@@ -1,0 +1,12 @@
+#+title: The permission to read now
+#+language: en
+
+* May I use it here?
+
+Check the current audience, receiver, generation and permission to read.
+A historical receipt cannot authorize a different recipient.
+
+The example reader may inspect Desk generation 1 while the local reading
+is open. The Archive has no matching permission in this exercise. If the
+current permission is absent, give no result. Recovering a past result
+cannot justify another submission.

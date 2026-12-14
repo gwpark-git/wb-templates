@@ -64,6 +64,7 @@ Choose a catalog ID → export its child → supply its declared dependencies an
 
 | If you want to… | Start here | What you can reuse |
 |-----------------|------------|--------------------|
+| Track the effect of losing a record | [Ontology and change impact](../../ontology/README.md) | Contrast a conversion check with a disputed interpretation. Use a different definition to count storage slots. |
 | Check a request on your machine | [Install and run the SDK](../wb-python-preset.md) | Validate a JSON message and inspect the normalized request offline. Reading a prior native result requires a retained receipt and configured owner. |
 | Create a synthetic workspace | [Studio creation kit](../../wb-studio/README.md) | Generate files in a fresh directory, then inspect the configuration and recipe pins. Applications are provisioned separately. |
 | Decide how much a measurement supports | [Three scientific perspectives](../../examples/affiliated-agents/README.md) | Inspect a synthetic table and compare three reproducible lines of inquiry. A live assignment additionally needs eligible individuals and a trusted owner. |
@@ -79,6 +80,24 @@ scientific template, follow the [copying contract](../../PACKAGING.org).
 Copy the whole mBLA package for Level 3 so its provider example can build
 against the Level 2 solver. The documentation index has separate editable
 presets for [a research report and slides or a Python package guide](../README.md#documentation-families).
+
+## Why a map alone can miss a shared requirement
+
+A conversion uses an original register. Record that connection and then ask
+what another person needs to check the conversion. Either a hand count or
+a parser log may work. Both still depend on a rule about permitted columns.
+When the rule disappears, a count of the arrows would miss the problem.
+
+[Remove one record in the worksheet](../../methods/ontology-decisions/views/report.html#test).
+Then [change the goal](../../methods/ontology-decisions/views/report.html#choose).
+A review that must survive losing one check needs more evidence than a
+routine review. No trial resolves a dispute about day and month order.
+
+The [worked method](../../methods/ontology-decisions/README.md) explains
+the full comparison and its limits. The [Template](../../ontology/README.md)
+provides the vocabulary, two data sets and adoption steps. The separate
+wb-ontology Plugin evaluates the declared relationships. Your project
+decides which records, criteria and judgments to use.
 
 ## Start with a synthetic measurement
 
@@ -133,6 +152,8 @@ soft-repulsive Brownian dynamics and hard-sphere Monte Carlo with the
 Carnahan–Starling equation. The example includes the measured CSV, both
 figure formats and the scope of the finite-size checks.
 
+**Which pressure did we compare?** In the [stored table](../../examples/bdmc-eos/equation_of_state.csv) select `model=Hard-sphere MC`, numeric `phi=0.30` and `edition=new`. The unique match gives a compressibility factor of 4.021022 with a descriptive standard error of 0.016423. The Carnahan–Starling value is 3.973761. Compute 100 × (4.021022 / 3.973761 − 1) to recover the signed difference of +1.19%. Omitting the edition returns two rows. The archived run answers a different comparison. Sampling uncertainty and the systematic effect of a finite compression are separate issues. This observation concerns equilibrium pressure and cannot determine transport coefficients.
+
 ### Read measurements, make figures and share the comparison
 
 Inspect a CSV header and select the numeric columns explicitly with
@@ -145,10 +166,22 @@ generates its own synthetic CSV and writes PNG, PDF and rendering metadata.
 
 As a small input for column selection, use [the synthetic measurement CSV](../../examples/affiliated-agents/measurement.csv). Select `lag_ms` and `separation_um` for two finite numeric columns in that requested order. Selecting `correlation` with its blank response triggers the package’s numeric error. Decide explicitly how to handle missingness before including that column. The plotting style leaves this decision to the caller. [CSV contract](../../scientific-io/docs/CSV.org)
 
+**Why count missing values?** From the collection root run the included reader with Python 3.11 or later.
+
+```sh
+python3 -B examples/affiliated-agents/inspect_measurement.py
+```
+
+At 4 ms both averages are 0.40. The row `A 4 1 1 0.40` represents one observation and one blank. The row `B 4 2 0 0.40` represents two observations. Replacing the blank with zero changes A’s mean to 0.20. Preserve the two counts with the plot. A caption can explain them without changing the table. Imputing values would require a justification and a review of the downstream estimator.
+
+The [three-role example](../../examples/affiliated-agents/README.md) can be read offline. With a configured agent, a useful working summary is “I’ll count observations and blanks by preparation at 4 ms and check them against the original rows.” The agent can reuse the reader and an existing plot style. Running this script creates no affiliation and sends no request to a model.
+
 To communicate the result, copy the [Quarto comparison example](../examples/quarto-comparison/README.md).
 Rendering the supplied project requires Quarto and a new output directory. Regenerating its figure additionally requires Python, Matplotlib and the selected plot-styles package. Use its report to explain quantities, cases and acceptance criteria in full, and
 its slides to show the selected figure and link back to the report. Replace the
 synthetic data and source comparison with the inputs from your own study.
+
+Finish the comparison with [software citations and license records](../examples/quarto-comparison/_software-notices.md). Explain who supplied each material, what was used and how to find the required notices. Use the [file identities](../examples/quarto-comparison/_digests.md) to check a short label against the complete value. A digest identifies a file. It cannot grant reuse rights or certify the model.
 
 ## Reproduce and adapt
 

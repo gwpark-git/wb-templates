@@ -1,5 +1,14 @@
 {
   "personal": {
+    "notebook": {
+      "display_dpi": 100,
+      "overrides": {
+        "figsize": [6.4, 4.0],
+        "labelsize": 12,
+        "tick_labelsize": 10,
+        "legend.fontsize": 10
+      }
+    },
     "defaults": {
       "figsize": [
         6,

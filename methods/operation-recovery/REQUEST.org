@@ -1,0 +1,11 @@
+#+title: The request that lost its reply
+#+language: en
+
+* What did I ask?
+
+Which operation owns the result after the reply was lost?
+
+The reader asked the Desk to count two entries. The original action was A.
+After a lost reply the reader deliberately submitted the same wording again
+as action B. Both produced the text “two”. The intended operation is A.
+The wording helps identify the task. It cannot distinguish the two actions.

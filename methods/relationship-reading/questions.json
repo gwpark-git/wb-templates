@@ -1,0 +1,11 @@
+{
+  "schema": "wb.relationship-exercise.v1",
+  "question": "Can I inspect the clock named by this index?",
+  "purpose": "Locate the definition before planning a comparison.",
+  "audience": "example-reader",
+  "cases": [
+    {"id": "original", "kind": "ordinary", "expected": ["clock"]},
+    {"id": "edited", "kind": "exception", "expected": []},
+    {"id": "restored", "kind": "recovery", "expected": ["clock"]}
+  ]
+}

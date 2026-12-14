@@ -4,6 +4,8 @@
 
 [Interaktive mBLA-Validierung öffnen](wb-mbla/modern-lv2/tools/profile-explorer.html)
 
+**Sie richten die Workbench ein?** Wählen Sie einmal `wb-templates`. Der geprüfte wb Plugin Installer 0.4.0 findet eine einzelne benachbarte Plugins-Sammlung. Andernfalls geben Sie mit `--plugins /absolute/path` den geprüften Plugins-Ordner an. Die englische Anleitung liegt unter `wb-plugin-installer/references/first-use.org` in Plugins. Mit `minimum` erhalten Sie die wichtigsten Werkzeuge und eine [kurze Übung auf Englisch](ontology/practice.md). Mit `normal` erhalten Sie die reguläre Plugin-Auswahl und die mitgelieferten Vorlagen. Prüfen Sie die Installation zum Schluss mit `doctor`. Für Anwendungen wählen Sie `wb-applications`. Zum Kopieren einer einzelnen Vorlage gilt weiterhin deren Anleitung.
+
 Wiederverwendbare wissenschaftliche Vorlagen aus **Agentic Workbench (wb)**.
 Kopieren Sie ein kleines, lauffähiges Paket mit seinen Annahmen, Beispielen,
 Tests und Herkunftsnachweisen und passen Sie es an Ihre Fragestellung an.
@@ -11,6 +13,12 @@ Tests und Herkunftsnachweisen und passen Sie es an Ihre Fragestellung an.
 [English](README.md) / [Deutsch](README.de.md) / [한국어](README.ko.md) /
 [Katalog](templates.json) / [Regeln zum Kopieren](PACKAGING.org) /
 [Lizenzumfang](LICENSE_SCOPE.md)
+
+**Von einer gespeicherten Frage ausgehen.** [Ein Notebook zum Lesen aufbereiten](scientific-publishing/docs/NOTEBOOK.org), [eine Gleichung in der Org-Ansicht finden](research-ui/examples/org-workspace/README.md) oder [während einer Berechnung weiterarbeiten](agent-interface/README.md). [Änderungen in 0.8.0](documentation/changes-0.8.0.md) · [Kurze Übungen](methods/README.md). Ausführliche Anleitungen auf Englisch.
+
+**Auf welche Unterlagen können wir verzichten?** Bedeutet 03/04 den 3. April oder den 4. März? [Interaktives Arbeitsblatt](methods/ontology-decisions/views/report.html), [Folien](methods/ontology-decisions/views/slides.html) und [Beispiel zum Nachvollziehen](methods/ontology-decisions/README.md) sind auf Englisch und offline nutzbar. [Änderungen in 0.7.0](documentation/changes-0.7.0.md)
+
+**Von den Daten zum Bericht.** [Einen Messwert bei 4 ms und einen Druckwert prüfen](documentation/collection-guide/_guide.md). Beginnen Sie mit dem [Quarto-Beispiel](documentation/examples/quarto-comparison/README.md). Die letzte Tabelle verknüpft kurze Kennungen mit vollständigen Hashwerten. [Änderungen seit 11. Dezember](documentation/changes-0.6.1.md)
 
 [Dokumentation](documentation/README.md) /
 [Handbuch (Englisch)](documentation/collection-guide/_guide.md) /
@@ -92,7 +100,11 @@ Vergleich der Gleichgewichtszustandsgleichung. Gezeigt sind ursprüngliche und w
 | [CSV-Datenein- und -ausgabe](scientific-io/README.md) | Gezielte Spaltenauswahl und Prüfung auf endliche Zahlenwerte | CSV-Prüfung anhand der Kopfzeile und explizite Auswahl numerischer Daten. |
 | [Quarto-Dokumentation](documentation/examples/quarto-comparison/README.md) | Durchgehender Bericht, Präsentation und Anleitung zum Bearbeiten der Quellen | Vergleiche mit synthetischen Daten für physikalische Größen und deren Quellen, mit lokalen Build-Eingaben. |
 | [wb-bd-mc](wb-bd-mc/README.md) | Beispiel für wissenschaftliche Modernisierung mit C++17 und Python | Ausgewählte Prüfungen des ursprünglichen Verhaltens. Die wissenschaftliche Validierung von RPY, SD und Nachbearbeitung steht aus. |
-| [wb-python](wb-python/README.md) | Installierbares Python-SDK 0.9.0 | Die lokale Anfrageprüfung läuft offline. Verwaltete Vorgänge setzen die konfigurierten Dienste voraus. |
+| [Ontologie](ontology/README.md) | Belege für eine Entscheidung vergleichen oder mit einem anderen Vokabular Archivplätze zählen. | `ontology` 1.0.0 exportieren. Die Berechnung erfordert wb-ontology 0.1.0 aus wb-plugins und Python ab 3.11 unter POSIX. |
+| [research-ui](research-ui/README.md) | Org-Ansicht und Quellen | Ein Protokoll bearbeiten, einen datierten Eintrag kopieren und die Lesefassung exportieren. Für den ersten Build wird Node benötigt. |
+| [agent-interface](agent-interface/README.md) | Lokale Aufgaben und Ergebnisse | Einen Auftrag per ID verfolgen. Die Installation startet keinen Dienst. |
+| [scientific-publishing](scientific-publishing/README.md) | Notebook und Org mit Quarto | Das Beispiel offline lesen, ohne die Berechnung zu wiederholen. Quarto wird separat installiert. |
+| [wb-python](wb-python/README.md) | Installierbares Python-SDK 0.10.0 | Die lokale Anfrageprüfung läuft offline. Verwaltete Vorgänge setzen die konfigurierten Dienste voraus. |
 | [wb-studio](wb-studio/README.md) | Generator 0.4.0 für synthetische Arbeitsbereiche | POSIX und Python ab 3.11. Die erzeugte Konfiguration startet keinen Dienst. |
 | [wb-mbla](wb-mbla/README.md) | Löserpakete für Level 1 und 2, eine Transportschnittstelle für Level 3, eine Filterkuchensuche mit Python/Numba und ein [Offline Profile Explorer](wb-mbla/modern-lv2/tools/profile-explorer.html) | Der Explorer öffnet den dokumentierten Referenzvergleich mit allen acht vollständigen Fällen und drei Übersichten zur Abdeckung. Siehe [Anleitung zum Profile Explorer](wb-mbla/modern-lv2/docs/PROFILE_EXPLORER.md). |
 
@@ -109,6 +121,36 @@ ab CASE2 (`b = 1`, nominaler TMP 1,15 kPa). Beide Profile bleiben sichtbar.
 Wählen Sie aus 200 Axialpositionen oder 400 radialen Punkten am Auslass.
 Die radiale Anzeige gibt `y/R`, `r/R` und `y/δ_CP` an. Das Level-3-Beispiel
 benötigt den Level-2-Löser aus demselben mBLA-Paket.
+
+## Kopieren, prüfen und anpassen
+
+Prüfen Sie vor der Installation die unveränderte Sammlung. Bewahren Sie das Original auf. Führen Sie die übrigen Schritte in einer Arbeitskopie aus.
+
+```sh
+python3 -B tools/verify_manifest.py
+copies="$(mktemp -d)"
+python3 -B tools/export_template.py --template plot-styles --destination "$copies/plot-styles"
+```
+
+Eine eigenständige Kopie enthält ihre Lizenz, Hinweise, Tests und
+Herkunftsnachweise. Installieren Sie die angegebenen Abhängigkeiten des
+gewählten Teilpakets separat. Wählen Sie ein neues Zielverzeichnis. Das
+Kopierwerkzeug akzeptiert reguläre Quelldateien.
+
+[Validierung und Reproduktion](provenance/VALIDATION.org) beschreibt das
+geprüfte Verhalten und die Befehle zur Wiederholung. Führen Sie die
+dokumentierten Tests des gewählten Teilpakets aus. Ein Smoke-Test, eine
+Regression, eine physikalische Konsistenzprüfung und eine wissenschaftliche
+Abnahme erfassen jeweils unterschiedliche Aspekte. Schriftarten und TeX
+können abweichen, daher kann sich die Darstellung von veröffentlichten
+Abbildungen unterscheiden. Die Darstellungsstile arbeiten mit den bereitgestellten
+Daten. Einheiten, Datentransformationen, Modellwahl und Löservalidierung
+liegen bei der Analyse.
+
+Org-Dateien sind Klartext. Die Markdown-Überschriften `#` und `##` entsprechen
+`*` und `**` in Org. `[[file:path][label]]` bezeichnet einen lokalen Link.
+Die Sammlung bietet diese Einstiegsseite auf Englisch, Deutsch und Koreanisch.
+Die technische Dokumentation ist auf Englisch.
 
 ## HTML-Dokumentation erstellen
 
@@ -163,33 +205,6 @@ Der gemeinsame Stil `personal` bietet die Darstellungsmodi `color`
 (Schwarz mit unterscheidbaren Linienstilen). Geometrie, Textgrößen und
 Linienbreiten sind identisch. Die Quellenangaben enthalten Autor und Jahr.
 Abweichende Größen lassen sich für ein Projekt gezielt einstellen.
-
-## Kopieren, prüfen und anpassen
-
-```sh
-python3 tools/verify_manifest.py
-python3 tools/export_template.py --template plot-styles --destination /tmp/my-new-plot-styles
-```
-
-Eine eigenständige Kopie enthält ihre Lizenz, Hinweise, Tests und
-Herkunftsnachweise. Installieren Sie die angegebenen Abhängigkeiten des
-gewählten Teilpakets separat. Wählen Sie ein neues Zielverzeichnis. Das
-Kopierwerkzeug akzeptiert reguläre Quelldateien.
-
-[Validierung und Reproduktion](provenance/VALIDATION.org) beschreibt das
-geprüfte Verhalten und die Befehle zur Wiederholung. Führen Sie die
-dokumentierten Tests des gewählten Teilpakets aus. Ein Smoke-Test, eine
-Regression, eine physikalische Konsistenzprüfung und eine wissenschaftliche
-Abnahme erfassen jeweils unterschiedliche Aspekte. Schriftarten und TeX
-können abweichen, daher kann sich die Darstellung von veröffentlichten
-Abbildungen unterscheiden. Die Darstellungsstile arbeiten mit den bereitgestellten
-Daten. Einheiten, Datentransformationen, Modellwahl und Löservalidierung
-liegen bei der Analyse.
-
-Org-Dateien sind Klartext. Die Markdown-Überschriften `#` und `##` entsprechen
-`*` und `**` in Org. `[[file:path][label]]` bezeichnet einen lokalen Link.
-Die Sammlung bietet diese Einstiegsseite auf Englisch, Deutsch und Koreanisch.
-Die technische Dokumentation ist auf Englisch.
 
 ## Namensnennung und Lizenz
 

@@ -11,7 +11,7 @@ Authentic batlow comes from the independently installed cmcrameri package:
 colormaps © 2020 Fabio Crameri; Python packaging © 2020 Callum Rollo; MIT.
 Its installed package's license remains authoritative. Matplotlib, NumPy and
 other dependencies keep their own terms. No third-party library, font, original
-scientific data or publication PDF is bundled.
+scientific data or publication PDF is bundled. Public release is unapproved.
 
 [Style/paper and batlow references](REFERENCES.md). The actual checked cmcrameri1.10 MIT notice is retained in [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES/cmcrameri-1.10-LICENSE.txt).
 

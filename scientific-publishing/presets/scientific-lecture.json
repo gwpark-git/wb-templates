@@ -1,0 +1,5 @@
+{
+  "application": "scientific-lecture", "outputs": ["revealjs", "pptx"],
+  "audience": "Graduate students", "incremental": true,
+  "supplementary-notes": true, "execution": "disabled", "deployment": "none"
+}

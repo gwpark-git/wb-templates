@@ -1,0 +1,1 @@
+"""Optional free diffusion example."""

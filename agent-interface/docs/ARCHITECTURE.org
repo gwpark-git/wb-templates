@@ -1,0 +1,175 @@
+#+title: Client-neutral agent–interactive interface — contract and isolation design
+#+date: 2026-11-18
+#+language: en
+
+* Confirmed integration and ownership
+The inspected wb-templates collection already owns reusable Matplotlib styles,
+scientific I/O and computational examples. wb-scientific-plotting validates an
+Agent-authored PlotSpec and generates readable Python. It does not implement
+a persistent asynchronous client/task/result interface. It remains the owner
+of natural-language interpretation and plotting-code generation; neither is
+reimplemented as an NLP service here. No existing Plugin or hook is changed by
+this child. Scientific models remain independent implementations.
+
+This child owns the reusable JSON contract, LocalClient adapter, fixed worker,
+artifact handling and trusted recipe validation. wb-applications owns notebook
+interaction, display, selected plotting dependency and application evidence.
+An agent provider is an optional producer of bounded requests or inert code,
+not a required runtime. No model credentials or calls are required by tests.
+
+* Minimum architecture and deployments
+The Control Plane carries operation name, approved metadata, numerical parameters,
+explicit execution/data policy, status, hashes and safe event codes. The Data
+Plane performs permitted synthetic computation and stores generated artifacts.
+In the metadata-only workflow, private host arrays stay in the trusted client
+and are never sent to the task adapter. apply_plot_recipe selects values only after explicit trusted-side
+approval; the application renders them. Arbitrary generated Python has no execution
+operation in this protocol.
+
+Configuration B is the operational local reference: Jupyter/client and the fixed
+worker run in the current sandbox through LocalClient. Different worker processes
+provide asynchronous lifecycle handling, not a kernel-enforced security partition.
+No Docker provisioning, host mount, port publication, account or network permission
+is created by the package. Actual browser access and Docker reproducibility are
+separate application/deployment checks.
+
+Configuration A uses the same JSON task/result contract across a future authenticated
+transport. A host Jupyter sends approved metadata to an isolated backend, receives
+an inert recipe/code and optionally applies a validated recipe locally. The host
+must not execute Python merely because it arrived in a response. A remote adapter
+is PLANNED, not implemented or tested. It needs authenticated transport, server-owned
+capabilities, request/artifact size limits, endpoint origin/CSRF policy, quotas,
+timeouts and safe MIME handling. No network listener is included in this MVP.
+This avoids inventing two execution stacks before the common contract works.
+
+The additive 0.2.0 [[file:ADAPTERS.org][registered-adapter contract]] standardizes operational
+dispatch/resource/provenance while keeping each scientific result schema native.
+It does not make Jupyter or the agent the scientific implementation owner.
+
+* Task wire contract
+Schema: =wb.interactive.task.v1=. Required keys: operation, parameters, policy.
+Optional keys: schema, inputs. Unknown keys and nonfinite/non-JSON data fail
+before task creation. Total request bound: 16,384 bytes. Dataset and column IDs
+use =[A-Za-z][A-Za-z0-9_-]{0,63}=; paths, URLs, arbitrary expressions and row-value
+fields are unsupported. The built-in operations are:
+
+| Operation | Parameters | Inputs | Required policy |
+|-----------+------------+--------+-----------------|
+| integrate_decay | rate in [0,1000], upper in (0,1000], integer steps in [2,10000000] | None; no file references or actual data | execution=sandbox, data_access=synthetic |
+| plot_recipe | x/y approved column IDs, color_mode=color or monochrome | Exactly dataset_id and one to 64 unique columns | execution=generate-only, data_access=metadata-only |
+
+Capabilities belong to the operator's LocalClient configuration. Empty
+allowed_operations denies every submission. Request policy is a restriction,
+never a source of permission. LocalClient defaults to two active workers and
+supports a finite operator max_workers in [1,8]. Cooperating clients share a
+short launch lock and count persisted active records. A capacity race can leave
+a known submitted task queued for explicit start retry. There is no daemon,
+automatic scheduler, retry queue or arbitrary Python/backend entry point.
+
+LocalClient exposes submit(mapping)->task_id, status(task_id)->status mapping,
+result(task_id)->terminal envelope, cancel(task_id)->status and
+artifact(task_id, artifact_id)->bytes. start_workers=False plus start(task_id)
+supports an explicit queue/start lifecycle. The return values are JSON-compatible
+except artifact bytes. A future transport can encode exactly these operations
+and apply its independent authentication/authorization; no HTTP route is prescribed.
+
+* Lifecycle, concurrency and cancellation
+States: queued -> running -> succeeded/failed; queued -> cancelled; a launched
+active task accepts cancellation via cancelling -> cancelled. Terminal states
+are immutable. Cancellation and worker completion use the same short per-task
+lock, so late completion cannot resurrect a cancelled state. A late cancel of
+a successful task returns succeeded. Numeric work checks cancellation every
+10,000 steps. Cancellation is cooperative, not an instantaneous process kill.
+
+Records use atomic replacement and POSIX locks. Workers use a fixed Python
+entry point in an isolated-interpreter invocation, empty stdin, discarded raw
+stdout/stderr, a task-local working directory and a minimal PATH/LANG/bytecode
+environment. They do not inherit arbitrary caller environment variables or
+credentials. They execute only fixed allowlisted functions and exit afterward.
+Tasks continue independently of an open notebook call. A new client can read
+existing status and completed results from the same store.
+
+The originating client detects an owned worker that exits without a terminal
+record and reports worker_stopped. After abrupt client/container loss a new
+client cannot authenticate old process liveness; a stale active record remains
+an explicit operator-reconciliation case. PID-based killing or automatic retry
+would introduce unsafe assumptions and is absent. No persistent scheduler or
+multi-host distributed-state guarantee is claimed.
+
+* Results, artifacts, errors and provenance
+Terminal envelopes use =wb.interactive.result.v1= and include task_id, state,
+result, artifacts, error, provenance and logs. Successful envelopes also record
+request/allowlist validation, fixed-backend execution, generated-code nonexecution,
+host-execution nonpermission and output_approval=not-recorded. A succeeded backend
+task does not mean the user approved its scientific interpretation or outputs.
+
+The numeric result contains integral, analytical_integral (key analytic_integral),
+absolute_error and a synthetic 101-point series. It integrates exp(-rate*x) using
+the composite trapezoidal rule. Analytical reference is -expm1(-rate*upper)/rate,
+or upper at zero rate. Artifacts are numerical_result (application/json) and
+proposed_code (text/x-python). The code artifact is an inert reproducibility
+proposal; the backend executes its own fixed implementation instead.
+
+Recipe results contain recipe and executed=false. Artifacts are plot_recipe
+(application/json) and proposed_code (text/x-python). The strict recipe has only
+schema, operation=plot, dataset_id, x, y, color_mode. validate_plot_recipe binds
+it to host-approved metadata. apply_plot_recipe(recipe, datasets, approved=True)
+selects finite matching sequences of at most one million rows in memory. The
+default denies application. No code/expression/URL/path evaluator, persistence
+or raw-value logging exists in this trusted selector. The approval boolean is
+a caller assertion, not an authenticated human-approval record.
+
+Artifacts expose short IDs, media type, byte count and SHA-256. Retrieval checks
+membership, no-follow routes, actual size and hash; read bound is one MiB. The
+API never returns task filesystem paths. Logs contain fixed timestamped event
+codes, not raw exceptions, environment, numerical arrays or arbitrary agent text.
+ProtocolError exposes bounded code/message via as_dict(). Error classes preserve
+unknown/invalid state, permissions, unsupported operation/schema, unsafe path,
+not-ready, integrity failures and backend launch/exit failures. Request-integrity
+failure is demonstrated with a real worker after valid persisted-input tampering.
+
+Provenance records request SHA-256, normalized parameters/policy, operation,
+interface version, Python version/implementation, code-file hashes, completion
+time and actual fixed backend. Hashes detect ordinary changes; they are not
+signatures, authorship proofs or protection from a malicious same-user owner.
+Scientific result equality is tested for repeated same-build synthetic inputs;
+floating-point accuracy uses an analytical tolerance rather than exact real-number
+equality. Independent runtime environments may have ordinary numerical differences.
+
+* Isolation threat model and deployment obligations
+| Boundary | Implemented restriction | Unresolved or external duty |
+|----------+-------------------------+-----------------------------|
+| Filesystem and mounts | No task-selected paths; selected task root; mode0700 task dirs; no-follow link routes; fixed artifact IDs | Same UID can inspect accessible mounts/files; no OS mount namespace or private-data ACL configured |
+| Read/write | Workers write task records/artifacts; no external input-file operation | Process still has account-level permissions; caller must place it under a restricted identity/container |
+| Process | Fixed worker, no request Python/shell/imports; cooperative cancellation | No seccomp/user namespace or adversarial process separation; same-UID agent is not contained |
+| Network | No network client, listener, URL operation or provider call in the template | No kernel egress denial is installed; the Python process retains environment-granted network ability |
+| Host execution | Generated Python is inert text; only strict recipe selection can be explicitly approved | A user can independently run copied code; trusted host must enforce its own approval/UI policy |
+| Logs/errors | Fixed events and generic bounded errors; credentials omitted from worker environment | Approved metadata itself may be confidential; task store is not safe to publish automatically |
+| Notebooks/artifacts | Code MIME is text; private arrays never sent by the metadata contract | Renderers must use inert display; saved notebook outputs and plots can reveal data |
+| Public source | Synthetic examples; no private datasets, Profiles, credentials, research code or absolute workspace paths | Publication and deployment review remain separately authorized operations |
+
+For stronger Configuration A isolation use separate identities/containers with
+no private data mount in the agent container, narrow read-only code mounts and
+a dedicated writable output store. Enforce outbound network restrictions outside
+this Python API. A host-local trusted executor sees only the approved local data
+references and validates the operation before execution. For Configuration B,
+putting Jupyter and an unrestricted agent in one container/UID defeats that
+separation; use distinct permissions/containers or accept the explicitly local
+trusted synthetic-only reference scope. Containerization alone is insufficient.
+
+* Verification and next development
+The documented suite exercises actual worker state/result/artifact retrieval,
+analytical numerical accuracy, same-build deterministic result replay, real
+queued/running cancellation with process completion, capability/resource denials,
+corrupted persisted-request failure, sanitized launch failure, inert recipes and
+explicit approval, artifact tamper/path/symlink failures. Results and environment
+belong to the consumer's evidence record, outside this distributable source.
+
+Future priorities: authenticated replaceable transport; durable stale-worker
+reconciliation and explicit retention/quota policy; kernel-enforced deployment
+recipes tested on actual Docker hosts; execution adapters beyond the implemented
+read-only native-reference inspection. None is already implemented by a
+protocol description. No continuous service, hook installation or public release
+follows from this template.
+
+Project direction and new common-work MIT: Gunwoo Park.

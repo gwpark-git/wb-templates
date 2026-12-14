@@ -1,0 +1,4 @@
+{
+  "application": "research-website", "outputs": ["html"],
+  "audience": "Researchers", "execution": "disabled", "deployment": "none"
+}

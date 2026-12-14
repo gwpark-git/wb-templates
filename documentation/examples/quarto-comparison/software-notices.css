@@ -1,0 +1,46 @@
+/* Compact two-column credits. Keep a complete revision selectable even in narrow views. */
+#software-notices table {
+  width: 100%; table-layout: fixed; border-collapse: collapse;
+  text-align: left; line-height: 1.48;
+}
+#software-notices th, #software-notices td {
+  border: 0; padding: .6em .7em; vertical-align: middle;
+  overflow-wrap: anywhere; word-break: normal;
+}
+#software-notices thead th {
+  text-align: center; border-bottom: 1px solid #87939b; font-weight: 700;
+}
+#software-notices tr > :first-child { width: 22%; font-weight: 700; }
+#software-notices tbody tr:nth-child(even) > td {
+  background: rgba(108,124,138,.09);
+  print-color-adjust: exact; -webkit-print-color-adjust: exact;
+}
+#software-notices td code { white-space: normal; overflow-wrap: anywhere; font-size: .92em; }
+#software-notices tr { break-inside: avoid; }
+.reveal #software-notices table { font-size: .56em; line-height: 1.32; }
+.reveal #software-notices td { text-align: left; }
+@media (max-width: 680px) {
+  #software-notices tr > :first-child { width: 29%; }
+}
+
+/* Short identifiers in the narrative resolve to complete, copyable values here. */
+#file-hashes { margin-top: 1.15em; font-size: .86rem; }
+#file-hashes p { margin: .25em 0; }
+#file-hashes table { font-size: .79rem; line-height: 1.35; }
+#file-hashes th, #file-hashes td { padding: .42em .36em; text-align: left; }
+#file-hashes col { width: auto !important; }
+#file-hashes thead th { text-align: left; }
+#file-hashes tr > :first-child { width: 12%; }
+#file-hashes tr > :nth-child(2) { width: 18%; }
+#file-hashes td code { font-size: 1em; background: transparent; padding: 0; color: inherit; }
+@media (min-width: 1000px) {
+  body:not(.reveal-viewport) #file-hashes td code { font-size: 12px; }
+}
+.reveal #file-hashes { margin-top: 18px; }
+.reveal #file-hashes p { font-size: 18px; margin: 0 0 4px; }
+.reveal #file-hashes table { font-size: 14px; line-height: 1.18; }
+.reveal #file-hashes td code { font-size: 15px; white-space: normal; }
+@media (max-width: 680px) {
+  #file-hashes tr > :first-child { width: 23%; }
+  #file-hashes tr > :nth-child(2) { width: 25%; }
+}

@@ -7,6 +7,10 @@ the license and notices applicable to its contents.
 
 | Material | Grant and attribution | Exceptions and standalone copies |
 |---|---|---|
+| [Org workspace](research-ui/LICENSE) | Child MIT grant. Keep the [notice](research-ui/NOTICE.md). | The offline build includes other libraries. Keep its generated acknowledgements, including math and font terms. |
+| [Local task library](agent-interface/LICENSE) and [documentation tools](scientific-publishing/LICENSE) | First-party MIT. Keep the [task](agent-interface/NOTICE.md) and [publishing](scientific-publishing/NOTICE.md) notices. | Neither user inputs nor tools installed to run these examples acquire the source license. |
+| [Learning exercises](methods/README.md) | Each new exercise includes its own MIT text. | Referenced Plugins are separate distributions. |
+| [Ontology Template](ontology/README.md) and [worked decision](methods/ontology-decisions/README.md) | Gunwoo Park. Retain the [child MIT grant](ontology/LICENSE) and [notice](ontology/NOTICE.md) for the definitions, illustration and example records. | For the linked worksheet and slides retain the [MIT license](methods/ontology-decisions/views/LICENSE), [Template notice](methods/ontology-decisions/views/NOTICE.md) and [renderer notices](methods/ontology-decisions/views/THIRD_PARTY_NOTICES.md). The separate wb-ontology Plugin retains its own terms. |
 | Collection guides, workspace scaffold and synthetic three-role example | Root MIT for project-owned material directed by Gunwoo Park | The independently copyable [Studio kit](wb-studio/README.md) carries its own license. |
 | `wb-python` SDK | [MIT](wb-python/LICENSE) for the selected first-party SDK | Carry the package [notice](wb-python/NOTICE.md) with a detached copy. Optional dependencies retain their own terms. |
 | `wb-bd-mc` | [Package MIT](wb-bd-mc/LICENSE) preserves the original 2020 and current attribution | The combined package and its wheels carry this grant. [Notices](wb-bd-mc/NOTICE.md) cover retained Apache-2.0 HI, PCG32 and other sources. |
@@ -25,3 +29,7 @@ substitute. The documentation examples embed font subsets in rendered artifacts.
 The cited paper's CC BY notice does not license separate source/data/model files.
 
 Gunwoo Park holds the rights to his mBLA and BD–MC projects and directs selection of this source edition. Historical origin notes identify the scope known at the time of those editions. The grants and third-party notices shipped with each selected component govern reuse.
+
+## When making another distribution
+
+The previous distribution includes inherited mBLA solver material, validation fixtures and embedded reference results. Review the [original conditions](wb-mbla/LICENSE) and obtain the necessary permission before republishing restricted material. Treat the [EOS measurements and plots](examples/bdmc-eos/README.md) separately, too. The presence of earlier copies or a successful integrity check does not grant redistribution rights. This update adds no solver or measurement data.

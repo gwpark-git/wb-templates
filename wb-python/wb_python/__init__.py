@@ -10,7 +10,7 @@ from .workbench import Workbench
 from .local import LocalTransport
 from .templates import TemplateCatalog
 
-__version__ = "0.9.0"
+__version__ = "0.10.0"
 __all__ = ["Workbench", "WorkbenchError", "ProfileAccess", "SessionReference",
            "RequestReference", "RequestSpec", "build_request", "resolve_session_reference",
            "ReceiptLog", "ArtifactAccess", "ArtifactRegistration", "ExistingBootstrap", "WIRE_VERSION",

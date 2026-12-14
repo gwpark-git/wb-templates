@@ -1,0 +1,13 @@
+{
+  "schema": "wb.ui.math.v1",
+  "engine": "MathJax",
+  "version": "3.2.2",
+  "output": "svg",
+  "packages": ["base", "ams", "configmacros", "noundefined"],
+  "tags": "ams",
+  "fontCache": "local",
+  "macros": {},
+  "limits": {"maxEquationCharacters": 16000, "maxDocumentEquations": 256, "maxMacros": 1000, "maxBuffer": 20000, "maxConfiguredMacros": 32},
+  "remote_loading": false,
+  "unsafe_tex_extensions": false
+}

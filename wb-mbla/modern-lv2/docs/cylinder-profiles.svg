@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="340" viewBox="0 0 900 340" role="img" aria-labelledby="title description">
+  <title id="title">Where the two stored mBLA profiles are sampled</title>
+  <desc id="description">Longitudinal half-section of a hollow fibre in a full CASE1 or CASE2 cylinder record. With wall volume fraction selected, a circle indicates one of 200 axial stations along the membrane. A square marks one of 400 radial samples from the wall towards the axis at the outlet only. Moving the axial probe cannot move the radial section. Positions are schematic.</desc>
+  <defs>
+    <pattern id="membrane" patternUnits="userSpaceOnUse" width="10" height="10">
+      <path d="M-1 1L1 -1M0 10L10 0M9 11L11 9" stroke="#69849B" stroke-width="1.4"/>
+    </pattern>
+  </defs>
+  <g font-family="DejaVu Sans, sans-serif" fill="#061C3F">
+    <text x="30" y="33" font-size="21" font-weight="bold">mBLA · Full CASE1 or CASE2 cylinder record</text>
+    <text x="867" y="33" font-size="16" text-anchor="end">Hollow fibre · longitudinal half-section</text>
+    <path d="M88 89H654V229H88Z" fill="#DCEAF5" fill-opacity="0.62"/>
+    <path d="M88 89H654" fill="none" stroke="#415B74" stroke-width="1.6" stroke-dasharray="10 6"/>
+    <text x="370" y="78" text-anchor="middle" font-size="17">Fibre axis</text>
+    <path d="M88 89V229" stroke="#69849B" stroke-width="1.4"/>
+    <rect x="88" y="229" width="566" height="17" fill="url(#membrane)" stroke="#415B74" stroke-width="1.2"/>
+    <path d="M88 229H654" stroke="#113F70" stroke-width="5"/>
+    <path d="M654 229V89" stroke="#A8491B" stroke-width="5"/>
+    <text x="88" y="77" text-anchor="middle" font-size="18" font-weight="bold">Inlet</text>
+    <text x="654" y="77" text-anchor="middle" font-size="18" font-weight="bold">Outlet</text>
+    <text x="88" y="273" text-anchor="middle" font-size="17">z/L = 0</text>
+    <text x="654" y="273" text-anchor="middle" font-size="17">z/L = 1</text>
+    <text x="370" y="273" text-anchor="middle" font-size="17">Membrane wall</text>
+    <g fill="#113F70">
+      <path d="M355 202H175M385 202H565" stroke="#113F70" stroke-width="2"/>
+      <path d="M164 202L178 196V208ZM576 202L562 196V208Z"/>
+      <path d="M370 177V226" stroke="#113F70" stroke-width="2"/>
+      <circle cx="370" cy="229" r="8" stroke="#FAF9F5" stroke-width="2.5"/>
+      <text x="370" y="142" text-anchor="middle" font-size="21" font-weight="bold">Axial wall profile</text>
+      <text x="370" y="166" text-anchor="middle" font-size="17">200 stations along the wall</text>
+    </g>
+    <g fill="#913B14">
+      <path d="M625 189V120" stroke="#A8491B" stroke-width="2"/>
+      <path d="M625 110L619 123H631Z"/>
+      <text x="616" y="160" font-style="italic" text-anchor="end" font-size="18">y/R</text>
+      <rect x="647" y="150" width="14" height="14" stroke="#FAF9F5" stroke-width="2.5"/>
+      <text x="677" y="139" font-size="21" font-weight="bold">Radial profile</text>
+      <text x="677" y="165" font-size="17">400 samples</text>
+      <text x="677" y="190" font-size="17" font-weight="bold">Outlet only</text>
+      <text x="677" y="235" font-size="16">y/R = 0</text>
+    </g>
+    <text x="450" y="319" text-anchor="middle" font-size="20" font-weight="bold">Moving the axial probe leaves the radial section at the outlet.</text>
+  </g>
+</svg>

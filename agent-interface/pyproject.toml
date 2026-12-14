@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wb-agent-interface"
+version = "0.2.0"
+description = "Bounded asynchronous scientific task contracts for interactive clients"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{name = "Gunwoo Park"}]
+
+[tool.setuptools]
+packages = ["wb_interactive"]

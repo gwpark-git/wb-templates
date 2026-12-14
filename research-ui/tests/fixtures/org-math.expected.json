@@ -1,0 +1,89 @@
+{
+  "algorithm": "unique-safe-label else FNV1a32 UTF8 exact original latex + one-based identical-latex occurrence",
+  "fnv_vectors": {
+    "empty": "811c9dc5",
+    "a": "e40c292c",
+    "korean": "f23321d5"
+  },
+  "equations": [
+    {
+      "id": "tex:a3f8f1a4:1",
+      "latex": "D=k_B T\\mu",
+      "source": "$D=k_B T\\mu$",
+      "startOffset": 152,
+      "endOffset": 164,
+      "lineStart": 6,
+      "lineEnd": 6,
+      "display": false,
+      "diagnostics": []
+    },
+    {
+      "id": "label:eq:force",
+      "latex": "\\begin{equation}\nF=\\zeta U\\label{eq:force}\n\\end{equation}",
+      "source": "\\begin{equation}\nF=\\zeta U\\label{eq:force}\n\\end{equation}",
+      "startOffset": 188,
+      "endOffset": 245,
+      "lineStart": 8,
+      "lineEnd": 10,
+      "display": true,
+      "environment": "equation",
+      "label": "eq:force",
+      "diagnostics": []
+    },
+    {
+      "id": "tex:1bbf1ae3:1",
+      "latex": "\\eqref{eq:force}",
+      "source": "$\\eqref{eq:force}$",
+      "startOffset": 273,
+      "endOffset": 291,
+      "lineStart": 12,
+      "lineEnd": 12,
+      "display": false,
+      "diagnostics": []
+    },
+    {
+      "id": "tex:707df470:1",
+      "latex": "\n\\Omega=\\frac{F}{6\\pi\\eta aU}\n",
+      "source": "\\[\n\\Omega=\\frac{F}{6\\pi\\eta aU}\n\\]",
+      "startOffset": 293,
+      "endOffset": 327,
+      "lineStart": 13,
+      "lineEnd": 15,
+      "display": true,
+      "diagnostics": []
+    },
+    {
+      "id": "tex:beff5817:1",
+      "latex": "x^2+y^2",
+      "source": "$$x^2+y^2$$",
+      "startOffset": 329,
+      "endOffset": 340,
+      "lineStart": 17,
+      "lineEnd": 17,
+      "display": true,
+      "diagnostics": []
+    },
+    {
+      "id": "tex:f40c425c:1",
+      "latex": "q",
+      "source": "$q$",
+      "startOffset": 362,
+      "endOffset": 365,
+      "lineStart": 18,
+      "lineEnd": 18,
+      "display": false,
+      "diagnostics": []
+    },
+    {
+      "id": "tex:f40c425c:2",
+      "latex": "q",
+      "source": "$q$",
+      "startOffset": 370,
+      "endOffset": 373,
+      "lineStart": 18,
+      "lineEnd": 18,
+      "display": false,
+      "diagnostics": []
+    }
+  ]
+}

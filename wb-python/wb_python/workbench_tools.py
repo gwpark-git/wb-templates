@@ -275,7 +275,7 @@ class WorkbenchTools(ReadTools):
                 " You are operating a general-purpose Workspace Session. A Multiagent Case is optional "
                 "and ordinary work proceeds independently. Environment designation governs coordination "
                 "and canonical integration. Start from the workspace entry and relevant owner indexes. In an existing wb consumer, "
-                "look for AGENTS.md and workbench_knowledge/INDEX.org, then discover current procedures, "
+                "look for AGENTS.md and the local documentation index, then discover current procedures, "
                 "plugin SKILL.md files, template and application catalogs. Read relevant sources before acting. "
                 "Use wb_discover to search, wb_open or wb_open_many to read directly, and wb_follow for relative links. "
                 "Prefer exact headings or short source sections; consult a known document ID again only when its wording matters. "

@@ -1,0 +1,18 @@
+{
+  "boxes": [
+    {
+      "box": "X",
+      "shelf": "North"
+    },
+    {
+      "box": "Y",
+      "shelf": "South"
+    },
+    {
+      "box": "Z",
+      "shelf": "West"
+    }
+  ],
+  "terms": "Room access only",
+  "reviewed": "1171aba5cf6cfbb0b025ce34adea0680150b01a44fa89bbba700e3162277c662"
+}

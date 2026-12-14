@@ -1,0 +1,5 @@
+[
+  {"id":"synthetic-note", "type":"report", "title":"Synthetic diffusion verification note (demonstration only)",
+   "author":[{"literal":"wb synthetic example"}], "issued":{"date-parts":[[2026]]},
+   "publisher":"Locally generated example; not a research publication"}
+]

@@ -1,0 +1,15 @@
+#+title: What the receiver retained
+#+language: en
+
+* What can I recover?
+
+Use the original action and its matching receipt at the same receiver.
+Equal wording or equal output cannot replace that association.
+
+| Receipt | Action | Receiver | Generation | Output |
+|---------+--------+----------+------------+--------|
+| First   | A      | Desk     | 1          | two    |
+| Second  | B      | Desk     | 1          | two    |
+
+A second inspection of First is another observation of A. A new effect
+was requested only for B. These are invented records for a reading exercise.

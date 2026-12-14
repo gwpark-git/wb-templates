@@ -1,0 +1,23 @@
+{
+  "schema": "wb.knowledge-selection.v1",
+  "sources": [
+    {
+      "id": "index",
+      "owner": "example",
+      "path": "index.org",
+      "sha256": "39b6aac6a593ee35137c2c6ee4ff0574db4591284dc30eda98dbf82cc54889cb",
+      "related": [
+        "clock"
+      ]
+    },
+    {
+      "id": "clock",
+      "owner": "example",
+      "path": "clock.org",
+      "sha256": "be0f77a585be1f7b86443c1fd9edbd6020b7bc218aef501e0508ddddcf2e7d14",
+      "related": [
+        "index"
+      ]
+    }
+  ]
+}

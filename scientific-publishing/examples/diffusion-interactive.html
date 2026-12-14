@@ -1,0 +1,10 @@
+<html lang="en"><head><meta charset="utf-8"><title>Precomputed analytic diffusion relation</title>
+<style>body{font:18px sans-serif;background:white;color:#20272c}canvas{max-width:100%}label{display:block}</style></head>
+<body><label>Diffusivity D: <input type="range" id="diffusivity" min="0.1" max="1" step="0.1" value="0.5"><output id="value">0.5</output></label>
+<canvas width="720" height="270" id="plot" aria-label="Mean square displacement versus time"></canvas>
+<p>Synthetic analytic relation: MSD = 2 D t. No kernel, simulation or network request.</p>
+<script>
+const input=document.getElementById('diffusivity'), output=document.getElementById('value'), canvas=document.getElementById('plot'), ctx=canvas.getContext('2d');
+function draw(){const d=Number(input.value);output.value=d.toFixed(1);ctx.clearRect(0,0,720,270);ctx.strokeStyle='#20272c';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(65,20);ctx.lineTo(65,225);ctx.lineTo(690,225);ctx.stroke();ctx.fillStyle='#20272c';ctx.font='18px sans-serif';ctx.fillText('Time',350,260);ctx.fillText('MSD',6,20);ctx.fillText('0',45,245);ctx.fillText('1',675,245);ctx.fillText('2',40,30);ctx.strokeStyle='WB_ACCENT';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(65,225);ctx.lineTo(690,225-200*d);ctx.stroke();canvas.dataset.diffusivity=String(d);}
+input.addEventListener('input',draw);draw();
+</script></body></html>

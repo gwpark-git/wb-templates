@@ -1,0 +1,29 @@
+{
+  "schema": "wb.notebook.events.v1",
+  "notebook": "5006b7a676931dd7196c7595618ce5979dd0e274305dacc57fe40c2351ab3b6d",
+  "events": [
+    {
+      "operation": "example-operation",
+      "turn": "example-turn",
+      "session": "example-session",
+      "state": "completed",
+      "request": {
+        "schema": "wb.jupyter.cell-request.v2",
+        "cell_id": "ask",
+        "cell_type": "code",
+        "source": "# Request: Which interval gives a slope of two?\n# Please distinguish the observed samples from the fit.",
+        "base_sha256": "64bb5ee7dca4e4c1ad89280bdcbae9e4a00c174cf11ab1e56ddab117e0788ff5",
+        "edit_id": "example-operation",
+        "notebook_ref": "panel-id",
+        "instruction": "Which interval gives a slope of two?\nPlease distinguish the observed samples from the fit.",
+        "placement": "below"
+      },
+      "result": {
+        "kind": "markdown",
+        "sha256": "032e3d863ec80e132d09162aedf1c5d08b7193188d001c701b918bdbdb607e7e",
+        "bytes": 280
+      }
+    }
+  ],
+  "revisions": []
+}

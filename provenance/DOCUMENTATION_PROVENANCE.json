@@ -12,14 +12,19 @@
     "translation_maintenance": "Manual, complete root/selected new child editions; detailed child guides primarily English. No native-speaker review claimed."
   },
   "current_revision": {
-    "date": "2026-12-11",
-    "collection": "0.6.0",
-    "public_comparison_parent": "a49049cb13b7de6ca5a9caeb058b080bd2611985",
+    "date": "2026-12-14",
+    "collection": "0.8.0",
+    "public_comparison_parent": "5f42918cd079e2e386f7d9ccad22c99175e76f77",
     "reviewed_sources": [
-      "Published scientific contracts, estimator definitions and retained fixtures",
-      "Public SDK interfaces and package metadata",
-      "Studio generator and synthetic role definitions"
-    ]
+      "Synthetic measurement reader and retained pressure observations",
+      "mBLA profile sampling and SDK request validation",
+      "Quarto comparison inputs, slides, notices and full file identifiers",
+      "Ontology Template 1.0.0, the review and archive records, the paired Quarto exercise and replay checks",
+      "Saved Notebook reading and print, Org workspace and task handoff",
+      "Notebook style and optional controls, public SDK 0.10.0 and optional ApplicationLink",
+      "Separate exercises for research review, relationship reading, decision coverage, operation recovery and periodic maintenance"
+    ],
+    "ontology_assistance": "Gunwoo Park directed the work. OpenAI Codex (gpt-6.3-astra) assisted with the lesson, software checks, collection changes and translations. The records are instructional examples."
   },
   "standard_legal_texts": "The retained license grants and notices preserve the original source material.",
   "files": [
@@ -31,55 +36,96 @@
     {
       "path": "CITATION.cff",
       "author": "Gunwoo Park project direction; original research scripts/style researcher-authored, third-party attribution retained",
-      "sha256": "46eeb5b657cbfc20fae7e80e05aed04da3d700493046f261c3cf31e7c2800578"
+      "sha256": "bb817b5db2c3cb5f2efb1ecd3f1a9ec662c48eea853deb70d17308d839feabd9"
     },
     {
       "path": "LICENSE_SCOPE.md",
       "author": "Gunwoo Park project direction",
-      "sha256": "ae8201dcf5c7a4aedfbd59c069d2478e9a043c52b1d269cdd3dfb9ae59e01c7b"
+      "sha256": "8a1dfa9e1047b1c3b020d196d63ee6111ddee9f4c9d0a25a9054b53ed79eb184"
     },
     {
       "path": "NOTICE.md",
-      "sha256": "0e2bf408bfb5231ef3c8d8b900610a538e1509ea092715a8f01c4c61d0328cd2"
+      "sha256": "91d9e65cf6cc84368cf972e8a95c6169247fd0619026de0ffe7bf7583d9e9b63"
     },
     {
       "path": "PACKAGING.org",
       "author": "Gunwoo Park project direction; original research scripts/style researcher-authored, third-party attribution retained",
-      "sha256": "1aa936d6050c5a6f05afb0056bb1cda3a06342eff2a712c374f7694132a41570"
+      "sha256": "b476e59eeadce6acff6e8f9893222105a3ff6fc7b1a59dfd716f681c5c2a3634"
     },
     {
       "path": "README.de.md",
-      "sha256": "9c55fad9c2d6de6c12c98a1e412ea571be4d3cee7c1b80e98edee5f820215027"
+      "sha256": "1966e5aa0e0327806bfe6724599299ca511c5e9a5cd48490cd82ab38edd19c4e"
     },
     {
       "path": "README.ko.md",
       "author": "Gunwoo Park project direction; original research scripts/style researcher-authored, third-party attribution retained",
-      "sha256": "4bd57298d470cd34760c0ce4580f484869efb0b1b0e96d667d3fda3a3f4c2820"
+      "sha256": "4490ba1a157b8b2f91d605820aa4d98bcb065fe4ebe0ee80da3afe8cb1e57304"
     },
     {
       "path": "README.md",
       "author": "Gunwoo Park project direction; original research scripts/style researcher-authored, third-party attribution retained",
-      "sha256": "29128f627b0562e5f2bff9c51537f7b378c0906dd50d857ca5caa37801b03149"
+      "sha256": "1ea2ef8b2d27bca23c48d96e16ff3deef5683d4a8e9ddb76b483e664525cebe9"
+    },
+    {
+      "path": "agent-interface/AGENTS.md",
+      "sha256": "f8a28c29d90b92955f4278e24b483f8b17944019f68479813732863e6e38e5b8"
+    },
+    {
+      "path": "agent-interface/NOTICE.md",
+      "sha256": "870fb2fd205edecb7e924625f03595ef9566b050d6edc40bbc6923911b90e383"
+    },
+    {
+      "path": "agent-interface/README.ko.md",
+      "sha256": "65175270daf266e1c97d8944ca5b3f2a9774bfffed727126a1475dfadd0d6ef0"
+    },
+    {
+      "path": "agent-interface/README.md",
+      "sha256": "37ab0b6f2abf090c82d72deaf24a260bfbd73484df772ada54d3b51f2d311956"
+    },
+    {
+      "path": "agent-interface/docs/ADAPTERS.org",
+      "sha256": "a70965d8a8fb7ed15f72d81169a87488ca64642b09879a8549fc75c698d69c9a"
+    },
+    {
+      "path": "agent-interface/docs/ARCHITECTURE.org",
+      "sha256": "7bdd994aafbab69541553bec2dc27271fda550610cf414b3e9f775b8f31e5073"
+    },
+    {
+      "path": "agent-interface/examples/wb_diffusion_demo/README.md",
+      "sha256": "5931ccd6f00e3593d32dcff678a6812d13907cb9fa96624019ba8d5862c22438"
     },
     {
       "path": "documentation/README.md",
-      "sha256": "cca5dd8371ac8ebcfaa5dfa135001df5738b32f7b6ba186ce901b92a2a2a6ecd"
+      "sha256": "fea6fb7c12b3d34296bfde9e2d8ba3775946af7b5b43f610f556696612ad7861"
     },
     {
       "path": "documentation/changes-0.6.0.md",
       "sha256": "439d679b6799c6bccdc5f68a0341b3f30a7c444b0c9a09f79aefdf73dd236839"
     },
     {
+      "path": "documentation/changes-0.6.1.md",
+      "author": "Project direction by Gunwoo Park. Third-party attribution retained.",
+      "sha256": "383dd0e98a1dad4bdca8f40c12954db744de2420c309dfb4a591347e8106f2c5"
+    },
+    {
+      "path": "documentation/changes-0.7.0.md",
+      "sha256": "2ee5ae587135a334af846bf501215993fe7f05f41bdc802c8ed2f03e8e79552a"
+    },
+    {
+      "path": "documentation/changes-0.8.0.md",
+      "sha256": "96ba421deafcec83ab888dd3d995983db9df88100ce08803ea672f4d37b9fb8e"
+    },
+    {
       "path": "documentation/collection-guide/_guide.md",
-      "sha256": "4c0ffe775bfa71792455fc6e4489145735205a518d8b14ff317feecaffe4808a"
+      "sha256": "82eb44e7c342b144ed15b568c52227e92969963a1b5fb0c56967c53a15fbb510"
     },
     {
       "path": "documentation/collection-guide/_reference.md",
-      "sha256": "ea17c056d84ed250bb6706fdb704885b29dd7ed213646c7990bc377878de3950"
+      "sha256": "925e1948318af9fda82c89fd4cc3bddd3144121fbed1613b6947be5c559ece1f"
     },
     {
       "path": "documentation/collection-guide/report.qmd",
-      "sha256": "07567681202cc7aa01471718c764641ca48bdb851643d16f87baf38469f9d945"
+      "sha256": "d81538af3c4825cf95388bb1d9d27681a16b8a121339a85e2617a61128ade0a3"
     },
     {
       "path": "documentation/examples/python-package/README.md",
@@ -95,15 +141,20 @@
     },
     {
       "path": "documentation/examples/quarto-comparison/README.md",
-      "sha256": "0c9f983b2a619c6f5c34c8161ddaf1ca530818e4efd6174ab5f71bf30e9a71b0"
+      "sha256": "ffe00c4f351a5edc3287f14725cbf723e614bc12c944009ef4cf0dbdcb8ea666"
     },
     {
       "path": "documentation/examples/quarto-comparison/THIRD_PARTY_NOTICES.md",
-      "sha256": "c4f87528ff600b9415310bc743897748a7187381c021d96f10bef3ef9d1f10df"
+      "sha256": "b239b8ce42a6819c5c76eac83d40f5a0f1c0e70d48aa4f758ec8d30cb7f24696"
     },
     {
       "path": "documentation/examples/quarto-comparison/_code.md",
       "sha256": "9463eec3c922c1018a1203d58ce04841ee89b1d245b14c1e9fcb4c465c6958ca"
+    },
+    {
+      "path": "documentation/examples/quarto-comparison/_digests.md",
+      "author": "Project direction by Gunwoo Park. Third-party attribution retained.",
+      "sha256": "80203b9e7e2faba49a2a1305a2b7cc35fb1bdd8ce8ef63468d4c76c4c97ef9b7"
     },
     {
       "path": "documentation/examples/quarto-comparison/_guide.md",
@@ -115,7 +166,12 @@
     },
     {
       "path": "documentation/examples/quarto-comparison/_publication-info.md",
-      "sha256": "9ffba3bba7910a72eed4cb9de7a879c5f21066904ecc377a78ab2c68fdede705"
+      "sha256": "e12f078d4437e0f7cb0e7032fdd9e9d233dee7a57f16be1b900e468f94d33698"
+    },
+    {
+      "path": "documentation/examples/quarto-comparison/_quarto.yml",
+      "author": "Project direction by Gunwoo Park. Third-party attribution retained.",
+      "sha256": "df18ec8377bf9f1c4c175ea96297b328c8ae23499f7d397b239f390e899b5030"
     },
     {
       "path": "documentation/examples/quarto-comparison/_results.md",
@@ -126,32 +182,42 @@
       "sha256": "5c6f6506952081bdcd18ad9df1a32c809fac185ea77306dc4dabffbf98dd0338"
     },
     {
+      "path": "documentation/examples/quarto-comparison/_software-notices.md",
+      "author": "Project direction by Gunwoo Park. Third-party attribution retained.",
+      "sha256": "52710002815ac49e99604b703f4dd6ac3d6de843befc7ecf9aff2d8745c0d254"
+    },
+    {
       "path": "documentation/examples/quarto-comparison/figures/comparison.pdf",
       "sha256": "b977120be8844a7146191432a6c0506762575e71bb6be2de7d2e159c9c65f22a"
     },
     {
       "path": "documentation/examples/quarto-comparison/report.html",
-      "sha256": "7019fc5e1ba5dace1cc2fec107c29d4fb78e0291c0b5f4ffc42d2137b268099e"
+      "sha256": "1c16e4637b501e57074e2a4a90856e168194275c3e6f864051e40329d0adee5f"
     },
     {
       "path": "documentation/examples/quarto-comparison/report.qmd",
-      "sha256": "c0e575a96188e4c56fdc0381a18422c404f628f9039678a148552757f7b74743"
+      "sha256": "06936c4c5eab1e112191bf2360b9342254f8941467da677efcb2644456c52026"
     },
     {
       "path": "documentation/examples/quarto-comparison/slide-navigation.html",
-      "sha256": "b0237bc724b9ffc284852cc62c1ae6528af02c92f7b617c77f7073ff45ca5614"
+      "sha256": "d5d9c90639aab2c65b5ec991d6915f3e582d050c77e10409a0d9a3a48937208a"
     },
     {
       "path": "documentation/examples/quarto-comparison/slides.html",
-      "sha256": "a543a8dc932a50fbf48e0492c70d94fb950c1b3aff952fc5cdda36004542e2d7"
+      "sha256": "c7249f8e14effb772dc6afab563b20bc89a2f119d6c17e30a785f756a6e69ee7"
     },
     {
       "path": "documentation/examples/quarto-comparison/slides.pdf",
-      "sha256": "995dd04a0bd03636fc5616da5022e25bf3d8b49ece64ac525a55af4a1d606897"
+      "sha256": "83a2988506c707dabdd83e86f94543cb1ee303b40a644032e221ba1d251ba2db"
     },
     {
       "path": "documentation/examples/quarto-comparison/slides.qmd",
-      "sha256": "a13dc360f1bfb283a8506c266200cbd5b357ba6812c865fbd9064e2b96a8385c"
+      "sha256": "365c0ab2e077268f7884e2881965bfb84c9ad54b5017f0003f8a17fc68ef7575"
+    },
+    {
+      "path": "documentation/examples/quarto-comparison/software-notices.css",
+      "author": "Project direction by Gunwoo Park. Third-party attribution retained.",
+      "sha256": "65a3904dd9c2719d799bc9d0501ca33342012bc70fc6ee0ff7e0b9c5d503440e"
     },
     {
       "path": "documentation/examples/quarto-comparison/title-slide.html",
@@ -171,7 +237,7 @@
     },
     {
       "path": "documentation/wb-python-preset.md",
-      "sha256": "4f4e31f08f653e28d6f6bdec0856fa949cb1e214bddca0c9092e2a2c2120da4e"
+      "sha256": "4ec6d2bcf5e6db8e7598794304b20a9a1d2da6fd28c2f0bee1be09bf34ada799"
     },
     {
       "path": "examples/affiliated-agents/README.md",
@@ -194,19 +260,123 @@
       "sha256": "af6c502f0f7ea4bb5538241e44e2680a327ae08ec68b5328d6eb09d9dcfdaffe"
     },
     {
+      "path": "methods/README.md",
+      "sha256": "82772804f1816f185ba256c30be204cbe75798ce0c663bf524646991cef54c95"
+    },
+    {
+      "path": "methods/decision-coverage/README.md",
+      "sha256": "f038d750a6e60f5c6096a0611341944e516637698083293f474de68761ab1685"
+    },
+    {
+      "path": "methods/ontology-decisions/README.md",
+      "sha256": "8e6437ef039eb1ab5b9016abbadc58769310da34d8b5cf52d281b567a4a929e7"
+    },
+    {
+      "path": "methods/ontology-decisions/report.qmd",
+      "sha256": "b01bf5b52edb7085d0a74ea295a08dbd5b31dac092a7925f6a33f1630632b8cc"
+    },
+    {
+      "path": "methods/ontology-decisions/slides.qmd",
+      "sha256": "96b20c44fffeff00d9d9b0b522afab67201212f6b689756c6a6b90827291b243"
+    },
+    {
+      "path": "methods/ontology-decisions/views/NOTICE.md",
+      "sha256": "6a664211ff7673c905cd334285a23beab8637b1cad7e49aaf7e2336a3e261221"
+    },
+    {
+      "path": "methods/ontology-decisions/views/THIRD_PARTY_NOTICES.md",
+      "sha256": "7e3532f76538cccb22ff96ed7a246a50e47824ed013c972666750d160f4da2d7"
+    },
+    {
+      "path": "methods/ontology-decisions/views/report.html",
+      "sha256": "e2ab3695d0d34c31336ed653dab240ecb5afa7d3ade9bea6a21638ddbd90bb25"
+    },
+    {
+      "path": "methods/ontology-decisions/views/slides.html",
+      "sha256": "75111fe46734679e10670b94578fc77432167ac8cca1e23f197b5001d57212ba"
+    },
+    {
+      "path": "methods/operation-recovery/README.md",
+      "sha256": "3f488d3d195a09c54ce6e4a567f30c0a44633ede8ab654de6c3626aa9aa677fa"
+    },
+    {
+      "path": "methods/operation-recovery/RECEIPT.org",
+      "sha256": "554c9f6c90bf35bd3a7b8324fb5c5b32a39e8b751a391bcdffcaf6d3949078e6"
+    },
+    {
+      "path": "methods/operation-recovery/REQUEST.org",
+      "sha256": "a6704289efb888ea9575c998e499dbf6bd6bbaeec762fd873185678270782915"
+    },
+    {
+      "path": "methods/operation-recovery/SCOPE.org",
+      "sha256": "435e20298d663d12351ff41501b1b06c609102240e823d17f1bb1e74dcf0ee78"
+    },
+    {
+      "path": "methods/periodic-maintenance/README.md",
+      "sha256": "3425813a0b1fc5b35e161dd496a40564579da3dfd2bc395ed3bd15e6812fbde1"
+    },
+    {
+      "path": "methods/relationship-reading/README.md",
+      "sha256": "a07206a858cec863aef00d72c8c1da923af9dfd525fefbf9527009237166e4ba"
+    },
+    {
+      "path": "methods/relationship-reading/clock.org",
+      "sha256": "be0f77a585be1f7b86443c1fd9edbd6020b7bc218aef501e0508ddddcf2e7d14"
+    },
+    {
+      "path": "methods/relationship-reading/index.org",
+      "sha256": "39b6aac6a593ee35137c2c6ee4ff0574db4591284dc30eda98dbf82cc54889cb"
+    },
+    {
+      "path": "methods/research-review/README.md",
+      "sha256": "7cbe94d8f15703f67e0bd9b542930feed32c9fe52d64ea6d0f309719fbb9295b"
+    },
+    {
+      "path": "methods/research-review/example.org",
+      "sha256": "039a9fefaa434cdfe157bc3751539acaa10626616827d4663c51166378197404"
+    },
+    {
+      "path": "ontology/ADOPTION.org",
+      "sha256": "dfdefed64183da662657f7fd71be5f258908fe3bdc444226d45530b461db2d68"
+    },
+    {
+      "path": "ontology/AGENTS.md",
+      "sha256": "46638ef49345f7a54ded44956c8bf9bc1fa4b3effebf00a7021060efb83aa565"
+    },
+    {
+      "path": "ontology/METHOD.org",
+      "sha256": "b294ab111011a3ddcfa05999edb330d58f7dc06e92a8051a3e4f75e3d27fe7f8"
+    },
+    {
+      "path": "ontology/NOTICE.md",
+      "sha256": "6a664211ff7673c905cd334285a23beab8637b1cad7e49aaf7e2336a3e261221"
+    },
+    {
+      "path": "ontology/README.md",
+      "sha256": "b54042de6349a0a90bdcb1567cbfbf0cf20f1312e01d7175230d42cb103385df"
+    },
+    {
+      "path": "ontology/VERIFICATION.org",
+      "sha256": "7230d6d5faa54c6bfc1c7efd8ea185068c2bbc304ff8c9af72d12e6118c40a8a"
+    },
+    {
+      "path": "ontology/practice.md",
+      "sha256": "9b325e42a33b0f9e8adb3812b2df670c7f701539bba65059601d69f213cc0441"
+    },
+    {
       "path": "plot-styles/AGENTS.md",
       "author": "Gunwoo Park project direction; original research scripts/style researcher-authored, third-party attribution retained",
-      "sha256": "77b5b278304aa859c927123bc457d755d1ec867a607bd795c03810339f211ff3"
+      "sha256": "0400331318d044be7f29825d26baceb3eb824feecbfa9cb94a96d4b05d13e927"
     },
     {
       "path": "plot-styles/NOTICE.md",
       "author": "Gunwoo Park project direction",
-      "sha256": "ec6a07b09cfff23d57e772546d7073f004a4932f2c2193173d37210b62ffdf09"
+      "sha256": "92a1a18d3a3bbfe43b8f266325a6c41da4f5b271d5917ab5ae0fe71df84c3b46"
     },
     {
       "path": "plot-styles/README.md",
       "author": "Gunwoo Park project direction; original research scripts/style researcher-authored, third-party attribution retained",
-      "sha256": "e4edb50eac1c91ae27a8513ac5ac33d9d251e9e3952da874c4772c23ecee3368"
+      "sha256": "fd6c2094fdda51281f68958604527a81c90dc122a4c6817f06b6767153f04a95"
     },
     {
       "path": "plot-styles/REFERENCES.md",
@@ -216,12 +386,44 @@
     {
       "path": "plot-styles/docs/DEVELOPER.org",
       "author": "Gunwoo Park project direction; original research scripts/style researcher-authored, third-party attribution retained",
-      "sha256": "8ce013e88291263354ede76da74cf0b867f0d32aea28ba49707fbeeaec713002"
+      "sha256": "bdf21121b7d94aa77dde1378e1c73e9e850c2421ac62e7b49cb59fc4b738db60"
     },
     {
       "path": "provenance/VALIDATION.org",
       "author": "Gunwoo Park project direction; original research scripts/style researcher-authored, third-party attribution retained",
-      "sha256": "8a11c26f717bf5f91fcc99e532e0272c3b06839b4ceb79061f8308446a0e5f59"
+      "sha256": "beae4a4fab1944fcfa7daa6ef253374bfac5e545809e3f119f564e1da5e8296a"
+    },
+    {
+      "path": "research-ui/AGENTS.md",
+      "sha256": "58217049f871252dd7b0d073936f1caad35d026b1236211039c565bcfec068d9"
+    },
+    {
+      "path": "research-ui/NOTICE.md",
+      "sha256": "c262afe501979b574a605683fe72b8e57d4ee3e54f2d56979737a8cc4853e365"
+    },
+    {
+      "path": "research-ui/README.md",
+      "sha256": "18f77279afa39357f37343ff3b8fb4f69c0e3ac29e754c133d29de896cbf12b0"
+    },
+    {
+      "path": "research-ui/docs/CONTRACT.org",
+      "sha256": "333bcbf150aeba6606209d4d503401566ba0b53b0a84b6475d5d0f19daba8bb7"
+    },
+    {
+      "path": "research-ui/docs/LEARNING.org",
+      "sha256": "1aed0392fefff463c5da102033120b797d96b02f618c98ea844fff97991cea08"
+    },
+    {
+      "path": "research-ui/examples/org-workspace/README.md",
+      "sha256": "fb1f6c9a67372895e43f41672185ffeacb253a5dc26202842fd05ec6032a9e83"
+    },
+    {
+      "path": "research-ui/examples/org-workspace/index.html",
+      "sha256": "3d7846e06000ca1369673399bbd52bba5371765484d4f3a305216e9b1ef8a37d"
+    },
+    {
+      "path": "research-ui/tests/fixtures/org-math.org",
+      "sha256": "90edb7b844bb331ccc8755ef26f2ac0fcde701c155f4ca280499235fbcb3eee2"
     },
     {
       "path": "scientific-io/NOTICE.md",
@@ -236,6 +438,74 @@
       "path": "scientific-io/docs/CSV.org",
       "author": "Gunwoo Park project direction; original research scripts/style researcher-authored, third-party attribution retained",
       "sha256": "6cfdef3c3171d1bf863c7d9d0f6df3ac3c884113d7fb090a84b5fee37ec6eaee"
+    },
+    {
+      "path": "scientific-publishing/AGENTS.md",
+      "sha256": "8b99b9b19d011c97b1a9ddcefd6622a0eae49b4288331d5f5d4795653a4bea1b"
+    },
+    {
+      "path": "scientific-publishing/NOTICE.md",
+      "sha256": "d429f689ccf61b071a8f7c1ae07268c5d29eecbd00f2ddd52f0492df00c460f3"
+    },
+    {
+      "path": "scientific-publishing/README.md",
+      "sha256": "6665ffc42433aa93100f9ce9d868f3ab717d1a46bc46844a20234102b7ca2ad0"
+    },
+    {
+      "path": "scientific-publishing/docs/ARCHITECTURE.org",
+      "sha256": "bcd796c2cbab37fb6419f67a58c0c2a8497490869dcf54823170d1a5c70bc07d"
+    },
+    {
+      "path": "scientific-publishing/docs/DEVELOPMENT.org",
+      "sha256": "0a43fedf5c5863431c7f4c5aae3f0614efd5ba7c0e7d7d4238efcd7c51e1f676"
+    },
+    {
+      "path": "scientific-publishing/docs/INTERACTIVE_HANDOFF.org",
+      "sha256": "f2346284bdd30d94c033ee06a662461c2e63a5f036fcd13b0f76c60d3006c607"
+    },
+    {
+      "path": "scientific-publishing/docs/MANIFEST.org",
+      "sha256": "817fd0b897b6effab58d213864dc6b8e0ee1498fae14f4450b11f90094f79153"
+    },
+    {
+      "path": "scientific-publishing/docs/NOTEBOOK.org",
+      "sha256": "f4d55d2720c9dcdf36439c2f1b63df005facc0715cbd481e29204d61c0211d7e"
+    },
+    {
+      "path": "scientific-publishing/docs/USER_GUIDE.org",
+      "sha256": "65ebd7e604389170ba25324f22bd8a9af4104f340696551b996db299850eab5e"
+    },
+    {
+      "path": "scientific-publishing/examples/README.md",
+      "sha256": "ce7540e29bc6bfefe23b973f80e5433f4cb21c6a9b423add28a777557863c192"
+    },
+    {
+      "path": "scientific-publishing/examples/diffusion-interactive.html",
+      "sha256": "925a3dd8765e2f9ecbccdf912d4769956fa731661c86a64612e87ab32771227a"
+    },
+    {
+      "path": "scientific-publishing/examples/lecture.org",
+      "sha256": "ce483dd8786d1a76f0461c2cbf7e1e132c18f157975ea57d956ad8a1c71773d5"
+    },
+    {
+      "path": "scientific-publishing/examples/methods.md",
+      "sha256": "fd059e2093c39fe7a83230d4cbc095d579e380fdf503d05a88dbf66fdc7f78a2"
+    },
+    {
+      "path": "scientific-publishing/examples/research-workbench-template.org",
+      "sha256": "632c632fbb8dbb03bee208e93beb8119ebb9c6a72b8eda07cf18362e436d5a16"
+    },
+    {
+      "path": "scientific-publishing/examples/research.org",
+      "sha256": "cd7f1fcd23e588dbd5f86511db9f640832c7cc4cdbf4bf739289bb0d1b586ff6"
+    },
+    {
+      "path": "scientific-publishing/examples/website.org",
+      "sha256": "c37861b1436b54c03bb9f5543c26aa3ad39b8a733fbdbf8e0ef3f151bcd29498"
+    },
+    {
+      "path": "scientific-publishing/presets/README.md",
+      "sha256": "b55cefa79837fe8cd0ae7cfa3f99eeaab98748d45b8bc03fc6239317700091de"
     },
     {
       "path": "wb-bd-mc/AGENTS.md",
@@ -403,7 +673,7 @@
     },
     {
       "path": "wb-mbla/modern-lv2/docs/PROFILE_EXPLORER.md",
-      "sha256": "b21b5919a200322a10f31c20af347c89b0bae301c25d459b8e79627b16c38b4b"
+      "sha256": "b3a4dee926b13e8aad09703ebe07f2978f6d5712ed905eb708e7b9e21926b59f"
     },
     {
       "path": "wb-mbla/modern-lv2/docs/PYTHON_CAKE.org",
@@ -416,6 +686,11 @@
     {
       "path": "wb-mbla/modern-lv2/docs/VALIDATION.org",
       "sha256": "f610942092235a889b064a478a059b030af501942a77e24568164f5c764638e7"
+    },
+    {
+      "path": "wb-mbla/modern-lv2/docs/cylinder-profiles.svg",
+      "author": "Project direction by Gunwoo Park. Third-party attribution retained.",
+      "sha256": "6779e76744750b47c05e6a635fa25fc5d27a110d48c8960a4b9509e423062370"
     },
     {
       "path": "wb-mbla/modern-lv2/tools/profile-explorer.html",
@@ -435,7 +710,7 @@
     },
     {
       "path": "wb-python/README.md",
-      "sha256": "6dcdb5123e65704da0481e7fd436238cedccaa223de2a7243b042005e74e6b8b"
+      "sha256": "9f43d3b7f7e9d3fbcbc239261d1a278f62eb8d9d9f0ad973af610a5e2b85cf71"
     },
     {
       "path": "wb-python/compatibility/managed/README.md",
@@ -447,11 +722,11 @@
     },
     {
       "path": "wb-python/docs/AGENT_VISITS.org",
-      "sha256": "cc38c0e00c57c2d9ed1e5e1a7d1778c8c6bc247b2f08bfd84ae61a84944bc1b5"
+      "sha256": "583c82c92197824eebca1b03777679c9bf5bfb70af39340a356998240b7e4be7"
     },
     {
       "path": "wb-python/docs/API.org",
-      "sha256": "2c86af56623ce02724a4a97624911f3968e2b686746c179edfd8ae041375f135"
+      "sha256": "6e3f2346bcd4404b48d0862cd28512a134a460e3f3c7c68589a574f31ec4c71b"
     },
     {
       "path": "wb-python/docs/API_RUNTIME.org",
@@ -459,11 +734,11 @@
     },
     {
       "path": "wb-python/docs/CHANGELOG.org",
-      "sha256": "d5c6234720b63404e5b8a0d2ea396f3c1f0a8299eb74edab92539761b1e3fad0"
+      "sha256": "7cfd7b71c60db65a13050762314f742461b6b5e9d0df3650245aa967b3b5e74b"
     },
     {
       "path": "wb-python/docs/MANAGED_STUDIES.org",
-      "sha256": "b8135b37181d0a9223c8b371e0787357b0f23a08a603a3b3c3de7ace0b2085d0"
+      "sha256": "c301119b2129a683043cf5e05626789f39de24f7df5530dcde16e5d752047b4c"
     },
     {
       "path": "wb-python/docs/NOTEBOOK_RULES.org",
@@ -471,7 +746,7 @@
     },
     {
       "path": "wb-python/docs/READER_GUIDE.org",
-      "sha256": "fd190f706192901be4da2223dde75f33e5bd599ee81a9e0402ee332119235ae1"
+      "sha256": "045a899aa87830b212f711f6b6cbce2c8c8d6cea08782a5d2ce1e5fdd81ba2fb"
     },
     {
       "path": "wb-python/docs/REMOTE.org",
@@ -487,7 +762,7 @@
     },
     {
       "path": "wb-python/docs/SDK.org",
-      "sha256": "f6cebaee4e0cd8ad65d748eb98f3259bd12d1bb81b0209932054ddb96e478d03"
+      "sha256": "cedd5e996ca8f023e4e87641ee801b0f685bf0d722ae50df7f7f88513b90c500"
     },
     {
       "path": "wb-python/docs/SECURITY.org",

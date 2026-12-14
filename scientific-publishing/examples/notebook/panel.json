@@ -1,0 +1,56 @@
+{
+  "schema": "wb.notebook.panels.v1",
+  "cell": "series",
+  "title": "Choose a fitting window",
+  "source_sha256": "585804305e757251e35cbb35c83e70b0c351a318a2b1733fdf5175a9899bc4ea",
+  "artifact_sha256": "9495140cfced13633d8a084b3223e8e1e11467c10246f497b8433c3a9ab0ad9f",
+  "panels": [
+    {
+      "name": "Distance",
+      "initial": 0,
+      "note": "Move the window to 3–5 s and compare with the initial fit. No new observations are created.",
+      "cases": [
+        {
+          "label": "Synthetic measurements",
+          "caption": "Saved fit from zero to three seconds · 2 m/s",
+          "xlabel": "Time (s)",
+          "x": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "axes": [
+            {
+              "title": "Distance",
+              "unit": "m",
+              "lines": [
+                {
+                  "name": "Series A",
+                  "y": [
+                    0,
+                    2,
+                    4,
+                    6,
+                    9,
+                    13
+                  ]
+                }
+              ]
+            }
+          ],
+          "calculator": {
+            "kind": "slope",
+            "divisor": 1,
+            "start": 0,
+            "end": 3,
+            "title": "Fitted slope",
+            "unit": "m/s"
+          }
+        }
+      ]
+    }
+  ]
+}

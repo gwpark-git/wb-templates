@@ -1,6 +1,21 @@
 #+title: Current public template checks and reproduction
 #+language: en
-#+date: 2026-11-24
+#+date: 2026-12-14
+
+* Notebook components, 14 December 2026
+
+Read [[file:../documentation/changes-0.8.0.md][the exercise guide]]. Check the complete copy with =python3 -B tools/verify_manifest.py= before building. The [[file:../research-ui/examples/org-workspace/README.md][calibration desk]], [[file:../agent-interface/README.md][registered task]], [[file:../scientific-publishing/README.md][synthetic publication]] and [[file:../wb-python/docs/SDK.org][local SDK]] each have an independent procedure. The [[file:../methods/README.md][worked exercises]] state when they need optional Plugins. The following sections preserve earlier scoped observations.
+
+* Ontology and change impact, 12 December 2026
+
+Use the [[file:../methods/ontology-decisions/README.md][exercise]] for a by-hand result and the exact local commands.
+The supplied =ontology/check.py= makes 38 checks including four expected
+refusals against a trusted wb-ontology 0.1.0 directory. The separate
+=replay.py= compares all 32 cases for the five selected inputs with
+predictions, enumerates four policies under three goals and reads the
+intact case again. Review and archive use distinct definitions. The
+example verifies stated dependencies. Actual file existence, real work
+saved, scientific conclusions and permission decisions need separate evidence.
 
 * Current selected checks
 The neutral wb-style example creates 81 deterministic scalar CSV rows and two
@@ -18,13 +33,21 @@ handling checks, not solver verification or paper reproduction.
 
 * Reproduce the plotting and CSV checks
 #+begin_example
-python3 -m pip install ./wb-style ./plot-styles ./scientific-io
-python3 -B -m unittest discover -s wb-style/tests -v
-python3 -B -m unittest discover -s plot-styles/tests -v
-python3 -B -m unittest discover -s scientific-io/tests -v
-python3 -B wb-style/examples/plot_example.py --output /tmp/new-wb-style-demo
-python3 -B examples/plot_csv.py --output /tmp/new-wb-csv-example
 python3 -B tools/verify_manifest.py
+stage="$(mktemp -d)"
+python3 -m venv "$stage/venv"
+. "$stage/venv/bin/activate"
+for child in wb-style plot-styles scientific-io
+do
+  python -IB tools/export_template.py --template "$child" --destination "$stage/$child"
+done
+python -m pip install "$stage/wb-style" "$stage/plot-styles[notebook]" "$stage/scientific-io"
+python -B -m unittest discover -s wb-style/tests -v
+python -B -m unittest discover -s plot-styles/tests -v
+python -B -m unittest discover -s scientific-io/tests -v
+python -B wb-style/examples/plot_example.py --output "$stage/new-wb-style-demo"
+python -B examples/plot_csv.py --output "$stage/new-wb-csv-example"
+python -B tools/verify_manifest.py
 #+end_example
 
 * Interpretation of results

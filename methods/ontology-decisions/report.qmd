@@ -1,0 +1,234 @@
+---
+title: "Which records can we afford to lose?"
+subtitle: "Ontology, change impact and a small optimization problem"
+lang: en
+author-meta: "Gunwoo Park"
+format:
+  html:
+    minimal: true
+    embed-resources: true
+    theme: none
+    anchor-sections: false
+    code-copy: false
+    toc: false
+    css: [software-notices.css, worksheet.css]
+---
+
+::: {.byline}
+Gunwoo Park · Agentic Workbench · [Short overview](slides.html#/question) · [About this example](#credits)
+:::
+
+::: {.lead}
+A colleague converts dates in a register. Both copies have the same number
+of rows. Does **03/04** mean 3 April or 4 March?
+:::
+
+Counting rows can help you check the conversion. It cannot settle the
+calendar convention for another register. We will separate these decisions
+and see which records each one needs.
+
+[1 · Read a map](#map)  [2 · Try a loss](#test)  [3 · Explore scale](#scale)  [4 · Compare choices](#choose)  [Try it yourself](#next)
+
+## 1  Read one arrow as a sentence {#map}
+
+::: {.statement}
+**Conversion**  → *uses* →  [**Incoming register**]{.object}
+:::
+
+An **ontology** defines what you can name and what a connection means.
+Here a procedure may use a material. A **map** draws the statements an
+editor has recorded using that vocabulary. The editor still has to check
+each statement against its source.
+
+Now ask what a colleague needs. The arrows below follow the evidence
+toward two decisions. The **first** needs the input and output records,
+the rule about permitted columns and at least one check. The hand count
+records a manual check. The parser log records a program’s reading of the rows. The **second**
+also has an unresolved objection about day and month order.
+
+![Either the hand count or the parser log can support review. The common requirements apply to both. The date objection affects reuse.](reading.svg){fig-alt="Either the hand count or the parser log can support a check. Both need common records. A separate date-order objection applies to reuse." width=100%}
+
+## 2  What if a record goes missing? {#test}
+
+Predict the result. Take away the hand count, then the parser log.
+Restore them and remove only the column rule. Do the two surviving
+checks give the colleague everything they need?
+
+```{=html}
+<div class="panel" id="loss-panel" hidden>
+  <fieldset>
+    <legend>Assume these records are missing</legend>
+    <div class="options">
+      <label><input type="checkbox" value="log">Hand count</label>
+      <label><input type="checkbox" value="rerun">Parser log</label>
+      <label><input type="checkbox" value="raw">Input register</label>
+      <label><input type="checkbox" value="terms">Column rule</label>
+      <label><input type="checkbox" value="caution">Date objection</label>
+      <button type="button" id="reset">Restore all</button>
+    </div>
+  </fieldset>
+  <div aria-live="polite" aria-atomic="true" id="results">
+    <div class="decision-grid">
+      <div><span class="kicker">01 · Can I check this conversion?</span>
+        <strong id="answer"></strong><p id="reason"></p>
+      </div>
+      <div><span class="kicker">02 · Can I reuse the dates?</span>
+        <strong id="reuse"></strong><p id="objection"></p>
+      </div>
+    </div>
+    <p id="counts"></p><p id="names"></p>
+  </div>
+  <div class="fine">Saved observations · The controls leave the records untouched.</div>
+</div>
+```
+
+A **matrix** puts comparable records in rows and columns. Read across a
+row for the effect of one trial. Read down the last column to compare
+the number of changed status labels. The register also has two questions about
+column names, so four questions are in scope.
+
+| Missing | Questions reached | Status labels changed |
+|:--|--:|--:|
+| Hand count | 2 | 0 |
+| Both check records | 2 | 1 |
+| Column rule | 4 | 3 |
+| Objection record | 1 | 0 |
+
+**Reached** means a chain of declared dependencies leads to the question.
+The hand count can disappear and still leave a way to review the conversion.
+The second question remains disputed even if someone loses the objection.
+A new statement from the responsible person would be needed to settle it.
+
+**Read the raw result.** With only the hand count missing, `result.reached`
+lists six records, including three statements and the hand count itself.
+The two question keys appear in `result.changes`. One loses a route.
+Compare each question’s status before and after the trial. Neither label
+changes. These trials use the corrected hand count in the saved question.
+The separate history table lets you investigate a later withdrawal.
+
+## 3  What becomes hard to see? {#scale}
+
+On the map of five statements the hand count occurs twice as an endpoint.
+The column rule never appears as an endpoint. Now look at the questions
+that rely on each one.
+
+```{=html}
+<figure class="bars" aria-labelledby="bars-title">
+  <figcaption id="bars-title">Same two records, different counts</figcaption>
+  <div class="barhead"><span>Record</span><span>Links touching it</span><span>Questions reached</span></div>
+  <div class="barrow"><strong>Hand count</strong><span><i style="--v:0.5"></i>2</span><span><i style="--v:0.5"></i>2</span></div>
+  <div class="barrow"><strong>Column rule</strong><span><i style="--v:0"></i>0</span><span><i style="--v:1"></i>4</span></div>
+</figure>
+```
+
+Counting neighbours misses the shared rule. The links describe the
+conversion. A separate list says which conditions each question requires.
+**Relevance** is the part a record plays in answering a particular question.
+Advice from the records desk helps explain the headings. It cannot give
+permission to move data.
+
+With ten items there are at most 90 directed pairs of distinct items for
+one kind of arrow. With 100 there are 9,900. Each item could point to any
+of the other items. These are possible pairs. Most may have no connection.
+
+```{=html}
+<div class="panel scale" id="scale-panel" hidden>
+  <label for="items">Items on the map <output id="item-label" for="items">10</output></label>
+  <input type="range" min="2" max="100" step="1" value="10" id="items">
+  <p id="pairs" aria-live="polite"></p>
+  <label for="failures">Inputs you can withhold <output id="loss-label" for="failures">5</output></label>
+  <input type="range" min="1" max="20" step="1" value="5" id="failures">
+  <p id="subsets" aria-live="polite"></p>
+  <div class="fine">These two counts use different assumptions. Neither estimates runtime.</div>
+</div>
+```
+
+Testing combinations grows faster. Each input has two states, present or
+absent. Five inputs give 32 cases, including the intact case. Ten give
+1,024. In a larger project, start with shared conditions, critical changes
+and plausible joint failures. Record what you left untested.
+
+## 4  Which simplification meets the goal? {#choose}
+
+Count one unit for each **check record kept**. Choose between the latest
+hand count, the parser log, both or neither. Start again with the original
+records. Test each failure separately. Losing one check leaves the other
+one intact. Keep the underlying conversion fixed.
+
+```{=html}
+<div class="panel" id="choice-panel" hidden>
+  <fieldset id="goals">
+    <legend>What must the review survive?</legend>
+    <label><input type="radio" name="goal" value="0" checked>Ordinary use with no further loss</label>
+    <label><input type="radio" name="goal" value="1">The loss of either check record</label>
+    <label><input type="radio" name="goal" value="2">Any one loss among the checks and the column rule</label>
+  </fieldset>
+  <div aria-live="polite" aria-atomic="true">
+    <table class="choices"><thead><tr><th scope="col">Keep</th><th scope="col">Count</th><th scope="col">Result</th></tr></thead>
+      <tbody id="policies"></tbody>
+    </table>
+    <p id="best"></p>
+  </div>
+  <div class="fine">This comparison always starts from the four policies, independently of the switches above.</div>
+</div>
+```
+
+For ordinary review either single record suffices. To survive losing
+either check record, keep **both**. If the column rule can also disappear,
+**no choice** guarantees review. The editor could investigate preserving
+a controlled copy of the rule with its owner.
+
+This is a small optimization problem. We supplied the goal, the choices
+and their cost, then compared every allowed choice. The Plugin evaluated
+the evidence for each case. The lesson counted the records. Neither a
+time saving nor a lower error rate has been measured. Two checks may
+even repeat the same mistake.
+
+## Try it on your own work {#next}
+
+Pick one decision someone will revisit. Describe an input and the action
+that uses it. Name one shared requirement and one real alternative.
+Predict what would change if each were unavailable. Compare your
+prediction with the source owner and retain any disagreement.
+
+For a figure, “Can I still view it?”, “Can I reproduce it?” and “Do I
+accept the interpretation?” are separate questions. The researcher
+owns the scientific relationships and enters them directly. A shared
+symbol, method or numerical result supplies no such link.
+
+For a short, one-off task a checklist may be enough. Keep a structured
+record when someone will need the reason, the original revision or the
+conditions under which an alternative works.
+
+## Check the observations {#credits}
+
+This offline worksheet uses invented records. The displayed date is an
+illustration. No actual register was processed. Gunwoo Park directed the
+work. OpenAI Codex assisted with the English lesson and its checks.
+
+For the review definition use `c3420355`, for its records `2647cda6` and for the saved cases `79b80e64`. The table below expands each identifier.
+
+In a copy of wb-templates, open `methods/ontology-decisions/README.md` for
+the commands. The `replay.py` exercise checks all 32 cases and the policy
+table against wb-ontology 0.1.0. The five switches select saved
+cases. The scale sliders calculate counts. The controls send no data. Save a copy only if you choose. [Download the observations](observations.json){download="observations.json"} · [Renderer notices](THIRD_PARTY_NOTICES.md)
+
+::: {#software-notices}
+
+### Software citations and license records
+
+| Material | Citation or notice to retain |
+|:--|:--|
+| Worksheet and Template | Gunwoo Park, wb-templates. Keep the [MIT grant](LICENSE) and [ontology 1.0.0 notice](NOTICE.md). Compare the selected inputs and observations with the file identities below. |
+| wb-ontology | Gunwoo Park, wb-plugins, 0.1.0. Keep its MIT license and NOTICE.md when copying the program. The worksheet includes the observations. Obtain the Python runtime separately. |
+| Verification and display | CPython 3.13.5 uses the PSF license. Posit Software, Quarto 1.8.26, uses MIT for its own code. Check the separate terms for included tools such as Pandoc. The wb comparison style is MIT. |
+
+{{< include _hashes.qmd >}}
+
+:::
+
+{{< include _data.qmd >}}
+
+```{=html}
+<script src="panel.js"></script>
+```

@@ -53,6 +53,53 @@ The new assignment initially reports =PREPARED=. For a Global guest, =instance_s
 
 To close a specific study, supply its binding, a new retirement operation and a completion summary to =retire=. During coordinated Main Parking also pass the approved =shutdown= operation. A pending result identifies an unfinished settlement. The owner fences fresh dispatch before the broker verifies resources, archives the idle Thread, checks its absence from loaded Threads and removes worker access to its old work directory. A receipt lookup after retirement can return the study's completion summary. The accepted research payload has its own current access requirements.
 
+** No answer appeared. What should I check first?
+
+| Observation | Evidence | Safest next step |
+|---+---+---|
+| The client failed to start before dispatch | No roster was read by that attempt. | Check the selected executable, interpreter, deployment and Main attachment with the operator. Do not infer that nobody is eligible. |
+| An authenticated =partners= lookup succeeded with an empty list | No eligible individual was returned for this caller and activation. | Check membership, endpoint and assignment grants with their owners. Avoid guessing an individual ID. |
+| A submitted request lost its reply | The original operation could already have reached the worker. | Keep the binding and original operation UUID. Use =lookup= and the permitted =result= read. A new send can produce a second effect. |
+| I have an answer but no report in the Main | The source result and the Main's intake have separate evidence. | Check the [[#parent-intake][return contract and receiving receipt]] for this allocation. |
+
+* Start and recover a study
+
+A local operator can start an investigation while the Main Thread is busy or unloaded. The operator and an admitted Notebook share the Session Protocols owner. Each deliberate Start creates a new native Sub with its own execution directory. Opening a view, refreshing status or reconnecting through an earlier binding creates no Thread. A study without a selected partner allocates no specialist.
+
+The following example assumes that the operator has already enrolled =study= and given the local principal access. Choose a stable operation ID for each distinct intent. Save the IDs and the returned activation, Thread and Session in the caller's private receipt store before starting subsequent steps.
+
+#+begin_src python
+from uuid import uuid4
+from wb_python.managed import ManagedStudies
+
+with ManagedStudies.from_policy(policy_path, expected_principal=principal) as studies:
+    info = studies.status("study")
+    activation = info["activation"]
+    creation = str(uuid4())
+    child = studies.open("study", activation, creation, "Count synthetic samples")
+    investigation = ("study", activation, child["thread"], child["session"])
+    send = str(uuid4())
+    receipt = studies.submit(*investigation, send, {"message": "Count the samples a b c d."})
+    # Read the original operation until terminal through the same authority.
+    result = studies.result(*investigation, send)
+#+end_src
+
+=profiles()= lists locally selected names allowed by the lifecycle owner. =status(profile)= reads the owner and returns authorized rows, Profile phase, activation and the Main's eligibility. Native observations require an independent =observe= call for a visible Sub. An inaccessible worker yields a dated unknown status. Use =attach= to revalidate the existing investigation, =lookup(profile, operation)= to inspect a receipt and =result= to retrieve an authorized terminal response. =EXECUTING= following lost acknowledgment requires read-only reconciliation of that original operation. A fresh key represents new work. A lost creation without attributable native identity stays pending for the operator.
+
+Use =records(profile, activation, thread, session, limit=20)= to list recent operation IDs, kinds, states and known native Turn IDs for the selected Sub, most recent admission first. The protected Session Protocols 0.9.2 owner checks principal, destination, history edition and scope. Limits are 1–32. This list contains submit references and the final retirement reference. Terminal response text remains available through the separately authorized =result= operation.
+
+=partners(profile)= lists the operator's currently eligible Affiliated individuals and Global guest roles. To open a fresh specialist investigation, pass an Affiliated row's =individual= (for example =A-0001=) or a Global row's =guest= (for example =P-Count=) as the =partner= argument to =open=. Omitting the argument starts an ordinary investigation. The Global owner allocates a separate invocation, using the native Sub Session as caller and its Thread as runtime. The Affiliated option uses the individual's own membership and assignment history.
+
+=capabilities(profile)= supplies the current activation, permitted actions and the approved settings for a new Sub. Call =open(..., settings={"model": model, "effort": effort})= with a listed combination to request a different configuration. The returned =observed_at_start= identifies the verified native selection. Each Sub pins its settings. To change the configuration, start a new Sub with a fresh operation and include any continuity material you have selected and are authorized to share. A separately granted affiliation default is selected by passing =partner="profile-default"=.
+
+An admitted Profile operator uses =affiliations= to read eligible local rows and revisions, =register_affiliated= to register and enroll on an approved foundation, =set_membership= to enroll or withdraw an existing individual, and =set_affiliation_preferences= to apply local labels and the default. Submit a stable operation ID and the current expected revision where required. Refresh after a conflict. The existing Session owner checks activation and the =manage-affiliations= grant. The Affiliation owner independently checks each catalogue effect.
+
+For a catalogue commissioned through signed Session administration, set ="identity_mode": "session-owner"= inside the private route's =affiliations= object. Initialize the catalogue with the Session owner’s stable workspace ID and grant memberships against its stable Profile ID. The adapter takes both IDs from authorized owner results. The existing path/name catalogue format remains available on routes without this setting. Changing an existing catalogue's identity convention requires reconciling its original identities and grants first.
+
+The new assignment initially reports =PREPARED=. For a Global guest, =instance_state= reports the actual Global owner's lifecycle independently. The first accepted native input must contain the selected role packet, approved Profile sections and the exact submitted text. Verified native readback associates the Turn with that assignment and changes its delivery state to =ACTIVE=. An uncertain first acknowledgment remains =SUBMITTING= until its original operation can be verified. Follow-up and readback recheck current eligibility. A Global guest receives its admitted persona, authority notice, role name, version and selected task. The packet omits Global memories, reviewed lessons and other invocation records.
+
+To close a specific study, supply its binding, a new retirement operation and a completion summary to =retire=. During coordinated Main Parking also pass the approved =shutdown= operation. A pending result identifies an unfinished settlement. The owner fences fresh dispatch before the broker verifies resources, archives the idle Thread, checks its absence from loaded Threads and removes worker access to its old work directory. A receipt lookup after retirement can return the study's completion summary. The accepted research payload has its own current access requirements.
+
 * Operator deployment
 
 The standalone entry =wb-managed-study --policy /private/study.json status= accepts ={"profile":"study"}= on stdin. =profiles= or =overview= accepts an empty object. The in-process class and binary use the same local operator-selected owner, authenticated principal, operation scope, evidence checks and underlying native runtime. A Notebook kernel that can read or mutate broker records cannot serve as that private operator. Use an admitted separate OS principal and a restricted broker transport for such clients.

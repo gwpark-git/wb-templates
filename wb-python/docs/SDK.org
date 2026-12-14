@@ -20,7 +20,19 @@ printf '%s\n' '{"message":"Count two synthetic observations."}' | "$sdk_env/venv
 "$sdk_env/venv/bin/python" -I ./wb-python/examples/selected_templates.py --catalog "$PWD/templates.json" --allow wb-python
 #+end_src
 
+To confirm which SDK answered, run the following in the same shell.
+
+#+begin_src sh
+"$sdk_env/venv/bin/python" -I -c 'from importlib.metadata import version; import wb_python; print(version("wb-python"), wb_python.__file__)'
+#+end_src
+
+Look for 0.10.0 and a path below the new environment. The [[file:API.org::#application-link][linked passage interface]] is optional and requires a separately configured receiver and Client.
+
 The first example returns a synthetic session reference, the normalized request and its digest, and =native_work_submitted: false=. The CLI returns normalized text with an empty context list. An input without a message is refused before workspace access. The catalog example returns only the selected entry, including =kind= when declared. Catalog access is an explicit metadata read. The SDK does not import the listed child or infer permission from its status. For a detached SDK source copy, install from the child root with =python -m pip install .= and run its =examples/selected_request.py=. An independently obtained catalog is optional. The wheel contains the importable package and console entry points. Use the source distribution or exported child for examples and guides.
+
+** What was verified by the local example?
+
+Ask for a count of the missing observations in the collection sample (=examples/affiliated-agents/measurement.csv=) at 4 ms. Validating that message checks its representation. The SDK cannot infer the selected column, missing-value policy or permission to access the file. The separate reader (=examples/affiliated-agents/inspect_measurement.py=) counts one blank for A and none for B. It uses no SDK transport. In a managed session a caller must still check the returned counts against the original rows. When copying the SDK alone, the sample and reader stay in the collection.
 
 * Where the request goes
 :PROPERTIES:
@@ -54,7 +66,7 @@ The Session Profile groups work and handoffs. The native Thread and Session iden
 | Ask an affiliated individual using =wb-agent-visit= or operate the explicitly configured =wb-agent-visit-gateway= | Authorized host discovery supplies eligible individuals. An invitation opens a distinct visit. The caller retains its operation ID and visit ID. Subsequent requests, status, explicit return and source recall observe their own audiences. A direct managed Sub assignment uses a different owner route. | Historical visit commissioning used Session Protocols 0.10.1, Agent Profiles 0.6.0 and Codex 0.175.0. Later owner editions need their actual compatible capabilities, reviewed helper pins and source/host grants. See [[file:AGENT_VISITS.org][visit receipt and recovery]] and [[file:NOTEBOOK_RULES.org][optional scope for Notebook Rules]]. |
 | Run a separately configured provider session with =wb-api= | The =api= extra supplies the declared OpenAI client. The operator supplies authorized provider configuration and credentials. Optional =terminal= adds multiline input, =runtime-policy= adds YAML. Checkpoint inspection and live inference have distinct prerequisites. | [[file:API_RUNTIME.org][Provider guide]] and [[file:RUNTIME_REFERENCE.org][runtime reference]]. Provider access, generic execution, budgets and source grants depend on the receiving environment. |
 
-Public SDK 0.9.0 uses the existing wire contracts. The previous public collection supplied 0.2.0 documentation. The 0.8.1 development SDK and this public edition have different package contents. Use a separate environment for each. Managed compatibility fixtures are supplied for Session Protocols 0.12.1, Agent Profiles 0.7.1 and Codex 0.175.0. A deterministic local provider can exercise the native worker and operator paths without a live provider account.
+Public SDK 0.10.0 uses the existing wire contracts. This edition adds an optional link to the public 0.9.0 SDK. The historical manual covers 0.2.0. The 0.8.1 development SDK and this public edition have different package contents. Use a separate environment for each. Managed compatibility fixtures are supplied for Session Protocols 0.12.2, Agent Profiles 0.7.1 and Codex 0.175.0. A deterministic local provider can exercise the native worker and operator paths without a live provider account.
 
 The [[file:../compatibility/provider/diagnostics.py][provider fixture]] accepts =--plugins PUBLIC_PLUGIN_ROOT=. It constructs a synthetic Session, Agent and User Profile, verifies the configured runtime identity, runs a scripted text turn and refuses a mismatched Environment. The =wb-agent-runtime= value names the SDK implementation's configured identity. This fixture needs no additional runtime plugin or live credentials.
 

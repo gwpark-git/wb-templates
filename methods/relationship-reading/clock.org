@@ -1,0 +1,9 @@
+#+title: Example clock
+#+language: en
+
+* What did the timer include?
+:PROPERTIES:
+:CUSTOM_ID: interval
+:END:
+Start at input loading. Stop after writing the last result.
+A start after input loading defines a different measurement.

@@ -1,0 +1,621 @@
+#+title: Turn a saved Jupyter Notebook into a Quarto reading
+#+language: en
+#+date: 2026-12-13
+
+[[#generation][AI-generated text]]
+
+Start with a question a reader can answer. In the [[file:../examples/notebook/series.ipynb][synthetic example]], does a
+line fitted to the first samples also describe the last three? Open the local
+HTML, move two sliders and compare the measurements. The original notebook,
+its execution counts and its saved outputs stay in place.
+
+* Make a first reading
+:PROPERTIES:
+:CUSTOM_ID: start
+:END:
+Use Python 3.11 or newer and an existing trusted Quarto. The runtime package
+uses the Python standard library. Run the following in a reviewed copy of
+=scientific-publishing=. Set =Q= to the absolute path of Quarto if it is
+outside PATH. Use a new destination outside all selected input directories.
+
+#+begin_src sh
+Q=$(command -v quarto)
+D=$(mktemp -d)
+X="$PWD/examples/notebook"
+python3 -B -m wb_scientific_publishing --quarto "$Q" notebook build \
+  --root "$X" --source "$X/series.ipynb" --records "$X/events.json" \
+  --plan "$X/custom.json" --view interactive --panels "$X/panel.json" \
+  --output "$D/reading"
+python3 -B -m wb_scientific_publishing notebook check --edition "$D/reading"
+printf '%s\n' "$D/reading/note.html"
+#+end_src
+
+Open that file directly in a modern browser. Under *Change the interval*,
+move End to 5 s, then Start to 3 s. The fitted slope is 2 m/s for 0–3 s
+and 3.5 m/s for 3–5 s. Click *Original window* to return to 0–3 s. These
+calculations fit the same saved numbers. With scripts off, use the initial
+plot and compare the two rows of Table 1 under *What changes?*.
+=note.html= contains its styles, data and controls. Nothing needs a kernel.
+A second option is to install this template into your own Python environment.
+The installed =wb-publish= command replaces =python3 -B -m wb_scientific_publishing=.
+
+For a new saved notebook, first try the following. Substitute the directory
+and filename. The commands work without interaction records or a model.
+
+#+begin_src sh
+python3 -B -m wb_scientific_publishing --quarto "$Q" notebook extract \
+  --root "$X" --source "$X/series.ipynb" --output "$D/survey"
+python3 -B -m wb_scientific_publishing --quarto "$Q" notebook build \
+  --root "$X" --source "$X/series.ipynb" --mode original --output "$D/original"
+python3 -B -m wb_scientific_publishing --quarto "$Q" notebook build \
+  --root "$X" --source "$X/series.ipynb" --mode query --output "$D/questions"
+#+end_src
+
+With no records the question remains marked and the adjacent explanation
+stays under other saved material. Add =--records "$X/events.json"= to both
+extraction and a fresh query build for the example. Follow the first request
+to the matching answer in *Request sequence*. The record links them. A
+later question in the same example has no submission evidence.
+
+* Write a question that can be recognized later
+:PROPERTIES:
+:CUSTOM_ID: markers
+:END:
+A single question per cell is easiest to follow. Use an ordinary Python
+cell with a standalone comment, or a Markdown cell with a standalone
+request comment on its own lines.
+
+#+begin_example
+# Request: Why does the slope change?
+# Explain how the selected window enters the estimate.
+#+end_example
+
+#+begin_example
+## JD Query · The choice of a fitting window
+
+<!-- # Request: Compare the two windows. Keep the time units visible. -->
+
+The last samples appear to depart from the initial trend.
+#+end_example
+
+In the wb Notebook composer the Request comment can supply the instruction
+when you invoke the command. The Markdown heading is a documentation cue.
+Neither a heading nor saving the document submits anything. Different
+frontends can have different conventions. Reserve personal tags for
+the individual’s annotations. Code examples, string literals, trailing comments, a generic
+heading and ordinary code comments cannot independently prove a question.
+
+| Reading label | Evidence | Consequence |
+|---------------+----------+-------------|
+| Recorded | Selected operation, current stable ID, kind and exact source | Show the instruction and status in the private reading |
+| Marked | Explicit Request comment or a personal Query or Request heading | Start a question group without claiming submission |
+| Candidate | Personal annotation, initials-like heading or a quoted Request brief | Keep the uncertainty visible |
+| Editorial | A reviewer identifies an ordinary cell and states the basis | Link it explicitly without changing the saved evidence |
+| Other | No supported evidence | Keep the material accessible in the automatic readings |
+
+The standalone comment detector uses Python tokens for Python or unspecified
+language, and Pandoc blocks for Markdown. Shell magics, other languages,
+incomplete Python and unrecognized conventions can need editorial selection.
+A marker can coexist with explanatory or executable text. The command can
+transform comments or use a default instruction. The cell, the transmitted
+instruction and the editor's shorter title remain separate.
+
+* Build a private reading with a section tree
+:PROPERTIES:
+:CUSTOM_ID: reading
+:END:
+
+Save the Notebook first. In a configured wb Notebook, choose *Workbench
+(wb) → Documentation → Review Section Tree*. To try the same workflow
+from a shell, set =Q= and =X= as above. Make a separate input copy for
+the tree. It remains editable when a reading is regenerated.
+
+#+begin_src sh
+W=$(mktemp -d)
+mkdir "$W/edits"
+wb-publish --quarto "$Q" notebook extract --root "$X" \
+  --source "$X/series.ipynb" --output "$W/extracted"
+cp "$W/extracted/tree.json" "$W/edits/reading.json"
+wb-publish --quarto "$Q" notebook build --root "$X" --root "$W/edits" \
+  --source "$X/series.ipynb" --tree "$W/edits/reading.json" \
+  --panels "$X/panel.json" --view interactive --pdf --multipage \
+  --output "$W/reading"
+wb-publish notebook check --edition "$W/reading"
+#+end_src
+
+Open =note.html=, =note.pdf= or =chapter-001.html=. A PDF uses installed
+Chromium, selected by =--chromium= if necessary. It shows stored figures
+and the selected reconstructions. The interactive copy uses the same
+saved samples. Neither option starts a kernel. The HTML embeds local assets.
+Keep the chapter files together. Without =--multipage= the reader always
+stays on one page. Without =--pdf= the builder does not start Chromium.
+
+** Put document settings at the top
+:PROPERTIES:
+:CUSTOM_ID: brackets
+:END:
+
+Start with a separate Markdown cell. The layout and view provide initial
+choices for the Notebook dialog. Each can be changed before export.
+Omitting them gives one static page by default. An explicit multiple-page
+choice produces a ZIP. The shell still uses =--view= and =--multipage=.
+A late setting or conflicting values are shown for review.
+
+#+begin_example
+[DOC] Title: A changing slope
+[DOC] Layout: single
+[DOC] View: static
+#+end_example
+
+Write =[SEC] A short interval= in its own Markdown cell directly above
+the relevant content. In Python write =# [SEC] A short interval=. For a
+hidden cue use =<!-- [SEC] A short interval -->=. Keep cues on separate
+lines. These examples show alternatives for other placements.
+
+| Example | Meaning |
+|---------+---------|
+| =[SEC] @fit-data Observations= | Start at the stable cell ID =fit-data= |
+| =[SEC] @12 A longer window= | Use ID =12= if present, otherwise the twelfth cell, including empty cells |
+| =[PAGE] Measurement limits= | Begin a section here and use its boundary if exporting chapters |
+| =[PLOT] 2/3= | Select the third saved case of the second tool in the next cell |
+| =# DOC: Plot: 2/3= | Select the same condition from the preceding tool |
+
+The tree shows suggested destinations across empty gaps. A missing
+explicit target has no substitute. Use *Document instructions and cell
+links* to review the mapping and adjust the tree. During optional AI
+preparation, a study may suggest a more relevant grouping based on
+headings and cues. A suggestion becomes active only through the checked
+tree. Explicit page cuts still require matching section starts.
+
+** Refer to a display
+
+In an editable Markdown cell select *Workbench (wb) → Documentation →
+Label Display Equations*. Review the comments before saving. Undo works
+like any cell edit. The command recognizes complete standalone =$$= or
+=\[ … \]= displays and skips existing labels. A display inside a table
+or list can still receive a reading anchor during export. Use a short
+ASCII label beginning with a letter. Letters, digits, dot, colon,
+underscore and hyphen are allowed up to 80 characters.
+
+#+begin_example
+$$v=\frac{\Delta s}{\Delta t}$$
+<!-- [EQ] eq-rate | Speed over the selected interval -->
+
+Read [the definition of speed](#eq-rate) again.
+#+end_example
+
+A TeX =\label{eq:rate}= inside a display also works. Keep one distinct
+label per display. A name after the vertical bar puts an equation in
+*Key Equations* even without a box. An unnamed label supplies a jump
+target. The reader lists boxed expressions once and keeps one visible
+frame. It resolves ordinary Markdown links and leaves TeX prose references
+alone. A missing label is derived from the cell ID, formula and occurrence
+within the cell. This generated ID can change after editing the formula.
+Preserve an explicit label for long-lived links. =indexes.json= records
+display anchors separately from the shorter list of key equations.
+Export never writes the labels back into the original Notebook.
+
+** Earlier note syntax and free descriptions
+
+#+begin_example
+# DOC: Section: Choosing a measurement interval
+# DOC: Page: Limits of the comparison
+# DOC: Plot: 1/1
+# DOC: Plot: Distance | Synthetic measurements
+# DOC: Compare the two windows at equal time spacing.
+#+end_example
+
+Each line is an independent example. Place a section or page cue at
+the beginning of its material, or in the preceding note cell. Place a
+plot cue in a separate cell directly below the tool. A title cue sets
+the name of the whole draft. The numeric form means tool one and case
+one in the approved panel, counting from one. The second form names
+both. Multiple matches require more precise choices. Each tool prints
+its selected cases, up to eight, and opens on the first. The reader
+retains a free-text request or an unavailable condition as a note for
+review. It never evaluates a description as code. A standalone =# DOC:=
+can introduce a short contiguous comment or paragraph. Use a blank line
+to finish it. Quoted examples, fences and ordinary inline code comments
+have no such effect. A Rule cell and a generated quick reference are
+excluded from the reading. The retained input digest still covers them.
+
+An unconfigured reader recognizes =# JD Query= in Markdown. The example
+initials are arbitrary. A plain =# JD= heading or =# JD:= comment is a
+candidate. Use =--alias Mira= to help identify =# Mira:= consistently.
+A submission needs the selected records even when an alias matches.
+Use the same alias for extraction and building.
+
+** Read, revisit and verify
+Use =--mode outline= to make an initial tree without sending text to an
+agent. It follows explicit page and section starts, then falls back to
+marked requests and major headings. =tree.json= supplies the saved digest,
+purpose, title and ordered sections. In each section edit =title=, =level=
+and =cells= using the one-based numbers of nonempty reading cells. Keep
+each exactly once. Levels start at one and may deepen by one at a time,
+up to four. A page cue must begin a section in an edited plan. Without
+page cues, only top-level sections start a new page.
+
+The accompanying =review.json= groups heading samples, question evidence,
+object counts, repeated headings, selected cues and unavailable outputs.
+For semantic editing, first outline the whole topic. Then revisit each
+part against the relevant original blocks, check the proposed progression,
+conditions and missing results, and resolve or label overlaps. Preserve
+the original question beside a shorter title. The optional Notebook
+assistant can work on this summary after a deliberate preview and send.
+Check its answer against the saved digest and review the proposed changes
+before applying them. A digest check alone cannot establish meaning.
+Use the full block plan below to divide one response between topics.
+
+The sidebar links to Contents, User Requests, Figures & Tables and Key
+Equations. Names for boxed expressions come from their context. To edit
+them, use an object mapping the equation IDs in =indexes.json= to plain
+names. Supply it with =--labels= on the next build. The same file can
+name table anchors, =fig-1= and request anchors. A missing target fails
+the build. Recheck numbered figures when adding or moving a figure.
+Native MathML retains the exact TeX annotation. The final pass renders
+one outline per outer box. Run the builder for that pass and for page
+links. A plain Quarto render of the intermediate QMD lacks these steps.
+
+If Pandoc returns literal TeX for an unsupported or malformed expression,
+the reading marks it *TeX source (not typeset)*. Its equation link still
+works. Search for this label in HTML or PDF. The build records the
+one-based formula positions in =verification.literal_tex=, counting inline
+and display math together. Check unmatched braces and unsupported sizing
+commands such as =\big\downarrow= before exporting again. The exporter
+never edits the Notebook or guesses a replacement. Missing, reordered or
+changed formulas still stop the build.
+
+* One plan for four reading orders
+:PROPERTIES:
+:CUSTOM_ID: plan
+:END:
+Copy =survey/query.json= or =survey/original.json= to your own editing
+directory. Keep =schema=, =notebook= and =records= unchanged. Set =title=
+and =introduction= to plain text. Choose =purpose= independently from the
+reading order and the HTML view.
+
+| Purpose | Reader's task |
+|---------+---------------|
+| chronicle | Trace selected operations, attempts and results |
+| theory | Follow a derivation across replies |
+| computation | Connect a method to the observations |
+| learning | Explore a worked example with definitions and limits |
+| demonstration | Prepare an example for review |
+
+| Mode | Selection rule |
+|------+----------------|
+| original | Preserve all nonempty source blocks in order and normalize headings across cell boundaries |
+| query | Preserve all automatic groups and their stable IDs. Edit titles and add reading notes |
+| semantic | An editor supplies the logical order, groups and intact excerpts |
+| custom | The researcher or editor supplies an explicit structure or selection |
+
+A learning note may be static. A demonstration is private unless the separate
+release checks below succeed. Modes =semantic= and =custom= use =--plan=.
+The modes record who arranged the reading and how it should be interpreted.
+They share a resolver. There is no automatic semantic classification service.
+
+Use =coverage= of =all= for every nonempty block exactly once. Use =selection=
+for deliberate omissions. Each =sections= entry has a stable lower-case =id=
+starting with a letter, a =title=, a =level= from 1 to 4, and nonempty =pieces=.
+Start at level 1. Descend one level at a time. Optional =lead= gives context.
+Optional =see= links to other section IDs without repeating passages. Keep
+the ID when renaming a title. Link to it as =#part-measure= in the HTML.
+
+For example, replace the sections of a copy of the no-record plan with this
+list, choose =custom= and =selection= and keep the original two input digests.
+
+#+begin_src json
+[
+  {"id":"measure","title":"Inspect the measurements","level":1,
+   "pieces":[{"cell":"series"}],"see":["interpret"]},
+  {"id":"interpret","title":"Return to the question","level":1,
+   "pieces":[{"cell":"ask"},{"cell":"explain","query":"ask"}]}
+]
+#+end_src
+
+This example makes an editorial link. [[file:../examples/notebook/custom.json][The equivalent plan with a record]]
+binds a matching answer. To build your copy, place it in a separate
+directory and supply both =--root /path/to/edits= and
+=--plan /path/to/edits/reading.json= instead of =--mode=. Use the same
+source and optional records as at extraction. Every selected input needs
+an explicit root. A root permits a named read and never triggers a scan.
+
+** Split an answer
+Look up the headings in =outline.json=. Inspect only the relevant cell's
+=blocks= in =inventory.json=. Each piece can give =from= and =through= as
+inclusive block IDs. An omitted end extends to the cell boundary. Select
+the end of an argument before moving its next heading. Preserve any table,
+display equation, list, quotation or code block as a unit. The same cell
+may occur in several sections using disjoint ranges. To link several
+questions to a discussion, include their pieces together, link individual
+answers with =query= and use =see= to avoid duplicating a shared passage.
+
+Original headings become subordinate headings. Local jumps are compressed
+and levels cap at six. Quoted subheadings stay inside the quotation as
+emphasis. A local fragment takes priority inside its own cell. A unique
+selected fragment elsewhere also works. Ambiguous links receive a warning.
+Duplicate titles retain distinct identities. Existing section numbers are
+source wording. A table receives a reading number. Explicit TeX tags are
+retained and displayed. Figures use descriptive labels and saved outputs
+keep their local index. This route does not renumber the paper's citations,
+infer a bibliography or rewrite an equation reference in the author's prose.
+Check references across omitted passages when editing a selection.
+
+** Preserve judgment
+Use =role= of saved, question, answer, assumption, result, method, outline
+or comment. Use =origin= of researcher, generated, supplied, editorial or
+undetermined. Record =status= as saved, unchecked, checked, superseded or
+open. A =basis= is required for checked or superseded claims and researcher
+or generated attribution. A =note= is a visible editorial addition. Give
+ordinary unmarked questions a basis and =role= of question throughout the
+custom or semantic plan. This does not change the inventory. Clearly state
+the evidence for a new assumption. Keep a disputed interpretation open.
+A superseded claim belongs with its correction or outside the reading.
+Omission from a new edition cannot establish deletion or withdrawal.
+
+* Extraction, evidence and editing
+:PROPERTIES:
+:CUSTOM_ID: evidence
+:END:
+Treat all intermediate files as private. This tool opens the specified
+nbformat 4 JSON as data. It never imports notebook dependencies, resolves
+a remote asset or connects to an agent, a Jupyter server or a history store.
+
+| Product | Information retained | Use |
+|---------+----------------------+-----|
+| inventory.json | Input and record digests, parser version, cells, typed ASTs, requests, results, attachments, model state digest and static import hints | Inspect the relevant evidence locally |
+| outline.json | Cell IDs and positions, structure, status, associations and optional change set | Give an editor a compact starting point |
+| original.json, query.json | Rebuildable automatic plans | Make a separate editable copy |
+| assets/ | Bounded saved PNG, JPEG and checked static SVG data | Reuse selected images |
+| README.md | Optional GitHub Markdown companion | Keep the relative image files together |
+| widget-state.private.json | Optional saved model state | Inspect privately with explicit =--save-widget-state= |
+| selection.json | Reading section, cell number, block IDs, sources, execution count, output digests and operation sequence | Trace a private selection back to the snapshot |
+| plan.json | Exact plan used for a private reading | Compare editorial revisions |
+| manifest.json | Input references by digest, generated member hashes and operation-specific evidence | Check the edition against a separately retained digest |
+
+Numbers in the reader start at one. Cells with no visible content remain in
+the inventory. An older notebook without IDs gets content-based local keys
+with occurrence numbers. They cannot establish a stable request target.
+Block IDs derive from the cell ID, complete parsed block and occurrence.
+Changing a cell can change its implicit heading fragments. Compare them
+before applying a revised plan. Never map by a line number alone.
+
+** Optional interaction projection
+Use [[file:../examples/notebook/events.json][the synthetic event record]] as the exact JSON example. The local
+record owner selects only the requested operations and verifies the native
+request and returned identity fields. Supply =wb.notebook.events.v1=,
+=notebook= as the file's lowercase SHA-256, =events= in recorded order and
+=revisions= as a list. A digest checks consistency. The producer owns the
+evidence that a record belongs to this Notebook and has the claimed origin.
+
+Each event supplies a unique =operation= and =turn=, a =session=, a =state=,
+a =request= and a =result=. The selected =wb.jupyter.cell-request.v2=
+contains =cell_id=, =cell_type=, =source=, its UTF-8 =base_sha256=, =edit_id=
+equal to the operation, =notebook_ref=, =instruction= and =placement= of
+below, card or replace. A panel reference can change on reopening. Preserve
+the original request in the owner's storage. Exclude credentials, unrelated
+context, tool logs and other sessions from the projection.
+
+A completed result has =kind= of code, markdown, clarification or commentary,
+=sha256= and positive UTF-8 =bytes=. A failed or interrupted event carries
+a null result. Match a current question by stable ID, kind and exact text.
+Keep changed, unkeyed and absent targets distinct. Link a proposed answer
+only when content, type and length match uniquely. An explicit revision
+requires =operation=, =cell=, a =path= from the earlier result digest to
+the saved digest, and one =evidence= reference per transition. The owner
+checks every intermediate receipt. Multiple identical cells remain
+ambiguous. A missing match does not establish that a result was deleted.
+No cell proposal is inferred from a clarification. Request order, reading
+order, saved cell order and saved execution counts answer separate questions.
+
+** Human, editor and program
+1. The researcher specifies the intended reader, allowed inputs, assumptions
+   to preserve, scientific judgments and any sharing decision.
+2. Python extracts structure, proposes two conservative plans, checks identity
+   and coverage, normalizes headings, produces Quarto inputs, renders and
+   checks the saved product. It never calls a language model.
+3. For editorial help, give the authorized agent only the purpose and the
+   relevant rows of the outline first. Offer selected cell blocks and
+   pertinent evidence on demand. The outline itself can reveal research
+   titles. Ask the agent to return the same plan schema with short titles,
+   reasoned grouping, explicit questions and references to disagreements.
+   Keep the source wording alongside the summaries. Resolve any consequential
+   inference with the researcher. Check the returned plan with a fresh build.
+4. Review the rendered result against the independent source and evidence.
+   A passed schema check cannot settle a scientific or attribution question.
+
+To refresh, point =extract --previous= at a previous =inventory.json= and
+add its directory as another =--root=. Inspect added, removed, modified
+and moved cells and changes to records, state and source identity. Review
+dependent sections, including later discussion of a changed result. Carry
+edits into a copy of the new plan. A changed input causes =stale_plan=.
+Changing a hash to silence that refusal loses the check. Plans own repeatable
+edits. Copy generated QMD elsewhere for a one-off fork. Existing output
+directories are refused. Failed builds leave the old edition intact.
+
+* Saved outputs and interactive panels
+:PROPERTIES:
+:CUSTOM_ID: panels
+:END:
+Plain streams, display text and saved raster images can appear directly.
+HTML, SVG, JavaScript and other active output alternatives remain in the
+original notebook. Raw Markdown HTML is quoted except for individual image
+tags with embedded data. Markdown images and these tags can carry base64
+PNG or JPEG, or a percent-encoded or base64 static SVG diagram. The reader
+rebuilds simple shapes, paths and labels. It withholds unsupported diagrams,
+scripts, style sheets, event handlers and external resources. Use a saved
+PNG for other drawings. A model entry is distinct
+from a view reference and neither implies a working Python callback.
+A traceback is withheld. Inspect unsupported MIME entries in the inventory.
+No original widget JavaScript or saved model state is replayed.
+
+** GitHub Markdown with relative images
+Add =--github= to a private static build without reconstructed panels.
+This option reuses the generated =note.qmd= and selected assets after the
+HTML checks. It drops reader navigation, converts the selected diagrams
+to PNG in local Chromium and checks image references in the parsed Markdown.
+No Notebook code is run. Existing PNGs keep their original bytes.
+
+#+begin_example
+python3 -B -m wb_scientific_publishing --quarto "$Q" notebook build \
+  --root "$X" --source "$X/notes.ipynb" --mode outline --github --pdf \
+  --output "$W/reading"
+python3 -B -m wb_scientific_publishing notebook check --edition "$W/reading"
+#+end_example
+
+Keep =README.md= and the relative files listed under
+=verification.github.images= in the manifest together. Use a fresh folder.
+Inspect the prose, queries, code, images and results before sharing.
+This is a private reading format. It confers no publication permission.
+Keep the remaining edition files private. A remote GitHub renderer may
+handle mathematical notation differently. The PDF preserves the print layout.
+
+** Panel views
+
+Use =--view static= for a script-free HTML reading, or =--view interactive=
+with one or more =--panels= inputs. Without a supported panel the latter
+is labelled as a static fallback. A static reading with panels shows labelled
+figures for their initial selections. It omits SE bands. An interactive
+reading keeps those figures available without JavaScript. An interactive
+file can carry the entire underlying dataset even if only one curve is
+visible. Keep that file private.
+
+[[file:../examples/notebook/panel.json][The small numeric example]] is a =wb.notebook.panels.v1= record. Use
+one file per selected code cell. Set =cell= and =source_sha256= for its
+saved text, =artifact_sha256= for the reviewed measurement artifact, a
+=title= and =panels=. Prepare the numbers with the scientific owner's own
+adapter. That adapter must verify the artifact and correspondence. The
+publisher checks the source, structure and data limits. It cannot infer
+the meaning or origin of third-party numbers from an artifact digest.
+
+- A panel has =name=, =note=, a zero-based =initial= case and =cases=.
+  Each case supplies =label=, =caption=, strictly increasing finite =x=,
+  =xlabel= with units and =axes=. An axis has =title=, =unit= and =lines=
+  of =name= and =y= arrays of the same length as =x=. Optional =se= gives
+  nonnegative pointwise standard errors. Optional =dots= shows every third
+  sample as a marker. Axis =marks= and an upper display =limit= are optional.
+- Optional panel =compare= names dimensions in each case's =groups= map.
+  The viewer varies one dimension at a time and holds all other keys fixed.
+  Use the same grid and one line per comparable axis. A single condition
+  is explicitly labelled. Missing combinations are never synthesized.
+- A =calculator= names a =title= and =unit=, zero-based inclusive =start=
+  and =end=, a positive =divisor= and =kind=. The slope method fits a line
+  with intercept to the first series on the first axis and divides its
+  slope by the divisor. Paired mode takes the first endpoint change minus
+  the second, divided by elapsed time and the divisor. The reader does not
+  infer uncertainty for new windows.
+- The optional =motion= contract is specialized for positions in nm and time
+  in ps. Use =particles= including the tracer, cubic =box= length, guide
+  =radius=, =description= and base64 =positions= as little-endian binary32,
+  ordered by frame, particle and x,y,z with the tracer first. A =contacts=
+  record per frame contains =index=, =message=, two xyz points in =pair=
+  and a projected =direction=. A positive index shows the partner. The
+  arrows illustrate directions. Supply the physical meaning in the note.
+  The first static projection uses sample index 1. No forces are computed.
+
+Numbers and text enter a fixed template. A rendering must not depend on
+notebook code, injected scripts or the possibility of contacting a kernel.
+Browser computation here consists of saved-array transformations. A new
+simulation, use of Python in the browser or a backend requires a separate
+decision and workflow. There is no rerun flag in this reader.
+
+* Quarto, visibility and distribution
+:PROPERTIES:
+:CUSTOM_ID: release
+:END:
+Use direct Notebook rendering for a reviewed facsimile when its own layout
+is sufficient. Here the Notebook stays the source. The generated =note.qmd=
+contains the selected document instead. Keep =reader.css=, any =assets= and
+=controls.html= alongside the QMD. The builder stages only those files in a
+clean project with computation disabled and invokes Quarto with
+=--no-execute=. Do not run a notebook or inherit a source project's filters
+to rebuild this reading. Review a manually edited fork before rendering.
+The HTML uses native MathML with TeX annotations and local inline graphics.
+Use a recent MathML-capable browser. A restrictive script policy may leave
+only the static preview. An external-asset site could cache repeated data,
+but requires coordinated hosting, permissions and asset versioning. The
+continuous HTML is the default reading. Check the first and last pages,
+wide tables, long equations, code and fonts of a printed edition. PDF
+pagination and text metrics depend on the local browser and fonts. Rebuilds
+can have different PDF timestamps. Use the [[file:USER_GUIDE.org][existing presentation route]]
+for purpose-written slides.
+
+Use =--hide-code= for code and raw cells and fenced code in prose. Inline
+code and question comments can remain. =--hide-queries= withholds question
+content and the timeline. =--hide-outputs= omits saved outputs and disallows
+panels. A partial question omits its exact-source disclosure and submitted
+instruction. These presentation options leave editorial titles, visible
+answers, notes and private evidence intact. They cannot anonymize a reading.
+
+For private editions, =--credits= takes a plain JSON object with optional
+=direction=, =assistance= and =materials= (pairs of name and notice). Credit
+the source, proposed interpretation and actual review separately.
+
+** Public candidate exercise
+Run the following on the synthetic data only. It demonstrates the review
+boundary. It does not publish an artifact.
+
+#+begin_src sh
+python3 -B -m wb_scientific_publishing --quarto "$Q" notebook build \
+  --root "$X" --source "$X/series.ipynb" --plan "$X/public.json" \
+  --audience public --release "$X/review.json" \
+  --hide-queries --hide-code --hide-outputs --output "$D/prose"
+#+end_src
+
+Use a separately reviewed, minimal input for a real candidate. Only a
+static demonstration with =selection= coverage, whole plain non-question
+Markdown cells and the =--hide-queries=, =--hide-code= and =--hide-outputs=
+flags is eligible. Keep the authorship and credit notices. Omit the records,
+credits and panel inputs. No code blocks, raw markup, images, attachments
+or output bundles qualify. [[file:../examples/notebook/review.json][The review]] contains
+=wb.notebook.release.v1=, the exact =notebook= digest, a =plan= digest,
+selected UTF-8 source digests in reading order in =markdown= and a =review=
+reference. For a plan use SHA-256 of UTF-8 JSON with sorted keys, compact
+separators, literal Unicode and no trailing newline. The review record
+and simple sensitive-text filters can detect selected errors. Neither
+establishes consent, novelty, absence of secrets or distribution rights.
+Inspect all generated bytes and links, obtain owner clearance and transfer
+only the approved product. There is no publish operation.
+
+** Checks and limits
+Use =notebook check --edition DIR --digest HEX= with the manifest SHA-256
+returned by a successful build, retained separately. The command checks
+members and rejects extra files or changes. Without a trusted digest it
+only compares against the local manifest. The build compares TeX,
+heading coordinates, ordinary code-cell text, links, preview geometry, top-level tables and
+allowed scripts against its prepared document. Read and test a sample
+independently in a browser. Verify keyboard input, marker position, numeric
+values, units, reset, offline readings and a script-free alternative.
+Inspect the source's physical assumptions before reusing a calculation.
+
+Inputs normally have a 32 MiB limit each, raster files 16 MiB, a complete
+edition 128 MiB and combined panel data 32 MiB across at most 16 cells.
+Check the [[file:../wb_scientific_publishing/notebook/panels.py][numeric validator]] for series and trajectory limits. Avoid symbolic
+links. Use an additional =--exclude-root= for a protected subtree.
+A broken link is reported or quoted. Unsupported equations, shortcodes,
+ambiguous identity, stale references or incompatible dimensions can stop
+a build. Read the diagnostic, correct the authorized inputs or narrow the
+selection, then retry in a new directory. No output grants execution rights.
+Use normal sandbox, filesystem and network protections for untrusted material.
+
+* Author and project information
+Gunwoo Park is the author and Project Director of
+[[https://github.com/gwpark-git/agentic-workbench][Agentic Workbench]] (wb). He directed this workflow. The examples here
+are synthetic. Source authors retain their work and judgments.
+
+** AI generation details
+:PROPERTIES:
+:CUSTOM_ID: generation
+:END:
+OpenAI Codex (gpt-6.3-astra) assisted with the English instructions, example,
+implementation and verification. The local exporter makes no model calls.
+
+** Software citations and license records
+| Material | Role and applicable notice |
+|----------+----------------------------|
+| Chromium (optional) | The PDF path uses an installed headless browser. Retain the Chromium BSD-style and bundled notices when distributing it. The browser is not included. |
+| wb scientific publishing 0.4.0 | Parser, plans, controls and styles. Retain the [[file:../LICENSE][MIT license]] and [[file:../NOTICE.md][notices]] |
+| CPython 3.13.5 | Standard library implementation and tests. PSF license and bundled notices |
+| Quarto 1.8.26 and Pandoc 3.6.3 | Rendering and structural parsing. Keep the Quarto MIT, Pandoc GPL-2.0-or-later and bundled notices when distributing those tools |
+| Playwright Core 1.65.0 and Chromium 156 | Browser verification. Apache-2.0 and Chromium BSD and third-party notices apply to those separate tools |
+

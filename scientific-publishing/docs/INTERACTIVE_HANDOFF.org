@@ -1,0 +1,142 @@
+#+title: Completed interactive APIs → scientific publication, version 0.2
+#+language: en
+#+date: 2026-11-18
+
+* A notebook user's workflow
+Finish work in its existing application, then capture selected completed results
+and figures. Org can produce slides or a reference website without reconnecting
+to Jupyter or repeating a task. This edition consumes wb_interactive0.2.0 through
+ReferenceApplication0.1.0.client or ScientificWorkspace0.1.0.client. Their own
+tasks, plotting helpers, domain schemas and scientific meanings remain unchanged.
+The available backend is local; authenticated cross-host transport is still
+outside those APIs and this integration.
+
+* Capture an existing task and current figure
+Here app, task_id and fig already belong to completed work:
+#+begin_src python
+from wb_scientific_publishing import capture_completed_task
+
+capture = capture_completed_task(
+    app.client, task_id, "/chosen/new-publication-inputs",
+    artifact_ids=["numerical_result"],
+    figures=[{"id": "decay", "figure": fig,
+              "caption": "Saved synthetic decay from the completed task."}],
+    review={"record": "my-review-record#case",
+            "statement": "Describe the finite check actually performed.",
+            "limitations": ["State scientific and interpretation limits."],
+            "data_kind": "synthetic"},
+    protected_roots=[app.client.root],
+)
+#+end_src
+
+Only client.result()/artifact() are invoked. There is no submit/start/wait/cancel,
+polling loop, source execution or kernel operation. LocalClient.result() may
+internally read terminal status. A nonterminal task fails instead of waiting.
+savefig exports current trusted Matplotlib artists; it does not rerun a cell.
+Caller Figure objects/callbacks are trusted application code, never document data.
+
+Review is a caller attestation/locator, not an authenticated approval or automatic
+reading of that locator. Upstream output_approval remains exactly as reported
+(normally not-recorded). Byte integrity is not scientific validity. Figure-to-task
+derivation is explicitly caller-attested; it cannot be inferred automatically.
+data_kind is synthetic/private-research/public; none authorizes release.
+
+Use workspace.client and an existing domain figure in exactly the same way:
+| Completed operation | Native artifact IDs |
+|---------------------+---------------------|
+| integrate_decay | numerical_result |
+| bdmc_reference | bdmc_native_frames |
+| hi_reference | hi_native_frames |
+| porous_sphere_reference | fem_sampled_field, fvm_cell_field |
+
+No operation above is started by capture. Native result values, schemas, units,
+inspection_only/new_solver_run, physical_alignment and limitations are retained.
+Lists/scalars remain native too. No sampled field is promoted to mesh connectivity
+or recorded particle coordinate to an unwrapped trajectory. No universal scientific
+array schema is imposed.
+
+For saved PNG/JPEG/SVG, use ={id, path, caption}= instead of a figure object and
+pass =file_scope=Scope([chosen_saved_directory])=. Output must be outside source
+and protected roots. At most eight artifacts/eight figures are allowed; artifact
+bytes retain the existing1MiB interface bound. Capture supports JSON/PNG/plain text,
+rejecting returned Python/octet-stream. The low-level import_verified_artifact
+remains an explicit inert-byte helper. Figures are bounded to16MiB each, exported
+at300dpi when using Matplotlib; total capture payloads are bounded to32MiB.
+
+* CLI for already saved outputs
+Install the selected local wb-agent-interface0.2.x or put it on PYTHONPATH.
+The selected JSON has exactly artifacts, figures and review:
+#+begin_src json
+{"artifacts":["numerical_result"],
+ "figures":[{"id":"decay","path":"saved/decay.png","caption":"Saved synthetic decay."}],
+ "review":{"record":"review#case","statement":"Describe the performed check.",
+           "limitations":["Synthetic example only."],"data_kind":"synthetic"}}
+#+end_src
+#+begin_src sh
+python -m wb_scientific_publishing capture \
+  --root /chosen/inputs --store /chosen/existing-tasks --task t-EXISTING_ID \
+  --selection /chosen/inputs/selection.json --output /chosen/new-capture
+#+end_src
+Figure paths are relative to that JSON and bounded by explicit roots. Store,
+task and output are operator arguments. JSON cannot select modules, commands,
+kernels or endpoints. The CLI opens the existing store with no enabled operations
+and workers disabled. It does not create an absent task store.
+
+* Capture contract and authoritative Org
+#+begin_example
+new-capture/
+  handoff.json
+  task-result.json
+  review.json
+  artifacts/<selected-id>.json
+  figures/<selected-id>.png
+  publication.org
+#+end_example
+handoff.json uses wb.publication.handoff.v1: task/operation, native scope, upstream
+provenance/execution/approval, caller review, selected artifacts, figure origins
+and exact member hashes. task-result.json preserves native result/provenance;
+logs, operator.json, unselected artifacts and unrelated sources are not copied.
+Private arrays/metadata remain private even when successful or byte-verified.
+
+publication.org is an editable starter outside immutable capture members. Its
+current text is bound by ordinary publication source hashes. It contains explicit
+scope/review, selected figures and optional selected JSON evidence links, without
+inventing a scientific interpretation. Existing notes can use the capture too:
+#+begin_example
+* WB_PUBLISH :noexport:
+- application :: research-presentation
+- outputs :: revealjs, pptx
+- handoffs :: captures/example/handoff.json
+- execution :: disabled
+- deployment :: none
+* My scientific explanation
+The researcher's interpretation goes here.
+#+caption: A precisely described selected result.
+[[file:captures/example/figures/decay.png]]
+#+end_example
+
+Planning validates only explicit members and records their IDs/hashes. Generation
+rechecks them and native context; changes or erased context block generation.
+Source maps/package manifests retain the task binding; interactive-handoffs.json
+carries the same checked summary. Only scientifically selected assets enter the
+render project; a provenance dependency does not display every captured array.
+Changing audience/preset reuses the source/capture without resubmitting a task.
+
+* Verified scope and limits
+The application demonstrates actual ReferenceApplication results, both its own
+plot method and scientific-app plot_series, CLI capture and an unrelated
+registered toy adapter, followed by Org→Reveal.js/PPTX/website. This does not
+establish validity of private BD–MC/FEM/FVM baselines; none was accessed here.
+
+A clean notebook is executed only by its explicit verification tool, which turns
+on local rendering in a copy and shuts down that exact kernel. That separate
+notebook check starts a kernel; capture/publication does not. Local TCP transport
+produced ipykernel's unencrypted-transport warning. No frontend server/host port
+or remote backend is created. Runtime evidence stays outside maintained source.
+
+Existing self-contained HTML/static alternatives remain the client-side publishing
+mode. Capture does not convert a site into a live Jupyter service. Live backends,
+manual PowerPoint ownership and deployment retain their separate boundaries.
+Digests are integrity records, not signatures against a same-user owner rewriting
+both files and manifests. Actual Docker mounts/identities/egress remain necessary
+for stronger isolation.
