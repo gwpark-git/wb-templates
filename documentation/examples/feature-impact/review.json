@@ -1,0 +1,64 @@
+{
+  "schema": "wb.impact-task.v1",
+  "scope": {
+    "project": "sample",
+    "profile": "teaching",
+    "principal": "editor",
+    "audience": "internal",
+    "grant": "local-copy"
+  },
+  "task": "chart-access",
+  "change": "explanation",
+  "purpose": "Clarify where a chart may be opened. Check the effect on saving.",
+  "intent": {
+    "section:guide.org#access": "edit"
+  },
+  "expected": {
+    "control:Open": "reader",
+    "control:Save": "editor"
+  },
+  "obligations": {
+    "access": {
+      "feature": "access",
+      "behavior": "access-chart",
+      "requirement": "honor-access",
+      "facet": "reader",
+      "owner": "editor",
+      "receiver": "teaching-copy",
+      "tests": {
+        "effect": {
+          "oracle": "read-only-note",
+          "effect": "observed"
+        }
+      }
+    },
+    "open": {
+      "feature": "open",
+      "behavior": "open-chart",
+      "requirement": "honor-access",
+      "facet": "reader",
+      "owner": "editor",
+      "receiver": "teaching-copy",
+      "tests": {
+        "effect": {
+          "oracle": "view-chart",
+          "effect": "observed"
+        }
+      }
+    },
+    "save": {
+      "feature": "save",
+      "behavior": "save-chart",
+      "requirement": "honor-access",
+      "facet": "reader",
+      "owner": "editor",
+      "receiver": "teaching-copy",
+      "tests": {
+        "effect": {
+          "oracle": "writes-disabled",
+          "effect": "refused"
+        }
+      }
+    }
+  }
+}

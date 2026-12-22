@@ -94,3 +94,76 @@ test("Paper & Ink CSS is exactly generated from the selected JSON color owner", 
     Object.entries(tokens.colors).map(([name, color]) => `  --wb-${name}: ${color};\n`).join("") + "}\n";
   assert.equal(fs.readFileSync(new URL("../src/paper-and-ink.css", import.meta.url), "utf8"), expected);
 });
+
+import {questionRange,evidence} from '../src/org-workspace/notes';
+import {makeTextReference,makeEquationReference,extractEquations} from '../src/index';
+
+test('Passage questions are opt-in and reference a heading line separately from its body',()=>{
+  const view={text:'* Alpha\nLine one\nLine two\n* Next',objectId:'doc',sourceVersion:'v',onAnnotate:()=>{}};
+  const render=()=>renderToStaticMarkup(React.createElement(OrgViewer,view));
+  assert.doesNotMatch(render(),/data-wb-ask/);
+  const html=renderToStaticMarkup(React.createElement(OrgViewer,{...view,onAsk:()=>{throw Error('Explicit actions only');}}));
+  assert.match(html,/Add comment on source lines 1[^>]*>Comment<\/button><button[^>]*Ask AI about source lines 1"/);
+  assert.match(html,/Ask AI about source lines 2 through 3/);
+  assert.doesNotMatch(html,/Ask AI about source lines 1 through/);
+});
+
+test('The selected occurrence, original TeX and Unicode characters keep editor positions',()=>{
+  const text='* One 📎\n반복\n* Two\n반복 and \\(x^2\\) then \\(x^2\\)\n';
+  const s={text,id:'doc',name:'reader.org',version:'a'},i=text.lastIndexOf('반복');
+  const range=makeTextReference('doc','a',text,i,i+2);
+  assert.deepEqual(questionRange(s,range),{from:i,to:i+2});
+  const line=makeLineReference('doc','a',text,4,4);
+  assert.deepEqual(questionRange(s,line),{from:i,to:text.length-1});
+  const eq=makeEquationReference('doc','a',extractEquations(text,{format:'org'})[1]);
+  assert.deepEqual(questionRange(s,eq),{from:text.lastIndexOf('\\('),to:text.length-1});
+  for(const ref of [{...range,quote:'!'}, {...range,source_version:'b'}, {...range,object_id:'x'},
+    {...eq,quote:'x^3'}, {...line,locator:{line_start:2,line_end:5}}])assert.throws(()=>questionRange(s,ref));
+  const large='x'.repeat(17000);
+  const wide=makeLineReference('doc','a',large,1,1), snapshot={...s,text:large};
+  assert.throws(()=>evidence(snapshot)(wide));
+  assert.equal(questionRange(snapshot,wide).to,large.length);
+  assert.throws(()=>questionRange(s,{...line,quote:'y'.repeat(131073)}));
+});
+
+test('Direct sends require a second host capability and never fire during render',()=>{
+  const text='* One\nA visible paragraph\nwith two lines.\n* Two\n:PROPERTIES:\n:ID: secret\n:END:\n# A folded note';
+  const base={text,objectId:'doc',sourceVersion:'v'};
+  const refuse=()=>{throw Error('Explicit sends only');};
+  const render=(options:Partial<React.ComponentProps<typeof OrgViewer>>)=>
+    renderToStaticMarkup(React.createElement(OrgViewer,{...base,...options}));
+  assert.doesNotMatch(render({}),/data-wb-send/);
+  assert.doesNotMatch(render({onAsk:refuse}),/data-wb-send/);
+  const html=render({onAsk:refuse,onSend:refuse,onAnnotate:refuse});
+  assert.match(html,/Send source lines 1 to AI/);
+  assert.match(html,/Send source lines 2 through 3 to AI/);
+  assert.match(html,/Send source lines 4 to AI/);
+  assert.doesNotMatch(html,/Send source lines [5-8]/);
+  assert.match(html,/>Preview…</);
+  assert.match(render({onSend:refuse,sendDisabled:true}),/data-wb-send="passage" disabled/);
+});
+
+test("Org questions and fixed-width replies are literal. A printed copy needs explicit question inclusion", async () => {
+  const {plan,printHTML} = await import('../src/org-workspace/export.js');
+  const body = "Confidential question <img src=x onerror=bad> [[file:private.png]]";
+  const picture = "wb-fig-810c69b6-e5d7-434b-8018-272caef21962-1.png";
+  const text = ["* A","#+name: first","#+begin_ai",body,"#+end_ai","","#+RESULTS: first",
+    ": 1  2",": <script>bad()</script>",": [[file:unsent.png]]","[[file:"+picture+"]]","# wb-result "+"a".repeat(64),
+    "* Hidden :noexport:","#+begin_ai","Omitted question","#+end_ai",""].join("\r\n");
+  const read = renderToStaticMarkup(React.createElement(OrgViewer,{text,objectId:"test",sourceVersion:"7"}));
+  assert(read.includes("AI question") && read.includes("AI response") && read.includes("Result checksum"));
+  assert(read.includes("1  2\n&lt;script&gt;bad()&lt;/script&gt;\n[[file:unsent.png]]"));
+  assert(read.includes(picture) && !read.includes("<script>") && !read.includes("<img src=x"));
+  const doc = plan(text,"x.org",(_,f)=>f);
+  assert.deepEqual(doc.files,[picture]);
+  assert.equal(doc.questions,true);
+  for(const code of [true,false]){
+    const html = printHTML(doc,{title:"Page",code}).html;
+    assert(!html.includes("Confidential question") && !html.includes("Omitted question") && html.includes("AI response"));
+    assert(html.includes("1  2\n&lt;script&gt;bad()&lt;/script&gt;\n[[file:unsent.png]]") && !html.includes("<script>"));
+  }
+  const include = printHTML(doc,{title:"Page",questions:true}).html;
+  assert(include.includes("Confidential question &lt;img") && !include.includes("Omitted question"));
+  assert(!include.includes("<img src=x") && !include.includes("wb-result "));
+  assert.equal(plan("#+begin_ai\nIncomplete question","x.org").questions,false);
+});

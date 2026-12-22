@@ -6,6 +6,12 @@ The catalog =templates.json= identifies each reusable child and its entry
 document. The wb-python SDK can be installed from its independently exported source. The wb-studio scaffold creates a synthetic workspace at a new destination. The role exercise is shared collection material. Each scientific template owns its interfaces, data formats, tests,
 dependencies, scientific assumptions and applicable licenses.
 
+* Workflows and reusable documents
+
+Collection 0.9.0 lists fifteen selectors. The [[file:WORKFLOWS.md][nineteen source diagrams]] include four shared decisions. Check their [[file:diagrams/records.json][records]] with the [[file:documentation/diagrams/README.md][projection tools]] and a reviewed wb-ontology 0.1.0. The HTML versions have static diagrams. The [[file:SCRIPTS.md][nine commands]] include a refusal at an existing workspace. The [[file:documentation/docs/VERIFICATION.org::#verification-list][verification list]] explains when a single observed route can replace repeated setup.
+
+Copy =documentation= for the command-line tools, thirteen document structures and their grants. Copy =documentation-quarto= for the comparison lesson alone. A full documentation child contains links to sibling templates for related examples. A document build requires the separate publishing child and local tools. Keep the examples and their notices together.
+
 * Verify and copy
 Run =python3 tools/verify_manifest.py= to compare distributed paths, byte
 counts and SHA-256 hashes. Use =tools/export_template.py= with a new output

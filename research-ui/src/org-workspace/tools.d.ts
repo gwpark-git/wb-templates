@@ -1,7 +1,8 @@
 /** Small entry point for editors without the React reader. */
 import type {OrgDocument} from '../org';
 import type {ResolvePath} from './export.js';
-export {parseOrg} from '../org';
+export {parseOrg,managedFigure,figureLink,codeSummary,codeRanges} from '../org';
+export {orgPictures,answerPictures,pictureParts,hasPictureSyntax} from './pictures';
 export {agendaRows, calendarDate, compare, entryTime, included, localDay as day, type Entry} from './agenda';
 export function refreshDelay(text:string):number;
 export interface Fold {from:number; to:number}

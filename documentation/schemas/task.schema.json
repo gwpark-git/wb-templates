@@ -1,0 +1,227 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "$id": "wb.documentation.task.v1",
+  "required": [
+    "schema",
+    "id",
+    "title",
+    "template",
+    "template_version",
+    "document_version",
+    "entry",
+    "sources"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "template_version": {
+      "type": "string"
+    },
+    "document_version": {
+      "type": "string"
+    },
+    "language": {
+      "type": "string"
+    },
+    "source_root": {
+      "type": "string"
+    },
+    "entry": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "schema": {
+      "const": "wb.documentation.task.v1"
+    },
+    "template": {
+      "enum": [
+        "user-guide",
+        "tutorial",
+        "how-to",
+        "technical-reference",
+        "architecture",
+        "application-manual",
+        "release-notes",
+        "website",
+        "revealjs",
+        "pptx",
+        "verification-spec",
+        "verification-report"
+      ]
+    },
+    "mode": {
+      "enum": [
+        "documentation-only",
+        "evidence-review",
+        "executable-verification"
+      ],
+      "default": "documentation-only"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "path",
+          "sha256",
+          "role"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "role": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "license": {
+            "type": "string"
+          },
+          "caption": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "path",
+          "sha256",
+          "kind",
+          "source_version",
+          "supports"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "kind": {
+            "enum": [
+              "source-inspection",
+              "existing-test-log",
+              "recorded-evidence-summary",
+              "execution-receipt",
+              "researcher-statement"
+            ]
+          },
+          "source_version": {
+            "type": "string"
+          },
+          "supports": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "source_pins": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "text"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "source_version": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "not-evaluated",
+              "supported-by-existing-evidence",
+              "verified-by-executed-test",
+              "failed",
+              "blocked",
+              "requires-researcher-review"
+            ]
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "exclusions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "publication": {
+      "type": "object"
+    },
+    "verification": {
+      "type": "object"
+    },
+    "requirements": {
+      "type": "array"
+    },
+    "review": {
+      "type": "object"
+    }
+  }
+}

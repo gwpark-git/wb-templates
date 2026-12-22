@@ -1,6 +1,7 @@
 // An Org reading copy is assembled from a checked buffer. No directives,
 // dependencies, remote images or raw HTML are evaluated during rendering.
-import {parseOrg} from '../org';
+import {parseOrg,aiQuestion,resultLines,figureLink} from '../org';
+import {orgPictures,pictureParts} from './pictures';
 import {parseOrgInline} from '../inline';
 import {extractEquations} from '../equations';
 import {renderMathDocument} from '../math-renderer';
@@ -15,14 +16,23 @@ const records=new WeakMap();
 export function plan(text,path,resolvePath){
   if(typeof text!=='string'||text.length>600000||text.includes('\0')||text.split('\n',14001).length>14000)
     throw Error('Use bounded plain text for an Org reading copy.');
-  const document=parseOrg(text);
+  const document=parseOrg(text), embedded=orgPictures(document);
   const items=[],files=new Set(),omissions=[];
   const metadata={};
   let hidden=Infinity;
   function blocks(list){
     let caption='',name='';
     for(const block of list.flatMap(b=>{
-      if(b.kind!=='paragraph'||!b.raw.includes('\n'))return [b];
+      const spans=embedded.get(b);
+      if(!spans||b.kind==='source'&&/:exports\s+(?:none|results)\b/i.test(document.lines[b.lineStart-1]))return [b];
+      const result=resultLines(document,b);
+      const parts=pictureParts((result?.text??b.raw).split(/\r\n?|\n/),b.lineStart,spans);
+      const blocks=parts.map(p=>({...b,lineStart:p.lineStart,lineEnd:p.lineEnd,raw:p.text||'',
+        embedded:p.image,fixed:result&&!p.image,label:result&&p.lineStart===b.lineStart?result.label:''}));
+      if(result?.pictures.length)blocks.push({...b,lineStart:result.start,raw:result.pictures.join('\n')});
+      return blocks;
+    }).flatMap(b=>{
+      if(b.embedded||b.fixed||b.kind!=='paragraph'||!b.raw.includes('\n'))return [b];
       const lines=b.raw.split('\n');
       if(!lines.some(line=>imageLink.test(line)))return [b];
       const parts=[];let start=0;
@@ -39,6 +49,7 @@ export function plan(text,path,resolvePath){
         if(key==='name')name=m[2];
         else if(key==='caption')caption=m[2];
         else if(['date','author','language'].includes(key)&&block.lineStart<(document.headings[0]?.lineStart||Infinity))metadata[key]=m[2];
+        else if(key==='results'&&(/^: /.test(document.lines[block.lineEnd]||'')||figureLink(document.lines[block.lineEnd]||'')))name='';
         else if(['include','call','setupfile','html','html_head','results'].includes(key))omissions.push('Directive on line '+block.lineStart+' was not followed.');
         continue;
       }
@@ -61,18 +72,49 @@ export function plan(text,path,resolvePath){
     if(heading.level>=hidden)continue;
     items.push({heading});blocks(heading.blocks);
   }
-  const handle=Object.freeze({title:document.title,files:Object.freeze([...files]),metadata:Object.freeze(metadata)});
-  records.set(handle,{document,items,metadata,omissions});
+  const handle=Object.freeze({title:document.title,embedded:items.filter(i=>i.block?.embedded).length,questions:items.some(i=>i.block&&aiQuestion(i.block)),files:Object.freeze([...files]),metadata:Object.freeze(metadata)});
+  records.set(handle,{document,items,metadata,omissions,drawings:new Map()});
   return handle;
+}
+
+/** The export contains only freshly rasterized PNG pixels. Raw XML, the
+ * source data URI and external resources never enter a reading copy. */
+export async function preparePictures(handle){
+  const model=records.get(handle);
+  if(!model)throw Error('Use an existing reading plan.');
+  if(model.drawings.size===handle.embedded)return;
+  const drawings=new Map();
+  let total=0;
+  for(const {block} of model.items){
+    const pic=block?.embedded;
+    if(!pic)continue;
+    const image=new Image();
+    image.src=pic.src;
+    try{await image.decode();}
+    catch{throw Error('Check the embedded image on line '+block.lineStart+' before sharing.');}
+    const canvas=document.createElement('canvas');
+    const scale=Math.min(2,4096/pic.width,4096/pic.height,Math.sqrt(6000000/(pic.width*pic.height)));
+    canvas.width=Math.max(1,Math.floor(pic.width*scale));canvas.height=Math.max(1,Math.floor(pic.height*scale));
+    const ctx=canvas.getContext('2d');
+    if(!ctx)throw Error('This browser cannot prepare embedded figures.');
+    ctx.drawImage(image,0,0,canvas.width,canvas.height);
+    const png=canvas.toDataURL('image/png');canvas.width=canvas.height=0;
+    if(!png.startsWith('data:image/png;base64,iVBORw0KGgo')||(total+=png.length)>30000000)
+      throw Error('Use fewer or smaller embedded figures.');
+    drawings.set(block,png);
+  }
+  model.drawings=drawings;
 }
 
 // The source tree stays private to this module. Only selected, host-decoded PNGs
 // can become images. Text, links and math follow separate escaping rules.
-export function printHTML(handle,{title,code=false,tasks=true,author=false,images=new Map(),numbered=true}={}){
+export function printHTML(handle,{title,code=false,questions=false,tasks=true,author=false,images=new Map(),numbered=true}={}){
   const model=records.get(handle);
   if(!model||typeof title!=='string'||!title.trim()||title.length>512)throw Error('Choose a valid reading plan and title.');
-  if(!(images instanceof Map)||images.size>24)throw Error('Select up to 24 figures per edition.');
+  if(!(images instanceof Map)||images.size+handle.embedded>24)throw Error('Select up to 24 figures per edition.');
+  if(model.drawings.size!==handle.embedded)throw Error('Prepare the embedded figures before making this reading copy.');
   let bytes=0;
+  for(const src of model.drawings.values())bytes+=src.length;
   const approved=new Map();
   for(const [path,data] of images){
     if(!handle.files.includes(path)||typeof data!=='string'||(bytes+=data.length)>30000000||
@@ -97,7 +139,7 @@ export function printHTML(handle,{title,code=false,tasks=true,author=false,image
       const id=stable(heading.explicitId,'sec',heading.lineStart);placed.set(heading.lineStart,id);
       alias(heading.title,id);alias('*'+heading.title,id);
       if(heading.explicitId)alias('#'+heading.explicitId,id);
-    }else if(name&&(['math','table'].includes(block.kind)||item.pic)){
+    }else if(name&&(['math','table'].includes(block.kind)||item.pic||block.embedded)){
       alias(name,stable(name,'obj',block.lineStart));
     }
   }
@@ -159,12 +201,22 @@ export function printHTML(handle,{title,code=false,tasks=true,author=false,image
       continue;
     }
     const id=stable(name,'obj',b.lineStart);
-    const title=caption||name;
+    const title=caption||name||b.embedded?.alt;
     function captionFor(label,group){
       const full=label+(title?' · '+title:'');toc(group,id,full);
       return '<figcaption>'+esc(full)+'</figcaption>';
     }
-    if(item.pic){
+    const output=resultLines(org,b);
+    if(b.label)content.push('<small>'+esc(b.label)+'</small>');
+    if(b.embedded){
+      content.push('<figure id="'+id+'"><img src="'+model.drawings.get(b)+'" alt="'+esc(b.embedded.alt)+'">'+captionFor('Figure '+(++fig),'Figures and tables')+'</figure>');
+    }else if(b.fixed){
+      if(b.raw.trim())content.push('<pre class="result">'+esc(b.raw)+'</pre>');
+    }else if(aiQuestion(b)){
+      if(questions===true)content.push('<blockquote class="question"><small>AI question</small><p>'+esc(b.body)+'</p></blockquote>');
+    }else if(output){
+      content.push('<small>'+esc(output.label)+'</small><pre class="result">'+esc(output.text)+'</pre>');
+    }else if(item.pic){
       const src=approved.get(item.file);
       const img=src?'<img src="'+src+'" alt="'+esc(title||'Local figure')+'">':'<p class="missing">Image omitted from this edition.</p>';
       content.push('<figure id="'+id+'">'+img+captionFor('Figure '+(++fig),'Figures and tables')+'</figure>');
@@ -230,6 +282,7 @@ header p,small,footer,figcaption,.missing{color:var(--muted);font:14px/1.6 syste
 small{font-size:12px;font-weight:650;letter-spacing:1px;color:var(--accent)}
 a{color:var(--accent);text-underline-offset:3px}
 pre{padding:16px;background:#edf2ef;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 ui-monospace,monospace}
+pre.result{border-left:3px solid #b78f4e;margin-top:4px}.question p{white-space:pre-wrap;margin:0}
 p,li{white-space:pre-line;orphans:3;widows:3}
 blockquote{border-left:3px solid var(--accent);padding-left:18px;margin-left:10px}
 figure{margin:26px 0;overflow:auto;text-align:center;break-inside:avoid}

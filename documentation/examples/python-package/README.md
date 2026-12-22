@@ -32,4 +32,4 @@ date. `lang` sets the document language. The
 [reader layout](../../templates/python-package-guide/reader.html) owns the
 responsive outline, print styling and copy controls. Its layout and copy script
 are adapted from the MIT-licensed wb-python Reader Guide. See the
-[documentation template license](../../../LICENSE).
+[documentation template license](../../LICENSE).

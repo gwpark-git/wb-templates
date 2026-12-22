@@ -39,6 +39,7 @@ From the repository root, run `python3 tools/verify_manifest.py`, then `python3 
 | `mbla-cpp` | `wb-mbla/`, complete solver package | CMake project 0.1.0, C++17 and GSL. Export this ID for the nested Level 3 interface. |
 | `mbla-cpp-modern-lv1` | `wb-mbla/modern-lv1/`, standalone solver | CMake project 0.1.0, C++17 and GSL. Use its pressure-inlet example and legacy replay control. |
 | `mbla-cpp-modern-lv2` | `wb-mbla/modern-lv2/`, standalone solver | CMake project 0.1.0, C++17 and GSL. Python/Numba is an alternative inner cake-search implementation. |
+| `documentation` | [Documentation tools](../README.md#use-a-document-structure), 1.1.0 | Choose a structure, plan a guide, compare diagram records and retain verification outcomes. |
 | `documentation-quarto` | `documentation/examples/quarto-comparison/`, report and slides | Source edition pinned by the collection manifest. Supply Quarto for rendering. |
 | `wb-python` | `wb-python/`, SDK | 0.10.0, POSIX and Python 3.11+. Base request validation works offline after installation. |
 | `agent-interface` | [agent-interface](../../agent-interface/README.md), Python library | 0.2.0, Python 3.11+. Local task and artifact contracts. |

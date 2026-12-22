@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Make and check a document from the terminal</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+<meta name="author" content="Gunwoo Park">
+<style>html{background:#f6f7f3}body{max-width:57rem;margin:0 auto;padding:2rem 5%;font:17px/1.6 system-ui;color:#183748;overflow-wrap:anywhere}body>header{text-align:left;margin:1.6rem 0 .4rem}.title{font-size:clamp(2rem,4.7vw,3rem);letter-spacing:-.03em}h1{font-size:1.65rem;line-height:1.15;letter-spacing:-.02em;margin-top:3rem;padding-top:1.2rem;border-top:2px solid #227062}h2{font-size:1.2rem;margin-top:2rem;color:#134e47}a{color:#075974;text-underline-offset:.18rem}a:hover,a:focus{color:#8e3617}pre,pre code{font:15px/1.6 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal}pre{padding:1rem;background:#173847;color:#fff;border-radius:.32rem}code{font-size:.92em}table{width:100%;display:table;table-layout:fixed;font-size:.95rem}th,td,td:first-child,td:last-child{padding:.65rem;vertical-align:top;text-align:left}th{background:#d9ebe7}td{background:#fff}tr:nth-child(even) td{background:#eef3f1}@media(max-width:550px){body{padding:1rem;font-size:16px}th,td,td:first-child,td:last-child{padding:.28rem;font-size:.84rem}pre{padding:.6rem}pre code{font-size:.86rem}}@media print{body{padding:0;font-size:11pt}pre,pre code{font-size:10pt;background:white;color:black}tr,pre{break-inside:avoid}h2{break-after:avoid}}</style>
+</head>
+<body>
+<h1 id="make-and-check-a-document-from-the-terminal">Make and check a document from the terminal</h1>
+<p><a href="#ai-generation-details">AI-generated text</a> · Project direction by Gunwoo Park · Guide 1.0.0 · 22 December 2026</p>
+<p><a href="README.md">Collection</a> · <a href="WORKFLOWS.html">Decisions</a> · <a href="SCRIPTS.md">Markdown commands</a></p>
+<p>Choose an output before starting. The first examples list styles and plan a small document. The next ones render a Python guide or inventory saved cells without running them. The last group creates disposable copies and checks which decisions still need a human.</p>
+<p><a href="#document-planning">Document planning</a> · <a href="#rendered-guides-and-saved-cells">Rendered guides and saved cells</a> · <a href="#copies-and-safeguards">Copies and safeguards</a></p>
+<p>Start one directory above <code>wb-templates</code>. Use a POSIX shell and Python 3.11 or later on Linux. Read the selected code first. Copy one complete block at a time, including delimiters. Each starts independently. A block that writes files prints a private, new location. Keep it separate from working data. If a directory is unavailable, check your temporary storage and retry with a fresh destination. Avoid reusing a partial output. No sign-in, service, network or live research record is needed.</p>
+<h2 id="document-planning">Document planning</h2>
+<h3 id="list-available-document-structures">List available document structures</h3>
+<p>Read only. Look for package <code>1.1.0</code> and <code>python-package-guide</code>. Families describe readers and purposes. Choose the output format separately. The source module commands enter a trusted directory before importing code.</p>
+<pre class="sh"><code>(
+  set -eu
+  cd wb-templates/documentation
+  python3 -EBs -m wb_documentation discover
+)</code></pre>
+<h3 id="plan-a-one-page-site">Plan a one-page site</h3>
+<p>Write a small Markdown source and a task in a new directory. Inspect <code>source_pins</code> and the website structure in <code>plan.json</code>. A missing input or unknown template needs a corrected task. No renderer or website starts.</p>
+<pre class="sh"><code>(
+  set -eu
+  umask 077
+  out=$(mktemp -d)
+  printf &#39;%s\n&#39; &#39;# Calibration&#39; &#39;&#39; &#39;The recorded distance is 12 m.&#39; &gt; &quot;$out/index.md&quot;
+  cat &gt; &quot;$out/task.json&quot; &lt;&lt;&#39;JSON&#39;
+{&quot;schema&quot;:&quot;wb.documentation.task.v1&quot;,&quot;id&quot;:&quot;calibration&quot;,&quot;title&quot;:&quot;Calibration&quot;,
+ &quot;template&quot;:&quot;website&quot;,&quot;template_version&quot;:&quot;1.0.0&quot;,&quot;document_version&quot;:&quot;1.0.0&quot;,
+ &quot;entry&quot;:&quot;index.md&quot;,&quot;sources&quot;:[&quot;index.md&quot;],&quot;claims&quot;:[]}
+JSON
+  cd wb-templates/documentation
+  python3 -EBs -m wb_documentation plan --task &quot;$out/task.json&quot; &gt; &quot;$out/plan.json&quot;
+  cat &quot;$out/plan.json&quot;
+  printf &#39;%s\n&#39; &quot;$out/plan.json&quot;
+)</code></pre>
+<h3 id="check-that-the-diagrams-still-match-the-catalog">Check that the diagrams still match the catalog</h3>
+<p>Read only. Requires the sibling <code>wb-plugins/wb-ontology</code> package. Expect 15 components and 19 diagrams. If the check names a stale file, use the <a href="documentation/diagrams/README.md">diagram procedure</a> to prepare a candidate and inspect the difference.</p>
+<pre class="sh"><code>python3 -IB wb-templates/documentation/diagrams/build.py wb-templates \
+  --ontology wb-plugins/wb-ontology</code></pre>
+<h2 id="rendered-guides-and-saved-cells">Rendered guides and saved cells</h2>
+<p>Use a trusted Quarto 1.8.26 on <code>PATH</code> for the first example. The last two use a trusted Pandoc 3.6.3 on <code>PATH</code>. Both were available in the authoring environment. A missing converter is a local prerequisite. Keep the original in place.</p>
+<h3 id="read-a-python-package-example-as-html">Read a Python package example as HTML</h3>
+<p>Copy the training source before rendering. Open <code>reader.html</code> and follow the link back to <code>guide.md</code>. Both stay in the new directory. The scripts displayed in the guide remain text. If Quarto cannot be found, a previously prepared guide remains readable.</p>
+<pre class="sh"><code>(
+  set -eu
+  umask 077
+  out=$(mktemp -d)
+  base=wb-templates/documentation
+  cp &quot;$base/examples/python-package/guide.md&quot; &quot;$out/guide.md&quot;
+  sh &quot;$base/templates/python-package-guide/render.sh&quot; &quot;$out/guide.md&quot; &quot;$out/reader.html&quot;
+  printf &#39;%s\n&#39; &quot;$out/reader.html&quot;
+)</code></pre>
+<h3 id="read-the-instructions-of-an-org-lecture">Read the instructions of an Org lecture</h3>
+<p>Read only. Expect <code>scientific-lecture</code> and <code>Graduate students</code>. Inspection reads the settings. A later production build also needs generated teaching material such as <code>diffusion.png</code>. Do not infer that the media or computation was verified.</p>
+<pre class="sh"><code>(
+  set -eu
+  cd wb-templates/scientific-publishing
+  python3 -EBs -m wb_scientific_publishing inspect \
+    --root &quot;$PWD/examples&quot; --source examples/lecture.org
+)</code></pre>
+<h3 id="inventory-a-saved-notebook-without-executing-a-cell">Inventory a saved notebook without executing a cell</h3>
+<p>Extract the five-cell example to a new directory. Open <code>inventory.json</code> and <code>outline.json</code>. The saved source and outputs can be sensitive. The extraction runs no kernel. On a scope error check both the input root and the path relative to the current directory.</p>
+<pre class="sh"><code>(
+  set -eu
+  umask 077
+  out=$(mktemp -d)
+  cd wb-templates/scientific-publishing
+  python3 -EBs -m wb_scientific_publishing notebook extract \
+    --root &quot;$PWD/examples&quot; --source examples/notebook/series.ipynb --output &quot;$out/notes&quot;
+  printf &#39;%s\n&#39; &quot;$out/notes/inventory.json&quot;
+)</code></pre>
+<h2 id="copies-and-safeguards">Copies and safeguards</h2>
+<h3 id="make-a-clean-copy-of-the-documentation-template">Make a clean copy of the documentation template</h3>
+<p>The local export creates a new directory. Look for the workflow diagram, the diagram builder and the catalog. A source copy grants no installation or publication. Keep the separately reviewed ontology reader available when checking collection diagrams.</p>
+<pre class="sh"><code>(
+  set -eu
+  umask 077
+  out=$(mktemp -d)
+  python3 -IB wb-templates/tools/export_template.py \
+    --template documentation --destination &quot;$out/docs&quot;
+  test -s &quot;$out/docs/diagrams/documentation.mmd&quot;
+  test -s &quot;$out/docs/diagrams/build.py&quot;
+  printf &#39;%s\n&#39; &quot;$out/docs/catalog.json&quot;
+)</code></pre>
+<h3 id="create-an-empty-studio-study-area">Create an empty Studio study area</h3>
+<p>Write the synthetic workspace to a new child directory. Expect <code>wb.studio.creation-result.v1</code> and <code>application not started</code>. Review the documents and metadata before opening a separately authorized application. An existing destination is refused.</p>
+<pre class="sh"><code>(
+  set -eu
+  umask 077
+  out=$(mktemp -d)
+  python3 -IB wb-templates/wb-studio/create_workspace.py --workspace &quot;$out/study&quot;
+)</code></pre>
+<h3 id="confirm-that-an-existing-directory-is-protected">Confirm that an existing directory is protected</h3>
+<p>This example creates a private directory with one marker, then asks the generator to use that existing directory. Expect <code>Creation refused</code> and generator exit 2. The enclosing block returns 0 only if the marker is unchanged. Choose a new destination for a real project.</p>
+<pre class="sh"><code>(
+  set -eu
+  umask 077
+  out=$(mktemp -d)
+  printf &#39;%s\n&#39; &#39;keep this&#39; &gt; &quot;$out/marker&quot;
+  status=0
+  python3 -IB wb-templates/wb-studio/create_workspace.py --workspace &quot;$out&quot; || status=$?
+  test &quot;$status&quot; -eq 2
+  test &quot;$(cat &quot;$out/marker&quot;)&quot; = &#39;keep this&#39;
+  printf &#39;%s\n&#39; &quot;Existing marker preserved in $out&quot;
+)</code></pre>
+<h2 id="author-and-project-information">Author and project information</h2>
+<p>Gunwoo Park is the author and Project Director of <a href="https://github.com/gwpark-git/agentic-workbench">Agentic Workbench</a>. See the <a href="WORKFLOWS.html">workflow diagrams</a> before adapting an example.</p>
+<h2 id="ai-generation-details">AI generation details</h2>
+<p>OpenAI Codex (GPT-6) assisted in drafting and checking the terminal examples. Observations apply to the selected local sources and synthetic inputs. Production destinations and study data have their own permissions.</p>
+<h2 id="software-citations-and-license-records">Software citations and license records</h2>
+<table>
+<thead>
+<tr>
+<th>Material</th>
+<th>Actual use and notice to retain</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>wb Templates</td>
+<td>Gunwoo Park. Documentation 1.1.0, Scientific Publishing 0.4.0, Studio generator 0.4.0 and wb-ontology 0.1.0 supply the examples. Keep the <a href="LICENSE">collection license</a> and separate component notices.</td>
+</tr>
+<tr>
+<td>CPython 3.13.5</td>
+<td>Reads the examples and their local inputs. Keep the Python Software Foundation license with redistributed software.</td>
+</tr>
+<tr>
+<td>Pandoc 3.6.3</td>
+<td>Creates this continuous reader. Keep applicable GPL notices with a redistributed renderer.</td>
+</tr>
+<tr>
+<td>Quarto 1.8.26 and shell utilities</td>
+<td>Quarto launches Pandoc for the Python reader. The shell, cp, cat, printf and mktemp make isolated examples. Keep the GPL and applicable utility notices if redistributing the tools.</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>

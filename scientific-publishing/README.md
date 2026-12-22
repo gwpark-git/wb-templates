@@ -50,3 +50,33 @@ Private research sources, environments, generated outputs and personal plotting
 presets are not bundled. See NOTICE.md before sharing generated packages.
 
 Project direction: Gunwoo Park.
+
+## Which source owns the published claim?
+
+Keep the knowledge in the original document. Use an Org plan to select approved passages and specify the desired output. Review the intermediate Quarto source before rendering.
+
+<!-- wb:diagram scientific-publishing -->
+```mermaid
+flowchart TD
+    accTitle: Which source owns the published claim?
+    n_orig["Research source"]
+    n_plan["Plan with source locations"]
+    n_valid{"Are all selections permitted and current?"}
+    n_no["Correct the plan with the owner"]
+    n_q["Prepare readable Quarto source"]
+    n_kind{"Which output was chosen?"}
+    n_web["Inspect a local page"]
+    n_talk["Inspect the presentation"]
+    n_orig --> n_plan
+    n_plan --> n_valid
+    n_valid -->|No| n_no
+    n_valid -->|Yes| n_q
+    n_q --> n_kind
+    n_kind -->|Page| n_web
+    n_kind -->|Slides| n_talk
+```
+<!-- /wb:diagram -->
+
+Keep code inert and generated files separate. A local page or a slide deck is a review artifact. Its owner decides whether and where it may be published.
+
+[Mermaid source](diagrams/scientific-publishing.mmd) · [Diagram provenance](docs/NOTEBOOK.org#generation)

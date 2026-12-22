@@ -14,31 +14,56 @@ function keys(obj:object, required:string[], optional:string[]=[]){
 }
 
 export function evidence(s:Snapshot) {
+  const check=inspectRange(s,16384);
+  return (ref:ReferenceDraft)=>{check(ref);return ref;};
+}
+
+// Convert an exact source reference to editor UTF-16 offsets. Equation
+// positions include the original delimiters. Never locate by quote alone.
+export function questionRange(s:Snapshot,ref:ReferenceDraft) {
+  if(size(ref.quote||'')>131072)throw Error('Select a shorter passage for this question.');
+  return inspectRange(s,131072)(ref);
+}
+
+function inspectRange(s:Snapshot,limit:number) {
   const org=parseOrg(s.text), lines=sourceLines(s.text), chars=Array.from(s.text);
   const equations=extractEquations(s.text,{format:'org'});
   return (ref:ReferenceDraft)=>{
     keys(ref,['object_id','source_version','locator','quote']);
     valid(ref.object_id===s.id && ref.source_version===s.version && typeof ref.quote==='string' &&
-      ref.quote.length>0 && size(ref.quote)<=16384);
+      ref.quote.length>0 && size(ref.quote)<=limit);
     const loc=ref.locator as LineLocator;
     keys(loc,['line_start','line_end'],['heading_id','equation_id','text_start','text_end']);
     const {line_start:a,line_end:b,text_start:x,text_end:y}=loc;
     valid(Number.isInteger(a) && Number.isInteger(b) && a>0 && b>=a && b<=lines.length);
     if (loc.heading_id!==undefined) valid(headingForLines(org,a,b)?.referenceHeadingId===loc.heading_id);
     if (loc.equation_id!==undefined) {
-      valid(x===undefined && y===undefined && equations.some(e=>e.id===loc.equation_id &&
-        e.lineStart===a && e.lineEnd===b && e.latex===ref.quote));
+      const eq=equations.find(e=>e.id===loc.equation_id && e.lineStart===a && e.lineEnd===b && e.latex===ref.quote);
+      valid(x===undefined && y===undefined && eq);
+      return {from:eq.startOffset,to:eq.endOffset};
     } else if (x!==undefined || y!==undefined) {
       valid(typeof x==='number' && typeof y==='number' && Number.isInteger(x) && Number.isInteger(y) &&
         x>=0 && y>x && y<=chars.length);
-      const exact=makeTextReference(s.id,s.version,s.text,chars.slice(0,x).join('').length,chars.slice(0,y).join('').length);
+      const from=chars.slice(0,x).join('').length,to=from+chars.slice(x,y).join('').length;
+      const exact=makeTextReference(s.id,s.version,s.text,from,to);
       const where=exact.locator as LineLocator;
       valid(exact.quote===ref.quote && a===where.line_start && b===where.line_end);
-    } else {
-      valid(ref.quote===lines.slice(a-1,b).join('\n'));
+      return {from,to};
     }
-    return ref;
+    valid(ref.quote===lines.slice(a-1,b).join('\n'));
+    const from=lineOffset(s.text,a);
+    return {from,to:from+ref.quote.length};
   };
+}
+
+export function lineOffset(text:string,line:number) {
+  valid(Number.isSafeInteger(line)&&line>0);
+  let from=0;
+  for(let n=1;n<line;n++){
+    from=text.indexOf('\n',from)+1;
+    valid(from>0);
+  }
+  return from;
 }
 
 export function encodeNotes(notes:Note[]) {

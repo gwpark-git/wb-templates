@@ -1,6 +1,23 @@
 #+title: Current public template checks and reproduction
 #+language: en
-#+date: 2026-12-14
+#+date: 2026-12-22
+
+* Recheck one workflow, 22 December 2026
+:PROPERTIES:
+:CUSTOM_ID: public-workflow
+:END:
+
+Keep each observation with its inputs, expected outcome, result and evidence. See the [[file:../documentation/docs/VERIFICATION.org::#verification-list][verification list]] for design, development, integration and stable use. Open the [[file:../SCRIPTS.html][terminal examples]] before trying this sequence in a disposable copy. Keep the approved original.
+
+| Question | One useful observation | What reopens it |
+|----------+------------------------+-----------------|
+| Did I receive the selected files? | Run =python3 -B tools/verify_manifest.py= from a fresh collection and compare the external digest independently. | A missing, extra or changed file. |
+| Can I use the documented example? | Export =documentation= into a new directory. Inside it, run =python3 -B -m wb_documentation discover=. Check for thirteen structures and version 1.1.0. | A change of selector, structure, package or Python dependency. |
+| Can I inspect the same decision offline? | Open [[file:../WORKFLOWS.html][the offline guide]] beside [[file:../WORKFLOWS.md][the Markdown source]]. Use the projection check with wb-ontology 0.1.0 for the records, 19 drawings and their copies. | A different catalog, owner contract, source record, renderer or layout. |
+| Will the example protect an existing directory? | Use the Studio marker example in the same extraction. A refusal must leave the existing marker unchanged. | A changed generator or filesystem assumption. |
+| Do the contents justify reusing an earlier result? | Compare the methods, version, physical range and reference for the chosen case. | A new model, data, audience or claim needs a separate decision. |
+
+Use one extraction and retain separate results for identity, discovery, rendering and refusal. A stable recheck can reuse unchanged evidence within the same conditions. A new review of permissions, research conclusions or an actual site still needs independent evidence.
 
 * Notebook components, 14 December 2026
 

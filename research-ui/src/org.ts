@@ -147,3 +147,62 @@ export function parseOrg(text: string): OrgDocument {
 export function headingForLines(document: OrgDocument, start: number, end = start): OrgHeading | undefined {
   return [...document.headings].reverse().find(heading => start >= heading.lineStart && end <= heading.lineEnd);
 }
+
+/** Reading hints only. These confer no permission to send, render HTML or rerun a block. */
+export function aiQuestion(block: OrgBlock) {
+  return block.kind === "source" && /^#\+begin_ai[ \t]*$/i.test(block.raw.split(/\r\n|\r|\n/,1)[0]) &&
+    /(?:^|[\n\r])#\+end_ai[ \t]*$/i.test(block.raw);
+}
+/** Strict relative PNGs produced by the Org host. Bare names are legacy reads. */
+export function managedFigure(value: unknown): value is string {
+  return typeof value === "string" &&
+    /^(?:figures\/)?wb-fig-[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}-[1-8]\.png$/.test(value);
+}
+export function figureLink(line: string) {
+  if (!line.startsWith("[[file:") || !line.endsWith("]]")) return null;
+  const path = line.slice(7, -2);
+  return managedFigure(path) ? path : null;
+}
+
+/** Fold the body and closing delimiter only. Never conceal a broken boundary,
+ * a literal example, an AI input, a new empty block or a following heading. */
+export function codeSummary(doc: OrgDocument, b: OrgBlock) {
+  const header = doc.lines[b.lineStart - 1];
+  if (b.kind !== "source" || !b.body?.trim() || !/^\s*#\+begin_src(?:\s|$)/i.test(header) ||
+      !/^\s*#\+end_src\s*$/i.test(doc.lines[b.lineEnd - 1]) ||
+      /^(?:\*+\s|[ \t]*#\+begin_src(?:\s|$))/im.test(b.body)) return null;
+  let name = "", caption = "";
+  for (let i = b.lineStart - 2; i >= 0; i--) {
+    const key = /^\s*#\+(name|caption|attr_\w+):[ \t]*(.*)/i.exec(doc.lines[i]);
+    if (!key) break;
+    if (key[1].toLowerCase() === "name") name ||= key[2].trim();
+    if (key[1].toLowerCase() === "caption") caption ||= key[2].trim();
+  }
+  const lines = b.lineEnd - b.lineStart - 1;
+  const title = caption || name;
+  return {from: b.startOffset + header.length, to: b.endOffset, lines,
+    label: [title, b.language || "code", lines + (lines === 1 ? " line" : " lines")].filter(Boolean).join(" · ")};
+}
+export function codeRanges(doc: OrgDocument) {
+  const ranges = [];
+  for (const blocks of [doc.preamble, ...doc.headings.map(h => h.blocks)]) {
+    for (const block of blocks) {
+      const summary = codeSummary(doc, block);
+      if (summary) ranges.push(summary);
+    }
+  }
+  return ranges;
+}
+export function resultLabel(doc: OrgDocument, headerLine: number) {
+  return doc.lines[headerLine - 2] === "" && /^#\+end_ai[ \t]*$/i.test(doc.lines[headerLine - 3] || "")
+    ? "AI response" : "Result";
+}
+export function resultLines(doc: OrgDocument, block: OrgBlock) {
+  if (block.kind !== "paragraph" || !/^#\+results:/i.test(doc.lines[block.lineStart - 2] || "")) return null;
+  const lines = doc.lines.slice(block.lineStart - 1, block.lineEnd);
+  let split = 0;
+  while (split < lines.length && lines[split].startsWith(": ")) split++;
+  if (!split || lines.slice(split).some(s => !figureLink(s))) return null;
+  return {text: lines.slice(0, split).map(s => s.slice(2)).join("\n"), pictures: lines.slice(split), start: block.lineStart + split,
+    label: resultLabel(doc, block.lineStart - 1)};
+}

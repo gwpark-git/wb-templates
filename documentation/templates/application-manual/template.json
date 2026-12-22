@@ -1,0 +1,54 @@
+{
+  "schema": "wb.documentation.template.v1",
+  "id": "application-manual",
+  "version": "1.0.0",
+  "title": "Application manual",
+  "definitions": "../../definitions/common.json",
+  "sections": [
+    {
+      "id": "section-1",
+      "title": "Purpose and supported environment",
+      "required": true
+    },
+    {
+      "id": "section-2",
+      "title": "Setup",
+      "required": true
+    },
+    {
+      "id": "section-3",
+      "title": "User workflows",
+      "required": true
+    },
+    {
+      "id": "section-4",
+      "title": "Configuration",
+      "required": true
+    },
+    {
+      "id": "section-5",
+      "title": "Operations and recovery",
+      "required": true
+    },
+    {
+      "id": "section-6",
+      "title": "Data and permissions",
+      "required": true
+    },
+    {
+      "id": "section-7",
+      "title": "Known limitations",
+      "required": true
+    }
+  ],
+  "outputs": [
+    "html"
+  ],
+  "source_format": "markdown",
+  "execution_mode": "task-input",
+  "registry_schemas": {
+    "sources": "../../schemas/source-registry.schema.json",
+    "evidence": "../../schemas/evidence-registry.schema.json",
+    "assets": "../../schemas/asset-registry.schema.json"
+  }
+}

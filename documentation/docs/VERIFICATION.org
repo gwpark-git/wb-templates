@@ -1,0 +1,78 @@
+#+title: Documentation system — verification and retained limits
+#+language: en
+#+date: 2026-11-19
+
+* How do I document a repeat?
+:PROPERTIES:
+:CUSTOM_ID: verification-list
+:END:
+
+Use the [[file:../templates/verification-spec/starter.md][specification]] before work and the [[file:../templates/verification-report/starter.md][report]] for readback. Keep the actual list with the delivered workflow. Reuse the same IDs. Name the source edition, receiver and decision being checked. Fill the existing fields without changing the execution mode or the task schema.
+
+| ID | User outcome | First useful check | Later shared exercise | Keep separate |
+|----+--------------+--------------------+-----------------------+---------------|
+| path | The guide leads to the correct command | Follow the documented entry | Open one detached guide and follow the command | Incorrect or absent destination |
+| result | The documented example produces the intended result | Compare the expected output and a failure | Inspect the output from that same authorized exercise | A different receiver or failed dependency |
+| consent | A privileged operation needs a current grant | Check the actual owner and refusal | No combined claim | A successful example supplies no grant |
+
+These are unevaluated examples. During design, trace the decision and an exception. During development, isolate a changing path. During integration, share setup but check the handoffs. Once the interface is stable and all required outcomes are distinguishable, use a single user path and retain each observation point. For an unchanged result first assess whether its evidence still applies. Reopen a missing, failed or changed outcome and its consumers. Keep independent and mandatory evidence.
+
+A shared exercise has one run reference and a distinct outcome per scenario. In execution mode use the existing =claim_id= mapping. Never copy a top-level result onto missing scenarios. In the other modes respect the [[file:CONTRACT.org::*Three modes][evidence limits]]. A recorded list neither launches a runner nor establishes execution.
+
+* Which diagram claim was checked?
+Follow [[file:../diagrams/README.md][the projection and drawing example]] in a separate copy. A complete catalog needs a placement for every registered component. Each owner link must resolve within the collection. Inspect a real approval and its refusal, compare the standalone file with each fence and render the actual guide. Use the focused tests to challenge a missing refusal, a withdrawn statement, a stale copy and an out-of-scope path.
+
+The diagram tests check structure and delivery. A reviewer still compares the recorded condition with the owning procedure. The local browser exercises one reader and one installed Mermaid edition. It cannot certify GitHub, a site's access controls or the science in the illustrated application.
+
+* Contract oracles
+Tests keep a passing baseline and one deliberate disposable mode-guard mutation
+with the same oracle. Default documentation mode must refuse application
+verification with no caller launch; B must refuse new execution receipt import.
+Traversal, symlink routes and exclusions must fail at the selected input boundary.
+Source-pin drift must invalidate prior evidence. Unsupported claims must remain
+blocked. A generated website must preserve headings, math, code, image, navigation,
+source links and version. Paired render failure must retain the successful target
+and identify the missing target rather than report a complete package.
+
+C receipt-to-claim tests start with not-evaluated claims and no circular evidence
+asset. Explicit scenario claim_id or fallback scenario id can derive the observed
+status only from a current source-pinned actual-test attestation. Missing/mismatched
+scenarios, false execution flags, missing or changed versions and A/B receipt
+imports cannot establish executed verification. Failed required scenarios retain
+their failure even when another scenario or a top-level status says PASS.
+
+Unit tests use controlled inputs/publisher doubles where a real rendering tool
+would obscure the contract. Their limits are explicit. A separate native Quarto
+website check exercises the real adapter and artifact QA. A caller's application
+runner has its own source-pinned logs and must not relabel these package tests
+as application behavior verification. Same-agent review is not independent review.
+
+* Running
+#+begin_src sh :eval never
+PYTHONDONTWRITEBYTECODE=1 python3 tests/test_documentation.py
+#+end_src
+
+Run from this copied child. Products use temporary directories or an explicitly
+selected separate work root. Do not regenerate original scientific baselines.
+Retain failed runs and record actual command, source snapshot, runtime, outcome
+and limitation in the receiver's evidence store. A count alone is not a claim.
+
+* Scientific and security limits
+Structural document QA does not establish application correctness, scientific
+validity, PowerPoint layout equivalence, rights clearance or external release
+authority. Conservative source intake rejects active directives and executable
+fences; it is not a general malware scanner or a same-user OS access boundary.
+Static evidence summaries remain summaries. Unchecked source locators remain
+unchecked. A source-pinned receipt is an attestation until its actual run evidence
+is separately assessed. No ongoing monitor or automatic cleanup is installed.
+
+* Recheck an unchanged instruction
+:PROPERTIES:
+:CUSTOM_ID: feature-impact
+:END:
+
+Use the [[file:../examples/feature-impact/README.org][example]] in a separate directory. Compare both child texts
+and their inherited conditions. Both unchanged children require review.
+A missing receipt keeps the example open. A different scope must refuse.
+Check the copied child without loading a plugin first. A successful
+fixture establishes only this synthetic comparison.

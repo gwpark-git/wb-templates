@@ -217,6 +217,10 @@ def documentation_routes(selected):
               for name in selected if PurePosixPath(name).suffix in {".md", ".org"}
               # Keep intentional export test data and demo inputs as sources.
               # The demonstration generates its figures in its own work directory.
+              # Use the reviewed offline readers when present. Keep the Markdown
+              # editable and check every other destination for name collisions.
+              and not (name in {"SCRIPTS.md", "WORKFLOWS.md"}
+                       and str(PurePosixPath(name).with_suffix(".html")) in selected)
               and name not in {
                   "research-ui/tests/fixtures/org-math.org",
                   "scientific-publishing/examples/lecture.org",

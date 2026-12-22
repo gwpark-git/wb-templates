@@ -1,4 +1,4 @@
-# wb research UI · 0.2.0
+# wb research UI · 0.2.6
 
 [AI-generated text](provenance.json) · Project direction by **Gunwoo Park**
 
@@ -14,12 +14,19 @@ come only from an injected resolver and are restricted to the consuming origin.
 
 ## Try the Org workspace
 
+Use [embedded pictures](docs/CONTRACT.org#org-images) for static SVG or PNG in an Org response. The editor overlay leaves the text intact. For a reading copy await `preparePictures(handle)` before calling `printHTML` when `handle.embedded` is positive. File selection stays separate.
+
+The [code visibility contract](docs/CONTRACT.org#org-fold-code) supplies source summaries and relative result links. A host may opt into disclosures in the rendered view. Existing hosts keep their display unless they opt in. In the Jupyter companion 0.3.7, use **View → Fold code** or **Show code**. Search can reveal a hidden match. New generated PNGs use `figures/`, while older bare filenames still work.
+
 Start with the [calibration notebook](examples/org-workspace/README.md). Build the local example, then open the generated `index.html`. Change a reading, jump from the table to its equation, capture an action and export a static copy. All edits live in the tab until you download the Org file.
+
+For a text editor, use [block edit plans](docs/CONTRACT.org#org-blocks) to place a question or Python block at point. Track the original through edits and check its result before replacing it. The optional strip needs a host to act on those plans.
 
 Pick the smallest part your host needs. These entry points are optional. The base import keeps the existing tool frames and reference format.
 
 | Task | Import from `@wb/research-ui/` | What your application supplies |
 |---|---|---|
+| Prepare a heading, scheduled task, Python block, linked discussion, answer or result | [org-research](src/org-workspace/research.d.ts) | [Preview and validate plans](docs/CONTRACT.org#org-research), authorize any call, check the original document, then apply and verify the edit |
 | Read headings, follow a named equation, plan folds or prepare an entry | [org-tools](src/org-workspace/tools.d.ts) | Source text, an editor, the local clock and path rules |
 | Read and annotate one editor snapshot | [org-reader](src/org-workspace/OrgReader.tsx) with `styles.css` and `org-reader.css` | Identity, version checks, change events and explicit transfers |
 | Insert a listing, capture a task or combine selected files in an agenda | [org-dialogs](src/org-workspace/dialogs.d.ts) | Accessible registrations, target checks, user confirmation and verified saves |
@@ -90,6 +97,14 @@ links are explicit user navigation. Unsafe schemes remain visible diagnostics.
 application owns path scopes, symlink refusal and access control. No external
 image is loaded automatically.
 
+Supply `onAsk(draft)` for a question preview and opt in separately with
+`onSend(draft)` for **Send to AI**. The workspace reader exposes
+`host.ask(snapshot, target)` and `host.send(snapshot, target)` for the
+corresponding actions. A preview-only host retains its existing labels.
+The [host contract](docs/CONTRACT.org#passage-questions) identifies the
+passage, draft or quoted message. The application controls the recipient,
+transport, verification and placement.
+
 `onAnnotate(draft)` opens an application-owned inline composer on double-click of
 a paragraph, heading or whole equation. Precise text selection exposes Add Comment
 and Ctrl/Cmd Alt M; per-region Comment buttons provide keyboard alternatives.
@@ -128,3 +143,31 @@ separate consuming-application checks. Public fixtures are synthetic only.
 New generic code is MIT. MathJax and its
 dependencies retain their own terms and notices. Local preparation does not
 authorize publication or certify hostile-input security.
+
+## Can I edit what I am reading?
+
+The inert reader keeps the original Org text and maps a selection to its source. For an edit, the consuming application must supply a permitted write operation with the expected version.
+
+<!-- wb:diagram research-ui -->
+```mermaid
+flowchart TD
+    accTitle: Can I edit what I am reading?
+    n_doc["Original source and revision"]
+    n_read["Read rendered text and inspect source"]
+    n_do{"What should happen?"}
+    n_keep["Keep a source reference"]
+    n_auth{"Allowed writer and current version?"}
+    n_deny["Reconcile before saving"]
+    n_save["Application writes the checked revision"]
+    n_doc --> n_read
+    n_read --> n_do
+    n_do -->|Select| n_keep
+    n_do -->|Edit| n_auth
+    n_auth -->|No| n_deny
+    n_auth -->|Yes| n_save
+```
+<!-- /wb:diagram -->
+
+If the revision changed, keep the proposed text and resolve the conflict. Images use a permitted application resolver. Viewing a code block never executes it.
+
+[Mermaid source](diagrams/research-ui.mmd) · [Diagram provenance](provenance.json)

@@ -1,0 +1,19 @@
+flowchart TD
+    accTitle: Which BD-MC result can I compare?
+    n_ask["Model and observable"]
+    n_select{"Which question?"}
+    n_one["Compare baseline replay"]
+    n_two["Inspect topology and clock tests"]
+    n_three["Read equilibrium observations"]
+    n_gate{"Same conditions and observable?"}
+    n_no["Report the differences in scope"]
+    n_ok["Compare with the matching reference"]
+    n_ask --> n_select
+    n_select -->|Portability| n_one
+    n_select -->|Component| n_two
+    n_select -->|Equilibrium| n_three
+    n_one --> n_gate
+    n_two --> n_gate
+    n_three --> n_gate
+    n_gate -->|No| n_no
+    n_gate -->|Yes| n_ok

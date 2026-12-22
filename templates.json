@@ -1,7 +1,7 @@
 {
   "schema": "wb.templates.catalog.v1",
   "name": "wb-templates",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "templates": [
     {
       "id": "plot-styles",
@@ -43,6 +43,27 @@
       "rights": "See the package LICENSE and NOTICE.md.",
       "kind": "scientific-template",
       "version": "0.1.0",
+      "status": "Included source"
+    },
+    {
+      "id": "documentation",
+      "path": "documentation",
+      "entry": "README.md",
+      "version": "1.1.0",
+      "python_import": "wb_documentation",
+      "capabilities": [
+        "documentation-only-default",
+        "feature-impact-example",
+        "evidence-review",
+        "explicit-verification-gate",
+        "ontology-workflow-diagrams",
+        "thirteen-document-structures",
+        "existing-quarto-publisher-adapter",
+        "source-evidence-asset-registry",
+        "paired-presentations"
+      ],
+      "kind": "template",
+      "rights": "MIT for first-party code. Preserve the child license, example grants, presentation notice and separate renderer terms.",
       "status": "Included source"
     },
     {
@@ -145,7 +166,7 @@
       "id": "research-ui",
       "path": "research-ui",
       "entry": "README.md",
-      "version": "0.2.0",
+      "version": "0.2.6",
       "status": "Included source",
       "color_schemes": [
         "paper-and-ink"
@@ -160,7 +181,10 @@
         "passage-notes",
         "agenda-and-capture",
         "insertion-previews",
-        "static-org-export-and-print-preview"
+        "static-org-export-and-print-preview",
+        "embedded-pictures",
+        "code-folding",
+        "org-research-blocks"
       ],
       "example": "examples/org-workspace/README.md",
       "kind": "template",
@@ -176,5 +200,11 @@
       "kind": "template",
       "rights": "MIT for project source. See LICENSE and NOTICE.md for the component and its dependencies."
     }
-  ]
+  ],
+  "workflow_documentation": {
+    "version": "1.0.0",
+    "records": "diagrams/records.json",
+    "entry": "WORKFLOWS.md",
+    "reader": "WORKFLOWS.html"
+  }
 }

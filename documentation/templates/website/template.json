@@ -1,0 +1,59 @@
+{
+  "schema": "wb.documentation.template.v1",
+  "id": "website",
+  "version": "1.0.0",
+  "title": "Documentation website",
+  "definitions": "../../definitions/common.json",
+  "sections": [
+    {
+      "id": "section-1",
+      "title": "Start",
+      "required": true
+    },
+    {
+      "id": "section-2",
+      "title": "Guides",
+      "required": true
+    },
+    {
+      "id": "section-3",
+      "title": "Tutorials",
+      "required": true
+    },
+    {
+      "id": "section-4",
+      "title": "How-to",
+      "required": true
+    },
+    {
+      "id": "section-5",
+      "title": "Reference",
+      "required": true
+    },
+    {
+      "id": "section-6",
+      "title": "Architecture",
+      "required": true
+    },
+    {
+      "id": "section-7",
+      "title": "Verification and evidence",
+      "required": true
+    },
+    {
+      "id": "section-8",
+      "title": "Release notes",
+      "required": true
+    }
+  ],
+  "outputs": [
+    "html"
+  ],
+  "source_format": "markdown",
+  "execution_mode": "task-input",
+  "registry_schemas": {
+    "sources": "../../schemas/source-registry.schema.json",
+    "evidence": "../../schemas/evidence-registry.schema.json",
+    "assets": "../../schemas/asset-registry.schema.json"
+  }
+}

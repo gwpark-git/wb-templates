@@ -1,0 +1,19 @@
+flowchart TD
+    accTitle: Where does a diagram come from?
+    n_owner["Owner guide and component catalog"]
+    n_records["Typed steps and directed links"]
+    n_valid{"Source available and both routes present?"}
+    n_fail["Repair the record or withdraw the view"]
+    n_file["Generate one Mermaid file"]
+    n_md["Copy its text into each Markdown fence"]
+    n_same{"Are the copies identical?"}
+    n_no["Rebuild affected copies"]
+    n_out["Inspect the offline drawing and explanation"]
+    n_owner --> n_records
+    n_records --> n_valid
+    n_valid -->|No| n_fail
+    n_valid -->|Yes| n_file
+    n_file --> n_md
+    n_md --> n_same
+    n_same -->|No| n_no
+    n_same -->|Yes| n_out

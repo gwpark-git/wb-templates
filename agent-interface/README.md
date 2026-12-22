@@ -1,5 +1,7 @@
 # wb agent–interactive interface
 
+[AI-generated text](#diagram-credit) · Project direction by **Gunwoo Park**
+
 A small, client-neutral task interface for interactive scientific applications.
 `wb_interactive` supplies strict JSON contracts, asynchronous local workers,
 status/result retrieval, cooperative cancellation, verified artifacts and an
@@ -109,3 +111,35 @@ client cannot authenticate the liveness of an interrupted old worker. Such a
 task needs operator reconciliation; this MVP makes no restart/retry guarantee.
 
 Project direction: Gunwoo Park. Local preparation is not publication.
+
+## What runs when I submit a task?
+
+The client submits a bounded operation, parameters and selected references. A fixed worker handles a validated task. The client can inspect progress and retrieve the recorded result or artifact.
+
+<!-- wb:diagram agent-interface -->
+```mermaid
+flowchart TD
+    accTitle: What runs when I submit a task?
+    n_c["Client"]
+    n_req["Operation and inputs"]
+    n_ok{"Registered operation and valid parameters?"}
+    n_no["Refuse before dispatch"]
+    n_submit["Submit to the fixed worker"]
+    n_status["Follow the assigned task"]
+    n_done["Retrieve a result or recorded error"]
+    n_c --> n_req
+    n_req --> n_ok
+    n_ok -->|No| n_no
+    n_ok -->|Yes| n_submit
+    n_submit --> n_status
+    n_status --> n_done
+```
+<!-- /wb:diagram -->
+
+Returned code is text. A request cannot choose arbitrary Python, shell commands or paths. A worker under the same account has no independent isolation guarantee.
+
+[Mermaid source](diagrams/agent-interface.mmd)
+
+## Diagram credit
+
+OpenAI Codex (GPT-6) assisted with the English decision guide and drawing on 22 December 2026. Preserve the component license and the notices for any tools you redistribute. GitHub selects its Mermaid renderer.

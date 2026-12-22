@@ -1,0 +1,15 @@
+flowchart TD
+    accTitle: How can I check the report and slides together?
+    n_reader["Reader comparing two formats"]
+    n_pick["Copy the example and choose a new directory"]
+    n_source["Local assets, CSV, Python and Quarto"]
+    n_ok{"Is the renderer ready and the output new?"}
+    n_no["Check prerequisites and destination"]
+    n_show["Build the report and slides together"]
+    n_done["Check one value against the source in both"]
+    n_reader --> n_pick
+    n_pick --> n_source
+    n_source --> n_ok
+    n_ok -->|No| n_no
+    n_ok -->|Yes| n_show
+    n_show --> n_done

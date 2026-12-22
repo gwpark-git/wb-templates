@@ -106,3 +106,30 @@ under which a record is useful.
 OpenAI Codex assisted with the documentation, illustrative diagram, invented
 records and checks under Gunwoo Park's direction. All names, events, counts
 and outcomes in the two examples are instructional fixtures.
+
+## Can I reuse an existing definition?
+
+Try one real question against a small reviewed record. Select a compatible definition only if the kinds, directed statements and evidence roles preserve the meaning of that question.
+
+<!-- wb:diagram ontology -->
+```mermaid
+flowchart TD
+    accTitle: Can I reuse an existing definition?
+    n_need["One question and its source"]
+    n_match{"Does the definition fit?"}
+    n_custom["Keep a distinct definition"]
+    n_draft["Record the evidence and its limits"]
+    n_valid["Validate references and directions"]
+    n_out["Inspect the answer and a missing source"]
+    n_need --> n_match
+    n_match -->|No| n_custom
+    n_custom --> n_draft
+    n_match -->|Yes| n_draft
+    n_draft --> n_valid
+    n_valid --> n_out
+```
+<!-- /wb:diagram -->
+
+Keep separate vocabularies when necessary. A comparison between scopes needs an explicit basis and direction. Review any inference with the source owner.
+
+[Mermaid source](diagrams/ontology.mmd) · [Diagram provenance](#documentation-provenance)

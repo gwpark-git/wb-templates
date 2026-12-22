@@ -1,0 +1,25 @@
+#+title: Documentation presentation layout — provenance and terms
+#+language: en
+#+date: 2026-11-19
+
+* New material and design origin
+New generic Python layout adaptation and SCSS are MIT, copyright Gunwoo Park.
+The always-visible outline follows a researcher-selected existing design:
+vertical upper-right links, explicit current section and position. The generic
+implementation contains no originating project deck, private source/data,
+identity, reference PPTX bytes or local evidence path.
+
+* External resources
+Quarto, Pandoc, Reveal.js and their supporting libraries are separately supplied
+dependencies under their upstream terms. The reference presentation is generated
+at build time from the selected Pandoc's stock reference resource; it is not a
+newly authored substitute for that upstream resource. Preserve upstream terms
+with any redistributed tool/assets. No dependency is bundled in this directory.
+Input sources, figures, screenshots and user reference decks retain their owners
+and terms. This license grants no rights to private scientific content.
+
+* Verification boundaries
+Document rendering, native object inspection and browser geometry are publication
+QA. They establish neither application behavior, scientific correctness, complete
+Office compatibility, human usability nor public release authorization. Keep the
+actual receiving output/source/tool receipts and examine each required format.

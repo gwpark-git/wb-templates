@@ -1,0 +1,4204 @@
+{
+  "schema": "wb.ontology.records.v1",
+  "project": "wb-templates",
+  "audience": "Researchers, package maintainers and authorized local operators",
+  "template": "wb-workflows@1",
+  "scopes": {
+    "choose-input": {
+      "purpose": "To check a number, start with the saved table and its units. To learn a method, use the named synthetic example. To begin a study, choose the scientific scope and inputs first.",
+      "limit": "Copy the complete child with its guide and notices. Keep output in a separate directory. A saved result shows what was recorded for one case. A fresh calculation has its own cost and authority."
+    },
+    "reuse-context": {
+      "purpose": "The reader keeps the selected source range and its edition. A consuming application checks the authenticated reader, retrieves permitted material and previews the destination before any separate transmission.",
+      "limit": "A visible selection alone gives no authority to save, run code or contact a model. After an edit, resolve the passage against the current source and confirm any changed content."
+    },
+    "document-build": {
+      "purpose": "Choose the reader and the question, then select a documentation family. Register the source and its edition. Write a usable example and state which claims come from inspection, saved evidence or a permitted run.",
+      "limit": "Read the continuous page beside the original. Check the first useful result and one recovery path. A request to document a program does not authorize running it."
+    },
+    "ontology-views": {
+      "purpose": "One row in the sheet table names the component, question, owner guide, edition and starting step. Directed links join the typed steps. A gate has both a permitted route and a refusal.",
+      "limit": "Edit the records and review the owner when a policy changes. Rebuild the individual Mermaid file and its fenced copies together. A local rendering check cannot predict the exact GitHub renderer edition."
+    },
+    "documentation": {
+      "purpose": "Start with a user action and the result they should recognize. Pick a structure from the catalog, keep its version and identify a source for the claim. Use a short example with its prerequisites and side effects.",
+      "limit": "If a command can change data, show its boundary before the example. Keep the approved source, expected observation and an explanation of how to recover from a typical error."
+    },
+    "ontology": {
+      "purpose": "Try one real question against a small reviewed record. Select a compatible definition only if the kinds, directed statements and evidence roles preserve the meaning of that question.",
+      "limit": "Keep separate vocabularies when necessary. A comparison between scopes needs an explicit basis and direction. Review any inference with the source owner."
+    },
+    "research-ui": {
+      "purpose": "The inert reader keeps the original Org text and maps a selection to its source. For an edit, the consuming application must supply a permitted write operation with the expected version.",
+      "limit": "If the revision changed, keep the proposed text and resolve the conflict. Images use a permitted application resolver. Viewing a code block never executes it."
+    },
+    "scientific-publishing": {
+      "purpose": "Keep the knowledge in the original document. Use an Org plan to select approved passages and specify the desired output. Review the intermediate Quarto source before rendering.",
+      "limit": "Keep code inert and generated files separate. A local page or a slide deck is a review artifact. Its owner decides whether and where it may be published."
+    },
+    "wb-python": {
+      "purpose": "Use the base SDK to validate a request offline. For work in a Profile, choose its existing owner and a compatible runtime. For managed studies, use an enrolled service and the actual assignment.",
+      "limit": "The SDK consumes existing authority. A local validation leaves all services idle. For an uncertain submission preserve the original operation and inspect its status before acting again."
+    },
+    "agent-interface": {
+      "purpose": "The client submits a bounded operation, parameters and selected references. A fixed worker handles a validated task. The client can inspect progress and retrieve the recorded result or artifact.",
+      "limit": "Returned code is text. A request cannot choose arbitrary Python, shell commands or paths. A worker under the same account has no independent isolation guarantee."
+    },
+    "wb-studio": {
+      "purpose": "Choose a declarative workspace template. Prepare a new directory and synthetic inputs. Inspect the configuration before opening it with a separately selected Studio application.",
+      "limit": "This package supplies only the workspace generator. The kit creates the starting files. The application owns the live workspace. Existing destinations and links that escape the approved path must be rejected."
+    },
+    "scientific-io": {
+      "purpose": "Inspect the actual header before choosing numeric columns. Keep the original values and the declared units. When an archive has a documented schema, use its specific reader and preserve its conventions.",
+      "limit": "Only the generic CSV tools are included. The generic CSV reader cannot infer a physical unit or repair a legacy convention. Check the first selected rows against the source before applying a scientific transformation."
+    },
+    "plot-styles": {
+      "purpose": "Begin with a checked data mapping. Choose the personal style and its color or monochrome mode. Keep the same quantities and units in both outputs.",
+      "limit": "Inspect line distinctions, tick labels and legend at the final size. A change of appearance cannot verify a scientific result."
+    },
+    "wb-style": {
+      "purpose": "Use the researcher-derived style settings with neutral data first. Check the axes, spines, type and ticks. Then supply values and labels from the new research task.",
+      "limit": "This edition contains plotting support only. Keep the original style attribution and applicable notices. The appearance settings contain no authorization to distribute the paper or reuse its data."
+    },
+    "bd-mc": {
+      "purpose": "Select the model and observable before comparing runs. The portable baseline, modern component tests and equilibrium exchange use different references. For equilibrium pressure, pair the saved observations with their sampling conditions.",
+      "limit": "An MC sweep counts attempts. It supplies no physical transport time. Equilibrium agreement cannot establish the behavior of the active shear controller."
+    },
+    "mbla-cpp": {
+      "purpose": "Choose Level 1 to reproduce the portable baseline, Level 2 to inspect the solver organization or Level 3 to connect a transport provider through the Level 2 case driver.",
+      "limit": "This example uses the published parent a49049c. Use the evidence for the selected numerical convention and physical regime. A comparison in a local equilibrium example cannot validate a new transport law or a cake regime."
+    },
+    "mbla-cpp-modern-lv1": {
+      "purpose": "Use the declared build and frozen case. Use inlet_velocity_order set to 1 for historical replay and check the saved observables. Compare the output under the declared tolerances.",
+      "limit": "Keep the comparison fixtures unchanged. Later numerical corrections require a separate comparison against their own stated reference."
+    },
+    "mbla-cpp-modern-lv2": {
+      "purpose": "Follow the validated case through the hydraulic solve and transverse calculations. Inspect the wall update and applicable cake search before reading the convergence and analysis outputs.",
+      "limit": "Use the current Level 2 validation record for the inlet reconstruction. Check the optional Python kernel against its own evidence. Do not mix outputs from differing conventions."
+    },
+    "documentation-quarto": {
+      "purpose": "Copy the comparison example with its data and notices. Make a change in the copy and render to a fresh directory. Compare one value in both outputs with the supplied CSV.",
+      "limit": "Keep the local assets and notices together. These synthetic examples teach report preparation. A successful build alone cannot verify a scientific result."
+    }
+  },
+  "items": [
+    {
+      "id": "choose-input.u",
+      "scope": "choose-input",
+      "owner": "wb-templates",
+      "source": "PACKAGING.org",
+      "revision": "2026-12-22",
+      "limit": "See the scope limit for choose-input.",
+      "kind": "actor",
+      "label": "Researcher"
+    },
+    {
+      "id": "choose-input.need",
+      "scope": "choose-input",
+      "owner": "wb-templates",
+      "source": "PACKAGING.org",
+      "revision": "2026-12-22",
+      "limit": "See the scope limit for choose-input.",
+      "kind": "choice",
+      "label": "What do you need?"
+    },
+    {
+      "id": "choose-input.read",
+      "scope": "choose-input",
+      "owner": "wb-templates",
+      "source": "PACKAGING.org",
+      "revision": "2026-12-22",
+      "limit": "See the scope limit for choose-input.",
+      "kind": "result",
+      "label": "Inspect a saved table and its units"
+    },
+    {
+      "id": "choose-input.demo",
+      "scope": "choose-input",
+      "owner": "wb-templates",
+      "source": "PACKAGING.org",
+      "revision": "2026-12-22",
+      "limit": "See the scope limit for choose-input.",
+      "kind": "action",
+      "label": "Choose a documented example"
+    },
+    {
+      "id": "choose-input.new",
+      "scope": "choose-input",
+      "owner": "wb-templates",
+      "source": "PACKAGING.org",
+      "revision": "2026-12-22",
+      "limit": "See the scope limit for choose-input.",
+      "kind": "action",
+      "label": "Define the model and inputs"
+    },
+    {
+      "id": "choose-input.ok",
+      "scope": "choose-input",
+      "owner": "wb-templates",
+      "source": "PACKAGING.org",
+      "revision": "2026-12-22",
+      "limit": "See the scope limit for choose-input.",
+      "kind": "gate",
+      "label": "Scope and dependencies confirmed?"
+    },
+    {
+      "id": "choose-input.no",
+      "scope": "choose-input",
+      "owner": "wb-templates",
+      "source": "PACKAGING.org",
+      "revision": "2026-12-22",
+      "limit": "See the scope limit for choose-input.",
+      "kind": "stop",
+      "label": "Check the method before running"
+    },
+    {
+      "id": "choose-input.copy",
+      "scope": "choose-input",
+      "owner": "wb-templates",
+      "source": "PACKAGING.org",
+      "revision": "2026-12-22",
+      "limit": "See the scope limit for choose-input.",
+      "kind": "result",
+      "label": "Use a detached copy and fresh output"
+    },
+    {
+      "id": "reuse-context.r",
+      "scope": "reuse-context",
+      "owner": "wb-templates",
+      "source": "research-ui/docs/CONTRACT.org",
+      "revision": "2026-12-22",
+      "limit": "See the scope limit for reuse-context.",
+      "kind": "record",
+      "label": "Selected passage and source revision"
+    },
+    {
+      "id": "reuse-context.same",
+      "scope": "reuse-context",
+      "owner": "wb-templates",
+      "source": "research-ui/docs/CONTRACT.org",
+      "revision": "2026-12-22",
+      "limit": "See the scope limit for reuse-context.",
+      "kind": "gate",
+      "label": "Is the source still current?"
+    },
+    {
+      "id": "reuse-context.no",
+      "scope": "reuse-context",
+      "owner": "wb-templates",
+      "source": "research-ui/docs/CONTRACT.org",
+      "revision": "2026-12-22",
+      "limit": "See the scope limit for reuse-context.",
+      "kind": "stop",
+      "label": "Reopen and select the intended text"
+    },
+    {
+      "id": "reuse-context.preview",
+      "scope": "reuse-context",
+      "owner": "wb-templates",
+      "source": "research-ui/docs/CONTRACT.org",
+      "revision": "2026-12-22",
+      "limit": "See the scope limit for reuse-context.",
+      "kind": "action",
+      "label": "Review the exact passage and recipient"
+    },
+    {
+      "id": "reuse-context.grant",
+      "scope": "reuse-context",
+      "owner": "wb-templates",
+      "source": "research-ui/docs/CONTRACT.org",
+      "revision": "2026-12-22",
+      "limit": "See the scope limit for reuse-context.",
+      "kind": "gate",
+      "label": "May the application send it there?"
+    },
+    {
+      "id": "reuse-context.stop",
+      "scope": "reuse-context",
+      "owner": "wb-templates",
+      "source": "research-ui/docs/CONTRACT.org",
+      "revision": "2026-12-22",
+      "limit": "See the scope limit for reuse-context.",
+      "kind": "stop",
+      "label": "Retain the local selection"
+    },
+    {
+      "id": "reuse-context.yes",
+      "scope": "reuse-context",
+      "owner": "wb-templates",
+      "source": "research-ui/docs/CONTRACT.org",
+      "revision": "2026-12-22",
+      "limit": "See the scope limit for reuse-context.",
+      "kind": "result",
+      "label": "Pass the approved slice to the application"
+    },
+    {
+      "id": "document-build.q",
+      "scope": "document-build",
+      "owner": "wb-templates",
+      "source": "documentation/docs/CONTRACT.org",
+      "revision": "2026-12-22",
+      "limit": "See the scope limit for document-build.",
+      "kind": "record",
+      "label": "Reader task"
+    },
+    {
+      "id": "document-build.style",
+      "scope": "document-build",
+      "owner": "wb-templates",
+      "source": "documentation/docs/CONTRACT.org",
+      "revision": "2026-12-22",
+      "limit": "See the scope limit for document-build.",
+      "kind": "action",
+      "label": "Select a family and versioned structure"
+    },
+    {
+      "id": "document-build.src",
+      "scope": "document-build",
+      "owner": "wb-templates",
+      "source": "documentation/docs/CONTRACT.org",
+      "revision": "2026-12-22",
+      "limit": "See the scope limit for document-build.",
+      "kind": "record",
+      "label": "Registered source and scope"
+    },
+    {
+      "id": "document-build.mode",
+      "scope": "document-build",
+      "owner": "wb-templates",
+      "source": "documentation/docs/CONTRACT.org",
+      "revision": "2026-12-22",
+      "limit": "See the scope limit for document-build.",
+      "kind": "choice",
+      "label": "What kind of evidence is available?"
+    },
+    {
+      "id": "document-build.read",
+      "scope": "document-build",
+      "owner": "wb-templates",
+      "source": "documentation/docs/CONTRACT.org",
+      "revision": "2026-12-22",
+      "limit": "See the scope limit for document-build.",
+      "kind": "action",
+      "label": "Describe what inspection establishes"
+    },
+    {
+      "id": "document-build.saved",
+      "scope": "document-build",
+      "owner": "wb-templates",
+      "source": "documentation/docs/CONTRACT.org",
+      "revision": "2026-12-22",
+      "limit": "See the scope limit for document-build.",
+      "kind": "action",
+      "label": "Match an existing result to its inputs"
+    },
+    {
+      "id": "document-build.run",
+      "scope": "document-build",
+      "owner": "wb-templates",
+      "source": "documentation/docs/CONTRACT.org",
+      "revision": "2026-12-22",
+      "limit": "See the scope limit for document-build.",
+      "kind": "gate",
+      "label": "Is a new run authorized?"
+    },
+    {
+      "id": "document-build.hold",
+      "scope": "document-build",
+      "owner": "wb-templates",
+      "source": "documentation/docs/CONTRACT.org",
+      "revision": "2026-12-22",
+      "limit": "See the scope limit for document-build.",
+      "kind": "stop",
+      "label": "State that the run was skipped"
+    },
+    {
+      "id": "document-build.execute",
+      "scope": "document-build",
+      "owner": "wb-templates",
+      "source": "documentation/docs/CONTRACT.org",
+      "revision": "2026-12-22",
+      "limit": "See the scope limit for document-build.",
+      "kind": "action",
+      "label": "Run within scope and check the result"
+    },
+    {
+      "id": "document-build.show",
+      "scope": "document-build",
+      "owner": "wb-templates",
+      "source": "documentation/docs/CONTRACT.org",
+      "revision": "2026-12-22",
+      "limit": "See the scope limit for document-build.",
+      "kind": "action",
+      "label": "Build and inspect the guide"
+    },
+    {
+      "id": "document-build.done",
+      "scope": "document-build",
+      "owner": "wb-templates",
+      "source": "documentation/docs/CONTRACT.org",
+      "revision": "2026-12-22",
+      "limit": "See the scope limit for document-build.",
+      "kind": "result",
+      "label": "Keep the source and readable copy"
+    },
+    {
+      "id": "ontology-views.owner",
+      "scope": "ontology-views",
+      "owner": "wb-templates",
+      "source": "documentation/docs/CONTRACT.org",
+      "revision": "2026-12-22",
+      "limit": "See the scope limit for ontology-views.",
+      "kind": "record",
+      "label": "Owner guide and component catalog"
+    },
+    {
+      "id": "ontology-views.records",
+      "scope": "ontology-views",
+      "owner": "wb-templates",
+      "source": "documentation/docs/CONTRACT.org",
+      "revision": "2026-12-22",
+      "limit": "See the scope limit for ontology-views.",
+      "kind": "record",
+      "label": "Typed steps and directed links"
+    },
+    {
+      "id": "ontology-views.valid",
+      "scope": "ontology-views",
+      "owner": "wb-templates",
+      "source": "documentation/docs/CONTRACT.org",
+      "revision": "2026-12-22",
+      "limit": "See the scope limit for ontology-views.",
+      "kind": "gate",
+      "label": "Source available and both routes present?"
+    },
+    {
+      "id": "ontology-views.fail",
+      "scope": "ontology-views",
+      "owner": "wb-templates",
+      "source": "documentation/docs/CONTRACT.org",
+      "revision": "2026-12-22",
+      "limit": "See the scope limit for ontology-views.",
+      "kind": "stop",
+      "label": "Repair the record or withdraw the view"
+    },
+    {
+      "id": "ontology-views.file",
+      "scope": "ontology-views",
+      "owner": "wb-templates",
+      "source": "documentation/docs/CONTRACT.org",
+      "revision": "2026-12-22",
+      "limit": "See the scope limit for ontology-views.",
+      "kind": "action",
+      "label": "Generate one Mermaid file"
+    },
+    {
+      "id": "ontology-views.md",
+      "scope": "ontology-views",
+      "owner": "wb-templates",
+      "source": "documentation/docs/CONTRACT.org",
+      "revision": "2026-12-22",
+      "limit": "See the scope limit for ontology-views.",
+      "kind": "action",
+      "label": "Copy its text into each Markdown fence"
+    },
+    {
+      "id": "ontology-views.same",
+      "scope": "ontology-views",
+      "owner": "wb-templates",
+      "source": "documentation/docs/CONTRACT.org",
+      "revision": "2026-12-22",
+      "limit": "See the scope limit for ontology-views.",
+      "kind": "gate",
+      "label": "Are the copies identical?"
+    },
+    {
+      "id": "ontology-views.no",
+      "scope": "ontology-views",
+      "owner": "wb-templates",
+      "source": "documentation/docs/CONTRACT.org",
+      "revision": "2026-12-22",
+      "limit": "See the scope limit for ontology-views.",
+      "kind": "stop",
+      "label": "Rebuild affected copies"
+    },
+    {
+      "id": "ontology-views.out",
+      "scope": "ontology-views",
+      "owner": "wb-templates",
+      "source": "documentation/docs/CONTRACT.org",
+      "revision": "2026-12-22",
+      "limit": "See the scope limit for ontology-views.",
+      "kind": "result",
+      "label": "Inspect the offline drawing and explanation"
+    },
+    {
+      "id": "documentation.reader",
+      "scope": "documentation",
+      "owner": "documentation",
+      "source": "documentation/docs/CONTRACT.org",
+      "revision": "1.1.0",
+      "limit": "See the scope limit for documentation.",
+      "kind": "actor",
+      "label": "Reader with a task"
+    },
+    {
+      "id": "documentation.pick",
+      "scope": "documentation",
+      "owner": "documentation",
+      "source": "documentation/docs/CONTRACT.org",
+      "revision": "1.1.0",
+      "limit": "See the scope limit for documentation.",
+      "kind": "action",
+      "label": "Choose a guide or tutorial"
+    },
+    {
+      "id": "documentation.source",
+      "scope": "documentation",
+      "owner": "documentation",
+      "source": "documentation/docs/CONTRACT.org",
+      "revision": "1.1.0",
+      "limit": "See the scope limit for documentation.",
+      "kind": "record",
+      "label": "Current feature and evidence"
+    },
+    {
+      "id": "documentation.ok",
+      "scope": "documentation",
+      "owner": "documentation",
+      "source": "documentation/docs/CONTRACT.org",
+      "revision": "1.1.0",
+      "limit": "See the scope limit for documentation.",
+      "kind": "gate",
+      "label": "Does the example match this edition?"
+    },
+    {
+      "id": "documentation.no",
+      "scope": "documentation",
+      "owner": "documentation",
+      "source": "documentation/docs/CONTRACT.org",
+      "revision": "1.1.0",
+      "limit": "See the scope limit for documentation.",
+      "kind": "stop",
+      "label": "Correct the example or label the gap"
+    },
+    {
+      "id": "documentation.show",
+      "scope": "documentation",
+      "owner": "documentation",
+      "source": "documentation/docs/CONTRACT.org",
+      "revision": "1.1.0",
+      "limit": "See the scope limit for documentation.",
+      "kind": "action",
+      "label": "Show action and expected result"
+    },
+    {
+      "id": "documentation.done",
+      "scope": "documentation",
+      "owner": "documentation",
+      "source": "documentation/docs/CONTRACT.org",
+      "revision": "1.1.0",
+      "limit": "See the scope limit for documentation.",
+      "kind": "result",
+      "label": "Include the recovery path"
+    },
+    {
+      "id": "ontology.need",
+      "scope": "ontology",
+      "owner": "ontology",
+      "source": "ontology/ADOPTION.org",
+      "revision": "1.0.0",
+      "limit": "See the scope limit for ontology.",
+      "kind": "record",
+      "label": "One question and its source"
+    },
+    {
+      "id": "ontology.match",
+      "scope": "ontology",
+      "owner": "ontology",
+      "source": "ontology/ADOPTION.org",
+      "revision": "1.0.0",
+      "limit": "See the scope limit for ontology.",
+      "kind": "gate",
+      "label": "Does the definition fit?"
+    },
+    {
+      "id": "ontology.custom",
+      "scope": "ontology",
+      "owner": "ontology",
+      "source": "ontology/ADOPTION.org",
+      "revision": "1.0.0",
+      "limit": "See the scope limit for ontology.",
+      "kind": "stop",
+      "label": "Keep a distinct definition"
+    },
+    {
+      "id": "ontology.draft",
+      "scope": "ontology",
+      "owner": "ontology",
+      "source": "ontology/ADOPTION.org",
+      "revision": "1.0.0",
+      "limit": "See the scope limit for ontology.",
+      "kind": "action",
+      "label": "Record the evidence and its limits"
+    },
+    {
+      "id": "ontology.valid",
+      "scope": "ontology",
+      "owner": "ontology",
+      "source": "ontology/ADOPTION.org",
+      "revision": "1.0.0",
+      "limit": "See the scope limit for ontology.",
+      "kind": "action",
+      "label": "Validate references and directions"
+    },
+    {
+      "id": "ontology.out",
+      "scope": "ontology",
+      "owner": "ontology",
+      "source": "ontology/ADOPTION.org",
+      "revision": "1.0.0",
+      "limit": "See the scope limit for ontology.",
+      "kind": "result",
+      "label": "Inspect the answer and a missing source"
+    },
+    {
+      "id": "research-ui.doc",
+      "scope": "research-ui",
+      "owner": "research-ui",
+      "source": "research-ui/docs/CONTRACT.org",
+      "revision": "0.2.6",
+      "limit": "See the scope limit for research-ui.",
+      "kind": "record",
+      "label": "Original source and revision"
+    },
+    {
+      "id": "research-ui.read",
+      "scope": "research-ui",
+      "owner": "research-ui",
+      "source": "research-ui/docs/CONTRACT.org",
+      "revision": "0.2.6",
+      "limit": "See the scope limit for research-ui.",
+      "kind": "action",
+      "label": "Read rendered text and inspect source"
+    },
+    {
+      "id": "research-ui.do",
+      "scope": "research-ui",
+      "owner": "research-ui",
+      "source": "research-ui/docs/CONTRACT.org",
+      "revision": "0.2.6",
+      "limit": "See the scope limit for research-ui.",
+      "kind": "choice",
+      "label": "What should happen?"
+    },
+    {
+      "id": "research-ui.keep",
+      "scope": "research-ui",
+      "owner": "research-ui",
+      "source": "research-ui/docs/CONTRACT.org",
+      "revision": "0.2.6",
+      "limit": "See the scope limit for research-ui.",
+      "kind": "result",
+      "label": "Keep a source reference"
+    },
+    {
+      "id": "research-ui.auth",
+      "scope": "research-ui",
+      "owner": "research-ui",
+      "source": "research-ui/docs/CONTRACT.org",
+      "revision": "0.2.6",
+      "limit": "See the scope limit for research-ui.",
+      "kind": "gate",
+      "label": "Allowed writer and current version?"
+    },
+    {
+      "id": "research-ui.deny",
+      "scope": "research-ui",
+      "owner": "research-ui",
+      "source": "research-ui/docs/CONTRACT.org",
+      "revision": "0.2.6",
+      "limit": "See the scope limit for research-ui.",
+      "kind": "stop",
+      "label": "Reconcile before saving"
+    },
+    {
+      "id": "research-ui.save",
+      "scope": "research-ui",
+      "owner": "research-ui",
+      "source": "research-ui/docs/CONTRACT.org",
+      "revision": "0.2.6",
+      "limit": "See the scope limit for research-ui.",
+      "kind": "result",
+      "label": "Application writes the checked revision"
+    },
+    {
+      "id": "scientific-publishing.orig",
+      "scope": "scientific-publishing",
+      "owner": "scientific-publishing",
+      "source": "scientific-publishing/docs/ARCHITECTURE.org",
+      "revision": "0.4.0",
+      "limit": "See the scope limit for scientific-publishing.",
+      "kind": "record",
+      "label": "Research source"
+    },
+    {
+      "id": "scientific-publishing.plan",
+      "scope": "scientific-publishing",
+      "owner": "scientific-publishing",
+      "source": "scientific-publishing/docs/ARCHITECTURE.org",
+      "revision": "0.4.0",
+      "limit": "See the scope limit for scientific-publishing.",
+      "kind": "record",
+      "label": "Plan with source locations"
+    },
+    {
+      "id": "scientific-publishing.valid",
+      "scope": "scientific-publishing",
+      "owner": "scientific-publishing",
+      "source": "scientific-publishing/docs/ARCHITECTURE.org",
+      "revision": "0.4.0",
+      "limit": "See the scope limit for scientific-publishing.",
+      "kind": "gate",
+      "label": "Are all selections permitted and current?"
+    },
+    {
+      "id": "scientific-publishing.no",
+      "scope": "scientific-publishing",
+      "owner": "scientific-publishing",
+      "source": "scientific-publishing/docs/ARCHITECTURE.org",
+      "revision": "0.4.0",
+      "limit": "See the scope limit for scientific-publishing.",
+      "kind": "stop",
+      "label": "Correct the plan with the owner"
+    },
+    {
+      "id": "scientific-publishing.q",
+      "scope": "scientific-publishing",
+      "owner": "scientific-publishing",
+      "source": "scientific-publishing/docs/ARCHITECTURE.org",
+      "revision": "0.4.0",
+      "limit": "See the scope limit for scientific-publishing.",
+      "kind": "action",
+      "label": "Prepare readable Quarto source"
+    },
+    {
+      "id": "scientific-publishing.kind",
+      "scope": "scientific-publishing",
+      "owner": "scientific-publishing",
+      "source": "scientific-publishing/docs/ARCHITECTURE.org",
+      "revision": "0.4.0",
+      "limit": "See the scope limit for scientific-publishing.",
+      "kind": "choice",
+      "label": "Which output was chosen?"
+    },
+    {
+      "id": "scientific-publishing.web",
+      "scope": "scientific-publishing",
+      "owner": "scientific-publishing",
+      "source": "scientific-publishing/docs/ARCHITECTURE.org",
+      "revision": "0.4.0",
+      "limit": "See the scope limit for scientific-publishing.",
+      "kind": "result",
+      "label": "Inspect a local page"
+    },
+    {
+      "id": "scientific-publishing.talk",
+      "scope": "scientific-publishing",
+      "owner": "scientific-publishing",
+      "source": "scientific-publishing/docs/ARCHITECTURE.org",
+      "revision": "0.4.0",
+      "limit": "See the scope limit for scientific-publishing.",
+      "kind": "result",
+      "label": "Inspect the presentation"
+    },
+    {
+      "id": "wb-python.q",
+      "scope": "wb-python",
+      "owner": "wb-python",
+      "source": "wb-python/docs/API.org",
+      "revision": "0.10.0",
+      "limit": "See the scope limit for wb-python.",
+      "kind": "actor",
+      "label": "Python caller"
+    },
+    {
+      "id": "wb-python.route",
+      "scope": "wb-python",
+      "owner": "wb-python",
+      "source": "wb-python/docs/API.org",
+      "revision": "0.10.0",
+      "limit": "See the scope limit for wb-python.",
+      "kind": "choice",
+      "label": "What should happen?"
+    },
+    {
+      "id": "wb-python.text",
+      "scope": "wb-python",
+      "owner": "wb-python",
+      "source": "wb-python/docs/API.org",
+      "revision": "0.10.0",
+      "limit": "See the scope limit for wb-python.",
+      "kind": "result",
+      "label": "Validate explicit text offline"
+    },
+    {
+      "id": "wb-python.profile",
+      "scope": "wb-python",
+      "owner": "wb-python",
+      "source": "wb-python/docs/API.org",
+      "revision": "0.10.0",
+      "limit": "See the scope limit for wb-python.",
+      "kind": "action",
+      "label": "Resolve the bound Profile"
+    },
+    {
+      "id": "wb-python.managed",
+      "scope": "wb-python",
+      "owner": "wb-python",
+      "source": "wb-python/docs/API.org",
+      "revision": "0.10.0",
+      "limit": "See the scope limit for wb-python.",
+      "kind": "action",
+      "label": "Resolve the enrolled investigation"
+    },
+    {
+      "id": "wb-python.grant",
+      "scope": "wb-python",
+      "owner": "wb-python",
+      "source": "wb-python/docs/API.org",
+      "revision": "0.10.0",
+      "limit": "See the scope limit for wb-python.",
+      "kind": "gate",
+      "label": "Correct runtime and current grant?"
+    },
+    {
+      "id": "wb-python.deny",
+      "scope": "wb-python",
+      "owner": "wb-python",
+      "source": "wb-python/docs/API.org",
+      "revision": "0.10.0",
+      "limit": "See the scope limit for wb-python.",
+      "kind": "stop",
+      "label": "Retain the request locally"
+    },
+    {
+      "id": "wb-python.send",
+      "scope": "wb-python",
+      "owner": "wb-python",
+      "source": "wb-python/docs/API.org",
+      "revision": "0.10.0",
+      "limit": "See the scope limit for wb-python.",
+      "kind": "result",
+      "label": "Submit once and keep the operation ID"
+    },
+    {
+      "id": "agent-interface.c",
+      "scope": "agent-interface",
+      "owner": "agent-interface",
+      "source": "agent-interface/docs/ARCHITECTURE.org",
+      "revision": "0.2.0",
+      "limit": "See the scope limit for agent-interface.",
+      "kind": "actor",
+      "label": "Client"
+    },
+    {
+      "id": "agent-interface.req",
+      "scope": "agent-interface",
+      "owner": "agent-interface",
+      "source": "agent-interface/docs/ARCHITECTURE.org",
+      "revision": "0.2.0",
+      "limit": "See the scope limit for agent-interface.",
+      "kind": "record",
+      "label": "Operation and inputs"
+    },
+    {
+      "id": "agent-interface.ok",
+      "scope": "agent-interface",
+      "owner": "agent-interface",
+      "source": "agent-interface/docs/ARCHITECTURE.org",
+      "revision": "0.2.0",
+      "limit": "See the scope limit for agent-interface.",
+      "kind": "gate",
+      "label": "Registered operation and valid parameters?"
+    },
+    {
+      "id": "agent-interface.no",
+      "scope": "agent-interface",
+      "owner": "agent-interface",
+      "source": "agent-interface/docs/ARCHITECTURE.org",
+      "revision": "0.2.0",
+      "limit": "See the scope limit for agent-interface.",
+      "kind": "stop",
+      "label": "Refuse before dispatch"
+    },
+    {
+      "id": "agent-interface.submit",
+      "scope": "agent-interface",
+      "owner": "agent-interface",
+      "source": "agent-interface/docs/ARCHITECTURE.org",
+      "revision": "0.2.0",
+      "limit": "See the scope limit for agent-interface.",
+      "kind": "action",
+      "label": "Submit to the fixed worker"
+    },
+    {
+      "id": "agent-interface.status",
+      "scope": "agent-interface",
+      "owner": "agent-interface",
+      "source": "agent-interface/docs/ARCHITECTURE.org",
+      "revision": "0.2.0",
+      "limit": "See the scope limit for agent-interface.",
+      "kind": "action",
+      "label": "Follow the assigned task"
+    },
+    {
+      "id": "agent-interface.done",
+      "scope": "agent-interface",
+      "owner": "agent-interface",
+      "source": "agent-interface/docs/ARCHITECTURE.org",
+      "revision": "0.2.0",
+      "limit": "See the scope limit for agent-interface.",
+      "kind": "result",
+      "label": "Retrieve a result or recorded error"
+    },
+    {
+      "id": "wb-studio.t",
+      "scope": "wb-studio",
+      "owner": "wb-studio",
+      "source": "wb-studio/docs/CONTRACT.org",
+      "revision": "0.4.0",
+      "limit": "See the scope limit for wb-studio.",
+      "kind": "record",
+      "label": "Selected workspace template"
+    },
+    {
+      "id": "wb-studio.dst",
+      "scope": "wb-studio",
+      "owner": "wb-studio",
+      "source": "wb-studio/docs/CONTRACT.org",
+      "revision": "0.4.0",
+      "limit": "See the scope limit for wb-studio.",
+      "kind": "action",
+      "label": "Choose a new destination"
+    },
+    {
+      "id": "wb-studio.ok",
+      "scope": "wb-studio",
+      "owner": "wb-studio",
+      "source": "wb-studio/docs/CONTRACT.org",
+      "revision": "0.4.0",
+      "limit": "See the scope limit for wb-studio.",
+      "kind": "gate",
+      "label": "Fresh path inside the permitted location?"
+    },
+    {
+      "id": "wb-studio.no",
+      "scope": "wb-studio",
+      "owner": "wb-studio",
+      "source": "wb-studio/docs/CONTRACT.org",
+      "revision": "0.4.0",
+      "limit": "See the scope limit for wb-studio.",
+      "kind": "stop",
+      "label": "Preserve the existing location"
+    },
+    {
+      "id": "wb-studio.make",
+      "scope": "wb-studio",
+      "owner": "wb-studio",
+      "source": "wb-studio/docs/CONTRACT.org",
+      "revision": "0.4.0",
+      "limit": "See the scope limit for wb-studio.",
+      "kind": "action",
+      "label": "Create synthetic inputs and configuration"
+    },
+    {
+      "id": "wb-studio.out",
+      "scope": "wb-studio",
+      "owner": "wb-studio",
+      "source": "wb-studio/docs/CONTRACT.org",
+      "revision": "0.4.0",
+      "limit": "See the scope limit for wb-studio.",
+      "kind": "result",
+      "label": "Review before opening in Studio"
+    },
+    {
+      "id": "scientific-io.t",
+      "scope": "scientific-io",
+      "owner": "scientific-io",
+      "source": "scientific-io/docs/CSV.org",
+      "revision": "0.1.1",
+      "limit": "See the scope limit for scientific-io.",
+      "kind": "record",
+      "label": "Source table"
+    },
+    {
+      "id": "scientific-io.h",
+      "scope": "scientific-io",
+      "owner": "scientific-io",
+      "source": "scientific-io/docs/CSV.org",
+      "revision": "0.1.1",
+      "limit": "See the scope limit for scientific-io.",
+      "kind": "action",
+      "label": "Inspect headers and declared units"
+    },
+    {
+      "id": "scientific-io.ok",
+      "scope": "scientific-io",
+      "owner": "scientific-io",
+      "source": "scientific-io/docs/CSV.org",
+      "revision": "0.1.1",
+      "limit": "See the scope limit for scientific-io.",
+      "kind": "gate",
+      "label": "Do selected fields match the schema?"
+    },
+    {
+      "id": "scientific-io.stop",
+      "scope": "scientific-io",
+      "owner": "scientific-io",
+      "source": "scientific-io/docs/CSV.org",
+      "revision": "0.1.1",
+      "limit": "See the scope limit for scientific-io.",
+      "kind": "stop",
+      "label": "Resolve the ambiguous column"
+    },
+    {
+      "id": "scientific-io.read",
+      "scope": "scientific-io",
+      "owner": "scientific-io",
+      "source": "scientific-io/docs/CSV.org",
+      "revision": "0.1.1",
+      "limit": "See the scope limit for scientific-io.",
+      "kind": "action",
+      "label": "Read the selected numeric values"
+    },
+    {
+      "id": "scientific-io.out",
+      "scope": "scientific-io",
+      "owner": "scientific-io",
+      "source": "scientific-io/docs/CSV.org",
+      "revision": "0.1.1",
+      "limit": "See the scope limit for scientific-io.",
+      "kind": "result",
+      "label": "Compare sample rows with the source"
+    },
+    {
+      "id": "plot-styles.data",
+      "scope": "plot-styles",
+      "owner": "plot-styles",
+      "source": "plot-styles/docs/DEVELOPER.org",
+      "revision": "0.2.1",
+      "limit": "See the scope limit for plot-styles.",
+      "kind": "record",
+      "label": "Checked series and units"
+    },
+    {
+      "id": "plot-styles.mode",
+      "scope": "plot-styles",
+      "owner": "plot-styles",
+      "source": "plot-styles/docs/DEVELOPER.org",
+      "revision": "0.2.1",
+      "limit": "See the scope limit for plot-styles.",
+      "kind": "choice",
+      "label": "Which personal style mode?"
+    },
+    {
+      "id": "plot-styles.color",
+      "scope": "plot-styles",
+      "owner": "plot-styles",
+      "source": "plot-styles/docs/DEVELOPER.org",
+      "revision": "0.2.1",
+      "limit": "See the scope limit for plot-styles.",
+      "kind": "action",
+      "label": "Use the color settings"
+    },
+    {
+      "id": "plot-styles.mono",
+      "scope": "plot-styles",
+      "owner": "plot-styles",
+      "source": "plot-styles/docs/DEVELOPER.org",
+      "revision": "0.2.1",
+      "limit": "See the scope limit for plot-styles.",
+      "kind": "action",
+      "label": "Use the monochrome settings"
+    },
+    {
+      "id": "plot-styles.check",
+      "scope": "plot-styles",
+      "owner": "plot-styles",
+      "source": "plot-styles/docs/DEVELOPER.org",
+      "revision": "0.2.1",
+      "limit": "See the scope limit for plot-styles.",
+      "kind": "gate",
+      "label": "Are all series distinguishable?"
+    },
+    {
+      "id": "plot-styles.stop",
+      "scope": "plot-styles",
+      "owner": "plot-styles",
+      "source": "plot-styles/docs/DEVELOPER.org",
+      "revision": "0.2.1",
+      "limit": "See the scope limit for plot-styles.",
+      "kind": "stop",
+      "label": "Adjust the presentation before export"
+    },
+    {
+      "id": "plot-styles.done",
+      "scope": "plot-styles",
+      "owner": "plot-styles",
+      "source": "plot-styles/docs/DEVELOPER.org",
+      "revision": "0.2.1",
+      "limit": "See the scope limit for plot-styles.",
+      "kind": "result",
+      "label": "Keep the mapping and chosen style"
+    },
+    {
+      "id": "wb-style.src",
+      "scope": "wb-style",
+      "owner": "wb-style",
+      "source": "wb-style/docs/STYLE_AND_VALIDATION.org",
+      "revision": "0.2.0",
+      "limit": "See the scope limit for wb-style.",
+      "kind": "record",
+      "label": "Style settings and source credit"
+    },
+    {
+      "id": "wb-style.demo",
+      "scope": "wb-style",
+      "owner": "wb-style",
+      "source": "wb-style/docs/STYLE_AND_VALIDATION.org",
+      "revision": "0.2.0",
+      "limit": "See the scope limit for wb-style.",
+      "kind": "action",
+      "label": "Render a neutral example"
+    },
+    {
+      "id": "wb-style.check",
+      "scope": "wb-style",
+      "owner": "wb-style",
+      "source": "wb-style/docs/STYLE_AND_VALIDATION.org",
+      "revision": "0.2.0",
+      "limit": "See the scope limit for wb-style.",
+      "kind": "gate",
+      "label": "Are ticks and labels legible?"
+    },
+    {
+      "id": "wb-style.no",
+      "scope": "wb-style",
+      "owner": "wb-style",
+      "source": "wb-style/docs/STYLE_AND_VALIDATION.org",
+      "revision": "0.2.0",
+      "limit": "See the scope limit for wb-style.",
+      "kind": "stop",
+      "label": "Review scale and layout"
+    },
+    {
+      "id": "wb-style.map",
+      "scope": "wb-style",
+      "owner": "wb-style",
+      "source": "wb-style/docs/STYLE_AND_VALIDATION.org",
+      "revision": "0.2.0",
+      "limit": "See the scope limit for wb-style.",
+      "kind": "action",
+      "label": "Apply to separately supplied values"
+    },
+    {
+      "id": "wb-style.out",
+      "scope": "wb-style",
+      "owner": "wb-style",
+      "source": "wb-style/docs/STYLE_AND_VALIDATION.org",
+      "revision": "0.2.0",
+      "limit": "See the scope limit for wb-style.",
+      "kind": "result",
+      "label": "Keep the figure and source credit"
+    },
+    {
+      "id": "bd-mc.ask",
+      "scope": "bd-mc",
+      "owner": "bd-mc",
+      "source": "wb-bd-mc/docs/MODERNIZATION_LEVELS.org",
+      "revision": "0.1.0",
+      "limit": "See the scope limit for bd-mc.",
+      "kind": "record",
+      "label": "Model and observable"
+    },
+    {
+      "id": "bd-mc.select",
+      "scope": "bd-mc",
+      "owner": "bd-mc",
+      "source": "wb-bd-mc/docs/MODERNIZATION_LEVELS.org",
+      "revision": "0.1.0",
+      "limit": "See the scope limit for bd-mc.",
+      "kind": "choice",
+      "label": "Which question?"
+    },
+    {
+      "id": "bd-mc.one",
+      "scope": "bd-mc",
+      "owner": "bd-mc",
+      "source": "wb-bd-mc/docs/MODERNIZATION_LEVELS.org",
+      "revision": "0.1.0",
+      "limit": "See the scope limit for bd-mc.",
+      "kind": "action",
+      "label": "Compare baseline replay"
+    },
+    {
+      "id": "bd-mc.two",
+      "scope": "bd-mc",
+      "owner": "bd-mc",
+      "source": "wb-bd-mc/docs/MODERNIZATION_LEVELS.org",
+      "revision": "0.1.0",
+      "limit": "See the scope limit for bd-mc.",
+      "kind": "action",
+      "label": "Inspect topology and clock tests"
+    },
+    {
+      "id": "bd-mc.three",
+      "scope": "bd-mc",
+      "owner": "bd-mc",
+      "source": "wb-bd-mc/docs/MODERNIZATION_LEVELS.org",
+      "revision": "0.1.0",
+      "limit": "See the scope limit for bd-mc.",
+      "kind": "action",
+      "label": "Read equilibrium observations"
+    },
+    {
+      "id": "bd-mc.gate",
+      "scope": "bd-mc",
+      "owner": "bd-mc",
+      "source": "wb-bd-mc/docs/MODERNIZATION_LEVELS.org",
+      "revision": "0.1.0",
+      "limit": "See the scope limit for bd-mc.",
+      "kind": "gate",
+      "label": "Same conditions and observable?"
+    },
+    {
+      "id": "bd-mc.no",
+      "scope": "bd-mc",
+      "owner": "bd-mc",
+      "source": "wb-bd-mc/docs/MODERNIZATION_LEVELS.org",
+      "revision": "0.1.0",
+      "limit": "See the scope limit for bd-mc.",
+      "kind": "stop",
+      "label": "Report the differences in scope"
+    },
+    {
+      "id": "bd-mc.ok",
+      "scope": "bd-mc",
+      "owner": "bd-mc",
+      "source": "wb-bd-mc/docs/MODERNIZATION_LEVELS.org",
+      "revision": "0.1.0",
+      "limit": "See the scope limit for bd-mc.",
+      "kind": "result",
+      "label": "Compare with the matching reference"
+    },
+    {
+      "id": "mbla-cpp.ask",
+      "scope": "mbla-cpp",
+      "owner": "mbla-cpp",
+      "source": "wb-mbla/README.md",
+      "revision": "published-parent-a49049c",
+      "limit": "See the scope limit for mbla-cpp.",
+      "kind": "record",
+      "label": "Calculation goal"
+    },
+    {
+      "id": "mbla-cpp.level",
+      "scope": "mbla-cpp",
+      "owner": "mbla-cpp",
+      "source": "wb-mbla/README.md",
+      "revision": "published-parent-a49049c",
+      "limit": "See the scope limit for mbla-cpp.",
+      "kind": "choice",
+      "label": "Which capability?"
+    },
+    {
+      "id": "mbla-cpp.lone",
+      "scope": "mbla-cpp",
+      "owner": "mbla-cpp",
+      "source": "wb-mbla/README.md",
+      "revision": "published-parent-a49049c",
+      "limit": "See the scope limit for mbla-cpp.",
+      "kind": "result",
+      "label": "Level 1 portable replay"
+    },
+    {
+      "id": "mbla-cpp.ltwo",
+      "scope": "mbla-cpp",
+      "owner": "mbla-cpp",
+      "source": "wb-mbla/README.md",
+      "revision": "published-parent-a49049c",
+      "limit": "See the scope limit for mbla-cpp.",
+      "kind": "result",
+      "label": "Level 2 numerical organization"
+    },
+    {
+      "id": "mbla-cpp.lthree",
+      "scope": "mbla-cpp",
+      "owner": "mbla-cpp",
+      "source": "wb-mbla/README.md",
+      "revision": "published-parent-a49049c",
+      "limit": "See the scope limit for mbla-cpp.",
+      "kind": "action",
+      "label": "Select a Level 3 transport provider"
+    },
+    {
+      "id": "mbla-cpp.ok",
+      "scope": "mbla-cpp",
+      "owner": "mbla-cpp",
+      "source": "wb-mbla/README.md",
+      "revision": "published-parent-a49049c",
+      "limit": "See the scope limit for mbla-cpp.",
+      "kind": "gate",
+      "label": "Within its supported range?"
+    },
+    {
+      "id": "mbla-cpp.no",
+      "scope": "mbla-cpp",
+      "owner": "mbla-cpp",
+      "source": "wb-mbla/README.md",
+      "revision": "published-parent-a49049c",
+      "limit": "See the scope limit for mbla-cpp.",
+      "kind": "stop",
+      "label": "Revisit the closure and test domain"
+    },
+    {
+      "id": "mbla-cpp.done",
+      "scope": "mbla-cpp",
+      "owner": "mbla-cpp",
+      "source": "wb-mbla/README.md",
+      "revision": "published-parent-a49049c",
+      "limit": "See the scope limit for mbla-cpp.",
+      "kind": "result",
+      "label": "Compare against the Level 2 reference"
+    },
+    {
+      "id": "mbla-cpp-modern-lv1.input",
+      "scope": "mbla-cpp-modern-lv1",
+      "owner": "mbla-cpp-modern-lv1",
+      "source": "wb-mbla/modern-lv1/docs/VALIDATION.org",
+      "revision": "published-parent-a49049c",
+      "limit": "See the scope limit for mbla-cpp-modern-lv1.",
+      "kind": "record",
+      "label": "Frozen Level 1 case"
+    },
+    {
+      "id": "mbla-cpp-modern-lv1.same",
+      "scope": "mbla-cpp-modern-lv1",
+      "owner": "mbla-cpp-modern-lv1",
+      "source": "wb-mbla/modern-lv1/docs/VALIDATION.org",
+      "revision": "published-parent-a49049c",
+      "limit": "See the scope limit for mbla-cpp-modern-lv1.",
+      "kind": "gate",
+      "label": "Matching solver and inlet convention?"
+    },
+    {
+      "id": "mbla-cpp-modern-lv1.no",
+      "scope": "mbla-cpp-modern-lv1",
+      "owner": "mbla-cpp-modern-lv1",
+      "source": "wb-mbla/modern-lv1/docs/VALIDATION.org",
+      "revision": "published-parent-a49049c",
+      "limit": "See the scope limit for mbla-cpp-modern-lv1.",
+      "kind": "stop",
+      "label": "Identify the right case first"
+    },
+    {
+      "id": "mbla-cpp-modern-lv1.run",
+      "scope": "mbla-cpp-modern-lv1",
+      "owner": "mbla-cpp-modern-lv1",
+      "source": "wb-mbla/modern-lv1/docs/VALIDATION.org",
+      "revision": "published-parent-a49049c",
+      "limit": "See the scope limit for mbla-cpp-modern-lv1.",
+      "kind": "action",
+      "label": "Replay in a fresh directory"
+    },
+    {
+      "id": "mbla-cpp-modern-lv1.compare",
+      "scope": "mbla-cpp-modern-lv1",
+      "owner": "mbla-cpp-modern-lv1",
+      "source": "wb-mbla/modern-lv1/docs/VALIDATION.org",
+      "revision": "published-parent-a49049c",
+      "limit": "See the scope limit for mbla-cpp-modern-lv1.",
+      "kind": "action",
+      "label": "Compare with the frozen reference"
+    },
+    {
+      "id": "mbla-cpp-modern-lv1.done",
+      "scope": "mbla-cpp-modern-lv1",
+      "owner": "mbla-cpp-modern-lv1",
+      "source": "wb-mbla/modern-lv1/docs/VALIDATION.org",
+      "revision": "published-parent-a49049c",
+      "limit": "See the scope limit for mbla-cpp-modern-lv1.",
+      "kind": "result",
+      "label": "Report deviations and tolerances"
+    },
+    {
+      "id": "mbla-cpp-modern-lv2.input",
+      "scope": "mbla-cpp-modern-lv2",
+      "owner": "mbla-cpp-modern-lv2",
+      "source": "wb-mbla/modern-lv2/docs/LEVEL_2.org",
+      "revision": "published-parent-a49049c",
+      "limit": "See the scope limit for mbla-cpp-modern-lv2.",
+      "kind": "record",
+      "label": "Validated case and workspace"
+    },
+    {
+      "id": "mbla-cpp-modern-lv2.axial",
+      "scope": "mbla-cpp-modern-lv2",
+      "owner": "mbla-cpp-modern-lv2",
+      "source": "wb-mbla/modern-lv2/docs/LEVEL_2.org",
+      "revision": "published-parent-a49049c",
+      "limit": "See the scope limit for mbla-cpp-modern-lv2.",
+      "kind": "action",
+      "label": "Solve axial hydraulics"
+    },
+    {
+      "id": "mbla-cpp-modern-lv2.cross",
+      "scope": "mbla-cpp-modern-lv2",
+      "owner": "mbla-cpp-modern-lv2",
+      "source": "wb-mbla/modern-lv2/docs/LEVEL_2.org",
+      "revision": "published-parent-a49049c",
+      "limit": "See the scope limit for mbla-cpp-modern-lv2.",
+      "kind": "action",
+      "label": "Compute transverse quantities"
+    },
+    {
+      "id": "mbla-cpp-modern-lv2.wall",
+      "scope": "mbla-cpp-modern-lv2",
+      "owner": "mbla-cpp-modern-lv2",
+      "source": "wb-mbla/modern-lv2/docs/LEVEL_2.org",
+      "revision": "published-parent-a49049c",
+      "limit": "See the scope limit for mbla-cpp-modern-lv2.",
+      "kind": "action",
+      "label": "Inspect the wall and cake update"
+    },
+    {
+      "id": "mbla-cpp-modern-lv2.ok",
+      "scope": "mbla-cpp-modern-lv2",
+      "owner": "mbla-cpp-modern-lv2",
+      "source": "wb-mbla/modern-lv2/docs/LEVEL_2.org",
+      "revision": "published-parent-a49049c",
+      "limit": "See the scope limit for mbla-cpp-modern-lv2.",
+      "kind": "gate",
+      "label": "Did the iteration meet its criterion?"
+    },
+    {
+      "id": "mbla-cpp-modern-lv2.no",
+      "scope": "mbla-cpp-modern-lv2",
+      "owner": "mbla-cpp-modern-lv2",
+      "source": "wb-mbla/modern-lv2/docs/LEVEL_2.org",
+      "revision": "published-parent-a49049c",
+      "limit": "See the scope limit for mbla-cpp-modern-lv2.",
+      "kind": "stop",
+      "label": "Inspect the residual and stop reason"
+    },
+    {
+      "id": "mbla-cpp-modern-lv2.done",
+      "scope": "mbla-cpp-modern-lv2",
+      "owner": "mbla-cpp-modern-lv2",
+      "source": "wb-mbla/modern-lv2/docs/LEVEL_2.org",
+      "revision": "published-parent-a49049c",
+      "limit": "See the scope limit for mbla-cpp-modern-lv2.",
+      "kind": "result",
+      "label": "Read the matching analysis output"
+    },
+    {
+      "id": "documentation-quarto.reader",
+      "scope": "documentation-quarto",
+      "owner": "documentation-quarto",
+      "source": "documentation/examples/quarto-comparison/README.md",
+      "revision": "2026-12-12",
+      "limit": "See the scope limit for documentation-quarto.",
+      "kind": "actor",
+      "label": "Reader comparing two formats"
+    },
+    {
+      "id": "documentation-quarto.pick",
+      "scope": "documentation-quarto",
+      "owner": "documentation-quarto",
+      "source": "documentation/examples/quarto-comparison/README.md",
+      "revision": "2026-12-12",
+      "limit": "See the scope limit for documentation-quarto.",
+      "kind": "action",
+      "label": "Copy the example and choose a new directory"
+    },
+    {
+      "id": "documentation-quarto.source",
+      "scope": "documentation-quarto",
+      "owner": "documentation-quarto",
+      "source": "documentation/examples/quarto-comparison/README.md",
+      "revision": "2026-12-12",
+      "limit": "See the scope limit for documentation-quarto.",
+      "kind": "record",
+      "label": "Local assets, CSV, Python and Quarto"
+    },
+    {
+      "id": "documentation-quarto.ok",
+      "scope": "documentation-quarto",
+      "owner": "documentation-quarto",
+      "source": "documentation/examples/quarto-comparison/README.md",
+      "revision": "2026-12-12",
+      "limit": "See the scope limit for documentation-quarto.",
+      "kind": "gate",
+      "label": "Is the renderer ready and the output new?"
+    },
+    {
+      "id": "documentation-quarto.no",
+      "scope": "documentation-quarto",
+      "owner": "documentation-quarto",
+      "source": "documentation/examples/quarto-comparison/README.md",
+      "revision": "2026-12-12",
+      "limit": "See the scope limit for documentation-quarto.",
+      "kind": "stop",
+      "label": "Check prerequisites and destination"
+    },
+    {
+      "id": "documentation-quarto.show",
+      "scope": "documentation-quarto",
+      "owner": "documentation-quarto",
+      "source": "documentation/examples/quarto-comparison/README.md",
+      "revision": "2026-12-12",
+      "limit": "See the scope limit for documentation-quarto.",
+      "kind": "action",
+      "label": "Build the report and slides together"
+    },
+    {
+      "id": "documentation-quarto.done",
+      "scope": "documentation-quarto",
+      "owner": "documentation-quarto",
+      "source": "documentation/examples/quarto-comparison/README.md",
+      "revision": "2026-12-12",
+      "limit": "See the scope limit for documentation-quarto.",
+      "kind": "result",
+      "label": "Check one value against the source in both"
+    }
+  ],
+  "links": [
+    {
+      "id": "choose-input.to-u-need",
+      "scope": "choose-input",
+      "owner": "wb-templates",
+      "source": "PACKAGING.org",
+      "revision": "2026-12-22",
+      "limit": "See the scope limit for choose-input.",
+      "subject": "choose-input.u",
+      "predicate": "starts",
+      "object": "choose-input.need"
+    },
+    {
+      "id": "choose-input.to-need-read",
+      "scope": "choose-input",
+      "owner": "wb-templates",
+      "source": "PACKAGING.org",
+      "revision": "2026-12-22",
+      "limit": "See the scope limit for choose-input.",
+      "subject": "choose-input.need",
+      "predicate": "route",
+      "object": "choose-input.read"
+    },
+    {
+      "id": "choose-input.to-need-demo",
+      "scope": "choose-input",
+      "owner": "wb-templates",
+      "source": "PACKAGING.org",
+      "revision": "2026-12-22",
+      "limit": "See the scope limit for choose-input.",
+      "subject": "choose-input.need",
+      "predicate": "route",
+      "object": "choose-input.demo"
+    },
+    {
+      "id": "choose-input.to-need-new",
+      "scope": "choose-input",
+      "owner": "wb-templates",
+      "source": "PACKAGING.org",
+      "revision": "2026-12-22",
+      "limit": "See the scope limit for choose-input.",
+      "subject": "choose-input.need",
+      "predicate": "route",
+      "object": "choose-input.new"
+    },
+    {
+      "id": "choose-input.to-demo-ok",
+      "scope": "choose-input",
+      "owner": "wb-templates",
+      "source": "PACKAGING.org",
+      "revision": "2026-12-22",
+      "limit": "See the scope limit for choose-input.",
+      "subject": "choose-input.demo",
+      "predicate": "next",
+      "object": "choose-input.ok"
+    },
+    {
+      "id": "choose-input.to-new-ok",
+      "scope": "choose-input",
+      "owner": "wb-templates",
+      "source": "PACKAGING.org",
+      "revision": "2026-12-22",
+      "limit": "See the scope limit for choose-input.",
+      "subject": "choose-input.new",
+      "predicate": "next",
+      "object": "choose-input.ok"
+    },
+    {
+      "id": "choose-input.to-ok-no",
+      "scope": "choose-input",
+      "owner": "wb-templates",
+      "source": "PACKAGING.org",
+      "revision": "2026-12-22",
+      "limit": "See the scope limit for choose-input.",
+      "subject": "choose-input.ok",
+      "predicate": "fails",
+      "object": "choose-input.no"
+    },
+    {
+      "id": "choose-input.to-ok-copy",
+      "scope": "choose-input",
+      "owner": "wb-templates",
+      "source": "PACKAGING.org",
+      "revision": "2026-12-22",
+      "limit": "See the scope limit for choose-input.",
+      "subject": "choose-input.ok",
+      "predicate": "passes",
+      "object": "choose-input.copy"
+    },
+    {
+      "id": "reuse-context.to-r-same",
+      "scope": "reuse-context",
+      "owner": "wb-templates",
+      "source": "research-ui/docs/CONTRACT.org",
+      "revision": "2026-12-22",
+      "limit": "See the scope limit for reuse-context.",
+      "subject": "reuse-context.r",
+      "predicate": "supplies",
+      "object": "reuse-context.same"
+    },
+    {
+      "id": "reuse-context.to-same-no",
+      "scope": "reuse-context",
+      "owner": "wb-templates",
+      "source": "research-ui/docs/CONTRACT.org",
+      "revision": "2026-12-22",
+      "limit": "See the scope limit for reuse-context.",
+      "subject": "reuse-context.same",
+      "predicate": "fails",
+      "object": "reuse-context.no"
+    },
+    {
+      "id": "reuse-context.to-same-preview",
+      "scope": "reuse-context",
+      "owner": "wb-templates",
+      "source": "research-ui/docs/CONTRACT.org",
+      "revision": "2026-12-22",
+      "limit": "See the scope limit for reuse-context.",
+      "subject": "reuse-context.same",
+      "predicate": "passes",
+      "object": "reuse-context.preview"
+    },
+    {
+      "id": "reuse-context.to-preview-grant",
+      "scope": "reuse-context",
+      "owner": "wb-templates",
+      "source": "research-ui/docs/CONTRACT.org",
+      "revision": "2026-12-22",
+      "limit": "See the scope limit for reuse-context.",
+      "subject": "reuse-context.preview",
+      "predicate": "next",
+      "object": "reuse-context.grant"
+    },
+    {
+      "id": "reuse-context.to-grant-stop",
+      "scope": "reuse-context",
+      "owner": "wb-templates",
+      "source": "research-ui/docs/CONTRACT.org",
+      "revision": "2026-12-22",
+      "limit": "See the scope limit for reuse-context.",
+      "subject": "reuse-context.grant",
+      "predicate": "fails",
+      "object": "reuse-context.stop"
+    },
+    {
+      "id": "reuse-context.to-grant-yes",
+      "scope": "reuse-context",
+      "owner": "wb-templates",
+      "source": "research-ui/docs/CONTRACT.org",
+      "revision": "2026-12-22",
+      "limit": "See the scope limit for reuse-context.",
+      "subject": "reuse-context.grant",
+      "predicate": "passes",
+      "object": "reuse-context.yes"
+    },
+    {
+      "id": "document-build.to-q-style",
+      "scope": "document-build",
+      "owner": "wb-templates",
+      "source": "documentation/docs/CONTRACT.org",
+      "revision": "2026-12-22",
+      "limit": "See the scope limit for document-build.",
+      "subject": "document-build.q",
+      "predicate": "supplies",
+      "object": "document-build.style"
+    },
+    {
+      "id": "document-build.to-style-src",
+      "scope": "document-build",
+      "owner": "wb-templates",
+      "source": "documentation/docs/CONTRACT.org",
+      "revision": "2026-12-22",
+      "limit": "See the scope limit for document-build.",
+      "subject": "document-build.style",
+      "predicate": "next",
+      "object": "document-build.src"
+    },
+    {
+      "id": "document-build.to-src-mode",
+      "scope": "document-build",
+      "owner": "wb-templates",
+      "source": "documentation/docs/CONTRACT.org",
+      "revision": "2026-12-22",
+      "limit": "See the scope limit for document-build.",
+      "subject": "document-build.src",
+      "predicate": "supplies",
+      "object": "document-build.mode"
+    },
+    {
+      "id": "document-build.to-mode-read",
+      "scope": "document-build",
+      "owner": "wb-templates",
+      "source": "documentation/docs/CONTRACT.org",
+      "revision": "2026-12-22",
+      "limit": "See the scope limit for document-build.",
+      "subject": "document-build.mode",
+      "predicate": "route",
+      "object": "document-build.read"
+    },
+    {
+      "id": "document-build.to-mode-saved",
+      "scope": "document-build",
+      "owner": "wb-templates",
+      "source": "documentation/docs/CONTRACT.org",
+      "revision": "2026-12-22",
+      "limit": "See the scope limit for document-build.",
+      "subject": "document-build.mode",
+      "predicate": "route",
+      "object": "document-build.saved"
+    },
+    {
+      "id": "document-build.to-mode-run",
+      "scope": "document-build",
+      "owner": "wb-templates",
+      "source": "documentation/docs/CONTRACT.org",
+      "revision": "2026-12-22",
+      "limit": "See the scope limit for document-build.",
+      "subject": "document-build.mode",
+      "predicate": "route",
+      "object": "document-build.run"
+    },
+    {
+      "id": "document-build.to-read-show",
+      "scope": "document-build",
+      "owner": "wb-templates",
+      "source": "documentation/docs/CONTRACT.org",
+      "revision": "2026-12-22",
+      "limit": "See the scope limit for document-build.",
+      "subject": "document-build.read",
+      "predicate": "next",
+      "object": "document-build.show"
+    },
+    {
+      "id": "document-build.to-saved-show",
+      "scope": "document-build",
+      "owner": "wb-templates",
+      "source": "documentation/docs/CONTRACT.org",
+      "revision": "2026-12-22",
+      "limit": "See the scope limit for document-build.",
+      "subject": "document-build.saved",
+      "predicate": "next",
+      "object": "document-build.show"
+    },
+    {
+      "id": "document-build.to-run-hold",
+      "scope": "document-build",
+      "owner": "wb-templates",
+      "source": "documentation/docs/CONTRACT.org",
+      "revision": "2026-12-22",
+      "limit": "See the scope limit for document-build.",
+      "subject": "document-build.run",
+      "predicate": "fails",
+      "object": "document-build.hold"
+    },
+    {
+      "id": "document-build.to-run-execute",
+      "scope": "document-build",
+      "owner": "wb-templates",
+      "source": "documentation/docs/CONTRACT.org",
+      "revision": "2026-12-22",
+      "limit": "See the scope limit for document-build.",
+      "subject": "document-build.run",
+      "predicate": "passes",
+      "object": "document-build.execute"
+    },
+    {
+      "id": "document-build.to-execute-show",
+      "scope": "document-build",
+      "owner": "wb-templates",
+      "source": "documentation/docs/CONTRACT.org",
+      "revision": "2026-12-22",
+      "limit": "See the scope limit for document-build.",
+      "subject": "document-build.execute",
+      "predicate": "next",
+      "object": "document-build.show"
+    },
+    {
+      "id": "document-build.to-hold-show",
+      "scope": "document-build",
+      "owner": "wb-templates",
+      "source": "documentation/docs/CONTRACT.org",
+      "revision": "2026-12-22",
+      "limit": "See the scope limit for document-build.",
+      "subject": "document-build.hold",
+      "predicate": "recovers",
+      "object": "document-build.show"
+    },
+    {
+      "id": "document-build.to-show-done",
+      "scope": "document-build",
+      "owner": "wb-templates",
+      "source": "documentation/docs/CONTRACT.org",
+      "revision": "2026-12-22",
+      "limit": "See the scope limit for document-build.",
+      "subject": "document-build.show",
+      "predicate": "next",
+      "object": "document-build.done"
+    },
+    {
+      "id": "ontology-views.to-owner-records",
+      "scope": "ontology-views",
+      "owner": "wb-templates",
+      "source": "documentation/docs/CONTRACT.org",
+      "revision": "2026-12-22",
+      "limit": "See the scope limit for ontology-views.",
+      "subject": "ontology-views.owner",
+      "predicate": "supplies",
+      "object": "ontology-views.records"
+    },
+    {
+      "id": "ontology-views.to-records-valid",
+      "scope": "ontology-views",
+      "owner": "wb-templates",
+      "source": "documentation/docs/CONTRACT.org",
+      "revision": "2026-12-22",
+      "limit": "See the scope limit for ontology-views.",
+      "subject": "ontology-views.records",
+      "predicate": "supplies",
+      "object": "ontology-views.valid"
+    },
+    {
+      "id": "ontology-views.to-valid-fail",
+      "scope": "ontology-views",
+      "owner": "wb-templates",
+      "source": "documentation/docs/CONTRACT.org",
+      "revision": "2026-12-22",
+      "limit": "See the scope limit for ontology-views.",
+      "subject": "ontology-views.valid",
+      "predicate": "fails",
+      "object": "ontology-views.fail"
+    },
+    {
+      "id": "ontology-views.to-valid-file",
+      "scope": "ontology-views",
+      "owner": "wb-templates",
+      "source": "documentation/docs/CONTRACT.org",
+      "revision": "2026-12-22",
+      "limit": "See the scope limit for ontology-views.",
+      "subject": "ontology-views.valid",
+      "predicate": "passes",
+      "object": "ontology-views.file"
+    },
+    {
+      "id": "ontology-views.to-file-md",
+      "scope": "ontology-views",
+      "owner": "wb-templates",
+      "source": "documentation/docs/CONTRACT.org",
+      "revision": "2026-12-22",
+      "limit": "See the scope limit for ontology-views.",
+      "subject": "ontology-views.file",
+      "predicate": "next",
+      "object": "ontology-views.md"
+    },
+    {
+      "id": "ontology-views.to-md-same",
+      "scope": "ontology-views",
+      "owner": "wb-templates",
+      "source": "documentation/docs/CONTRACT.org",
+      "revision": "2026-12-22",
+      "limit": "See the scope limit for ontology-views.",
+      "subject": "ontology-views.md",
+      "predicate": "next",
+      "object": "ontology-views.same"
+    },
+    {
+      "id": "ontology-views.to-same-no",
+      "scope": "ontology-views",
+      "owner": "wb-templates",
+      "source": "documentation/docs/CONTRACT.org",
+      "revision": "2026-12-22",
+      "limit": "See the scope limit for ontology-views.",
+      "subject": "ontology-views.same",
+      "predicate": "fails",
+      "object": "ontology-views.no"
+    },
+    {
+      "id": "ontology-views.to-same-out",
+      "scope": "ontology-views",
+      "owner": "wb-templates",
+      "source": "documentation/docs/CONTRACT.org",
+      "revision": "2026-12-22",
+      "limit": "See the scope limit for ontology-views.",
+      "subject": "ontology-views.same",
+      "predicate": "passes",
+      "object": "ontology-views.out"
+    },
+    {
+      "id": "documentation.to-reader-pick",
+      "scope": "documentation",
+      "owner": "documentation",
+      "source": "documentation/docs/CONTRACT.org",
+      "revision": "1.1.0",
+      "limit": "See the scope limit for documentation.",
+      "subject": "documentation.reader",
+      "predicate": "starts",
+      "object": "documentation.pick"
+    },
+    {
+      "id": "documentation.to-pick-source",
+      "scope": "documentation",
+      "owner": "documentation",
+      "source": "documentation/docs/CONTRACT.org",
+      "revision": "1.1.0",
+      "limit": "See the scope limit for documentation.",
+      "subject": "documentation.pick",
+      "predicate": "next",
+      "object": "documentation.source"
+    },
+    {
+      "id": "documentation.to-source-ok",
+      "scope": "documentation",
+      "owner": "documentation",
+      "source": "documentation/docs/CONTRACT.org",
+      "revision": "1.1.0",
+      "limit": "See the scope limit for documentation.",
+      "subject": "documentation.source",
+      "predicate": "supplies",
+      "object": "documentation.ok"
+    },
+    {
+      "id": "documentation.to-ok-no",
+      "scope": "documentation",
+      "owner": "documentation",
+      "source": "documentation/docs/CONTRACT.org",
+      "revision": "1.1.0",
+      "limit": "See the scope limit for documentation.",
+      "subject": "documentation.ok",
+      "predicate": "fails",
+      "object": "documentation.no"
+    },
+    {
+      "id": "documentation.to-ok-show",
+      "scope": "documentation",
+      "owner": "documentation",
+      "source": "documentation/docs/CONTRACT.org",
+      "revision": "1.1.0",
+      "limit": "See the scope limit for documentation.",
+      "subject": "documentation.ok",
+      "predicate": "passes",
+      "object": "documentation.show"
+    },
+    {
+      "id": "documentation.to-show-done",
+      "scope": "documentation",
+      "owner": "documentation",
+      "source": "documentation/docs/CONTRACT.org",
+      "revision": "1.1.0",
+      "limit": "See the scope limit for documentation.",
+      "subject": "documentation.show",
+      "predicate": "next",
+      "object": "documentation.done"
+    },
+    {
+      "id": "ontology.to-need-match",
+      "scope": "ontology",
+      "owner": "ontology",
+      "source": "ontology/ADOPTION.org",
+      "revision": "1.0.0",
+      "limit": "See the scope limit for ontology.",
+      "subject": "ontology.need",
+      "predicate": "supplies",
+      "object": "ontology.match"
+    },
+    {
+      "id": "ontology.to-match-custom",
+      "scope": "ontology",
+      "owner": "ontology",
+      "source": "ontology/ADOPTION.org",
+      "revision": "1.0.0",
+      "limit": "See the scope limit for ontology.",
+      "subject": "ontology.match",
+      "predicate": "fails",
+      "object": "ontology.custom"
+    },
+    {
+      "id": "ontology.to-custom-draft",
+      "scope": "ontology",
+      "owner": "ontology",
+      "source": "ontology/ADOPTION.org",
+      "revision": "1.0.0",
+      "limit": "See the scope limit for ontology.",
+      "subject": "ontology.custom",
+      "predicate": "recovers",
+      "object": "ontology.draft"
+    },
+    {
+      "id": "ontology.to-match-draft",
+      "scope": "ontology",
+      "owner": "ontology",
+      "source": "ontology/ADOPTION.org",
+      "revision": "1.0.0",
+      "limit": "See the scope limit for ontology.",
+      "subject": "ontology.match",
+      "predicate": "passes",
+      "object": "ontology.draft"
+    },
+    {
+      "id": "ontology.to-draft-valid",
+      "scope": "ontology",
+      "owner": "ontology",
+      "source": "ontology/ADOPTION.org",
+      "revision": "1.0.0",
+      "limit": "See the scope limit for ontology.",
+      "subject": "ontology.draft",
+      "predicate": "next",
+      "object": "ontology.valid"
+    },
+    {
+      "id": "ontology.to-valid-out",
+      "scope": "ontology",
+      "owner": "ontology",
+      "source": "ontology/ADOPTION.org",
+      "revision": "1.0.0",
+      "limit": "See the scope limit for ontology.",
+      "subject": "ontology.valid",
+      "predicate": "next",
+      "object": "ontology.out"
+    },
+    {
+      "id": "research-ui.to-doc-read",
+      "scope": "research-ui",
+      "owner": "research-ui",
+      "source": "research-ui/docs/CONTRACT.org",
+      "revision": "0.2.6",
+      "limit": "See the scope limit for research-ui.",
+      "subject": "research-ui.doc",
+      "predicate": "supplies",
+      "object": "research-ui.read"
+    },
+    {
+      "id": "research-ui.to-read-do",
+      "scope": "research-ui",
+      "owner": "research-ui",
+      "source": "research-ui/docs/CONTRACT.org",
+      "revision": "0.2.6",
+      "limit": "See the scope limit for research-ui.",
+      "subject": "research-ui.read",
+      "predicate": "next",
+      "object": "research-ui.do"
+    },
+    {
+      "id": "research-ui.to-do-keep",
+      "scope": "research-ui",
+      "owner": "research-ui",
+      "source": "research-ui/docs/CONTRACT.org",
+      "revision": "0.2.6",
+      "limit": "See the scope limit for research-ui.",
+      "subject": "research-ui.do",
+      "predicate": "route",
+      "object": "research-ui.keep"
+    },
+    {
+      "id": "research-ui.to-do-auth",
+      "scope": "research-ui",
+      "owner": "research-ui",
+      "source": "research-ui/docs/CONTRACT.org",
+      "revision": "0.2.6",
+      "limit": "See the scope limit for research-ui.",
+      "subject": "research-ui.do",
+      "predicate": "route",
+      "object": "research-ui.auth"
+    },
+    {
+      "id": "research-ui.to-auth-deny",
+      "scope": "research-ui",
+      "owner": "research-ui",
+      "source": "research-ui/docs/CONTRACT.org",
+      "revision": "0.2.6",
+      "limit": "See the scope limit for research-ui.",
+      "subject": "research-ui.auth",
+      "predicate": "fails",
+      "object": "research-ui.deny"
+    },
+    {
+      "id": "research-ui.to-auth-save",
+      "scope": "research-ui",
+      "owner": "research-ui",
+      "source": "research-ui/docs/CONTRACT.org",
+      "revision": "0.2.6",
+      "limit": "See the scope limit for research-ui.",
+      "subject": "research-ui.auth",
+      "predicate": "passes",
+      "object": "research-ui.save"
+    },
+    {
+      "id": "scientific-publishing.to-orig-plan",
+      "scope": "scientific-publishing",
+      "owner": "scientific-publishing",
+      "source": "scientific-publishing/docs/ARCHITECTURE.org",
+      "revision": "0.4.0",
+      "limit": "See the scope limit for scientific-publishing.",
+      "subject": "scientific-publishing.orig",
+      "predicate": "supplies",
+      "object": "scientific-publishing.plan"
+    },
+    {
+      "id": "scientific-publishing.to-plan-valid",
+      "scope": "scientific-publishing",
+      "owner": "scientific-publishing",
+      "source": "scientific-publishing/docs/ARCHITECTURE.org",
+      "revision": "0.4.0",
+      "limit": "See the scope limit for scientific-publishing.",
+      "subject": "scientific-publishing.plan",
+      "predicate": "supplies",
+      "object": "scientific-publishing.valid"
+    },
+    {
+      "id": "scientific-publishing.to-valid-no",
+      "scope": "scientific-publishing",
+      "owner": "scientific-publishing",
+      "source": "scientific-publishing/docs/ARCHITECTURE.org",
+      "revision": "0.4.0",
+      "limit": "See the scope limit for scientific-publishing.",
+      "subject": "scientific-publishing.valid",
+      "predicate": "fails",
+      "object": "scientific-publishing.no"
+    },
+    {
+      "id": "scientific-publishing.to-valid-q",
+      "scope": "scientific-publishing",
+      "owner": "scientific-publishing",
+      "source": "scientific-publishing/docs/ARCHITECTURE.org",
+      "revision": "0.4.0",
+      "limit": "See the scope limit for scientific-publishing.",
+      "subject": "scientific-publishing.valid",
+      "predicate": "passes",
+      "object": "scientific-publishing.q"
+    },
+    {
+      "id": "scientific-publishing.to-q-kind",
+      "scope": "scientific-publishing",
+      "owner": "scientific-publishing",
+      "source": "scientific-publishing/docs/ARCHITECTURE.org",
+      "revision": "0.4.0",
+      "limit": "See the scope limit for scientific-publishing.",
+      "subject": "scientific-publishing.q",
+      "predicate": "next",
+      "object": "scientific-publishing.kind"
+    },
+    {
+      "id": "scientific-publishing.to-kind-web",
+      "scope": "scientific-publishing",
+      "owner": "scientific-publishing",
+      "source": "scientific-publishing/docs/ARCHITECTURE.org",
+      "revision": "0.4.0",
+      "limit": "See the scope limit for scientific-publishing.",
+      "subject": "scientific-publishing.kind",
+      "predicate": "route",
+      "object": "scientific-publishing.web"
+    },
+    {
+      "id": "scientific-publishing.to-kind-talk",
+      "scope": "scientific-publishing",
+      "owner": "scientific-publishing",
+      "source": "scientific-publishing/docs/ARCHITECTURE.org",
+      "revision": "0.4.0",
+      "limit": "See the scope limit for scientific-publishing.",
+      "subject": "scientific-publishing.kind",
+      "predicate": "route",
+      "object": "scientific-publishing.talk"
+    },
+    {
+      "id": "wb-python.to-q-route",
+      "scope": "wb-python",
+      "owner": "wb-python",
+      "source": "wb-python/docs/API.org",
+      "revision": "0.10.0",
+      "limit": "See the scope limit for wb-python.",
+      "subject": "wb-python.q",
+      "predicate": "starts",
+      "object": "wb-python.route"
+    },
+    {
+      "id": "wb-python.to-route-text",
+      "scope": "wb-python",
+      "owner": "wb-python",
+      "source": "wb-python/docs/API.org",
+      "revision": "0.10.0",
+      "limit": "See the scope limit for wb-python.",
+      "subject": "wb-python.route",
+      "predicate": "route",
+      "object": "wb-python.text"
+    },
+    {
+      "id": "wb-python.to-route-profile",
+      "scope": "wb-python",
+      "owner": "wb-python",
+      "source": "wb-python/docs/API.org",
+      "revision": "0.10.0",
+      "limit": "See the scope limit for wb-python.",
+      "subject": "wb-python.route",
+      "predicate": "route",
+      "object": "wb-python.profile"
+    },
+    {
+      "id": "wb-python.to-route-managed",
+      "scope": "wb-python",
+      "owner": "wb-python",
+      "source": "wb-python/docs/API.org",
+      "revision": "0.10.0",
+      "limit": "See the scope limit for wb-python.",
+      "subject": "wb-python.route",
+      "predicate": "route",
+      "object": "wb-python.managed"
+    },
+    {
+      "id": "wb-python.to-profile-grant",
+      "scope": "wb-python",
+      "owner": "wb-python",
+      "source": "wb-python/docs/API.org",
+      "revision": "0.10.0",
+      "limit": "See the scope limit for wb-python.",
+      "subject": "wb-python.profile",
+      "predicate": "next",
+      "object": "wb-python.grant"
+    },
+    {
+      "id": "wb-python.to-managed-grant",
+      "scope": "wb-python",
+      "owner": "wb-python",
+      "source": "wb-python/docs/API.org",
+      "revision": "0.10.0",
+      "limit": "See the scope limit for wb-python.",
+      "subject": "wb-python.managed",
+      "predicate": "next",
+      "object": "wb-python.grant"
+    },
+    {
+      "id": "wb-python.to-grant-deny",
+      "scope": "wb-python",
+      "owner": "wb-python",
+      "source": "wb-python/docs/API.org",
+      "revision": "0.10.0",
+      "limit": "See the scope limit for wb-python.",
+      "subject": "wb-python.grant",
+      "predicate": "fails",
+      "object": "wb-python.deny"
+    },
+    {
+      "id": "wb-python.to-grant-send",
+      "scope": "wb-python",
+      "owner": "wb-python",
+      "source": "wb-python/docs/API.org",
+      "revision": "0.10.0",
+      "limit": "See the scope limit for wb-python.",
+      "subject": "wb-python.grant",
+      "predicate": "passes",
+      "object": "wb-python.send"
+    },
+    {
+      "id": "agent-interface.to-c-req",
+      "scope": "agent-interface",
+      "owner": "agent-interface",
+      "source": "agent-interface/docs/ARCHITECTURE.org",
+      "revision": "0.2.0",
+      "limit": "See the scope limit for agent-interface.",
+      "subject": "agent-interface.c",
+      "predicate": "starts",
+      "object": "agent-interface.req"
+    },
+    {
+      "id": "agent-interface.to-req-ok",
+      "scope": "agent-interface",
+      "owner": "agent-interface",
+      "source": "agent-interface/docs/ARCHITECTURE.org",
+      "revision": "0.2.0",
+      "limit": "See the scope limit for agent-interface.",
+      "subject": "agent-interface.req",
+      "predicate": "supplies",
+      "object": "agent-interface.ok"
+    },
+    {
+      "id": "agent-interface.to-ok-no",
+      "scope": "agent-interface",
+      "owner": "agent-interface",
+      "source": "agent-interface/docs/ARCHITECTURE.org",
+      "revision": "0.2.0",
+      "limit": "See the scope limit for agent-interface.",
+      "subject": "agent-interface.ok",
+      "predicate": "fails",
+      "object": "agent-interface.no"
+    },
+    {
+      "id": "agent-interface.to-ok-submit",
+      "scope": "agent-interface",
+      "owner": "agent-interface",
+      "source": "agent-interface/docs/ARCHITECTURE.org",
+      "revision": "0.2.0",
+      "limit": "See the scope limit for agent-interface.",
+      "subject": "agent-interface.ok",
+      "predicate": "passes",
+      "object": "agent-interface.submit"
+    },
+    {
+      "id": "agent-interface.to-submit-status",
+      "scope": "agent-interface",
+      "owner": "agent-interface",
+      "source": "agent-interface/docs/ARCHITECTURE.org",
+      "revision": "0.2.0",
+      "limit": "See the scope limit for agent-interface.",
+      "subject": "agent-interface.submit",
+      "predicate": "next",
+      "object": "agent-interface.status"
+    },
+    {
+      "id": "agent-interface.to-status-done",
+      "scope": "agent-interface",
+      "owner": "agent-interface",
+      "source": "agent-interface/docs/ARCHITECTURE.org",
+      "revision": "0.2.0",
+      "limit": "See the scope limit for agent-interface.",
+      "subject": "agent-interface.status",
+      "predicate": "next",
+      "object": "agent-interface.done"
+    },
+    {
+      "id": "wb-studio.to-t-dst",
+      "scope": "wb-studio",
+      "owner": "wb-studio",
+      "source": "wb-studio/docs/CONTRACT.org",
+      "revision": "0.4.0",
+      "limit": "See the scope limit for wb-studio.",
+      "subject": "wb-studio.t",
+      "predicate": "supplies",
+      "object": "wb-studio.dst"
+    },
+    {
+      "id": "wb-studio.to-dst-ok",
+      "scope": "wb-studio",
+      "owner": "wb-studio",
+      "source": "wb-studio/docs/CONTRACT.org",
+      "revision": "0.4.0",
+      "limit": "See the scope limit for wb-studio.",
+      "subject": "wb-studio.dst",
+      "predicate": "next",
+      "object": "wb-studio.ok"
+    },
+    {
+      "id": "wb-studio.to-ok-no",
+      "scope": "wb-studio",
+      "owner": "wb-studio",
+      "source": "wb-studio/docs/CONTRACT.org",
+      "revision": "0.4.0",
+      "limit": "See the scope limit for wb-studio.",
+      "subject": "wb-studio.ok",
+      "predicate": "fails",
+      "object": "wb-studio.no"
+    },
+    {
+      "id": "wb-studio.to-ok-make",
+      "scope": "wb-studio",
+      "owner": "wb-studio",
+      "source": "wb-studio/docs/CONTRACT.org",
+      "revision": "0.4.0",
+      "limit": "See the scope limit for wb-studio.",
+      "subject": "wb-studio.ok",
+      "predicate": "passes",
+      "object": "wb-studio.make"
+    },
+    {
+      "id": "wb-studio.to-make-out",
+      "scope": "wb-studio",
+      "owner": "wb-studio",
+      "source": "wb-studio/docs/CONTRACT.org",
+      "revision": "0.4.0",
+      "limit": "See the scope limit for wb-studio.",
+      "subject": "wb-studio.make",
+      "predicate": "next",
+      "object": "wb-studio.out"
+    },
+    {
+      "id": "scientific-io.to-t-h",
+      "scope": "scientific-io",
+      "owner": "scientific-io",
+      "source": "scientific-io/docs/CSV.org",
+      "revision": "0.1.1",
+      "limit": "See the scope limit for scientific-io.",
+      "subject": "scientific-io.t",
+      "predicate": "supplies",
+      "object": "scientific-io.h"
+    },
+    {
+      "id": "scientific-io.to-h-ok",
+      "scope": "scientific-io",
+      "owner": "scientific-io",
+      "source": "scientific-io/docs/CSV.org",
+      "revision": "0.1.1",
+      "limit": "See the scope limit for scientific-io.",
+      "subject": "scientific-io.h",
+      "predicate": "next",
+      "object": "scientific-io.ok"
+    },
+    {
+      "id": "scientific-io.to-ok-stop",
+      "scope": "scientific-io",
+      "owner": "scientific-io",
+      "source": "scientific-io/docs/CSV.org",
+      "revision": "0.1.1",
+      "limit": "See the scope limit for scientific-io.",
+      "subject": "scientific-io.ok",
+      "predicate": "fails",
+      "object": "scientific-io.stop"
+    },
+    {
+      "id": "scientific-io.to-ok-read",
+      "scope": "scientific-io",
+      "owner": "scientific-io",
+      "source": "scientific-io/docs/CSV.org",
+      "revision": "0.1.1",
+      "limit": "See the scope limit for scientific-io.",
+      "subject": "scientific-io.ok",
+      "predicate": "passes",
+      "object": "scientific-io.read"
+    },
+    {
+      "id": "scientific-io.to-read-out",
+      "scope": "scientific-io",
+      "owner": "scientific-io",
+      "source": "scientific-io/docs/CSV.org",
+      "revision": "0.1.1",
+      "limit": "See the scope limit for scientific-io.",
+      "subject": "scientific-io.read",
+      "predicate": "next",
+      "object": "scientific-io.out"
+    },
+    {
+      "id": "plot-styles.to-data-mode",
+      "scope": "plot-styles",
+      "owner": "plot-styles",
+      "source": "plot-styles/docs/DEVELOPER.org",
+      "revision": "0.2.1",
+      "limit": "See the scope limit for plot-styles.",
+      "subject": "plot-styles.data",
+      "predicate": "supplies",
+      "object": "plot-styles.mode"
+    },
+    {
+      "id": "plot-styles.to-mode-color",
+      "scope": "plot-styles",
+      "owner": "plot-styles",
+      "source": "plot-styles/docs/DEVELOPER.org",
+      "revision": "0.2.1",
+      "limit": "See the scope limit for plot-styles.",
+      "subject": "plot-styles.mode",
+      "predicate": "route",
+      "object": "plot-styles.color"
+    },
+    {
+      "id": "plot-styles.to-mode-mono",
+      "scope": "plot-styles",
+      "owner": "plot-styles",
+      "source": "plot-styles/docs/DEVELOPER.org",
+      "revision": "0.2.1",
+      "limit": "See the scope limit for plot-styles.",
+      "subject": "plot-styles.mode",
+      "predicate": "route",
+      "object": "plot-styles.mono"
+    },
+    {
+      "id": "plot-styles.to-color-check",
+      "scope": "plot-styles",
+      "owner": "plot-styles",
+      "source": "plot-styles/docs/DEVELOPER.org",
+      "revision": "0.2.1",
+      "limit": "See the scope limit for plot-styles.",
+      "subject": "plot-styles.color",
+      "predicate": "next",
+      "object": "plot-styles.check"
+    },
+    {
+      "id": "plot-styles.to-mono-check",
+      "scope": "plot-styles",
+      "owner": "plot-styles",
+      "source": "plot-styles/docs/DEVELOPER.org",
+      "revision": "0.2.1",
+      "limit": "See the scope limit for plot-styles.",
+      "subject": "plot-styles.mono",
+      "predicate": "next",
+      "object": "plot-styles.check"
+    },
+    {
+      "id": "plot-styles.to-check-stop",
+      "scope": "plot-styles",
+      "owner": "plot-styles",
+      "source": "plot-styles/docs/DEVELOPER.org",
+      "revision": "0.2.1",
+      "limit": "See the scope limit for plot-styles.",
+      "subject": "plot-styles.check",
+      "predicate": "fails",
+      "object": "plot-styles.stop"
+    },
+    {
+      "id": "plot-styles.to-check-done",
+      "scope": "plot-styles",
+      "owner": "plot-styles",
+      "source": "plot-styles/docs/DEVELOPER.org",
+      "revision": "0.2.1",
+      "limit": "See the scope limit for plot-styles.",
+      "subject": "plot-styles.check",
+      "predicate": "passes",
+      "object": "plot-styles.done"
+    },
+    {
+      "id": "wb-style.to-src-demo",
+      "scope": "wb-style",
+      "owner": "wb-style",
+      "source": "wb-style/docs/STYLE_AND_VALIDATION.org",
+      "revision": "0.2.0",
+      "limit": "See the scope limit for wb-style.",
+      "subject": "wb-style.src",
+      "predicate": "supplies",
+      "object": "wb-style.demo"
+    },
+    {
+      "id": "wb-style.to-demo-check",
+      "scope": "wb-style",
+      "owner": "wb-style",
+      "source": "wb-style/docs/STYLE_AND_VALIDATION.org",
+      "revision": "0.2.0",
+      "limit": "See the scope limit for wb-style.",
+      "subject": "wb-style.demo",
+      "predicate": "next",
+      "object": "wb-style.check"
+    },
+    {
+      "id": "wb-style.to-check-no",
+      "scope": "wb-style",
+      "owner": "wb-style",
+      "source": "wb-style/docs/STYLE_AND_VALIDATION.org",
+      "revision": "0.2.0",
+      "limit": "See the scope limit for wb-style.",
+      "subject": "wb-style.check",
+      "predicate": "fails",
+      "object": "wb-style.no"
+    },
+    {
+      "id": "wb-style.to-check-map",
+      "scope": "wb-style",
+      "owner": "wb-style",
+      "source": "wb-style/docs/STYLE_AND_VALIDATION.org",
+      "revision": "0.2.0",
+      "limit": "See the scope limit for wb-style.",
+      "subject": "wb-style.check",
+      "predicate": "passes",
+      "object": "wb-style.map"
+    },
+    {
+      "id": "wb-style.to-map-out",
+      "scope": "wb-style",
+      "owner": "wb-style",
+      "source": "wb-style/docs/STYLE_AND_VALIDATION.org",
+      "revision": "0.2.0",
+      "limit": "See the scope limit for wb-style.",
+      "subject": "wb-style.map",
+      "predicate": "next",
+      "object": "wb-style.out"
+    },
+    {
+      "id": "bd-mc.to-ask-select",
+      "scope": "bd-mc",
+      "owner": "bd-mc",
+      "source": "wb-bd-mc/docs/MODERNIZATION_LEVELS.org",
+      "revision": "0.1.0",
+      "limit": "See the scope limit for bd-mc.",
+      "subject": "bd-mc.ask",
+      "predicate": "supplies",
+      "object": "bd-mc.select"
+    },
+    {
+      "id": "bd-mc.to-select-one",
+      "scope": "bd-mc",
+      "owner": "bd-mc",
+      "source": "wb-bd-mc/docs/MODERNIZATION_LEVELS.org",
+      "revision": "0.1.0",
+      "limit": "See the scope limit for bd-mc.",
+      "subject": "bd-mc.select",
+      "predicate": "route",
+      "object": "bd-mc.one"
+    },
+    {
+      "id": "bd-mc.to-select-two",
+      "scope": "bd-mc",
+      "owner": "bd-mc",
+      "source": "wb-bd-mc/docs/MODERNIZATION_LEVELS.org",
+      "revision": "0.1.0",
+      "limit": "See the scope limit for bd-mc.",
+      "subject": "bd-mc.select",
+      "predicate": "route",
+      "object": "bd-mc.two"
+    },
+    {
+      "id": "bd-mc.to-select-three",
+      "scope": "bd-mc",
+      "owner": "bd-mc",
+      "source": "wb-bd-mc/docs/MODERNIZATION_LEVELS.org",
+      "revision": "0.1.0",
+      "limit": "See the scope limit for bd-mc.",
+      "subject": "bd-mc.select",
+      "predicate": "route",
+      "object": "bd-mc.three"
+    },
+    {
+      "id": "bd-mc.to-one-gate",
+      "scope": "bd-mc",
+      "owner": "bd-mc",
+      "source": "wb-bd-mc/docs/MODERNIZATION_LEVELS.org",
+      "revision": "0.1.0",
+      "limit": "See the scope limit for bd-mc.",
+      "subject": "bd-mc.one",
+      "predicate": "next",
+      "object": "bd-mc.gate"
+    },
+    {
+      "id": "bd-mc.to-two-gate",
+      "scope": "bd-mc",
+      "owner": "bd-mc",
+      "source": "wb-bd-mc/docs/MODERNIZATION_LEVELS.org",
+      "revision": "0.1.0",
+      "limit": "See the scope limit for bd-mc.",
+      "subject": "bd-mc.two",
+      "predicate": "next",
+      "object": "bd-mc.gate"
+    },
+    {
+      "id": "bd-mc.to-three-gate",
+      "scope": "bd-mc",
+      "owner": "bd-mc",
+      "source": "wb-bd-mc/docs/MODERNIZATION_LEVELS.org",
+      "revision": "0.1.0",
+      "limit": "See the scope limit for bd-mc.",
+      "subject": "bd-mc.three",
+      "predicate": "next",
+      "object": "bd-mc.gate"
+    },
+    {
+      "id": "bd-mc.to-gate-no",
+      "scope": "bd-mc",
+      "owner": "bd-mc",
+      "source": "wb-bd-mc/docs/MODERNIZATION_LEVELS.org",
+      "revision": "0.1.0",
+      "limit": "See the scope limit for bd-mc.",
+      "subject": "bd-mc.gate",
+      "predicate": "fails",
+      "object": "bd-mc.no"
+    },
+    {
+      "id": "bd-mc.to-gate-ok",
+      "scope": "bd-mc",
+      "owner": "bd-mc",
+      "source": "wb-bd-mc/docs/MODERNIZATION_LEVELS.org",
+      "revision": "0.1.0",
+      "limit": "See the scope limit for bd-mc.",
+      "subject": "bd-mc.gate",
+      "predicate": "passes",
+      "object": "bd-mc.ok"
+    },
+    {
+      "id": "mbla-cpp.to-ask-level",
+      "scope": "mbla-cpp",
+      "owner": "mbla-cpp",
+      "source": "wb-mbla/README.md",
+      "revision": "published-parent-a49049c",
+      "limit": "See the scope limit for mbla-cpp.",
+      "subject": "mbla-cpp.ask",
+      "predicate": "supplies",
+      "object": "mbla-cpp.level"
+    },
+    {
+      "id": "mbla-cpp.to-level-lone",
+      "scope": "mbla-cpp",
+      "owner": "mbla-cpp",
+      "source": "wb-mbla/README.md",
+      "revision": "published-parent-a49049c",
+      "limit": "See the scope limit for mbla-cpp.",
+      "subject": "mbla-cpp.level",
+      "predicate": "route",
+      "object": "mbla-cpp.lone"
+    },
+    {
+      "id": "mbla-cpp.to-level-ltwo",
+      "scope": "mbla-cpp",
+      "owner": "mbla-cpp",
+      "source": "wb-mbla/README.md",
+      "revision": "published-parent-a49049c",
+      "limit": "See the scope limit for mbla-cpp.",
+      "subject": "mbla-cpp.level",
+      "predicate": "route",
+      "object": "mbla-cpp.ltwo"
+    },
+    {
+      "id": "mbla-cpp.to-level-lthree",
+      "scope": "mbla-cpp",
+      "owner": "mbla-cpp",
+      "source": "wb-mbla/README.md",
+      "revision": "published-parent-a49049c",
+      "limit": "See the scope limit for mbla-cpp.",
+      "subject": "mbla-cpp.level",
+      "predicate": "route",
+      "object": "mbla-cpp.lthree"
+    },
+    {
+      "id": "mbla-cpp.to-lthree-ok",
+      "scope": "mbla-cpp",
+      "owner": "mbla-cpp",
+      "source": "wb-mbla/README.md",
+      "revision": "published-parent-a49049c",
+      "limit": "See the scope limit for mbla-cpp.",
+      "subject": "mbla-cpp.lthree",
+      "predicate": "next",
+      "object": "mbla-cpp.ok"
+    },
+    {
+      "id": "mbla-cpp.to-ok-no",
+      "scope": "mbla-cpp",
+      "owner": "mbla-cpp",
+      "source": "wb-mbla/README.md",
+      "revision": "published-parent-a49049c",
+      "limit": "See the scope limit for mbla-cpp.",
+      "subject": "mbla-cpp.ok",
+      "predicate": "fails",
+      "object": "mbla-cpp.no"
+    },
+    {
+      "id": "mbla-cpp.to-ok-done",
+      "scope": "mbla-cpp",
+      "owner": "mbla-cpp",
+      "source": "wb-mbla/README.md",
+      "revision": "published-parent-a49049c",
+      "limit": "See the scope limit for mbla-cpp.",
+      "subject": "mbla-cpp.ok",
+      "predicate": "passes",
+      "object": "mbla-cpp.done"
+    },
+    {
+      "id": "mbla-cpp-modern-lv1.to-input-same",
+      "scope": "mbla-cpp-modern-lv1",
+      "owner": "mbla-cpp-modern-lv1",
+      "source": "wb-mbla/modern-lv1/docs/VALIDATION.org",
+      "revision": "published-parent-a49049c",
+      "limit": "See the scope limit for mbla-cpp-modern-lv1.",
+      "subject": "mbla-cpp-modern-lv1.input",
+      "predicate": "supplies",
+      "object": "mbla-cpp-modern-lv1.same"
+    },
+    {
+      "id": "mbla-cpp-modern-lv1.to-same-no",
+      "scope": "mbla-cpp-modern-lv1",
+      "owner": "mbla-cpp-modern-lv1",
+      "source": "wb-mbla/modern-lv1/docs/VALIDATION.org",
+      "revision": "published-parent-a49049c",
+      "limit": "See the scope limit for mbla-cpp-modern-lv1.",
+      "subject": "mbla-cpp-modern-lv1.same",
+      "predicate": "fails",
+      "object": "mbla-cpp-modern-lv1.no"
+    },
+    {
+      "id": "mbla-cpp-modern-lv1.to-same-run",
+      "scope": "mbla-cpp-modern-lv1",
+      "owner": "mbla-cpp-modern-lv1",
+      "source": "wb-mbla/modern-lv1/docs/VALIDATION.org",
+      "revision": "published-parent-a49049c",
+      "limit": "See the scope limit for mbla-cpp-modern-lv1.",
+      "subject": "mbla-cpp-modern-lv1.same",
+      "predicate": "passes",
+      "object": "mbla-cpp-modern-lv1.run"
+    },
+    {
+      "id": "mbla-cpp-modern-lv1.to-run-compare",
+      "scope": "mbla-cpp-modern-lv1",
+      "owner": "mbla-cpp-modern-lv1",
+      "source": "wb-mbla/modern-lv1/docs/VALIDATION.org",
+      "revision": "published-parent-a49049c",
+      "limit": "See the scope limit for mbla-cpp-modern-lv1.",
+      "subject": "mbla-cpp-modern-lv1.run",
+      "predicate": "next",
+      "object": "mbla-cpp-modern-lv1.compare"
+    },
+    {
+      "id": "mbla-cpp-modern-lv1.to-compare-done",
+      "scope": "mbla-cpp-modern-lv1",
+      "owner": "mbla-cpp-modern-lv1",
+      "source": "wb-mbla/modern-lv1/docs/VALIDATION.org",
+      "revision": "published-parent-a49049c",
+      "limit": "See the scope limit for mbla-cpp-modern-lv1.",
+      "subject": "mbla-cpp-modern-lv1.compare",
+      "predicate": "next",
+      "object": "mbla-cpp-modern-lv1.done"
+    },
+    {
+      "id": "mbla-cpp-modern-lv2.to-input-axial",
+      "scope": "mbla-cpp-modern-lv2",
+      "owner": "mbla-cpp-modern-lv2",
+      "source": "wb-mbla/modern-lv2/docs/LEVEL_2.org",
+      "revision": "published-parent-a49049c",
+      "limit": "See the scope limit for mbla-cpp-modern-lv2.",
+      "subject": "mbla-cpp-modern-lv2.input",
+      "predicate": "supplies",
+      "object": "mbla-cpp-modern-lv2.axial"
+    },
+    {
+      "id": "mbla-cpp-modern-lv2.to-axial-cross",
+      "scope": "mbla-cpp-modern-lv2",
+      "owner": "mbla-cpp-modern-lv2",
+      "source": "wb-mbla/modern-lv2/docs/LEVEL_2.org",
+      "revision": "published-parent-a49049c",
+      "limit": "See the scope limit for mbla-cpp-modern-lv2.",
+      "subject": "mbla-cpp-modern-lv2.axial",
+      "predicate": "next",
+      "object": "mbla-cpp-modern-lv2.cross"
+    },
+    {
+      "id": "mbla-cpp-modern-lv2.to-cross-wall",
+      "scope": "mbla-cpp-modern-lv2",
+      "owner": "mbla-cpp-modern-lv2",
+      "source": "wb-mbla/modern-lv2/docs/LEVEL_2.org",
+      "revision": "published-parent-a49049c",
+      "limit": "See the scope limit for mbla-cpp-modern-lv2.",
+      "subject": "mbla-cpp-modern-lv2.cross",
+      "predicate": "next",
+      "object": "mbla-cpp-modern-lv2.wall"
+    },
+    {
+      "id": "mbla-cpp-modern-lv2.to-wall-ok",
+      "scope": "mbla-cpp-modern-lv2",
+      "owner": "mbla-cpp-modern-lv2",
+      "source": "wb-mbla/modern-lv2/docs/LEVEL_2.org",
+      "revision": "published-parent-a49049c",
+      "limit": "See the scope limit for mbla-cpp-modern-lv2.",
+      "subject": "mbla-cpp-modern-lv2.wall",
+      "predicate": "next",
+      "object": "mbla-cpp-modern-lv2.ok"
+    },
+    {
+      "id": "mbla-cpp-modern-lv2.to-ok-no",
+      "scope": "mbla-cpp-modern-lv2",
+      "owner": "mbla-cpp-modern-lv2",
+      "source": "wb-mbla/modern-lv2/docs/LEVEL_2.org",
+      "revision": "published-parent-a49049c",
+      "limit": "See the scope limit for mbla-cpp-modern-lv2.",
+      "subject": "mbla-cpp-modern-lv2.ok",
+      "predicate": "fails",
+      "object": "mbla-cpp-modern-lv2.no"
+    },
+    {
+      "id": "mbla-cpp-modern-lv2.to-ok-done",
+      "scope": "mbla-cpp-modern-lv2",
+      "owner": "mbla-cpp-modern-lv2",
+      "source": "wb-mbla/modern-lv2/docs/LEVEL_2.org",
+      "revision": "published-parent-a49049c",
+      "limit": "See the scope limit for mbla-cpp-modern-lv2.",
+      "subject": "mbla-cpp-modern-lv2.ok",
+      "predicate": "passes",
+      "object": "mbla-cpp-modern-lv2.done"
+    },
+    {
+      "id": "documentation-quarto.to-reader-pick",
+      "scope": "documentation-quarto",
+      "owner": "documentation-quarto",
+      "source": "documentation/examples/quarto-comparison/README.md",
+      "revision": "2026-12-12",
+      "limit": "See the scope limit for documentation-quarto.",
+      "subject": "documentation-quarto.reader",
+      "predicate": "starts",
+      "object": "documentation-quarto.pick"
+    },
+    {
+      "id": "documentation-quarto.to-pick-source",
+      "scope": "documentation-quarto",
+      "owner": "documentation-quarto",
+      "source": "documentation/examples/quarto-comparison/README.md",
+      "revision": "2026-12-12",
+      "limit": "See the scope limit for documentation-quarto.",
+      "subject": "documentation-quarto.pick",
+      "predicate": "next",
+      "object": "documentation-quarto.source"
+    },
+    {
+      "id": "documentation-quarto.to-source-ok",
+      "scope": "documentation-quarto",
+      "owner": "documentation-quarto",
+      "source": "documentation/examples/quarto-comparison/README.md",
+      "revision": "2026-12-12",
+      "limit": "See the scope limit for documentation-quarto.",
+      "subject": "documentation-quarto.source",
+      "predicate": "supplies",
+      "object": "documentation-quarto.ok"
+    },
+    {
+      "id": "documentation-quarto.to-ok-no",
+      "scope": "documentation-quarto",
+      "owner": "documentation-quarto",
+      "source": "documentation/examples/quarto-comparison/README.md",
+      "revision": "2026-12-12",
+      "limit": "See the scope limit for documentation-quarto.",
+      "subject": "documentation-quarto.ok",
+      "predicate": "fails",
+      "object": "documentation-quarto.no"
+    },
+    {
+      "id": "documentation-quarto.to-ok-show",
+      "scope": "documentation-quarto",
+      "owner": "documentation-quarto",
+      "source": "documentation/examples/quarto-comparison/README.md",
+      "revision": "2026-12-12",
+      "limit": "See the scope limit for documentation-quarto.",
+      "subject": "documentation-quarto.ok",
+      "predicate": "passes",
+      "object": "documentation-quarto.show"
+    },
+    {
+      "id": "documentation-quarto.to-show-done",
+      "scope": "documentation-quarto",
+      "owner": "documentation-quarto",
+      "source": "documentation/examples/quarto-comparison/README.md",
+      "revision": "2026-12-12",
+      "limit": "See the scope limit for documentation-quarto.",
+      "subject": "documentation-quarto.show",
+      "predicate": "next",
+      "object": "documentation-quarto.done"
+    }
+  ],
+  "questions": [
+    {
+      "id": "choose-input.review",
+      "scope": "choose-input",
+      "owner": "wb-templates",
+      "source": "PACKAGING.org",
+      "revision": "2026-12-22",
+      "limit": "Copy the complete child with its guide and notices. Keep output in a separate directory. A saved result shows what was recorded for one case. A fresh calculation has its own cost and authority.",
+      "text": "Where should I start?",
+      "uses": [
+        {
+          "ref": "choose-input.to-u-need",
+          "role": "basis",
+          "reason": "What do you need?"
+        },
+        {
+          "ref": "choose-input.to-need-read",
+          "role": "basis",
+          "reason": "If Read, Inspect a saved table and its units"
+        },
+        {
+          "ref": "choose-input.to-need-demo",
+          "role": "basis",
+          "reason": "If Learn, Choose a documented example"
+        },
+        {
+          "ref": "choose-input.to-need-new",
+          "role": "basis",
+          "reason": "If Calculate, Define the model and inputs"
+        },
+        {
+          "ref": "choose-input.to-demo-ok",
+          "role": "basis",
+          "reason": "Scope and dependencies confirmed?"
+        },
+        {
+          "ref": "choose-input.to-new-ok",
+          "role": "basis",
+          "reason": "Scope and dependencies confirmed?"
+        },
+        {
+          "ref": "choose-input.to-ok-no",
+          "role": "restriction",
+          "reason": "If No, Check the method before running"
+        },
+        {
+          "ref": "choose-input.to-ok-copy",
+          "role": "basis",
+          "reason": "If Yes, Use a detached copy and fresh output"
+        }
+      ]
+    },
+    {
+      "id": "reuse-context.review",
+      "scope": "reuse-context",
+      "owner": "wb-templates",
+      "source": "research-ui/docs/CONTRACT.org",
+      "revision": "2026-12-22",
+      "limit": "A visible selection alone gives no authority to save, run code or contact a model. After an edit, resolve the passage against the current source and confirm any changed content.",
+      "text": "Can a selected passage leave its source?",
+      "uses": [
+        {
+          "ref": "reuse-context.to-r-same",
+          "role": "basis",
+          "reason": "Is the source still current?"
+        },
+        {
+          "ref": "reuse-context.to-same-no",
+          "role": "restriction",
+          "reason": "If No, Reopen and select the intended text"
+        },
+        {
+          "ref": "reuse-context.to-same-preview",
+          "role": "basis",
+          "reason": "If Yes, Review the exact passage and recipient"
+        },
+        {
+          "ref": "reuse-context.to-preview-grant",
+          "role": "basis",
+          "reason": "May the application send it there?"
+        },
+        {
+          "ref": "reuse-context.to-grant-stop",
+          "role": "restriction",
+          "reason": "If No, Retain the local selection"
+        },
+        {
+          "ref": "reuse-context.to-grant-yes",
+          "role": "basis",
+          "reason": "If Yes, Pass the approved slice to the application"
+        }
+      ]
+    },
+    {
+      "id": "document-build.review",
+      "scope": "document-build",
+      "owner": "wb-templates",
+      "source": "documentation/docs/CONTRACT.org",
+      "revision": "2026-12-22",
+      "limit": "Read the continuous page beside the original. Check the first useful result and one recovery path. A request to document a program does not authorize running it.",
+      "text": "How do I turn a source into a guide?",
+      "uses": [
+        {
+          "ref": "document-build.to-q-style",
+          "role": "basis",
+          "reason": "Select a family and versioned structure"
+        },
+        {
+          "ref": "document-build.to-style-src",
+          "role": "basis",
+          "reason": "Registered source and scope"
+        },
+        {
+          "ref": "document-build.to-src-mode",
+          "role": "basis",
+          "reason": "What kind of evidence is available?"
+        },
+        {
+          "ref": "document-build.to-mode-read",
+          "role": "basis",
+          "reason": "If Source, Describe what inspection establishes"
+        },
+        {
+          "ref": "document-build.to-mode-saved",
+          "role": "basis",
+          "reason": "If Saved result, Match an existing result to its inputs"
+        },
+        {
+          "ref": "document-build.to-mode-run",
+          "role": "basis",
+          "reason": "If New run, Is a new run authorized?"
+        },
+        {
+          "ref": "document-build.to-read-show",
+          "role": "basis",
+          "reason": "Build and inspect the guide"
+        },
+        {
+          "ref": "document-build.to-saved-show",
+          "role": "basis",
+          "reason": "Build and inspect the guide"
+        },
+        {
+          "ref": "document-build.to-run-hold",
+          "role": "restriction",
+          "reason": "If No, State that the run was skipped"
+        },
+        {
+          "ref": "document-build.to-run-execute",
+          "role": "basis",
+          "reason": "If Yes, Run within scope and check the result"
+        },
+        {
+          "ref": "document-build.to-execute-show",
+          "role": "basis",
+          "reason": "Build and inspect the guide"
+        },
+        {
+          "ref": "document-build.to-hold-show",
+          "role": "basis",
+          "reason": "Build and inspect the guide"
+        },
+        {
+          "ref": "document-build.to-show-done",
+          "role": "basis",
+          "reason": "Keep the source and readable copy"
+        }
+      ]
+    },
+    {
+      "id": "ontology-views.review",
+      "scope": "ontology-views",
+      "owner": "wb-templates",
+      "source": "documentation/docs/CONTRACT.org",
+      "revision": "2026-12-22",
+      "limit": "Edit the records and review the owner when a policy changes. Rebuild the individual Mermaid file and its fenced copies together. A local rendering check cannot predict the exact GitHub renderer edition.",
+      "text": "Where does a diagram come from?",
+      "uses": [
+        {
+          "ref": "ontology-views.to-owner-records",
+          "role": "basis",
+          "reason": "Typed steps and directed links"
+        },
+        {
+          "ref": "ontology-views.to-records-valid",
+          "role": "basis",
+          "reason": "Source available and both routes present?"
+        },
+        {
+          "ref": "ontology-views.to-valid-fail",
+          "role": "restriction",
+          "reason": "If No, Repair the record or withdraw the view"
+        },
+        {
+          "ref": "ontology-views.to-valid-file",
+          "role": "basis",
+          "reason": "If Yes, Generate one Mermaid file"
+        },
+        {
+          "ref": "ontology-views.to-file-md",
+          "role": "basis",
+          "reason": "Copy its text into each Markdown fence"
+        },
+        {
+          "ref": "ontology-views.to-md-same",
+          "role": "basis",
+          "reason": "Are the copies identical?"
+        },
+        {
+          "ref": "ontology-views.to-same-no",
+          "role": "restriction",
+          "reason": "If No, Rebuild affected copies"
+        },
+        {
+          "ref": "ontology-views.to-same-out",
+          "role": "basis",
+          "reason": "If Yes, Inspect the offline drawing and explanation"
+        }
+      ]
+    },
+    {
+      "id": "documentation.review",
+      "scope": "documentation",
+      "owner": "documentation",
+      "source": "documentation/docs/CONTRACT.org",
+      "revision": "1.1.0",
+      "limit": "If a command can change data, show its boundary before the example. Keep the approved source, expected observation and an explanation of how to recover from a typical error.",
+      "text": "Which example belongs in a manual?",
+      "uses": [
+        {
+          "ref": "documentation.to-reader-pick",
+          "role": "basis",
+          "reason": "Choose a guide or tutorial"
+        },
+        {
+          "ref": "documentation.to-pick-source",
+          "role": "basis",
+          "reason": "Current feature and evidence"
+        },
+        {
+          "ref": "documentation.to-source-ok",
+          "role": "basis",
+          "reason": "Does the example match this edition?"
+        },
+        {
+          "ref": "documentation.to-ok-no",
+          "role": "restriction",
+          "reason": "If No, Correct the example or label the gap"
+        },
+        {
+          "ref": "documentation.to-ok-show",
+          "role": "basis",
+          "reason": "If Yes, Show action and expected result"
+        },
+        {
+          "ref": "documentation.to-show-done",
+          "role": "basis",
+          "reason": "Include the recovery path"
+        }
+      ]
+    },
+    {
+      "id": "ontology.review",
+      "scope": "ontology",
+      "owner": "ontology",
+      "source": "ontology/ADOPTION.org",
+      "revision": "1.0.0",
+      "limit": "Keep separate vocabularies when necessary. A comparison between scopes needs an explicit basis and direction. Review any inference with the source owner.",
+      "text": "Can I reuse an existing definition?",
+      "uses": [
+        {
+          "ref": "ontology.to-need-match",
+          "role": "basis",
+          "reason": "Does the definition fit?"
+        },
+        {
+          "ref": "ontology.to-match-custom",
+          "role": "restriction",
+          "reason": "If No, Keep a distinct definition"
+        },
+        {
+          "ref": "ontology.to-custom-draft",
+          "role": "basis",
+          "reason": "Record the evidence and its limits"
+        },
+        {
+          "ref": "ontology.to-match-draft",
+          "role": "basis",
+          "reason": "If Yes, Record the evidence and its limits"
+        },
+        {
+          "ref": "ontology.to-draft-valid",
+          "role": "basis",
+          "reason": "Validate references and directions"
+        },
+        {
+          "ref": "ontology.to-valid-out",
+          "role": "basis",
+          "reason": "Inspect the answer and a missing source"
+        }
+      ]
+    },
+    {
+      "id": "research-ui.review",
+      "scope": "research-ui",
+      "owner": "research-ui",
+      "source": "research-ui/docs/CONTRACT.org",
+      "revision": "0.2.6",
+      "limit": "If the revision changed, keep the proposed text and resolve the conflict. Images use a permitted application resolver. Viewing a code block never executes it.",
+      "text": "Can I edit what I am reading?",
+      "uses": [
+        {
+          "ref": "research-ui.to-doc-read",
+          "role": "basis",
+          "reason": "Read rendered text and inspect source"
+        },
+        {
+          "ref": "research-ui.to-read-do",
+          "role": "basis",
+          "reason": "What should happen?"
+        },
+        {
+          "ref": "research-ui.to-do-keep",
+          "role": "basis",
+          "reason": "If Select, Keep a source reference"
+        },
+        {
+          "ref": "research-ui.to-do-auth",
+          "role": "basis",
+          "reason": "If Edit, Allowed writer and current version?"
+        },
+        {
+          "ref": "research-ui.to-auth-deny",
+          "role": "restriction",
+          "reason": "If No, Reconcile before saving"
+        },
+        {
+          "ref": "research-ui.to-auth-save",
+          "role": "basis",
+          "reason": "If Yes, Application writes the checked revision"
+        }
+      ]
+    },
+    {
+      "id": "scientific-publishing.review",
+      "scope": "scientific-publishing",
+      "owner": "scientific-publishing",
+      "source": "scientific-publishing/docs/ARCHITECTURE.org",
+      "revision": "0.4.0",
+      "limit": "Keep code inert and generated files separate. A local page or a slide deck is a review artifact. Its owner decides whether and where it may be published.",
+      "text": "Which source owns the published claim?",
+      "uses": [
+        {
+          "ref": "scientific-publishing.to-orig-plan",
+          "role": "basis",
+          "reason": "Plan with source locations"
+        },
+        {
+          "ref": "scientific-publishing.to-plan-valid",
+          "role": "basis",
+          "reason": "Are all selections permitted and current?"
+        },
+        {
+          "ref": "scientific-publishing.to-valid-no",
+          "role": "restriction",
+          "reason": "If No, Correct the plan with the owner"
+        },
+        {
+          "ref": "scientific-publishing.to-valid-q",
+          "role": "basis",
+          "reason": "If Yes, Prepare readable Quarto source"
+        },
+        {
+          "ref": "scientific-publishing.to-q-kind",
+          "role": "basis",
+          "reason": "Which output was chosen?"
+        },
+        {
+          "ref": "scientific-publishing.to-kind-web",
+          "role": "basis",
+          "reason": "If Page, Inspect a local page"
+        },
+        {
+          "ref": "scientific-publishing.to-kind-talk",
+          "role": "basis",
+          "reason": "If Slides, Inspect the presentation"
+        }
+      ]
+    },
+    {
+      "id": "wb-python.review",
+      "scope": "wb-python",
+      "owner": "wb-python",
+      "source": "wb-python/docs/API.org",
+      "revision": "0.10.0",
+      "limit": "The SDK consumes existing authority. A local validation leaves all services idle. For an uncertain submission preserve the original operation and inspect its status before acting again.",
+      "text": "Which Python interface do I need?",
+      "uses": [
+        {
+          "ref": "wb-python.to-q-route",
+          "role": "basis",
+          "reason": "What should happen?"
+        },
+        {
+          "ref": "wb-python.to-route-text",
+          "role": "basis",
+          "reason": "If Validate, Validate explicit text offline"
+        },
+        {
+          "ref": "wb-python.to-route-profile",
+          "role": "basis",
+          "reason": "If Local work, Resolve the bound Profile"
+        },
+        {
+          "ref": "wb-python.to-route-managed",
+          "role": "basis",
+          "reason": "If Managed study, Resolve the enrolled investigation"
+        },
+        {
+          "ref": "wb-python.to-profile-grant",
+          "role": "basis",
+          "reason": "Correct runtime and current grant?"
+        },
+        {
+          "ref": "wb-python.to-managed-grant",
+          "role": "basis",
+          "reason": "Correct runtime and current grant?"
+        },
+        {
+          "ref": "wb-python.to-grant-deny",
+          "role": "restriction",
+          "reason": "If No, Retain the request locally"
+        },
+        {
+          "ref": "wb-python.to-grant-send",
+          "role": "basis",
+          "reason": "If Yes, Submit once and keep the operation ID"
+        }
+      ]
+    },
+    {
+      "id": "agent-interface.review",
+      "scope": "agent-interface",
+      "owner": "agent-interface",
+      "source": "agent-interface/docs/ARCHITECTURE.org",
+      "revision": "0.2.0",
+      "limit": "Returned code is text. A request cannot choose arbitrary Python, shell commands or paths. A worker under the same account has no independent isolation guarantee.",
+      "text": "What runs when I submit a task?",
+      "uses": [
+        {
+          "ref": "agent-interface.to-c-req",
+          "role": "basis",
+          "reason": "Operation and inputs"
+        },
+        {
+          "ref": "agent-interface.to-req-ok",
+          "role": "basis",
+          "reason": "Registered operation and valid parameters?"
+        },
+        {
+          "ref": "agent-interface.to-ok-no",
+          "role": "restriction",
+          "reason": "If No, Refuse before dispatch"
+        },
+        {
+          "ref": "agent-interface.to-ok-submit",
+          "role": "basis",
+          "reason": "If Yes, Submit to the fixed worker"
+        },
+        {
+          "ref": "agent-interface.to-submit-status",
+          "role": "basis",
+          "reason": "Follow the assigned task"
+        },
+        {
+          "ref": "agent-interface.to-status-done",
+          "role": "basis",
+          "reason": "Retrieve a result or recorded error"
+        }
+      ]
+    },
+    {
+      "id": "wb-studio.review",
+      "scope": "wb-studio",
+      "owner": "wb-studio",
+      "source": "wb-studio/docs/CONTRACT.org",
+      "revision": "0.4.0",
+      "limit": "This package supplies only the workspace generator. The kit creates the starting files. The application owns the live workspace. Existing destinations and links that escape the approved path must be rejected.",
+      "text": "How do I start with the Studio workspace template?",
+      "uses": [
+        {
+          "ref": "wb-studio.to-t-dst",
+          "role": "basis",
+          "reason": "Choose a new destination"
+        },
+        {
+          "ref": "wb-studio.to-dst-ok",
+          "role": "basis",
+          "reason": "Fresh path inside the permitted location?"
+        },
+        {
+          "ref": "wb-studio.to-ok-no",
+          "role": "restriction",
+          "reason": "If No, Preserve the existing location"
+        },
+        {
+          "ref": "wb-studio.to-ok-make",
+          "role": "basis",
+          "reason": "If Yes, Create synthetic inputs and configuration"
+        },
+        {
+          "ref": "wb-studio.to-make-out",
+          "role": "basis",
+          "reason": "Review before opening in Studio"
+        }
+      ]
+    },
+    {
+      "id": "scientific-io.review",
+      "scope": "scientific-io",
+      "owner": "scientific-io",
+      "source": "scientific-io/docs/CSV.org",
+      "revision": "0.1.1",
+      "limit": "Only the generic CSV tools are included. The generic CSV reader cannot infer a physical unit or repair a legacy convention. Check the first selected rows against the source before applying a scientific transformation.",
+      "text": "How do I read a data column?",
+      "uses": [
+        {
+          "ref": "scientific-io.to-t-h",
+          "role": "basis",
+          "reason": "Inspect headers and declared units"
+        },
+        {
+          "ref": "scientific-io.to-h-ok",
+          "role": "basis",
+          "reason": "Do selected fields match the schema?"
+        },
+        {
+          "ref": "scientific-io.to-ok-stop",
+          "role": "restriction",
+          "reason": "If No, Resolve the ambiguous column"
+        },
+        {
+          "ref": "scientific-io.to-ok-read",
+          "role": "basis",
+          "reason": "If Yes, Read the selected numeric values"
+        },
+        {
+          "ref": "scientific-io.to-read-out",
+          "role": "basis",
+          "reason": "Compare sample rows with the source"
+        }
+      ]
+    },
+    {
+      "id": "plot-styles.review",
+      "scope": "plot-styles",
+      "owner": "plot-styles",
+      "source": "plot-styles/docs/DEVELOPER.org",
+      "revision": "0.2.1",
+      "limit": "Inspect line distinctions, tick labels and legend at the final size. A change of appearance cannot verify a scientific result.",
+      "text": "How do I prepare a monochrome figure?",
+      "uses": [
+        {
+          "ref": "plot-styles.to-data-mode",
+          "role": "basis",
+          "reason": "Which personal style mode?"
+        },
+        {
+          "ref": "plot-styles.to-mode-color",
+          "role": "basis",
+          "reason": "If Color, Use the color settings"
+        },
+        {
+          "ref": "plot-styles.to-mode-mono",
+          "role": "basis",
+          "reason": "If Monochrome, Use the monochrome settings"
+        },
+        {
+          "ref": "plot-styles.to-color-check",
+          "role": "basis",
+          "reason": "Are all series distinguishable?"
+        },
+        {
+          "ref": "plot-styles.to-mono-check",
+          "role": "basis",
+          "reason": "Are all series distinguishable?"
+        },
+        {
+          "ref": "plot-styles.to-check-stop",
+          "role": "restriction",
+          "reason": "If No, Adjust the presentation before export"
+        },
+        {
+          "ref": "plot-styles.to-check-done",
+          "role": "basis",
+          "reason": "If Yes, Keep the mapping and chosen style"
+        }
+      ]
+    },
+    {
+      "id": "wb-style.review",
+      "scope": "wb-style",
+      "owner": "wb-style",
+      "source": "wb-style/docs/STYLE_AND_VALIDATION.org",
+      "revision": "0.2.0",
+      "limit": "This edition contains plotting support only. Keep the original style attribution and applicable notices. The appearance settings contain no authorization to distribute the paper or reuse its data.",
+      "text": "How can I reuse the paper style?",
+      "uses": [
+        {
+          "ref": "wb-style.to-src-demo",
+          "role": "basis",
+          "reason": "Render a neutral example"
+        },
+        {
+          "ref": "wb-style.to-demo-check",
+          "role": "basis",
+          "reason": "Are ticks and labels legible?"
+        },
+        {
+          "ref": "wb-style.to-check-no",
+          "role": "restriction",
+          "reason": "If No, Review scale and layout"
+        },
+        {
+          "ref": "wb-style.to-check-map",
+          "role": "basis",
+          "reason": "If Yes, Apply to separately supplied values"
+        },
+        {
+          "ref": "wb-style.to-map-out",
+          "role": "basis",
+          "reason": "Keep the figure and source credit"
+        }
+      ]
+    },
+    {
+      "id": "bd-mc.review",
+      "scope": "bd-mc",
+      "owner": "bd-mc",
+      "source": "wb-bd-mc/docs/MODERNIZATION_LEVELS.org",
+      "revision": "0.1.0",
+      "limit": "An MC sweep counts attempts. It supplies no physical transport time. Equilibrium agreement cannot establish the behavior of the active shear controller.",
+      "text": "Which BD-MC result can I compare?",
+      "uses": [
+        {
+          "ref": "bd-mc.to-ask-select",
+          "role": "basis",
+          "reason": "Which question?"
+        },
+        {
+          "ref": "bd-mc.to-select-one",
+          "role": "basis",
+          "reason": "If Portability, Compare baseline replay"
+        },
+        {
+          "ref": "bd-mc.to-select-two",
+          "role": "basis",
+          "reason": "If Component, Inspect topology and clock tests"
+        },
+        {
+          "ref": "bd-mc.to-select-three",
+          "role": "basis",
+          "reason": "If Equilibrium, Read equilibrium observations"
+        },
+        {
+          "ref": "bd-mc.to-one-gate",
+          "role": "basis",
+          "reason": "Same conditions and observable?"
+        },
+        {
+          "ref": "bd-mc.to-two-gate",
+          "role": "basis",
+          "reason": "Same conditions and observable?"
+        },
+        {
+          "ref": "bd-mc.to-three-gate",
+          "role": "basis",
+          "reason": "Same conditions and observable?"
+        },
+        {
+          "ref": "bd-mc.to-gate-no",
+          "role": "restriction",
+          "reason": "If No, Report the differences in scope"
+        },
+        {
+          "ref": "bd-mc.to-gate-ok",
+          "role": "basis",
+          "reason": "If Yes, Compare with the matching reference"
+        }
+      ]
+    },
+    {
+      "id": "mbla-cpp.review",
+      "scope": "mbla-cpp",
+      "owner": "mbla-cpp",
+      "source": "wb-mbla/README.md",
+      "revision": "published-parent-a49049c",
+      "limit": "This example uses the published parent a49049c. Use the evidence for the selected numerical convention and physical regime. A comparison in a local equilibrium example cannot validate a new transport law or a cake regime.",
+      "text": "Which mBLA level should I open?",
+      "uses": [
+        {
+          "ref": "mbla-cpp.to-ask-level",
+          "role": "basis",
+          "reason": "Which capability?"
+        },
+        {
+          "ref": "mbla-cpp.to-level-lone",
+          "role": "basis",
+          "reason": "If Replay, Level 1 portable replay"
+        },
+        {
+          "ref": "mbla-cpp.to-level-ltwo",
+          "role": "basis",
+          "reason": "If Inspect, Level 2 numerical organization"
+        },
+        {
+          "ref": "mbla-cpp.to-level-lthree",
+          "role": "basis",
+          "reason": "If Compose, Select a Level 3 transport provider"
+        },
+        {
+          "ref": "mbla-cpp.to-lthree-ok",
+          "role": "basis",
+          "reason": "Within its supported range?"
+        },
+        {
+          "ref": "mbla-cpp.to-ok-no",
+          "role": "restriction",
+          "reason": "If No, Revisit the closure and test domain"
+        },
+        {
+          "ref": "mbla-cpp.to-ok-done",
+          "role": "basis",
+          "reason": "If Yes, Compare against the Level 2 reference"
+        }
+      ]
+    },
+    {
+      "id": "mbla-cpp-modern-lv1.review",
+      "scope": "mbla-cpp-modern-lv1",
+      "owner": "mbla-cpp-modern-lv1",
+      "source": "wb-mbla/modern-lv1/docs/VALIDATION.org",
+      "revision": "published-parent-a49049c",
+      "limit": "Keep the comparison fixtures unchanged. Later numerical corrections require a separate comparison against their own stated reference.",
+      "text": "How do I check a baseline replay?",
+      "uses": [
+        {
+          "ref": "mbla-cpp-modern-lv1.to-input-same",
+          "role": "basis",
+          "reason": "Matching solver and inlet convention?"
+        },
+        {
+          "ref": "mbla-cpp-modern-lv1.to-same-no",
+          "role": "restriction",
+          "reason": "If No, Identify the right case first"
+        },
+        {
+          "ref": "mbla-cpp-modern-lv1.to-same-run",
+          "role": "basis",
+          "reason": "If Yes, Replay in a fresh directory"
+        },
+        {
+          "ref": "mbla-cpp-modern-lv1.to-run-compare",
+          "role": "basis",
+          "reason": "Compare with the frozen reference"
+        },
+        {
+          "ref": "mbla-cpp-modern-lv1.to-compare-done",
+          "role": "basis",
+          "reason": "Report deviations and tolerances"
+        }
+      ]
+    },
+    {
+      "id": "mbla-cpp-modern-lv2.review",
+      "scope": "mbla-cpp-modern-lv2",
+      "owner": "mbla-cpp-modern-lv2",
+      "source": "wb-mbla/modern-lv2/docs/LEVEL_2.org",
+      "revision": "published-parent-a49049c",
+      "limit": "Use the current Level 2 validation record for the inlet reconstruction. Check the optional Python kernel against its own evidence. Do not mix outputs from differing conventions.",
+      "text": "Where do I inspect an iteration?",
+      "uses": [
+        {
+          "ref": "mbla-cpp-modern-lv2.to-input-axial",
+          "role": "basis",
+          "reason": "Solve axial hydraulics"
+        },
+        {
+          "ref": "mbla-cpp-modern-lv2.to-axial-cross",
+          "role": "basis",
+          "reason": "Compute transverse quantities"
+        },
+        {
+          "ref": "mbla-cpp-modern-lv2.to-cross-wall",
+          "role": "basis",
+          "reason": "Inspect the wall and cake update"
+        },
+        {
+          "ref": "mbla-cpp-modern-lv2.to-wall-ok",
+          "role": "basis",
+          "reason": "Did the iteration meet its criterion?"
+        },
+        {
+          "ref": "mbla-cpp-modern-lv2.to-ok-no",
+          "role": "restriction",
+          "reason": "If No, Inspect the residual and stop reason"
+        },
+        {
+          "ref": "mbla-cpp-modern-lv2.to-ok-done",
+          "role": "basis",
+          "reason": "If Yes, Read the matching analysis output"
+        }
+      ]
+    },
+    {
+      "id": "documentation-quarto.review",
+      "scope": "documentation-quarto",
+      "owner": "documentation-quarto",
+      "source": "documentation/examples/quarto-comparison/README.md",
+      "revision": "2026-12-12",
+      "limit": "Keep the local assets and notices together. These synthetic examples teach report preparation. A successful build alone cannot verify a scientific result.",
+      "text": "How can I check the report and slides together?",
+      "uses": [
+        {
+          "ref": "documentation-quarto.to-reader-pick",
+          "role": "basis",
+          "reason": "Copy the example and choose a new directory"
+        },
+        {
+          "ref": "documentation-quarto.to-pick-source",
+          "role": "basis",
+          "reason": "Local assets, CSV, Python and Quarto"
+        },
+        {
+          "ref": "documentation-quarto.to-source-ok",
+          "role": "basis",
+          "reason": "Is the renderer ready and the output new?"
+        },
+        {
+          "ref": "documentation-quarto.to-ok-no",
+          "role": "restriction",
+          "reason": "If No, Check prerequisites and destination"
+        },
+        {
+          "ref": "documentation-quarto.to-ok-show",
+          "role": "basis",
+          "reason": "If Yes, Build the report and slides together"
+        },
+        {
+          "ref": "documentation-quarto.to-show-done",
+          "role": "basis",
+          "reason": "Check one value against the source in both"
+        }
+      ]
+    }
+  ],
+  "tables": {
+    "sheets": [
+      {
+        "id": "choose-input",
+        "title": "Where should I start?",
+        "section": "Selecting a method",
+        "component": "wb-templates",
+        "entry": "README.md",
+        "source": "PACKAGING.org",
+        "first": "choose-input.u",
+        "edition": "2026-12-22"
+      },
+      {
+        "id": "reuse-context",
+        "title": "Can a selected passage leave its source?",
+        "section": "Selecting a method",
+        "component": "wb-templates",
+        "entry": "README.md",
+        "source": "research-ui/docs/CONTRACT.org",
+        "first": "reuse-context.r",
+        "edition": "2026-12-22"
+      },
+      {
+        "id": "document-build",
+        "title": "How do I turn a source into a guide?",
+        "section": "Selecting a method",
+        "component": "wb-templates",
+        "entry": "README.md",
+        "source": "documentation/docs/CONTRACT.org",
+        "first": "document-build.q",
+        "edition": "2026-12-22"
+      },
+      {
+        "id": "ontology-views",
+        "title": "Where does a diagram come from?",
+        "section": "Selecting a method",
+        "component": "wb-templates",
+        "entry": "README.md",
+        "source": "documentation/docs/CONTRACT.org",
+        "first": "ontology-views.owner",
+        "edition": "2026-12-22"
+      },
+      {
+        "id": "documentation",
+        "title": "Which example belongs in a manual?",
+        "section": "Writing and reading",
+        "component": "documentation",
+        "entry": "documentation/README.md",
+        "source": "documentation/docs/CONTRACT.org",
+        "first": "documentation.reader",
+        "edition": "1.1.0"
+      },
+      {
+        "id": "documentation-quarto",
+        "title": "How can I check the report and slides together?",
+        "section": "Writing and reading",
+        "component": "documentation-quarto",
+        "entry": "documentation/examples/quarto-comparison/README.md",
+        "source": "documentation/examples/quarto-comparison/README.md",
+        "first": "documentation-quarto.reader",
+        "edition": "2026-12-12"
+      },
+      {
+        "id": "ontology",
+        "title": "Can I reuse an existing definition?",
+        "section": "Writing and reading",
+        "component": "ontology",
+        "entry": "ontology/README.md",
+        "source": "ontology/ADOPTION.org",
+        "first": "ontology.need",
+        "edition": "1.0.0"
+      },
+      {
+        "id": "research-ui",
+        "title": "Can I edit what I am reading?",
+        "section": "Writing and reading",
+        "component": "research-ui",
+        "entry": "research-ui/README.md",
+        "source": "research-ui/docs/CONTRACT.org",
+        "first": "research-ui.doc",
+        "edition": "0.2.6"
+      },
+      {
+        "id": "scientific-publishing",
+        "title": "Which source owns the published claim?",
+        "section": "Writing and reading",
+        "component": "scientific-publishing",
+        "entry": "scientific-publishing/README.md",
+        "source": "scientific-publishing/docs/ARCHITECTURE.org",
+        "first": "scientific-publishing.orig",
+        "edition": "0.4.0"
+      },
+      {
+        "id": "wb-python",
+        "title": "Which Python interface do I need?",
+        "section": "Interfaces and workspaces",
+        "component": "wb-python",
+        "entry": "wb-python/README.md",
+        "source": "wb-python/docs/API.org",
+        "first": "wb-python.q",
+        "edition": "0.10.0"
+      },
+      {
+        "id": "agent-interface",
+        "title": "What runs when I submit a task?",
+        "section": "Interfaces and workspaces",
+        "component": "agent-interface",
+        "entry": "agent-interface/README.md",
+        "source": "agent-interface/docs/ARCHITECTURE.org",
+        "first": "agent-interface.c",
+        "edition": "0.2.0"
+      },
+      {
+        "id": "wb-studio",
+        "title": "How do I start with the Studio workspace template?",
+        "section": "Interfaces and workspaces",
+        "component": "wb-studio",
+        "entry": "wb-studio/README.md",
+        "source": "wb-studio/docs/CONTRACT.org",
+        "first": "wb-studio.t",
+        "edition": "0.4.0"
+      },
+      {
+        "id": "scientific-io",
+        "title": "How do I read a data column?",
+        "section": "Tables and figures",
+        "component": "scientific-io",
+        "entry": "scientific-io/README.md",
+        "source": "scientific-io/docs/CSV.org",
+        "first": "scientific-io.t",
+        "edition": "0.1.1"
+      },
+      {
+        "id": "plot-styles",
+        "title": "How do I prepare a monochrome figure?",
+        "section": "Tables and figures",
+        "component": "plot-styles",
+        "entry": "plot-styles/README.md",
+        "source": "plot-styles/docs/DEVELOPER.org",
+        "first": "plot-styles.data",
+        "edition": "0.2.1"
+      },
+      {
+        "id": "wb-style",
+        "title": "How can I reuse the paper style?",
+        "section": "Tables and figures",
+        "component": "wb-style",
+        "entry": "wb-style/README.md",
+        "source": "wb-style/docs/STYLE_AND_VALIDATION.org",
+        "first": "wb-style.src",
+        "edition": "0.2.0"
+      },
+      {
+        "id": "bd-mc",
+        "title": "Which BD-MC result can I compare?",
+        "section": "Scientific model boundaries",
+        "component": "bd-mc",
+        "entry": "wb-bd-mc/README.md",
+        "source": "wb-bd-mc/docs/MODERNIZATION_LEVELS.org",
+        "first": "bd-mc.ask",
+        "edition": "0.1.0"
+      },
+      {
+        "id": "mbla-cpp",
+        "title": "Which mBLA level should I open?",
+        "section": "Scientific model boundaries",
+        "component": "mbla-cpp",
+        "entry": "wb-mbla/README.md",
+        "source": "wb-mbla/README.md",
+        "first": "mbla-cpp.ask",
+        "edition": "published-parent-a49049c"
+      },
+      {
+        "id": "mbla-cpp-modern-lv1",
+        "title": "How do I check a baseline replay?",
+        "section": "Scientific model boundaries",
+        "component": "mbla-cpp-modern-lv1",
+        "entry": "wb-mbla/modern-lv1/README.md",
+        "source": "wb-mbla/modern-lv1/docs/VALIDATION.org",
+        "first": "mbla-cpp-modern-lv1.input",
+        "edition": "published-parent-a49049c"
+      },
+      {
+        "id": "mbla-cpp-modern-lv2",
+        "title": "Where do I inspect an iteration?",
+        "section": "Scientific model boundaries",
+        "component": "mbla-cpp-modern-lv2",
+        "entry": "wb-mbla/modern-lv2/README.md",
+        "source": "wb-mbla/modern-lv2/docs/LEVEL_2.org",
+        "first": "mbla-cpp-modern-lv2.input",
+        "edition": "published-parent-a49049c"
+      }
+    ],
+    "captions": [
+      {
+        "edge": "choose-input.to-need-read",
+        "label": "Read"
+      },
+      {
+        "edge": "choose-input.to-need-demo",
+        "label": "Learn"
+      },
+      {
+        "edge": "choose-input.to-need-new",
+        "label": "Calculate"
+      },
+      {
+        "edge": "choose-input.to-ok-no",
+        "label": "No"
+      },
+      {
+        "edge": "choose-input.to-ok-copy",
+        "label": "Yes"
+      },
+      {
+        "edge": "reuse-context.to-same-no",
+        "label": "No"
+      },
+      {
+        "edge": "reuse-context.to-same-preview",
+        "label": "Yes"
+      },
+      {
+        "edge": "reuse-context.to-grant-stop",
+        "label": "No"
+      },
+      {
+        "edge": "reuse-context.to-grant-yes",
+        "label": "Yes"
+      },
+      {
+        "edge": "document-build.to-mode-read",
+        "label": "Source"
+      },
+      {
+        "edge": "document-build.to-mode-saved",
+        "label": "Saved result"
+      },
+      {
+        "edge": "document-build.to-mode-run",
+        "label": "New run"
+      },
+      {
+        "edge": "document-build.to-run-hold",
+        "label": "No"
+      },
+      {
+        "edge": "document-build.to-run-execute",
+        "label": "Yes"
+      },
+      {
+        "edge": "ontology-views.to-valid-fail",
+        "label": "No"
+      },
+      {
+        "edge": "ontology-views.to-valid-file",
+        "label": "Yes"
+      },
+      {
+        "edge": "ontology-views.to-same-no",
+        "label": "No"
+      },
+      {
+        "edge": "ontology-views.to-same-out",
+        "label": "Yes"
+      },
+      {
+        "edge": "documentation.to-ok-no",
+        "label": "No"
+      },
+      {
+        "edge": "documentation.to-ok-show",
+        "label": "Yes"
+      },
+      {
+        "edge": "ontology.to-match-custom",
+        "label": "No"
+      },
+      {
+        "edge": "ontology.to-match-draft",
+        "label": "Yes"
+      },
+      {
+        "edge": "research-ui.to-do-keep",
+        "label": "Select"
+      },
+      {
+        "edge": "research-ui.to-do-auth",
+        "label": "Edit"
+      },
+      {
+        "edge": "research-ui.to-auth-deny",
+        "label": "No"
+      },
+      {
+        "edge": "research-ui.to-auth-save",
+        "label": "Yes"
+      },
+      {
+        "edge": "scientific-publishing.to-valid-no",
+        "label": "No"
+      },
+      {
+        "edge": "scientific-publishing.to-valid-q",
+        "label": "Yes"
+      },
+      {
+        "edge": "scientific-publishing.to-kind-web",
+        "label": "Page"
+      },
+      {
+        "edge": "scientific-publishing.to-kind-talk",
+        "label": "Slides"
+      },
+      {
+        "edge": "wb-python.to-route-text",
+        "label": "Validate"
+      },
+      {
+        "edge": "wb-python.to-route-profile",
+        "label": "Local work"
+      },
+      {
+        "edge": "wb-python.to-route-managed",
+        "label": "Managed study"
+      },
+      {
+        "edge": "wb-python.to-grant-deny",
+        "label": "No"
+      },
+      {
+        "edge": "wb-python.to-grant-send",
+        "label": "Yes"
+      },
+      {
+        "edge": "agent-interface.to-ok-no",
+        "label": "No"
+      },
+      {
+        "edge": "agent-interface.to-ok-submit",
+        "label": "Yes"
+      },
+      {
+        "edge": "wb-studio.to-ok-no",
+        "label": "No"
+      },
+      {
+        "edge": "wb-studio.to-ok-make",
+        "label": "Yes"
+      },
+      {
+        "edge": "scientific-io.to-ok-stop",
+        "label": "No"
+      },
+      {
+        "edge": "scientific-io.to-ok-read",
+        "label": "Yes"
+      },
+      {
+        "edge": "plot-styles.to-mode-color",
+        "label": "Color"
+      },
+      {
+        "edge": "plot-styles.to-mode-mono",
+        "label": "Monochrome"
+      },
+      {
+        "edge": "plot-styles.to-check-stop",
+        "label": "No"
+      },
+      {
+        "edge": "plot-styles.to-check-done",
+        "label": "Yes"
+      },
+      {
+        "edge": "wb-style.to-check-no",
+        "label": "No"
+      },
+      {
+        "edge": "wb-style.to-check-map",
+        "label": "Yes"
+      },
+      {
+        "edge": "bd-mc.to-select-one",
+        "label": "Portability"
+      },
+      {
+        "edge": "bd-mc.to-select-two",
+        "label": "Component"
+      },
+      {
+        "edge": "bd-mc.to-select-three",
+        "label": "Equilibrium"
+      },
+      {
+        "edge": "bd-mc.to-gate-no",
+        "label": "No"
+      },
+      {
+        "edge": "bd-mc.to-gate-ok",
+        "label": "Yes"
+      },
+      {
+        "edge": "mbla-cpp.to-level-lone",
+        "label": "Replay"
+      },
+      {
+        "edge": "mbla-cpp.to-level-ltwo",
+        "label": "Inspect"
+      },
+      {
+        "edge": "mbla-cpp.to-level-lthree",
+        "label": "Compose"
+      },
+      {
+        "edge": "mbla-cpp.to-ok-no",
+        "label": "No"
+      },
+      {
+        "edge": "mbla-cpp.to-ok-done",
+        "label": "Yes"
+      },
+      {
+        "edge": "mbla-cpp-modern-lv1.to-same-no",
+        "label": "No"
+      },
+      {
+        "edge": "mbla-cpp-modern-lv1.to-same-run",
+        "label": "Yes"
+      },
+      {
+        "edge": "mbla-cpp-modern-lv2.to-ok-no",
+        "label": "No"
+      },
+      {
+        "edge": "mbla-cpp-modern-lv2.to-ok-done",
+        "label": "Yes"
+      },
+      {
+        "edge": "documentation-quarto.to-ok-no",
+        "label": "No"
+      },
+      {
+        "edge": "documentation-quarto.to-ok-show",
+        "label": "Yes"
+      }
+    ]
+  },
+  "aliases": [],
+  "bridges": [],
+  "history": []
+}

@@ -1,0 +1,15 @@
+flowchart TD
+    accTitle: Which example belongs in a manual?
+    n_reader["Reader with a task"]
+    n_pick["Choose a guide or tutorial"]
+    n_source["Current feature and evidence"]
+    n_ok{"Does the example match this edition?"}
+    n_no["Correct the example or label the gap"]
+    n_show["Show action and expected result"]
+    n_done["Include the recovery path"]
+    n_reader --> n_pick
+    n_pick --> n_source
+    n_source --> n_ok
+    n_ok -->|No| n_no
+    n_ok -->|Yes| n_show
+    n_show --> n_done

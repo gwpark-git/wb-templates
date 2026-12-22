@@ -1,10 +1,16 @@
 # wb-templates
 
-[AI-generated text](#ai-assistance)
+[AI-generated text](#ai-assistance) · Project direction by **Gunwoo Park** · wb-templates 0.9.0
+
+**How should I check a result?** Pick the saved table and its units, follow a documented example or specify the assumptions for a new calculation. Verify the dependencies before making a copy. Use a fresh output directory and retain the original sources. Each reuse decision needs evidence for the intended conditions.
+
+[Workflow diagrams](WORKFLOWS.md) · [Offline guide](WORKFLOWS.html) · [Nine terminal examples](SCRIPTS.md) · [Offline examples](SCRIPTS.html) · [Diagram records](diagrams/records.json)
+
+**Documentation 1.1.0.** [Choose a structure](documentation/README.md#use-a-document-structure) from thirteen options. Record the expected result and refusal before a test. Keep [the same verification list](documentation/docs/VERIFICATION.org#verification-list) for later reviews. On a stable workflow, share one run when it shows all the required outcomes. Keep independent approvals separate. Use `--template documentation` for the tools or `--template documentation-quarto` for the comparison example.
 
 [Open mBLA interactive validation](wb-mbla/modern-lv2/tools/profile-explorer.html)
 
-**Setting up the Workbench?** Choose `wb-templates` once. The reviewed wb Plugin Installer 0.4.0 finds a unique sibling Plugins collection. Otherwise give `--plugins /absolute/path` to the reviewed Plugins directory. See `wb-plugin-installer/references/first-use.org` in Plugins. Choose `minimum` for the essentials and the [short exercise](ontology/practice.md), or `normal` for the regular Plugins and the supplied Templates. Finish with `doctor`. For Applications as well, choose `wb-applications` instead. Copying a single Template on its own still follows its own guide.
+**Setting up the Workbench?** Choose `wb-templates` once. The reviewed wb Plugin Installer 0.5.0 finds a unique sibling Plugins collection. Otherwise give `--plugins /absolute/path` to the reviewed Plugins directory. See `wb-plugin-installer/references/first-use.org` in Plugins. Choose `minimum` for the essentials and the [short exercise](ontology/practice.md), or `normal` for the regular Plugins and the supplied Templates. Finish with `doctor`. For Applications as well, choose `wb-applications` instead. Copying a single Template on its own still follows its own guide.
 
 Reusable scientific templates from **Agentic Workbench (wb)**. Copy a small working scientific kit with its
 assumptions, examples, tests and provenance, then adapt it to your problem.
@@ -13,6 +19,8 @@ assumptions, examples, tests and provenance, then adapt it to your problem.
 [License scope](LICENSE_SCOPE.md)
 
 **Work from a saved question.** [Turn a notebook into a reading](scientific-publishing/docs/NOTEBOOK.org), [find an equation in a two-pane Org view](research-ui/examples/org-workspace/README.md) or [follow a job without blocking the next question](agent-interface/README.md). [What changed in 0.8.0](documentation/changes-0.8.0.md) · [Short exercises](methods/README.md)
+
+**0.9.0 · [research-ui 0.2.6](research-ui/README.md)** · Read a saved result, fold a code block or inspect an embedded image. The application controls saving, execution and messaging.
 
 **Which records can we afford to lose?** Does 03/04 mean 3 April or 4 March? [Try the offline worksheet](methods/ontology-decisions/views/report.html), [view the slides](methods/ontology-decisions/views/slides.html) or [follow the example by hand](methods/ontology-decisions/README.md). [What changed in 0.7.0](documentation/changes-0.7.0.md)
 
@@ -71,6 +79,37 @@ owns the workflow. A shared soft-matter
 validation layer for pressure, diffusivity and stress is planned. Use the
 template's own evidence when deciding whether a particular result is ready for use.
 
+## Where should I start?
+
+To check a number, start with the saved table and its units. To learn a method, use the named synthetic example. To begin a study, choose the scientific scope and inputs first.
+
+<!-- wb:diagram choose-input -->
+```mermaid
+flowchart TD
+    accTitle: Where should I start?
+    n_u["Researcher"]
+    n_need{"What do you need?"}
+    n_read["Inspect a saved table and its units"]
+    n_demo["Choose a documented example"]
+    n_new["Define the model and inputs"]
+    n_ok{"Scope and dependencies confirmed?"}
+    n_no["Check the method before running"]
+    n_copy["Use a detached copy and fresh output"]
+    n_u --> n_need
+    n_need -->|Read| n_read
+    n_need -->|Learn| n_demo
+    n_need -->|Calculate| n_new
+    n_demo --> n_ok
+    n_new --> n_ok
+    n_ok -->|No| n_no
+    n_ok -->|Yes| n_copy
+```
+<!-- /wb:diagram -->
+
+Copy the complete child with its guide and notices. Keep output in a separate directory. A saved result shows what was recorded for one case. A fresh calculation has its own cost and authority.
+
+[Mermaid source](diagrams/choose-input.mmd) · [All decisions](WORKFLOWS.md)
+
 ## Start with a task
 
 - **Check a measurement before assigning work.** Run `python3 -B examples/affiliated-agents/inspect_measurement.py` from the repository root. Read the row for preparation A at 4 ms and compare the three questions about missingness, units and the physical observable. [Worked example](examples/affiliated-agents/README.md)
@@ -104,11 +143,14 @@ Equilibrium equation of state. Original and repeat runs of LAMMPS soft-cosine BD
 
 ## Templates
 
+The 13 rows in this overview give 15 export choices. In addition to the complete mBLA example, you can copy `mbla-cpp-modern-lv1` or `mbla-cpp-modern-lv2` separately.
+
 | Template | Useful starting point | Checked scope / boundary |
 |---|---|---|
 | [Plot styles](plot-styles/README.md) | One personal Matplotlib style, color/monochrome modes, layouts and legends | Appearance and synthetic examples. Collection MIT and upstream notices. |
 | [wb-style](wb-style/README.md) | Researcher-authored script style, neutral synthetic CSV example | Import `wb_style`. Collection MIT and upstream notices. |
 | [CSV data I/O](scientific-io/README.md) | Explicit column selection and finite numeric validation | Header-aware CSV inspection and explicit numeric selection. |
+| [Documentation](documentation/README.md#use-a-document-structure) | Choose a structure, plan a guide and check the decisions against its source. | 1.1.0 with thirteen structures. The diagram check requires the separate wb-ontology reader. |
 | [Quarto documentation](documentation/examples/quarto-comparison/README.md) | Continuous report, slide deck and source editing guide | Synthetic physical-quantity and source comparisons, with local build inputs. |
 | [wb-bd-mc](wb-bd-mc/README.md) | C++17/Python scientific modernization example | Selected checks of original behavior. RPY, SD and post-processing await scientific validation. |
 | [Ontology](ontology/README.md) | Compare evidence for a decision or count archive space using a different vocabulary. | Export `ontology` 1.0.0. To compute the views, supply wb-ontology 0.1.0 from wb-plugins and Python 3.11+ on POSIX. |

@@ -1,0 +1,54 @@
+{
+  "schema": "wb.documentation.template.v1",
+  "id": "technical-reference",
+  "version": "1.0.0",
+  "title": "Technical reference",
+  "definitions": "../../definitions/common.json",
+  "sections": [
+    {
+      "id": "section-1",
+      "title": "Scope and version",
+      "required": true
+    },
+    {
+      "id": "section-2",
+      "title": "Interfaces",
+      "required": true
+    },
+    {
+      "id": "section-3",
+      "title": "Inputs and outputs",
+      "required": true
+    },
+    {
+      "id": "section-4",
+      "title": "Contracts and invariants",
+      "required": true
+    },
+    {
+      "id": "section-5",
+      "title": "Errors",
+      "required": true
+    },
+    {
+      "id": "section-6",
+      "title": "Examples",
+      "required": true
+    },
+    {
+      "id": "section-7",
+      "title": "Compatibility",
+      "required": true
+    }
+  ],
+  "outputs": [
+    "html"
+  ],
+  "source_format": "markdown",
+  "execution_mode": "task-input",
+  "registry_schemas": {
+    "sources": "../../schemas/source-registry.schema.json",
+    "evidence": "../../schemas/evidence-registry.schema.json",
+    "assets": "../../schemas/asset-registry.schema.json"
+  }
+}

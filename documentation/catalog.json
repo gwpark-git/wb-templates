@@ -1,0 +1,121 @@
+{
+  "schema": "wb.documentation.catalog.v1",
+  "version": "1.1.0",
+  "definitions": "definitions/common.json",
+  "templates": [
+    {
+      "id": "user-guide",
+      "title": "User guide",
+      "version": "1.0.0",
+      "manifest": "templates/user-guide/template.json",
+      "starter": "templates/user-guide/starter.md",
+      "family": "basic"
+    },
+    {
+      "id": "tutorial",
+      "title": "Tutorial",
+      "version": "1.0.0",
+      "manifest": "templates/tutorial/template.json",
+      "starter": "templates/tutorial/starter.md",
+      "family": "basic"
+    },
+    {
+      "id": "how-to",
+      "title": "How-to guide",
+      "version": "1.0.0",
+      "manifest": "templates/how-to/template.json",
+      "starter": "templates/how-to/starter.md",
+      "family": "basic"
+    },
+    {
+      "id": "technical-reference",
+      "title": "Technical reference",
+      "version": "1.0.0",
+      "manifest": "templates/technical-reference/template.json",
+      "starter": "templates/technical-reference/starter.md",
+      "family": "basic"
+    },
+    {
+      "id": "architecture",
+      "title": "Architecture",
+      "version": "1.0.0",
+      "manifest": "templates/architecture/template.json",
+      "starter": "templates/architecture/starter.md",
+      "family": "basic"
+    },
+    {
+      "id": "application-manual",
+      "title": "Application manual",
+      "version": "1.0.0",
+      "manifest": "templates/application-manual/template.json",
+      "starter": "templates/application-manual/starter.md",
+      "family": "basic"
+    },
+    {
+      "id": "python-package-guide",
+      "title": "Python package guide",
+      "version": "1.0.0",
+      "manifest": "templates/python-package-guide/template.json",
+      "starter": "templates/python-package-guide/starter.md",
+      "family": "python-package"
+    },
+    {
+      "id": "release-notes",
+      "title": "Release notes",
+      "version": "1.0.0",
+      "manifest": "templates/release-notes/template.json",
+      "starter": "templates/release-notes/starter.md",
+      "family": "basic"
+    },
+    {
+      "id": "website",
+      "title": "Documentation website",
+      "version": "1.0.0",
+      "manifest": "templates/website/template.json",
+      "starter": "templates/website/starter.md",
+      "family": "basic"
+    },
+    {
+      "id": "revealjs",
+      "title": "Reveal.js presentation",
+      "version": "1.0.0",
+      "manifest": "templates/revealjs/template.json",
+      "starter": "templates/revealjs/starter.md",
+      "family": "basic"
+    },
+    {
+      "id": "pptx",
+      "title": "Editable PowerPoint presentation",
+      "version": "1.0.0",
+      "manifest": "templates/pptx/template.json",
+      "starter": "templates/pptx/starter.md",
+      "family": "basic"
+    },
+    {
+      "id": "verification-spec",
+      "title": "Verification specification",
+      "version": "1.0.0",
+      "manifest": "templates/verification-spec/template.json",
+      "starter": "templates/verification-spec/starter.md",
+      "family": "basic"
+    },
+    {
+      "id": "verification-report",
+      "title": "Verification report",
+      "version": "1.0.0",
+      "manifest": "templates/verification-report/template.json",
+      "starter": "templates/verification-report/starter.md",
+      "family": "basic"
+    }
+  ],
+  "families": [
+    {
+      "id": "basic",
+      "title": "Basic documentation"
+    },
+    {
+      "id": "python-package",
+      "title": "Python package guide"
+    }
+  ]
+}

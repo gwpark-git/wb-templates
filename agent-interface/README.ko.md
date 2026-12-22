@@ -6,6 +6,8 @@
 이 패키지에는 Jupyter, 특정 Agent 제공자, 유료 모델, 과학 라이브러리, 네트워크 서비스가
 필요하지 않습니다.
 
+허용한 연산과 입력을 검사한 뒤 고정된 작업자가 처리합니다. 반환된 코드는 텍스트로 확인합니다. [영문 도식](README.md#what-runs-when-i-submit-a-task) · [Mermaid 원본](diagrams/agent-interface.mmd)
+
 [English](README.md) / [설계, 계약, 보안 경계 — 영어](docs/ARCHITECTURE.org) /
 [라이선스](LICENSE) / [출처와 범위](NOTICE.md)
 

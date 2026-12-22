@@ -1,0 +1,15 @@
+flowchart TD
+    accTitle: Can I edit what I am reading?
+    n_doc["Original source and revision"]
+    n_read["Read rendered text and inspect source"]
+    n_do{"What should happen?"}
+    n_keep["Keep a source reference"]
+    n_auth{"Allowed writer and current version?"}
+    n_deny["Reconcile before saving"]
+    n_save["Application writes the checked revision"]
+    n_doc --> n_read
+    n_read --> n_do
+    n_do -->|Select| n_keep
+    n_do -->|Edit| n_auth
+    n_auth -->|No| n_deny
+    n_auth -->|Yes| n_save

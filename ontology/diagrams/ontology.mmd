@@ -1,0 +1,14 @@
+flowchart TD
+    accTitle: Can I reuse an existing definition?
+    n_need["One question and its source"]
+    n_match{"Does the definition fit?"}
+    n_custom["Keep a distinct definition"]
+    n_draft["Record the evidence and its limits"]
+    n_valid["Validate references and directions"]
+    n_out["Inspect the answer and a missing source"]
+    n_need --> n_match
+    n_match -->|No| n_custom
+    n_custom --> n_draft
+    n_match -->|Yes| n_draft
+    n_draft --> n_valid
+    n_valid --> n_out

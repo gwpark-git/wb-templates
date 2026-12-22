@@ -1,0 +1,13 @@
+flowchart TD
+    accTitle: How do I read a data column?
+    n_t["Source table"]
+    n_h["Inspect headers and declared units"]
+    n_ok{"Do selected fields match the schema?"}
+    n_stop["Resolve the ambiguous column"]
+    n_read["Read the selected numeric values"]
+    n_out["Compare sample rows with the source"]
+    n_t --> n_h
+    n_h --> n_ok
+    n_ok -->|No| n_stop
+    n_ok -->|Yes| n_read
+    n_read --> n_out

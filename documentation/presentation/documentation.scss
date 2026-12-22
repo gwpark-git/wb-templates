@@ -1,0 +1,45 @@
+/*-- scss:defaults --*/
+// Shared Reveal palette, fonts and root scale used by the generated deck.
+$body-bg: #f8f7f2;
+$body-color: #18343b;
+$link-color: #246b70;
+$presentation-heading-color: #18343b;
+$font-family-sans-serif: "DejaVu Sans", "Noto Sans CJK KR", sans-serif;
+$presentation-font-size-root: 28px;
+/*-- scss:rules --*/
+// Preserve readable slide typography and fit figures in the content area.
+.reveal .slides {text-align:left;}
+.reveal .slides section {box-sizing:border-box;padding:0 42px;}
+.reveal h1,.reveal h2 {text-transform:none;font-weight:650;letter-spacing:-.035em;line-height:1.18;}
+.reveal h1 {font-size:2.65em;max-width:1080px;margin-top:1.65em;}
+.reveal h2 {font-size:1.55em;margin:64px 0 32px;max-width:1110px;}
+.reveal p,.reveal li {line-height:1.48;}
+.reveal p {margin:20px 0;}
+.reveal ul {margin:10px 0 0 1.1em;}
+.reveal li {margin-bottom:22px;}
+.reveal strong {font-weight:650;color:#246b70;}
+.reveal .subtitle {font-size:.9em;color:#526e71;max-width:980px;}
+.reveal .quarto-title-author-name,.reveal .date {font-size:17px;color:#607276;}
+.reveal table {width:100%;font-size:.77em;margin-top:20px;}
+.reveal table th,.reveal table td {padding:16px 14px;border-bottom:1px solid #d8dfd8;vertical-align:top;}
+.reveal table th {font-size:.85em;font-weight:600;color:#526e71;}
+.reveal table td:first-child {width:28%;}
+.reveal figure {margin:12px auto;text-align:center;}
+.reveal figure img,.reveal .slides img {max-width:100%!important;max-height:385px!important;width:auto!important;height:auto!important;object-fit:contain;border:1px solid #d7dfda;}
+.reveal figcaption {font-size:16px;color:#607276;margin:10px auto 0;}
+.reveal .math.display {margin:32px 0;}
+.reveal .footer {left:38px;bottom:14px;font-size:13px;color:#637476;}
+.reveal .slide-number {right:24px;bottom:15px;background:none;color:#637476;font-size:14px;}
+.reveal .controls {transform:scale(.65);transform-origin:right bottom;}
+// Reserve a rail for section links and the current slide position.
+#wb-outline {position:fixed;z-index:35;right:22px;top:60px;width:190px;font:14px/1.5 "DejaVu Sans",sans-serif;color:#52666b;}
+body:has(#wb-outline)>.reveal {width:calc(100% - 236px)!important;}
+#wb-outline h2 {font-size:14px;font-weight:600;line-height:1.4;margin:0 0 15px;color:#18343b;}
+#wb-outline ul {list-style:none;padding:0;margin:0;border-left:1px solid #d7ddda;}
+#wb-outline li {margin:0;padding:0;}
+#wb-outline a {display:block;padding:8px 0 8px 12px;border-left:2px solid transparent;margin-left:-1px;color:#637476;text-decoration:none;}
+#wb-outline a[aria-current="step"] {border-left-color:#246b70;color:#246b70;font-weight:650;}
+#wb-outline a:focus-visible {outline:2px solid #246b70;outline-offset:3px;}
+#wb-outline .position {font-size:12px;color:#6d7a7c;margin-top:16px;}
+@media(max-width:1000px){#wb-outline{right:14px;top:42px;width:150px;font-size:12px;}body:has(#wb-outline)>.reveal{width:calc(100% - 185px)!important;}}
+@media print{#wb-outline{display:none!important;}body>.reveal{width:100%!important;}}

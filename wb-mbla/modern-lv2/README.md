@@ -1,5 +1,7 @@
 # mBLA C++ — Level 2 Modernization
 
+[AI-generated text](#diagram-credit) · Project direction by **Gunwoo Park**
+
 A C++17 template for Gunwoo Park's cross-flow ultrafiltration solver, preserving
 its hollow-fibre concentration-polarization and cake-resistance calculations.
 This standalone edition includes the C++ source, CMake and Make build entry
@@ -119,3 +121,35 @@ and the historical first-order velocity reconstruction used by the frozen fixtur
 comparison uses a separate semi-analytic Python solver for non-cake
 conditions. The Level 2 Python/Numba implementation covers the inner
 cake search.
+
+## Where do I inspect an iteration?
+
+Follow the validated case through the hydraulic solve and transverse calculations. Inspect the wall update and applicable cake search before reading the convergence and analysis outputs.
+
+<!-- wb:diagram mbla-cpp-modern-lv2 -->
+```mermaid
+flowchart TD
+    accTitle: Where do I inspect an iteration?
+    n_input["Validated case and workspace"]
+    n_axial["Solve axial hydraulics"]
+    n_cross["Compute transverse quantities"]
+    n_wall["Inspect the wall and cake update"]
+    n_ok{"Did the iteration meet its criterion?"}
+    n_no["Inspect the residual and stop reason"]
+    n_done["Read the matching analysis output"]
+    n_input --> n_axial
+    n_axial --> n_cross
+    n_cross --> n_wall
+    n_wall --> n_ok
+    n_ok -->|No| n_no
+    n_ok -->|Yes| n_done
+```
+<!-- /wb:diagram -->
+
+Use the current Level 2 validation record for the inlet reconstruction. Check the optional Python kernel against its own evidence. Do not mix outputs from differing conventions.
+
+[Mermaid source](diagrams/mbla-cpp-modern-lv2.mmd)
+
+## Diagram credit
+
+OpenAI Codex (GPT-6) assisted with the English decision guide and drawing on 22 December 2026. Preserve the component license and the notices for any tools you redistribute. GitHub selects its Mermaid renderer.

@@ -16,7 +16,7 @@
   "render_command": "sh render.sh /path/to/new-build-directory",
   "source_sha256": {
     "LICENSE": "1757fa550d559f842269318f383b4e3e2d9a4d5174183087618bbdd4016d89c0",
-    "README.md": "ffe00c4f351a5edc3287f14725cbf723e614bc12c944009ef4cf0dbdcb8ea666",
+    "README.md": "feaea43cbfbeca99ebdf61a87f7d79c37047aad22d162572edcbed220f395955",
     "THIRD_PARTY_NOTICES.md": "b239b8ce42a6819c5c76eac83d40f5a0f1c0e70d48aa4f758ec8d30cb7f24696",
     "_code.md": "9463eec3c922c1018a1203d58ce04841ee89b1d245b14c1e9fcb4c465c6958ca",
     "_digests.md": "80203b9e7e2faba49a2a1305a2b7cc35fb1bdd8ce8ef63468d4c76c4c97ef9b7",

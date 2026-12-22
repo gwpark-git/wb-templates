@@ -1,5 +1,7 @@
 # BD–MC modernization template (`AI_modulated_bd_mc`)
 
+[AI-generated text](#diagram-credit) · Project direction by **Gunwoo Park**
+
 [Modernization scope](docs/AI_UPDATE_SCOPE.md) / [Validation](docs/VALIDATION.md)
 
 [Modernization levels](docs/MODERNIZATION_LEVELS.org) / [Component guide](docs/CODE_GUIDE.org)
@@ -81,3 +83,39 @@ The original software and subsequent project-owned material retain the [MIT lice
 ## Structure and extension
 
 The [component guide](docs/CODE_GUIDE.org) explains owned physical state, replaceable components, Python buffer ownership, exact topology, execution backends, learning and observer boundaries. The guides use Org, the plain-text format of Emacs org-mode. Markdown `#` and `##` headings correspond to Org `*` and `**`. Read the guide directly in any text editor before extending a component. The source, tests and examples run independently of wb-plugins.
+
+## Which BD-MC result can I compare?
+
+Select the model and observable before comparing runs. The portable baseline, modern component tests and equilibrium exchange use different references. For equilibrium pressure, pair the saved observations with their sampling conditions.
+
+<!-- wb:diagram bd-mc -->
+```mermaid
+flowchart TD
+    accTitle: Which BD-MC result can I compare?
+    n_ask["Model and observable"]
+    n_select{"Which question?"}
+    n_one["Compare baseline replay"]
+    n_two["Inspect topology and clock tests"]
+    n_three["Read equilibrium observations"]
+    n_gate{"Same conditions and observable?"}
+    n_no["Report the differences in scope"]
+    n_ok["Compare with the matching reference"]
+    n_ask --> n_select
+    n_select -->|Portability| n_one
+    n_select -->|Component| n_two
+    n_select -->|Equilibrium| n_three
+    n_one --> n_gate
+    n_two --> n_gate
+    n_three --> n_gate
+    n_gate -->|No| n_no
+    n_gate -->|Yes| n_ok
+```
+<!-- /wb:diagram -->
+
+An MC sweep counts attempts. It supplies no physical transport time. Equilibrium agreement cannot establish the behavior of the active shear controller.
+
+[Mermaid source](diagrams/bd-mc.mmd)
+
+## Diagram credit
+
+OpenAI Codex (GPT-6) assisted with the English decision guide and drawing on 22 December 2026. Preserve the component license and the notices for any tools you redistribute. GitHub selects its Mermaid renderer.

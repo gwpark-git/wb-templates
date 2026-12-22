@@ -1,5 +1,7 @@
 # wb plot-styles
 
+[AI-generated text](#diagram-credit) · Project direction by **Gunwoo Park**
+
 One reusable personal Matplotlib style, with **color** and **monochrome** modes.
 Both modes share geometry, typography, line widths and inward ticks. Source
 author/year labels belong to provenance, not to style selection.
@@ -104,3 +106,36 @@ Pass `color_mode="monochrome"` for black lines, or
 `overrides={"figsize": [5, 4]}` for another canvas. Scrolling enabled on a
 cell can limit the entire output to a fixed height. Use Notebook's
 *Disable Scrolling for Outputs* on that cell to restore natural height.
+
+## How do I prepare a monochrome figure?
+
+Begin with a checked data mapping. Choose the personal style and its color or monochrome mode. Keep the same quantities and units in both outputs.
+
+<!-- wb:diagram plot-styles -->
+```mermaid
+flowchart TD
+    accTitle: How do I prepare a monochrome figure?
+    n_data["Checked series and units"]
+    n_mode{"Which personal style mode?"}
+    n_color["Use the color settings"]
+    n_mono["Use the monochrome settings"]
+    n_check{"Are all series distinguishable?"}
+    n_stop["Adjust the presentation before export"]
+    n_done["Keep the mapping and chosen style"]
+    n_data --> n_mode
+    n_mode -->|Color| n_color
+    n_mode -->|Monochrome| n_mono
+    n_color --> n_check
+    n_mono --> n_check
+    n_check -->|No| n_stop
+    n_check -->|Yes| n_done
+```
+<!-- /wb:diagram -->
+
+Inspect line distinctions, tick labels and legend at the final size. A change of appearance cannot verify a scientific result.
+
+[Mermaid source](diagrams/plot-styles.mmd)
+
+## Diagram credit
+
+OpenAI Codex (GPT-6) assisted with the English decision guide and drawing on 22 December 2026. Preserve the component license and the notices for any tools you redistribute. GitHub selects its Mermaid renderer.

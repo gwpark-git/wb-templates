@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "$id": "wb.documentation.execution.v1",
+  "required": [
+    "schema",
+    "task_id",
+    "recipe_id",
+    "gate_sha256",
+    "runner",
+    "source_pins",
+    "scenarios",
+    "executed_at",
+    "limitations",
+    "application_tests_executed"
+  ],
+  "properties": {
+    "schema": {
+      "const": "wb.documentation.execution.v1"
+    },
+    "task_id": {
+      "type": "string"
+    },
+    "recipe_id": {
+      "const": "studio-session-org"
+    },
+    "gate_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "runner": {
+      "type": "object"
+    },
+    "source_pins": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "sha256"
+        ],
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "role": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "scenarios": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "claim_id": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "not-evaluated",
+              "supported-by-existing-evidence",
+              "verified-by-executed-test",
+              "failed",
+              "blocked",
+              "requires-researcher-review"
+            ]
+          },
+          "exit_code": {
+            "type": "integer"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "executed_at": {
+      "type": "string"
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "application_tests_executed": {
+      "const": true
+    },
+    "implementation_pins": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      }
+    },
+    "source_version": {
+      "type": "string"
+    }
+  }
+}

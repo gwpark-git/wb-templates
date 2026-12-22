@@ -12,8 +12,8 @@
     "translation_maintenance": "Manual, complete root/selected new child editions; detailed child guides primarily English. No native-speaker review claimed."
   },
   "current_revision": {
-    "date": "2026-12-14",
-    "collection": "0.8.0",
+    "date": "2026-12-22",
+    "collection": "0.9.0",
     "public_comparison_parent": "5f42918cd079e2e386f7d9ccad22c99175e76f77",
     "reviewed_sources": [
       "Synthetic measurement reader and retained pressure observations",
@@ -22,9 +22,12 @@
       "Ontology Template 1.0.0, the review and archive records, the paired Quarto exercise and replay checks",
       "Saved Notebook reading and print, Org workspace and task handoff",
       "Notebook style and optional controls, public SDK 0.10.0 and optional ApplicationLink",
-      "Separate exercises for research review, relationship reading, decision coverage, operation recovery and periodic maintenance"
+      "Separate exercises for research review, relationship reading, decision coverage, operation recovery and periodic maintenance",
+      "Research UI 0.2.6. Org block planning, folding, embedded images and reading export. OpenAI Codex assisted under the direction of Gunwoo Park.",
+      "Documentation 1.1.0, example selector, workflow records, offline reader, 19 diagrams and nine CLI examples. Scientific programs and their reference inputs retain their original scope."
     ],
-    "ontology_assistance": "Gunwoo Park directed the work. OpenAI Codex (gpt-6.3-astra) assisted with the lesson, software checks, collection changes and translations. The records are instructional examples."
+    "ontology_assistance": "Gunwoo Park directed the work. OpenAI Codex (gpt-6.3-astra) assisted with the lesson, software checks, collection changes and translations. The records are instructional examples.",
+    "assistance": "Gunwoo Park directed the work. OpenAI Codex (GPT-6) assisted with the new English text, German and Korean entry updates, diagram projection, selection and local checks. Prior credits remain with their editions."
   },
   "standard_legal_texts": "The retained license grants and notices preserve the original source material.",
   "files": [
@@ -36,12 +39,12 @@
     {
       "path": "CITATION.cff",
       "author": "Gunwoo Park project direction; original research scripts/style researcher-authored, third-party attribution retained",
-      "sha256": "bb817b5db2c3cb5f2efb1ecd3f1a9ec662c48eea853deb70d17308d839feabd9"
+      "sha256": "008f9e06a21e8e5117f78c228de4d2b72080acc0e286fe75b18b24d167786f56"
     },
     {
       "path": "LICENSE_SCOPE.md",
       "author": "Gunwoo Park project direction",
-      "sha256": "8a1dfa9e1047b1c3b020d196d63ee6111ddee9f4c9d0a25a9054b53ed79eb184"
+      "sha256": "a64e6a3e9efb9b6f1f1a26e8eb5b092edda4a524c55c4e3bd4f85723aff3336d"
     },
     {
       "path": "NOTICE.md",
@@ -50,21 +53,37 @@
     {
       "path": "PACKAGING.org",
       "author": "Gunwoo Park project direction; original research scripts/style researcher-authored, third-party attribution retained",
-      "sha256": "b476e59eeadce6acff6e8f9893222105a3ff6fc7b1a59dfd716f681c5c2a3634"
+      "sha256": "ad0ff275cdcc264fdea703794787408a0cbe0de6d5143c5a151582e6fe77b3fc"
     },
     {
       "path": "README.de.md",
-      "sha256": "1966e5aa0e0327806bfe6724599299ca511c5e9a5cd48490cd82ab38edd19c4e"
+      "sha256": "95ef781a13f815191c2d9652683e977499b113a5c049171264e4622ed0d12a14"
     },
     {
       "path": "README.ko.md",
       "author": "Gunwoo Park project direction; original research scripts/style researcher-authored, third-party attribution retained",
-      "sha256": "4490ba1a157b8b2f91d605820aa4d98bcb065fe4ebe0ee80da3afe8cb1e57304"
+      "sha256": "151262865315931a8e465bf717436f8ddddcc1813159b8835b7af1c42b3930b9"
     },
     {
       "path": "README.md",
       "author": "Gunwoo Park project direction; original research scripts/style researcher-authored, third-party attribution retained",
-      "sha256": "1ea2ef8b2d27bca23c48d96e16ff3deef5683d4a8e9ddb76b483e664525cebe9"
+      "sha256": "17cc3106afcb7c4efb4fc278c39f766e65c1fa4d722aa2fbca2a5cf474651fe0"
+    },
+    {
+      "path": "SCRIPTS.html",
+      "sha256": "3245abcb099ba10c2add85b97e7d829bb3dc8e8fd8b4164d5dd3ec84e1673e99"
+    },
+    {
+      "path": "SCRIPTS.md",
+      "sha256": "de345491d0f10c848bc22fc283623f41fb960dc2916c10055caa16635eaac214"
+    },
+    {
+      "path": "WORKFLOWS.html",
+      "sha256": "6b07b33bb41078dd59c623013f1bd29627bffe9f0d62cbda4fc12977680ab070"
+    },
+    {
+      "path": "WORKFLOWS.md",
+      "sha256": "33a6f8cac0896dad855697dffe9f94827428ee02e772805b2292fb1255de06a9"
     },
     {
       "path": "agent-interface/AGENTS.md",
@@ -76,11 +95,15 @@
     },
     {
       "path": "agent-interface/README.ko.md",
-      "sha256": "65175270daf266e1c97d8944ca5b3f2a9774bfffed727126a1475dfadd0d6ef0"
+      "sha256": "17288f7291a1ecde22acd09062dcaf2efd06c46c30ed838a1324ac37200bcea0"
     },
     {
       "path": "agent-interface/README.md",
-      "sha256": "37ab0b6f2abf090c82d72deaf24a260bfbd73484df772ada54d3b51f2d311956"
+      "sha256": "3656d9e0bb9cf18a8c117c965901f3ee3cfde9a14fd8ca7a7918e7d9ac16da67"
+    },
+    {
+      "path": "agent-interface/diagrams/agent-interface.mmd",
+      "sha256": "c8bb1d87ae1d827aaa216f8e40c5de0a66dfa8fe37cbe486d5d787f7a867572f"
     },
     {
       "path": "agent-interface/docs/ADAPTERS.org",
@@ -95,8 +118,32 @@
       "sha256": "5931ccd6f00e3593d32dcff678a6812d13907cb9fa96624019ba8d5862c22438"
     },
     {
+      "path": "diagrams/choose-input.mmd",
+      "sha256": "c718122e70960b4c392c024df54abf5d5733a8723ba0fc94696c354ed9f97374"
+    },
+    {
+      "path": "diagrams/document-build.mmd",
+      "sha256": "960203064cb70e092ed1d0a19808afea2bf77f0ea72a841e45bca611b894cfac"
+    },
+    {
+      "path": "diagrams/ontology-views.mmd",
+      "sha256": "a6988d54e365b0b0c411212c240ce82fd2643b566ddbebeb23060e5f427479fc"
+    },
+    {
+      "path": "diagrams/records.json",
+      "sha256": "be6c0fcc1520d23d254241cf11526a59f03e7fbf60663c1857f5f4e69f47fe60"
+    },
+    {
+      "path": "diagrams/reuse-context.mmd",
+      "sha256": "c4c7fa1480db6ce82b159d0699fa902bbe1dbe3aa8741adf349f3b0fb23081f6"
+    },
+    {
+      "path": "documentation/AGENTS.md",
+      "sha256": "ba22221de080cd4b0b0ae48226730b1af65a163e89a8126c048f83663e0613d6"
+    },
+    {
       "path": "documentation/README.md",
-      "sha256": "fea6fb7c12b3d34296bfde9e2d8ba3775946af7b5b43f610f556696612ad7861"
+      "sha256": "8af52e148696c9834322ad1fe189e4b499aaaa94b1bb9223ddf2e88dedd6420d"
     },
     {
       "path": "documentation/changes-0.6.0.md",
@@ -121,15 +168,51 @@
     },
     {
       "path": "documentation/collection-guide/_reference.md",
-      "sha256": "925e1948318af9fda82c89fd4cc3bddd3144121fbed1613b6947be5c559ece1f"
+      "sha256": "4924bdde5d0ae12653ebce505353d2ef16d2cdf7486b10af6e3dd9909e34ab3e"
     },
     {
       "path": "documentation/collection-guide/report.qmd",
-      "sha256": "d81538af3c4825cf95388bb1d9d27681a16b8a121339a85e2617a61128ade0a3"
+      "sha256": "508274ba49b353956811911d9436e6e4ce8a092655c5ea6278b4eb929cb01165"
+    },
+    {
+      "path": "documentation/diagrams/README.md",
+      "sha256": "c966a8652221c1f9defdd0e1f945c15414660daaeda16c1b70422228d9e3a4d9"
+    },
+    {
+      "path": "documentation/diagrams/documentation.mmd",
+      "sha256": "31139c20c5cc2e57b340cf6b2d635580e5642a7f62d997001f2ea4190c8c2e48"
+    },
+    {
+      "path": "documentation/docs/CONTRACT.org",
+      "sha256": "39809c1c707eb0bc865923e7bb75d52faa29866779d648ba03765c948a5fb687"
+    },
+    {
+      "path": "documentation/docs/FEATURE_HELP.org",
+      "sha256": "fc4603c1b4a2ce1095142eaa72466df7a1949161c93fd1ac9eb6a15a5f6822bc"
+    },
+    {
+      "path": "documentation/docs/SCIENTIFIC_PROFILES.md",
+      "sha256": "3c11f7fa3519d1c5190ec97d64d98613570012ef0277c4e0795a71fe2987f234"
+    },
+    {
+      "path": "documentation/docs/VERIFICATION.org",
+      "sha256": "0cc6fbd21c13ec1c78591d7bd2a54a71ba20ddfbb2d39b58b11e751fddf38f12"
+    },
+    {
+      "path": "documentation/examples/feature-impact/README.org",
+      "sha256": "55edc20862af73b89fa5532778f11636c848ecca8e6fb243c9525224c8636bc0"
+    },
+    {
+      "path": "documentation/examples/feature-impact/after/guide.org",
+      "sha256": "d14f29f74e46d2cf08e80c07c6b5f8150536b1119a12f30e08d9d171196c9c72"
+    },
+    {
+      "path": "documentation/examples/feature-impact/before/guide.org",
+      "sha256": "4c521fc005d5e7dd3bdb09b3e9608ec956a04c995d8106e4683e0696a7f90d56"
     },
     {
       "path": "documentation/examples/python-package/README.md",
-      "sha256": "486f113045775aee0d89e1aa1e45c1ddbd6f7c0050a4d45a3dff34480ea7ec73"
+      "sha256": "669ae1406fa3f3a9f5696aeb551871fe9c7b5006584f9f5cc98cdce33cafcbda"
     },
     {
       "path": "documentation/examples/python-package/guide.md",
@@ -141,7 +224,7 @@
     },
     {
       "path": "documentation/examples/quarto-comparison/README.md",
-      "sha256": "ffe00c4f351a5edc3287f14725cbf723e614bc12c944009ef4cf0dbdcb8ea666"
+      "sha256": "feaea43cbfbeca99ebdf61a87f7d79c37047aad22d162572edcbed220f395955"
     },
     {
       "path": "documentation/examples/quarto-comparison/THIRD_PARTY_NOTICES.md",
@@ -187,6 +270,10 @@
       "sha256": "52710002815ac49e99604b703f4dd6ac3d6de843befc7ecf9aff2d8745c0d254"
     },
     {
+      "path": "documentation/examples/quarto-comparison/diagrams/documentation-quarto.mmd",
+      "sha256": "48a4413870ea64a034d528f65dc45e41179dc0290cee1b5f5548812c19d832c0"
+    },
+    {
       "path": "documentation/examples/quarto-comparison/figures/comparison.pdf",
       "sha256": "b977120be8844a7146191432a6c0506762575e71bb6be2de7d2e159c9c65f22a"
     },
@@ -224,8 +311,32 @@
       "sha256": "539fbbf7011732c79a8cea01a4a102ea7aa67aed44f31c398baac637d304b048"
     },
     {
+      "path": "documentation/presentation/NOTICE.org",
+      "sha256": "5eeab084f785011618480c58cee430d554f3ac13589554c9200d0a5002b37b44"
+    },
+    {
+      "path": "documentation/presentation/README.md",
+      "sha256": "277cb02d7eb6cb09279c43ac0fcd50efa9a9e40dab6ade162e93ae51f3833a2c"
+    },
+    {
+      "path": "documentation/templates/application-manual/starter.md",
+      "sha256": "f2d626f8cbcf382fbcf367df1bfb02d25fb15bb498eb85b0916dbe3c36d30dc7"
+    },
+    {
+      "path": "documentation/templates/architecture/starter.md",
+      "sha256": "a31df7bdff4349543526e0c11a8ea64b0375bb0ef217bf3a7f49bdfbb32a5331"
+    },
+    {
       "path": "documentation/templates/basic-reader.html",
       "sha256": "39a7762daf67a7f7f1098d40a4c7d7457dad4c1d91206a0bac393af02a67bade"
+    },
+    {
+      "path": "documentation/templates/how-to/starter.md",
+      "sha256": "59b52483597494022aefd9e5d2dc6fe4aafebf217561ab475ae33adb15e4fd6e"
+    },
+    {
+      "path": "documentation/templates/pptx/starter.md",
+      "sha256": "3e7946e5d6b75837c728c433a96ad246efe48cc3b8bb3e0bd6c21797aa2890c1"
     },
     {
       "path": "documentation/templates/python-package-guide/reader.html",
@@ -234,6 +345,38 @@
     {
       "path": "documentation/templates/python-package-guide/starter.md",
       "sha256": "176d6983dca0d175337cd2a5a36db0a4f531b32072dee5ae1c78ef966b188b1c"
+    },
+    {
+      "path": "documentation/templates/release-notes/starter.md",
+      "sha256": "5d129bb1e122f7cbeaf6224c8cea8126a18c72b27444908961c64635af908e21"
+    },
+    {
+      "path": "documentation/templates/revealjs/starter.md",
+      "sha256": "23b82765700c9a16c2836aa4edb41828b9d6c7f271063ce8bbdf07949c413273"
+    },
+    {
+      "path": "documentation/templates/technical-reference/starter.md",
+      "sha256": "559b027ad64806ec6ee98bf1919cfaaf0e4ad07de85293036ccc53e713b33a96"
+    },
+    {
+      "path": "documentation/templates/tutorial/starter.md",
+      "sha256": "bd793e042fa7f3fad6b1a0579ac51534cb00c8edb332358037dc320b7dcd3c13"
+    },
+    {
+      "path": "documentation/templates/user-guide/starter.md",
+      "sha256": "adaec79ad64f98e059f730a1198ca7e506a44ab1328d8965c1549e000e3fe05a"
+    },
+    {
+      "path": "documentation/templates/verification-report/starter.md",
+      "sha256": "17fa1ca0a27579e20af691cb4c9fc88bd7b1b302365c6b91429112d16b28745a"
+    },
+    {
+      "path": "documentation/templates/verification-spec/starter.md",
+      "sha256": "d3af099ed49f1b1fddeeef96356e1935a66653a3a873e355d9d8cfbbc864af87"
+    },
+    {
+      "path": "documentation/templates/website/starter.md",
+      "sha256": "cd67efcc75cd1bb5cfe7262250b0892a9875cddc1fcab447df088cb0623f7258"
     },
     {
       "path": "documentation/wb-python-preset.md",
@@ -353,15 +496,23 @@
     },
     {
       "path": "ontology/README.md",
-      "sha256": "b54042de6349a0a90bdcb1567cbfbf0cf20f1312e01d7175230d42cb103385df"
+      "sha256": "6abc55a11ba0e88a72e3c6dd89dd6b2c75c940dc90c111f471a3f91f1474c315"
     },
     {
       "path": "ontology/VERIFICATION.org",
       "sha256": "7230d6d5faa54c6bfc1c7efd8ea185068c2bbc304ff8c9af72d12e6118c40a8a"
     },
     {
+      "path": "ontology/diagrams/ontology.mmd",
+      "sha256": "c452b1bfe886bc79c7a5cb9316eaaa0511a9122dab48aed5dd468ef56bef7464"
+    },
+    {
       "path": "ontology/practice.md",
       "sha256": "9b325e42a33b0f9e8adb3812b2df670c7f701539bba65059601d69f213cc0441"
+    },
+    {
+      "path": "ontology/reference/reading.svg",
+      "sha256": "2029213666e8f322c1c4f4f4fd08376c026986c2514c3004702a20a7700dd5d3"
     },
     {
       "path": "plot-styles/AGENTS.md",
@@ -376,12 +527,24 @@
     {
       "path": "plot-styles/README.md",
       "author": "Gunwoo Park project direction; original research scripts/style researcher-authored, third-party attribution retained",
-      "sha256": "fd6c2094fdda51281f68958604527a81c90dc122a4c6817f06b6767153f04a95"
+      "sha256": "e1b1a7f57eb5a3d3922051bf6c1095d95fc9c4698e506914df9630b79925058a"
     },
     {
       "path": "plot-styles/REFERENCES.md",
       "author": "Gunwoo Park project direction; original research scripts/style researcher-authored, third-party attribution retained",
       "sha256": "62f8f6b1942e6b9047c479ddb9b1527e1f8defcfb86a112dba7f62ef55b3de4a"
+    },
+    {
+      "path": "plot-styles/THIRD_PARTY_NOTICES/Matplotlib-3.10.7-LICENSE.txt",
+      "sha256": "5a1a81ea301728c8bba2933da832c0cd62229daf20893a024ab3d53244468dbc"
+    },
+    {
+      "path": "plot-styles/THIRD_PARTY_NOTICES/cmcrameri-1.10-LICENSE.txt",
+      "sha256": "f8ccecbeb9687f6b09a2cb13f12521c067ccb111280d1ea632c9500131b83e3b"
+    },
+    {
+      "path": "plot-styles/diagrams/plot-styles.mmd",
+      "sha256": "50ed6d23922cdb684545dafada193ec32913bb6934d289ffadad82c3c9f7208b"
     },
     {
       "path": "plot-styles/docs/DEVELOPER.org",
@@ -391,7 +554,7 @@
     {
       "path": "provenance/VALIDATION.org",
       "author": "Gunwoo Park project direction; original research scripts/style researcher-authored, third-party attribution retained",
-      "sha256": "beae4a4fab1944fcfa7daa6ef253374bfac5e545809e3f119f564e1da5e8296a"
+      "sha256": "11b0f877fb393b298509bbd1cc8c82ea5e1fe541b29165fa5b7dd963bc2dde1f"
     },
     {
       "path": "research-ui/AGENTS.md",
@@ -403,11 +566,15 @@
     },
     {
       "path": "research-ui/README.md",
-      "sha256": "18f77279afa39357f37343ff3b8fb4f69c0e3ac29e754c133d29de896cbf12b0"
+      "sha256": "23c1a5fec82c0da4f9588ba8ed03b348f3e8e82fe5d52436e0e2cf4ed89b18c8"
+    },
+    {
+      "path": "research-ui/diagrams/research-ui.mmd",
+      "sha256": "7bc03c23f1ef6c1e8fa851ef2745ac754d9d9f788e5facffd3ec069730428fb7"
     },
     {
       "path": "research-ui/docs/CONTRACT.org",
-      "sha256": "333bcbf150aeba6606209d4d503401566ba0b53b0a84b6475d5d0f19daba8bb7"
+      "sha256": "079b0b041a69600e8d37ba4860b362c0ea85d99b6265158f4d3bd17df1bbe149"
     },
     {
       "path": "research-ui/docs/LEARNING.org",
@@ -416,6 +583,10 @@
     {
       "path": "research-ui/examples/org-workspace/README.md",
       "sha256": "fb1f6c9a67372895e43f41672185ffeacb253a5dc26202842fd05ec6032a9e83"
+    },
+    {
+      "path": "research-ui/examples/org-workspace/credits.txt",
+      "sha256": "fe0a75b730d4c26058dd88e020d95c84406d0f3a167f9093c88d91ff26832900"
     },
     {
       "path": "research-ui/examples/org-workspace/index.html",
@@ -432,7 +603,11 @@
     {
       "path": "scientific-io/README.md",
       "author": "Gunwoo Park project direction; original research scripts/style researcher-authored, third-party attribution retained",
-      "sha256": "bd9605fb5b37ba1c781912b06f01aa347ec5b3d36c25426696f6666ac4a924d4"
+      "sha256": "24375ba1adaf6a59f38355cb5f91817ae20afd012e560265401fbe0fa26c8c8d"
+    },
+    {
+      "path": "scientific-io/diagrams/scientific-io.mmd",
+      "sha256": "bc9653f679606b5e4edb3cc2b6c887bab5abe074b9699dcbbbba1a0c34e60666"
     },
     {
       "path": "scientific-io/docs/CSV.org",
@@ -449,7 +624,11 @@
     },
     {
       "path": "scientific-publishing/README.md",
-      "sha256": "6665ffc42433aa93100f9ce9d868f3ab717d1a46bc46844a20234102b7ca2ad0"
+      "sha256": "a427d71c9d96b032e59e1000d739bb17eb03ec268500832013ff9030875b2bf3"
+    },
+    {
+      "path": "scientific-publishing/diagrams/scientific-publishing.mmd",
+      "sha256": "62ab234efacc3e20f349dbf160cd12f6eda3f80421baa21c5eaf0a7508bcb27a"
     },
     {
       "path": "scientific-publishing/docs/ARCHITECTURE.org",
@@ -492,6 +671,10 @@
       "sha256": "fd059e2093c39fe7a83230d4cbc095d579e380fdf503d05a88dbf66fdc7f78a2"
     },
     {
+      "path": "scientific-publishing/examples/requirements.txt",
+      "sha256": "d700ba10de158ea6b51af8f2356ff0ac8bc5b7a524daa0cd6c8e88d8de4e5ad9"
+    },
+    {
       "path": "scientific-publishing/examples/research-workbench-template.org",
       "sha256": "632c632fbb8dbb03bee208e93beb8119ebb9c6a72b8eda07cf18362e436d5a16"
     },
@@ -508,6 +691,10 @@
       "sha256": "b55cefa79837fe8cd0ae7cfa3f99eeaab98748d45b8bc03fc6239317700091de"
     },
     {
+      "path": "scientific-publishing/wb_scientific_publishing/templates/notebook-license.txt",
+      "sha256": "1757fa550d559f842269318f383b4e3e2d9a4d5174183087618bbdd4016d89c0"
+    },
+    {
       "path": "wb-bd-mc/AGENTS.md",
       "sha256": "f66a2867533ce78e9ba3cf8cc2f14fd595cdc5a924decbefa25c33fc8e47cbab"
     },
@@ -521,7 +708,11 @@
     },
     {
       "path": "wb-bd-mc/README.md",
-      "sha256": "3bfd15fb03a1562bbceaf0908f90ab182268b9b44b31b5f40d5aabc95cf98c0a"
+      "sha256": "632079dc0983624140cbf66c0f83ab0e3b7d20233b6c29d7a5e9e21455ff0854"
+    },
+    {
+      "path": "wb-bd-mc/diagrams/bd-mc.mmd",
+      "sha256": "0a54f1a1735de3096bc529ff5d3ed21641aabcf4711c4d86395ca84be042464b"
     },
     {
       "path": "wb-bd-mc/docs/AI_UPDATE_SCOPE.md",
@@ -568,8 +759,20 @@
       "sha256": "3502d43aef6bb3902d57de1dd3ea2c372ec2e0417b00888cce5ed8e42a36ff4e"
     },
     {
+      "path": "wb-bd-mc/modern/CMakeLists.txt",
+      "sha256": "41166bd81e525b0dfcbdf2582e7ed61a92ac3f1631d13ce12ce8e9b080f4b229"
+    },
+    {
       "path": "wb-bd-mc/modern/README.md",
       "sha256": "19b9160d52bbc1f4dba6cda3f0f93cdc5bb8cac09f5d8b60dc052c991cc5e1d3"
+    },
+    {
+      "path": "wb-bd-mc/modern/equilibrium/CMakeLists.txt",
+      "sha256": "e1aaf313e4ce2d1f168b66a2f438f36aa293806c916e2b6d863a6ca8321ecce3"
+    },
+    {
+      "path": "wb-bd-mc/modern/equilibrium/pcg32/PCG_LICENSE.txt",
+      "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
     },
     {
       "path": "wb-bd-mc/tests/reference/v1/README.md",
@@ -584,12 +787,20 @@
       "sha256": "a8c4d9429c60ad86d4ab5b37d6114a36e4c38f08bf395b36dc1388994ef771bb"
     },
     {
+      "path": "wb-mbla/CMakeLists.txt",
+      "sha256": "c5f09672cdecf25ea858249ef5bc5937d2b986d654c3021f5672a055bd49880b"
+    },
+    {
       "path": "wb-mbla/README.md",
-      "sha256": "47b119e1c6410fa51780fd82092c8dbe7f334e431548f52d28987b74b738e306"
+      "sha256": "c9bb8ef429840bfa6113f21cf0f111a2809c9e41759b954ba678963f055116f3"
     },
     {
       "path": "wb-mbla/THIRD_PARTY_NOTICES.org",
       "sha256": "4b6cd3d85896f861b441cc49377491b338eb67225117b75a3ba2662f0d8d92ce"
+    },
+    {
+      "path": "wb-mbla/diagrams/mbla-cpp.mmd",
+      "sha256": "2c65139175dda7b91da30c92caa8aa4ae7418aabb4b1c30a1a466010135b4bf6"
     },
     {
       "path": "wb-mbla/docs/FIXED_POINT_METHOD.org",
@@ -624,12 +835,20 @@
       "sha256": "a8c4d9429c60ad86d4ab5b37d6114a36e4c38f08bf395b36dc1388994ef771bb"
     },
     {
+      "path": "wb-mbla/modern-lv1/CMakeLists.txt",
+      "sha256": "edb41f6b6a8a244434406660b20d4feda2bd6dba70c4facaa3243bd303ac16d9"
+    },
+    {
       "path": "wb-mbla/modern-lv1/README.md",
-      "sha256": "5cbb931782107d1026bc596a38568a002b8670bffc14eccf2bb250f2b259b8ea"
+      "sha256": "77c3e3ca9ffd3fcf315ba1b6ed778cf097c468f7cf24f986ba07d5251043e1e2"
     },
     {
       "path": "wb-mbla/modern-lv1/THIRD_PARTY_NOTICES.org",
       "sha256": "4b6cd3d85896f861b441cc49377491b338eb67225117b75a3ba2662f0d8d92ce"
+    },
+    {
+      "path": "wb-mbla/modern-lv1/diagrams/mbla-cpp-modern-lv1.mmd",
+      "sha256": "eb4753d7c202dcd39cbbea7e0976bdfac06fddf640b629533a3dbab9b8176c76"
     },
     {
       "path": "wb-mbla/modern-lv1/docs/FIXED_POINT_METHOD.org",
@@ -656,12 +875,20 @@
       "sha256": "b0222e249e7142326e2f55e2a8ca604fb1f79cc6d955e0275d1b5412e613c4cc"
     },
     {
+      "path": "wb-mbla/modern-lv2/CMakeLists.txt",
+      "sha256": "9567b6c5bf79b8b035d6aac32161d997a4cf70eaefeb99207d9941c40c97b7d7"
+    },
+    {
       "path": "wb-mbla/modern-lv2/README.md",
-      "sha256": "7f063a75e7653dc9083390a67d81266e5f71b83a48b4ef061d6b7db40b9a4fe1"
+      "sha256": "5c0d2b80dad8b5c3abf3ea5e9791a094f3f6a684b93acfd2a58be8a73a851fd3"
     },
     {
       "path": "wb-mbla/modern-lv2/THIRD_PARTY_NOTICES.org",
       "sha256": "11358b312fe3122070568f0a0cdbbc0e2b72409a73fd4ab0a7c866810da3eb14"
+    },
+    {
+      "path": "wb-mbla/modern-lv2/diagrams/mbla-cpp-modern-lv2.mmd",
+      "sha256": "72353ca5232895c74a36ecb539bf0f6ef70638d8d6db1117a2ebc87519ebc883"
     },
     {
       "path": "wb-mbla/modern-lv2/docs/FIXED_POINT_METHOD.org",
@@ -697,6 +924,10 @@
       "sha256": "1bf4109b979020f7574e6039691e86d1acd61695ad94768c09d266cdcd8e1d07"
     },
     {
+      "path": "wb-mbla/modern-lv3/CMakeLists.txt",
+      "sha256": "99632b82898e75e819c3abf67538a87c60e78d30de3232701f236c146309c58b"
+    },
+    {
       "path": "wb-mbla/modern-lv3/README.md",
       "sha256": "a51526489a573091996ad02660c8556fe91616ec5560d6efcaae232f659df874"
     },
@@ -710,7 +941,7 @@
     },
     {
       "path": "wb-python/README.md",
-      "sha256": "9f43d3b7f7e9d3fbcbc239261d1a278f62eb8d9d9f0ad973af610a5e2b85cf71"
+      "sha256": "c7e449fc3209a373ab0bb3afdf9843c2ce1da7afea6c094dcb3e9c80ce5ceef5"
     },
     {
       "path": "wb-python/compatibility/managed/README.md",
@@ -719,6 +950,10 @@
     {
       "path": "wb-python/compatibility/v1/README.md",
       "sha256": "ef40c782c2c1157c55a45477a62813ec3cb55ed4b005a1d1eb55dfc0456b1455"
+    },
+    {
+      "path": "wb-python/diagrams/wb-python.mmd",
+      "sha256": "ff7a987ba894327dc30c59a3e91ae04538ecc1a995d5b003073339ec2af8b759"
     },
     {
       "path": "wb-python/docs/AGENT_VISITS.org",
@@ -762,7 +997,7 @@
     },
     {
       "path": "wb-python/docs/SDK.org",
-      "sha256": "cedd5e996ca8f023e4e87641ee801b0f685bf0d722ae50df7f7f88513b90c500"
+      "sha256": "7268fd4e331a9d47794407b9ba23c1d3e6791cdeafbcedc61269cb2e7dc2ade6"
     },
     {
       "path": "wb-python/docs/SECURITY.org",
@@ -773,12 +1008,20 @@
       "sha256": "0798b7b0f82121f50605e7c6f3c491334d5122b19e3f3349cd48002a837d972d"
     },
     {
+      "path": "wb-python/documentation/assets/python-execution.svg",
+      "sha256": "addcb4c6c5c1c6238a8fb25c084b011fe29b6181ff48adac8f4ab226312addf9"
+    },
+    {
       "path": "wb-python/documentation/start-here.md",
       "sha256": "75791e3b2451aa8f6ec9853ec29a6f3dfffac7956978edde8d3e6075e56a744e"
     },
     {
       "path": "wb-studio/README.md",
-      "sha256": "52fbeab08f405109d4778d16fbfddb94479529a65d0ca71a3af51cc2ccc87bf1"
+      "sha256": "ae26f08c502c90883cfa55c29bbccb795ecba5c888f14672c93871db7eb36342"
+    },
+    {
+      "path": "wb-studio/diagrams/wb-studio.mmd",
+      "sha256": "38eff31aeb3d17fd5d5c173e4053635763303c3d02b329c317c423175f0f2103"
     },
     {
       "path": "wb-studio/docs/CONTRACT.org",
@@ -802,12 +1045,20 @@
     {
       "path": "wb-style/README.md",
       "author": "Gunwoo Park project direction; original research scripts/style researcher-authored, third-party attribution retained",
-      "sha256": "9c2343d3c875fb3de74aa56a6a2462bde3f7ff402347a2b3047c2da5c5683477"
+      "sha256": "20812f81f8584d7eecc6f0cfdbad352db1604579bd25d9e39bf48d0fb71dce6e"
     },
     {
       "path": "wb-style/REFERENCES.md",
       "author": "Gunwoo Park project direction; original research scripts/style researcher-authored, third-party attribution retained",
       "sha256": "57721115ce0e74d6e8dc47f510af6f8eb70d874c91addcb1b0f015c2af4ed22c"
+    },
+    {
+      "path": "wb-style/THIRD_PARTY_NOTICES/Matplotlib-3.10.7-LICENSE.txt",
+      "sha256": "5a1a81ea301728c8bba2933da832c0cd62229daf20893a024ab3d53244468dbc"
+    },
+    {
+      "path": "wb-style/diagrams/wb-style.mmd",
+      "sha256": "88443cc7b8316907814132b1427e0767bb5233b0d5a09a54571e26232a02587b"
     },
     {
       "path": "wb-style/docs/STYLE_AND_VALIDATION.org",

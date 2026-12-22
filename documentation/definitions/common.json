@@ -1,0 +1,32 @@
+{
+  "schema": "wb.documentation.definitions.v1",
+  "version": "1.0.0",
+  "modes": [
+    "documentation-only",
+    "evidence-review",
+    "executable-verification"
+  ],
+  "default_mode": "documentation-only",
+  "statuses": [
+    "not-evaluated",
+    "supported-by-existing-evidence",
+    "verified-by-executed-test",
+    "failed",
+    "blocked",
+    "requires-researcher-review"
+  ],
+  "requirements": [
+    "audience",
+    "prerequisites",
+    "scope",
+    "source-version",
+    "evidence-boundary",
+    "known-limits"
+  ],
+  "source_formats": [
+    "markdown",
+    "org",
+    "inert-qmd"
+  ],
+  "authority": "Mode is a task input; templates do not authorize execution, privileged access, publication or scientific acceptance."
+}

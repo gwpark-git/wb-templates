@@ -1,0 +1,50 @@
+{
+  "schema": "wb.documentation.template.v1",
+  "id": "pptx",
+  "version": "1.0.0",
+  "title": "Editable PowerPoint presentation",
+  "definitions": "../../definitions/common.json",
+  "sections": [
+    {
+      "id": "section-1",
+      "title": "Purpose and audience",
+      "required": true
+    },
+    {
+      "id": "section-2",
+      "title": "Problem and context",
+      "required": true
+    },
+    {
+      "id": "section-3",
+      "title": "Working example",
+      "required": true
+    },
+    {
+      "id": "section-4",
+      "title": "Architecture or method",
+      "required": true
+    },
+    {
+      "id": "section-5",
+      "title": "Evidence and limits",
+      "required": true
+    },
+    {
+      "id": "section-6",
+      "title": "Summary and next action",
+      "required": true
+    }
+  ],
+  "outputs": [
+    "revealjs",
+    "pptx"
+  ],
+  "source_format": "markdown",
+  "execution_mode": "task-input",
+  "registry_schemas": {
+    "sources": "../../schemas/source-registry.schema.json",
+    "evidence": "../../schemas/evidence-registry.schema.json",
+    "assets": "../../schemas/asset-registry.schema.json"
+  }
+}

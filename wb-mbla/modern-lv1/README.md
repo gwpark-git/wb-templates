@@ -1,5 +1,7 @@
 # mBLA C++ — Level 1 Modernization
 
+[AI-generated text](#diagram-credit) · Project direction by **Gunwoo Park**
+
 A C++17 template for Gunwoo Park's cross-flow ultrafiltration solver, preserving
 its hollow-fibre concentration-polarization and cake-resistance calculations.
 This standalone edition includes the C++ source, CMake and Make build entry
@@ -86,3 +88,33 @@ and the historical first-order velocity reconstruction used by the frozen fixtur
 comparison uses a separate semi-analytic Python solver for non-cake
 conditions. The Level 2 Python/Numba implementation covers the inner
 cake search.
+
+## How do I check a baseline replay?
+
+Use the declared build and frozen case. Use inlet_velocity_order set to 1 for historical replay and check the saved observables. Compare the output under the declared tolerances.
+
+<!-- wb:diagram mbla-cpp-modern-lv1 -->
+```mermaid
+flowchart TD
+    accTitle: How do I check a baseline replay?
+    n_input["Frozen Level 1 case"]
+    n_same{"Matching solver and inlet convention?"}
+    n_no["Identify the right case first"]
+    n_run["Replay in a fresh directory"]
+    n_compare["Compare with the frozen reference"]
+    n_done["Report deviations and tolerances"]
+    n_input --> n_same
+    n_same -->|No| n_no
+    n_same -->|Yes| n_run
+    n_run --> n_compare
+    n_compare --> n_done
+```
+<!-- /wb:diagram -->
+
+Keep the comparison fixtures unchanged. Later numerical corrections require a separate comparison against their own stated reference.
+
+[Mermaid source](diagrams/mbla-cpp-modern-lv1.mmd)
+
+## Diagram credit
+
+OpenAI Codex (GPT-6) assisted with the English decision guide and drawing on 22 December 2026. Preserve the component license and the notices for any tools you redistribute. GitHub selects its Mermaid renderer.

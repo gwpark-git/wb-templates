@@ -1,20 +1,28 @@
+import {orgPictures,pictureParts} from "./org-workspace/pictures";
 import {OrgTable} from './OrgTable';
 import React, {useEffect, useLayoutEffect, useMemo, useRef, useState} from "react";
 import {extractEquations, makeEquationReference, type Equation} from "./equations";
 import {MathDocumentProvider, MathText} from "./math";
 import type {SafeMathMacros} from "./math-renderer";
-import {headingForLines, parseOrg, type OrgBlock, type OrgHeading} from "./org";
+import {aiQuestion, codeSummary, resultLines, resultLabel, headingForLines, parseOrg, type OrgBlock, type OrgHeading} from "./org";
 import {parseOrgInline, orgLinkKind, type OrgInlineToken} from "./inline";
 import {makeLineReference, makeTextReference, type ReferenceDraft, type SourceLocator} from "./references";
 
 export interface OrgAnnotationRange {lineStart: number; lineEnd: number; heading?: string}
 export interface OrgViewerProps {
   text: string; objectId: string; sourceVersion: string; onSelect?: (draft: ReferenceDraft) => void;
+  /** Omit to keep the ordinary static source presentation. */
+  foldCode?: boolean; foldRevision?: number;
   initialMode?: "rendered" | "source"; className?: string;
   focusLocator?: SourceLocator; focusSourceVersion?: string; macros?: SafeMathMacros;
   onFollowLink?: (target: string) => void;
+  previewAsset?: (target: string) => boolean;
   resolveAsset?: (target: string) => Promise<{url: string; label?: string}>;
   onAnnotate?: (draft: ReferenceDraft) => void;
+  onAsk?: (draft: ReferenceDraft) => void;
+  onSend?: (draft: ReferenceDraft) => void;
+  sendDisabled?: boolean;
+  selectionReset?: number;
   renderAnnotations?: (range: OrgAnnotationRange) => React.ReactNode;
   onSaveSource?: (text: string, version: string) => Promise<void>;
   /** Optional application editor; source identity and Save/CAS stay with this view/caller. */
@@ -80,9 +88,17 @@ function sourcePoint(node: Node, offset: number, root: HTMLElement): number | un
   }
 }
 
-export function OrgViewer({text, objectId, sourceVersion, onSelect, initialMode = "rendered", className = "",
-  focusLocator, focusSourceVersion, macros, onFollowLink, resolveAsset, onAnnotate, renderAnnotations, onSaveSource,renderSourceEditor, saveRef, editorHasSearch, onDirtyChange, onSourceTextChange}: OrgViewerProps) {
+export function OrgViewer({text, objectId, sourceVersion, foldCode, foldRevision, onSelect, initialMode = "rendered", className = "",
+  focusLocator, focusSourceVersion, macros, onFollowLink, previewAsset, resolveAsset, onAnnotate, onAsk, onSend, sendDisabled, selectionReset, renderAnnotations, onSaveSource,renderSourceEditor, saveRef, editorHasSearch, onDirtyChange, onSourceTextChange}: OrgViewerProps) {
   const document = useMemo(() => parseOrg(text), [text]);
+  const pictures = useMemo(() => orgPictures(document), [document]);
+  // A drawing often arrives several subheadings below the request. Reveal
+  // its containing path without opening unrelated branches or archived text.
+  const visiblePictures = useMemo(() => {
+    const lines = [...pictures.values()].flat().filter(p => p.image).map(p => p.lineStart);
+    return lines.filter(n => !document.headings.some(h => h.lineStart < n && h.lineEnd >= n &&
+      (/^COMMENT(?:\s|$)/.test(h.title) || h.tags.some(t => /^(archive|noexport)$/i.test(t)))));
+  }, [document, pictures]);
   const equations = useMemo(() => extractEquations(text), [text]);
   const [mode, setMode] = useState(initialMode), [query, setQuery] = useState("");
   const [selected, setSelected] = useState<LineRange | null>(null), [notice, setNotice] = useState("");
@@ -125,6 +141,8 @@ export function OrgViewer({text, objectId, sourceVersion, onSelect, initialMode 
         .sort((a, b) => +(a.dataset.lineEnd ?? a.dataset.sourceLine ?? 0) - +(a.dataset.sourceLine ?? 0) - (+(b.dataset.lineEnd ?? b.dataset.sourceLine ?? 0) - +(b.dataset.sourceLine ?? 0)))[0];
     }
     if (!target) {setNotice("Reference is unavailable in this source view."); return;}
+    const source = target.querySelector<HTMLDetailsElement>(":scope > details.wb-org-code");
+    if (source) source.open = true;
     for (let ancestor = target.parentElement; ancestor && root.current.contains(ancestor); ancestor = ancestor.parentElement) {
       if (ancestor.tagName === "DETAILS") (ancestor as HTMLDetailsElement).open = true;
     }
@@ -141,9 +159,14 @@ export function OrgViewer({text, objectId, sourceVersion, onSelect, initialMode 
       lastObject.current = objectId; priorVersion.current = sourceVersion;
     }
   }, [objectId, sourceVersion, text, dirty, saving, initialMode]);
+  useLayoutEffect(() => {
+    if (selectionReset === undefined) return;
+    setSelected(null); setSelectionDraft(null); setSelectedEquationId(undefined); anchor.current = null;
+  }, [selectionReset]);
   useEffect(() => {
     if (!focusLocator) return;
     if (focusSourceVersion && focusSourceVersion !== sourceVersion) {setNotice("Reference belongs to another source version."); return;}
+    setSelectionDraft(null);
     setSelectedEquationId("equation_id" in focusLocator ? focusLocator.equation_id || undefined : undefined);
     if ("line_start" in focusLocator && typeof focusLocator.line_start === "number") {
       const end = typeof focusLocator.line_end === "number" ? focusLocator.line_end : focusLocator.line_start;
@@ -184,7 +207,9 @@ export function OrgViewer({text, objectId, sourceVersion, onSelect, initialMode 
     const a = element(selection.anchorNode), b = element(selection.focusNode);
     if (a && b && root.current.contains(a) && root.current.contains(b)) {
       setSelected({start: Math.min(+a.dataset.sourceLine!, +b.dataset.sourceLine!), end: Math.max(+(a.dataset.lineEnd || a.dataset.sourceLine!), +(b.dataset.lineEnd || b.dataset.sourceLine!))});
-      setSelectionDraft(null); setNotice("This rendered range has no exact text mapping. Source-line selection is available; equations use their original TeX.");
+      setSelectionDraft(null); setNotice("This rendered range has no exact text mapping. Source-line selection is available. Equations use their original TeX.");
+    } else if (onAsk || onSend) {
+      setSelected(null); setSelectionDraft(null); setSelectedEquationId(undefined);
     }
   };
   const annotate = (start: number, end: number, equation?: Equation) => {
@@ -222,9 +247,22 @@ export function OrgViewer({text, objectId, sourceVersion, onSelect, initialMode 
   const lineButton = (start: number, end = start) => onSelect ? <button type="button" className="wb-org-line-action"
     aria-label={`Select source lines ${start}${end !== start ? ` through ${end}` : ""}`}
     onClick={event => {event.stopPropagation(); event.preventDefault(); chooseLines(start, end);}}>L{start}{end !== start ? `–${end}` : ""}</button> : null;
-  const commentButton = (start: number, end = start) => onAnnotate ? <button type="button" className="wb-org-comment-action"
+  const passageActions = (start: number, end = start, canSend = true) => {
+    const comment = onAnnotate ? <button type="button" className="wb-org-comment-action"
     aria-label={`Add comment on source lines ${start}${end !== start ? ` through ${end}` : ""}`}
     onClick={event => {event.preventDefault(); event.stopPropagation(); annotate(start, end);}}>Comment</button> : null;
+    if (!onAsk && !(onSend && canSend)) return comment;
+    return <span className="wb-org-passage-actions">{comment}
+      {onSend && canSend && <button type="button" className="wb-org-send" data-wb-send="passage" disabled={sendDisabled}
+        aria-label={`Send source lines ${start}${end !== start ? ` through ${end}` : ""} to AI`}
+        title="Send the source of this passage now, including literal links. No file is attached."
+        onClick={event => {event.preventDefault(); event.stopPropagation(); if(event.detail < 2) onSend(lineDraft(start, end));}}>Send to AI</button>}
+      {onAsk && <button type="button" className="wb-org-ask" data-wb-ask="passage"
+        aria-label={`Ask AI about source lines ${start}${end !== start ? ` through ${end}` : ""}`}
+        title="Preview this passage and ask a question"
+        onClick={event => {event.preventDefault(); event.stopPropagation(); onAsk(lineDraft(start, end));}}>{onSend ? "Preview…" : "Ask AI"}</button>}
+    </span>;
+  };
   const slot = (start: number, end: number, heading?: string) => renderAnnotations?.({lineStart: start, lineEnd: end, heading});
   const textLeaf = (value: string, start: number, end: number, key: number) => <span key={key} data-wb-text-start={start} data-wb-text-end={end}>{value}</span>;
   const inlineTokens = (tokens: OrgInlineToken[]): React.ReactNode => tokens.map((token, index) => {
@@ -237,13 +275,13 @@ export function OrgViewer({text, objectId, sourceVersion, onSelect, initialMode 
       if (kind === "unsupported") return <span key={index} className="wb-org-notice" title="Unsupported or unsafe Org link scheme">{value} [unsupported link]</span>;
       if (!onFollowLink) return <span key={index} className="wb-org-unresolved-link" title="Workspace navigation is not connected">{value}</span>;
       const image = /^file:(?!\/\/).+\.(?:png|jpe?g|gif|webp|svg)$/i.test(token.target!) && !token.children;
-      return <React.Fragment key={index}>{image && resolveAsset ? <OrgAsset target={token.target!} resolve={resolveAsset} onOpen={() => onFollowLink(token.target!)}/> :
+      return <React.Fragment key={index}>{image && resolveAsset && (!previewAsset || previewAsset(token.target!)) ? <OrgAsset target={token.target!} resolve={resolveAsset} onOpen={() => onFollowLink(token.target!)}/> :
         <a className="wb-org-link" href="#" data-org-link={token.target} onClick={event => {event.preventDefault(); event.stopPropagation(); onFollowLink(token.target!);}}>{value}</a>}</React.Fragment>;
     }
     const tag = token.kind === "bold" ? "strong" : token.kind === "italic" ? "em" : token.kind === "underline" ? "u" : token.kind === "strike" ? "s" : "code";
     return React.createElement(tag, {key: index}, value);
   });
-  const richText = (value: string, offset: number) => <MathText text={value} format="org" sourceOffset={offset} onSelectEquation={onSelect || onAnnotate ? chooseEquation : undefined}
+  const richText = (value: string, offset: number) => <MathText text={value} format="org" sourceOffset={offset} onSelectEquation={onSelect || onAnnotate || onAsk || onSend ? chooseEquation : undefined}
     renderText={(plain, start) => inlineTokens(parseOrgInline(plain, start))}/>;
   const renderList = (block: OrgBlock) => {
     type Item = {line: number; indent: number; ordered: boolean; ordinal?: number; text: string; offset: number; children: Item[]};
@@ -271,8 +309,24 @@ export function OrgViewer({text, objectId, sourceVersion, onSelect, initialMode 
   };
   const renderBlock = (block: OrgBlock): React.ReactNode => {
     let content: React.ReactNode;
-    if (block.kind === "source") content = <div><span className="wb-org-language">{block.language} · source only</span><pre><code>{block.body}</code></pre></div>;
-    else if (block.kind === "comment") content = <details className="wb-org-comment"><summary>Org comment · inert source</summary><pre>{block.raw}</pre></details>;
+    const output = resultLines(document, block);
+    const spans = pictures.get(block);
+    if (spans) {
+      const parts=pictureParts((output?.text ?? block.raw).split(/\r\n?|\n/),block.lineStart,spans);
+      const heading=headingForLines(document,block.lineStart,block.lineEnd);
+      if (!parts.length) return <React.Fragment key={block.lineStart}>{slot(block.lineStart,block.lineEnd,heading?.title)}</React.Fragment>;
+      content=<>{parts.map(part=>part.image ?
+        <span key={part.lineStart} className="wb-org-image-preview wb-embedded-figure">
+          <img alt={part.image.alt} src={part.image.src} loading="lazy"
+            onError={e=>{e.currentTarget.alt="Image unavailable. Check the original source.";}}/>
+        </span> : output ? <pre className="wb-org-result" key={part.lineStart}>{part.text}</pre> :
+        <div className="wb-org-prose" key={part.lineStart}>{richText(part.text!,lineOffsets[part.lineStart-1])}</div>)}
+        {output?.pictures.map((line,i)=><div key={i}>{richText(line,lineOffsets[output.start+i-1])}</div>)}</>;
+    } else if (aiQuestion(block)) content = <div className="wb-org-question"><span className="wb-org-language">AI question</span><pre>{block.body}</pre></div>;
+    else if (output) content = <><pre className="wb-org-result">{output.text}</pre>
+      {output.pictures.map((line, i) => <div key={i}>{richText(line, lineOffsets[output.start+i-1])}</div>)}</>;
+    else if (block.kind === "source") content = <div><span className="wb-org-language">{block.language} · source only</span><pre><code>{block.body}</code></pre></div>;
+    else if (block.kind === "comment") content = <details className="wb-org-comment"><summary>{/^# wb-result [a-f0-9]{64}$/.test(block.raw) ? "Result checksum" : "Org comment · inert source"}</summary><pre>{block.raw}</pre></details>;
     else if (block.kind === "quote") content = <blockquote>{richText(block.body || "", lineOffsets[block.lineStart] || block.startOffset)}</blockquote>;
     else if (block.kind === "drawer") content = <details className="wb-org-drawer"><summary>{block.drawerName}</summary><pre>{block.raw}</pre></details>;
     else if (block.kind === "table") {
@@ -280,26 +334,36 @@ export function OrgViewer({text, objectId, sourceVersion, onSelect, initialMode 
       content = <OrgTable key={objectId+':'+sourceVersion+':'+block.lineStart} rows={rows} header={header} renderCell={richText}/>;
     } else if (block.kind === "keyword") {
       const directive = block.raw.match(/^\s*#\+(TITLE|SUBTITLE|CAPTION):\s*(.*)$/i);
-      content = directive ? <div className={`wb-org-${directive[1].toLowerCase()}`}>{richText(directive[2], block.startOffset + block.raw.indexOf(directive[2], block.raw.indexOf(":")))}</div> : <code className="wb-org-keyword">{block.raw}</code>;
+      const result = block.raw.match(/^#\+RESULTS:\s*(.*?)\s*$/i);
+      content = result ? <strong>{resultLabel(document, block.lineStart)}{result[1] && " · " + result[1]}</strong> : directive ? <div className={`wb-org-${directive[1].toLowerCase()}`}>{richText(directive[2], block.startOffset + block.raw.indexOf(directive[2], block.raw.indexOf(":")))}</div> : <code className="wb-org-keyword">{block.raw}</code>;
     } else if (block.kind === "rule") content = <hr/>;
     else if (block.kind === "list") content = renderList(block);
     else content = <div className="wb-org-prose">{richText(block.raw, block.startOffset)}</div>;
     const heading = headingForLines(document, block.lineStart, block.lineEnd);
+    const summary = spans || foldCode === undefined ? null : codeSummary(document, block);
+    const controls = <>{lineButton(block.lineStart, block.lineEnd)}{passageActions(block.lineStart, block.lineEnd, !spans && !["comment", "drawer", "rule"].includes(block.kind))}</>;
     return <React.Fragment key={block.lineStart}><div data-source-line={block.lineStart} data-line-end={block.lineEnd}
       className={`wb-org-block wb-org-${block.kind}${selectedClass(block.lineStart, block.lineEnd)}${searchClass(block.lineStart, block.lineEnd)}`}
       onDoubleClick={event => doubleClick(event, block.lineStart, block.lineEnd)}>
-      {lineButton(block.lineStart, block.lineEnd)}{commentButton(block.lineStart, block.lineEnd)}{content}</div>
+      {summary ? <details className="wb-org-code" open={!foldCode} key={objectId + "/" + foldRevision}
+        data-from={block.startOffset} data-to={block.endOffset}>
+        <summary onDoubleClick={e=>e.stopPropagation()}>{summary.label}</summary>
+        {controls}<pre><code>{block.body}</code></pre>
+      </details> : <>{controls}{content}</>}</div>
       {slot(block.lineStart, block.lineEnd, heading?.title)}</React.Fragment>;
   };
   const renderHeading = (heading: OrgHeading): React.ReactNode => {
     const original = document.lines[heading.lineStart - 1], titleOffset = lineOffsets[heading.lineStart - 1] + Math.max(0, original.indexOf(heading.title));
-    return <details key={heading.lineStart} className={`wb-org-section${selectedClass(heading.lineStart, heading.lineStart)}`} open={heading.level <= 2}
+    // Expose the paired question and return link even at depth three or greater.
+    const dialogue = /^wb-q-[a-f0-9-]{36}$/.test(heading.id) ||
+      heading.blocks.some(b => b.kind === "paragraph" && /^\[\[file:.*\.answer-[a-f0-9-]{36}\.org::#wb-a-/.test(b.raw));
+    return <details key={heading.lineStart} className={`wb-org-section${selectedClass(heading.lineStart, heading.lineStart)}`} open={heading.level <= 2 || dialogue || visiblePictures.some(n => heading.lineStart < n && heading.lineEnd >= n)}
       data-source-line={heading.lineStart} data-line-end={heading.lineEnd} data-heading-id={heading.id}>
       <summary data-source-line={heading.lineStart} data-line-end={heading.lineStart} onDoubleClick={event => doubleClick(event, heading.lineStart, heading.lineStart)}>
         <span className="wb-org-heading" role="heading" aria-level={Math.min(heading.level, 6)}>
           {heading.todo && <span className={`wb-org-todo ${/^(DONE|CANCELLED|CANCELED)$/.test(heading.todo) ? "is-done" : ""}`}>{heading.todo}</span>}
           {richText(heading.title, titleOffset)}{heading.tags.length > 0 && <small className="wb-org-tags">{heading.tags.join(" · ")}</small>}
-        </span>{lineButton(heading.lineStart, heading.lineEnd)}{commentButton(heading.lineStart, heading.lineStart)}</summary>
+        </span>{lineButton(heading.lineStart, heading.lineEnd)}{passageActions(heading.lineStart, heading.lineStart)}</summary>
       <div className="wb-org-section-body">{slot(heading.lineStart, heading.lineStart, heading.title)}{heading.blocks.map(renderBlock)}{heading.children.map(renderHeading)}</div>
     </details>;
   };
@@ -344,6 +408,15 @@ export function OrgViewer({text, objectId, sourceVersion, onSelect, initialMode 
       </>}
       {selected && onSelect && <button type="button" className="wb-org-use-selection" onClick={() => selectionDraft ? onSelect(selectionDraft) : chooseLines(selected.start, selected.end)}>{selectionDraft?.locator && "text_start" in selectionDraft.locator ? "Use selected text" : `Use lines ${selected.start}${selected.end !== selected.start ? `–${selected.end}` : ""}`}</button>}
       {mode === "rendered" && selected && onAnnotate && <button type="button" className="wb-org-add-selection" title="Ctrl/Cmd Alt M" onClick={() => onAnnotate(selectionDraft || lineDraft(selected.start, selected.end))}>Add Comment</button>}
+      {mode === "rendered" && selected && onSend && selectionDraft &&
+        ("text_start" in selectionDraft.locator || "equation_id" in selectionDraft.locator) &&
+        <button type="button" className="wb-org-send" data-wb-send="selection" disabled={sendDisabled}
+          title="Send the selected text or the original TeX now"
+          onClick={event => {if(event.detail < 2) onSend(selectionDraft);}}>Send selection to AI</button>}
+      {mode === "rendered" && selected && onAsk && <button type="button" className="wb-org-ask" data-wb-ask="selection"
+        onClick={() => onAsk(selectionDraft || lineDraft(selected.start, selected.end))}>
+        {selectionDraft && ("text_start" in selectionDraft.locator || "equation_id" in selectionDraft.locator) ? (onSend ? "Preview selection…" : "Ask AI about selection") : `Ask AI about lines ${selected.start}${selected.end !== selected.start ? `–${selected.end}` : ""}`}
+      </button>}
     </div>
     {notice && <p className="wb-org-notice" role="status">{notice}</p>}
     {document.warnings.length > 0 && <details className="wb-org-warnings"><summary>Reader notes ({document.warnings.length})</summary><ul>{document.warnings.map((warning, index) => <li key={index}>{warning}</li>)}</ul></details>}

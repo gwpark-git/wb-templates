@@ -1,0 +1,13 @@
+flowchart TD
+    accTitle: How do I check a baseline replay?
+    n_input["Frozen Level 1 case"]
+    n_same{"Matching solver and inlet convention?"}
+    n_no["Identify the right case first"]
+    n_run["Replay in a fresh directory"]
+    n_compare["Compare with the frozen reference"]
+    n_done["Report deviations and tolerances"]
+    n_input --> n_same
+    n_same -->|No| n_no
+    n_same -->|Yes| n_run
+    n_run --> n_compare
+    n_compare --> n_done

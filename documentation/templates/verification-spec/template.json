@@ -1,0 +1,54 @@
+{
+  "schema": "wb.documentation.template.v1",
+  "id": "verification-spec",
+  "version": "1.0.0",
+  "title": "Verification specification",
+  "definitions": "../../definitions/common.json",
+  "sections": [
+    {
+      "id": "section-1",
+      "title": "Scope and source version",
+      "required": true
+    },
+    {
+      "id": "section-2",
+      "title": "Requirements",
+      "required": true
+    },
+    {
+      "id": "section-3",
+      "title": "Behavior contracts",
+      "required": true
+    },
+    {
+      "id": "section-4",
+      "title": "Test design and independent oracle",
+      "required": true
+    },
+    {
+      "id": "section-5",
+      "title": "Execution authority",
+      "required": true
+    },
+    {
+      "id": "section-6",
+      "title": "Failure and blocking rules",
+      "required": true
+    },
+    {
+      "id": "section-7",
+      "title": "Evidence retention",
+      "required": true
+    }
+  ],
+  "outputs": [
+    "html"
+  ],
+  "source_format": "markdown",
+  "execution_mode": "task-input",
+  "registry_schemas": {
+    "sources": "../../schemas/source-registry.schema.json",
+    "evidence": "../../schemas/evidence-registry.schema.json",
+    "assets": "../../schemas/asset-registry.schema.json"
+  }
+}

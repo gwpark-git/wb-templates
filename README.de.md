@@ -1,10 +1,16 @@
 # wb-templates
 
-[AI-generated text](#ki-einsatz-bei-der-dokumentation)
+[KI-generierter Text](#ki-einsatz-bei-der-dokumentation) · Projektleitung **Gunwoo Park** · wb-templates 0.9.0
+
+**Wie prüfe ich ein Ergebnis?** Wählen Sie die gespeicherte Tabelle mit Einheiten, folgen Sie einem dokumentierten Beispiel oder benennen Sie die Annahmen für eine neue Berechnung. Prüfen Sie vor dem Kopieren die Abhängigkeiten. Verwenden Sie einen neuen Ausgabeordner und bewahren Sie die Quellen auf. Beurteilen Sie die Übertragbarkeit unter den vorgesehenen Bedingungen.
+
+[Abläufe (Englisch)](WORKFLOWS.md) · [Offline lesen (Englisch)](WORKFLOWS.html) · [Neun Terminalbeispiele (Englisch)](SCRIPTS.md) · [Beispiele offline (Englisch)](SCRIPTS.html) · [Daten der Diagramme (Englisch)](diagrams/records.json) · [Auswahl und Diagramm (Englisch)](README.md#where-should-i-start) · [Mermaid-Quelle](diagrams/choose-input.mmd)
+
+**Dokumentation 1.1.0.** [Wählen Sie eine von dreizehn Strukturen (Englisch)](documentation/README.md#use-a-document-structure). Halten Sie vor dem Test das erwartete Ergebnis und den Ablehnungsfall fest. Verwenden Sie später [dieselbe Prüfliste (Englisch)](documentation/docs/VERIFICATION.org#verification-list). Bei einem stabilen Ablauf kann ein Durchlauf mehrere Ergebnisse belegen, wenn jedes einzeln erkennbar ist. Zustimmungen bleiben eigenständige Entscheidungen. Mit `--template documentation` kopieren Sie die Werkzeuge, mit `--template documentation-quarto` das Vergleichsbeispiel.
 
 [Interaktive mBLA-Validierung öffnen](wb-mbla/modern-lv2/tools/profile-explorer.html)
 
-**Sie richten die Workbench ein?** Wählen Sie einmal `wb-templates`. Der geprüfte wb Plugin Installer 0.4.0 findet eine einzelne benachbarte Plugins-Sammlung. Andernfalls geben Sie mit `--plugins /absolute/path` den geprüften Plugins-Ordner an. Die englische Anleitung liegt unter `wb-plugin-installer/references/first-use.org` in Plugins. Mit `minimum` erhalten Sie die wichtigsten Werkzeuge und eine [kurze Übung auf Englisch](ontology/practice.md). Mit `normal` erhalten Sie die reguläre Plugin-Auswahl und die mitgelieferten Vorlagen. Prüfen Sie die Installation zum Schluss mit `doctor`. Für Anwendungen wählen Sie `wb-applications`. Zum Kopieren einer einzelnen Vorlage gilt weiterhin deren Anleitung.
+**Sie richten die Workbench ein?** Wählen Sie einmal `wb-templates`. Der geprüfte wb Plugin Installer 0.5.0 findet eine einzelne benachbarte Plugins-Sammlung. Andernfalls geben Sie mit `--plugins /absolute/path` den geprüften Plugins-Ordner an. Die englische Anleitung liegt unter `wb-plugin-installer/references/first-use.org` in Plugins. Mit `minimum` erhalten Sie die wichtigsten Werkzeuge und eine [kurze Übung auf Englisch](ontology/practice.md). Mit `normal` erhalten Sie die reguläre Plugin-Auswahl und die mitgelieferten Vorlagen. Prüfen Sie die Installation zum Schluss mit `doctor`. Für Anwendungen wählen Sie `wb-applications`. Zum Kopieren einer einzelnen Vorlage gilt weiterhin deren Anleitung.
 
 Wiederverwendbare wissenschaftliche Vorlagen aus **Agentic Workbench (wb)**.
 Kopieren Sie ein kleines, lauffähiges Paket mit seinen Annahmen, Beispielen,
@@ -15,6 +21,8 @@ Tests und Herkunftsnachweisen und passen Sie es an Ihre Fragestellung an.
 [Lizenzumfang](LICENSE_SCOPE.md)
 
 **Von einer gespeicherten Frage ausgehen.** [Ein Notebook zum Lesen aufbereiten](scientific-publishing/docs/NOTEBOOK.org), [eine Gleichung in der Org-Ansicht finden](research-ui/examples/org-workspace/README.md) oder [während einer Berechnung weiterarbeiten](agent-interface/README.md). [Änderungen in 0.8.0](documentation/changes-0.8.0.md) · [Kurze Übungen](methods/README.md). Ausführliche Anleitungen auf Englisch.
+
+**0.9.0 · [research-ui 0.2.6](research-ui/README.md)** · Ein Ergebnis lesen, einen Codeblock einklappen oder eine eingebettete Abbildung prüfen. Die Anwendung steuert Speichern, Ausführung und Nachrichten.
 
 **Auf welche Unterlagen können wir verzichten?** Bedeutet 03/04 den 3. April oder den 4. März? [Interaktives Arbeitsblatt](methods/ontology-decisions/views/report.html), [Folien](methods/ontology-decisions/views/slides.html) und [Beispiel zum Nachvollziehen](methods/ontology-decisions/README.md) sind auf Englisch und offline nutzbar. [Änderungen in 0.7.0](documentation/changes-0.7.0.md)
 
@@ -79,7 +87,7 @@ Gunwoo Park leitet das Projekt. Seine Einführung steht im englischen Original. 
 Die [Funktionsreferenz](documentation/collection-guide/_reference.md)
 verweist für jeden Bereich auf Implementierung, Konfiguration, Eingaben und Prüfungen.
 
-Das installierte SDK gibt das Schema der geprüften Nachricht aus. Zum Lesen eines vorhandenen Ergebnisses brauchen Sie zusätzlich einen konfigurierten Dienst, das gewählte Session Profile und den Thread sowie den Beleg für die ursprüngliche Anfrage. Jupyter, Host-Client und interaktives Studio haben eigene Bereitstellungsverfahren. [SDK-Anleitung](documentation/wb-python-preset.md)
+Das installierte SDK gibt das Schema der geprüften Nachricht aus. Eine freigegebene Lesekopie lässt sich offline öffnen. Zum Abrufen des Belegs für einen verwalteten Auftrag brauchen Sie einen konfigurierten Dienst, das gewählte Session Profile und den Thread sowie den Beleg für die ursprüngliche Anfrage. Jupyter, Host-Client und interaktives Studio haben eigene Bereitstellungsverfahren. [SDK-Anleitung](documentation/wb-python-preset.md)
 
 ## Validierungsbeispiele
 
@@ -93,11 +101,14 @@ Vergleich der Gleichgewichtszustandsgleichung. Gezeigt sind ursprüngliche und w
 
 ## Vorlagen
 
+Die 13 Tabellenzeilen ergeben 15 Exportmöglichkeiten. Neben dem gesamten mBLA-Beispiel können Sie `mbla-cpp-modern-lv1` oder `mbla-cpp-modern-lv2` einzeln kopieren.
+
 | Vorlage | Einstieg | Prüfumfang und Grenzen |
 |---|---|---|
 | [Grafikstile](plot-styles/README.md) | Ein persönlicher Matplotlib-Stil, Farb- und Schwarzweißmodus, Layouts und Legenden | Darstellung und synthetische Beispiele. MIT-Lizenz der Sammlung und Hinweise zu übernommenen Bestandteilen. |
 | [wb-style](wb-style/README.md) | Skriptstil des Forschers und neutrales synthetisches CSV-Beispiel | Importieren Sie `wb_style`. MIT-Lizenz der Sammlung und Hinweise zu übernommenen Bestandteilen. |
 | [CSV-Datenein- und -ausgabe](scientific-io/README.md) | Gezielte Spaltenauswahl und Prüfung auf endliche Zahlenwerte | CSV-Prüfung anhand der Kopfzeile und explizite Auswahl numerischer Daten. |
+| [Dokumentation (Englisch)](documentation/README.md#use-a-document-structure) | Struktur auswählen, Anleitung planen und Entscheidungen mit der Quelle vergleichen. | 1.1.0 mit dreizehn Strukturen. Die Diagrammprüfung benötigt wb-ontology. |
 | [Quarto-Dokumentation](documentation/examples/quarto-comparison/README.md) | Durchgehender Bericht, Präsentation und Anleitung zum Bearbeiten der Quellen | Vergleiche mit synthetischen Daten für physikalische Größen und deren Quellen, mit lokalen Build-Eingaben. |
 | [wb-bd-mc](wb-bd-mc/README.md) | Beispiel für wissenschaftliche Modernisierung mit C++17 und Python | Ausgewählte Prüfungen des ursprünglichen Verhaltens. Die wissenschaftliche Validierung von RPY, SD und Nachbearbeitung steht aus. |
 | [Ontologie](ontology/README.md) | Belege für eine Entscheidung vergleichen oder mit einem anderen Vokabular Archivplätze zählen. | `ontology` 1.0.0 exportieren. Die Berechnung erfordert wb-ontology 0.1.0 aus wb-plugins und Python ab 3.11 unter POSIX. |

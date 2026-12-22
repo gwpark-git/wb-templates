@@ -1,10 +1,16 @@
 # wb-templates
 
-[AI-generated text](#ai-assistance)
+[AI 생성 텍스트](#ai-assistance) · 프로젝트 책임자 **Gunwoo Park** · wb-templates 0.9.0
+
+**어떤 자료로 결과를 확인하나요?** 저장된 표와 단위를 확인하거나, 문서의 예제를 따라 하거나, 새 계산에 필요한 가정을 정합니다. 복사 전에 의존성을 확인하세요. 원본은 보관하고 결과는 새 폴더에 저장합니다. 자료를 다시 쓸 때는 새 조건에서도 근거가 유효한지 확인하세요.
+
+[작업 흐름(영문)](WORKFLOWS.md) · [오프라인 안내서(영문)](WORKFLOWS.html) · [터미널 예시 9개(영문)](SCRIPTS.md) · [오프라인 예시(영문)](SCRIPTS.html) · [도식의 근거 자료(영문)](diagrams/records.json) · [선택 과정과 도식(영문)](README.md#where-should-i-start) · [Mermaid 원본](diagrams/choose-input.mmd)
+
+**Documentation 1.1.0.** [13가지 문서 구조 중 하나를 선택합니다(영문)](documentation/README.md#use-a-document-structure). 검증하기 전에 기대 결과와 거부 조건을 기록합니다. 이후에는 [같은 검증 목록(영문)](documentation/docs/VERIFICATION.org#verification-list)을 사용합니다. 안정된 작업에서는 한 번의 실행으로 각 결과를 구분해 확인할 수 있으면 묶어서 점검합니다. 독립적인 승인은 별도로 확인합니다. `--template documentation`으로 도구를, `--template documentation-quarto`로 비교 예제를 복사합니다.
 
 [mBLA 대화형 검증 열기 (영어)](wb-mbla/modern-lv2/tools/profile-explorer.html)
 
-**Workbench를 설치하시나요?** `wb-templates`를 한 번만 선택하세요. 검토한 wb Plugin Installer 0.4.0이 나란히 둔 Plugins 모음이 하나면 자동으로 찾습니다. 찾지 못하거나 후보가 여러 개면 `--plugins /absolute/path`로 확인한 Plugins 폴더를 지정하세요. Plugins 안의 `wb-plugin-installer/references/first-use.org`에 영문 안내가 있습니다. 필수 도구와 [짧은 실습(영문)](ontology/practice.md)부터 시작하려면 `minimum`, 일반 플러그인 구성과 제공된 템플릿을 준비하려면 `normal`을 선택하세요. 마지막에 `doctor`로 확인합니다. 응용 프로그램까지 필요하면 `wb-applications`를 선택하세요. 개별 템플릿만 복사할 때는 해당 설명서를 따르면 됩니다.
+**Workbench를 설치하시나요?** `wb-templates`를 한 번만 선택하세요. 검토한 wb Plugin Installer 0.5.0이 나란히 둔 Plugins 모음이 하나면 자동으로 찾습니다. 찾지 못하거나 후보가 여러 개면 `--plugins /absolute/path`로 확인한 Plugins 폴더를 지정하세요. Plugins 안의 `wb-plugin-installer/references/first-use.org`에 영문 안내가 있습니다. 필수 도구와 [짧은 실습(영문)](ontology/practice.md)부터 시작하려면 `minimum`, 일반 플러그인 구성과 제공된 템플릿을 준비하려면 `normal`을 선택하세요. 마지막에 `doctor`로 확인합니다. 응용 프로그램까지 필요하면 `wb-applications`를 선택하세요. 개별 템플릿만 복사할 때는 해당 설명서를 따르면 됩니다.
 
 **Agentic Workbench(wb)**의 재사용 과학 템플릿입니다.
 전제, 예제, 테스트, 출처를 갖춘 작은 과학 도구를 복사한 뒤,
@@ -14,6 +20,8 @@
 [라이선스 범위 — 영어](LICENSE_SCOPE.md)
 
 **저장한 질문에서 시작해 보세요.** [노트북을 읽기용 문서로 만들거나](scientific-publishing/docs/NOTEBOOK.org), [Org 화면에서 식의 원문을 찾고](research-ui/examples/org-workspace/README.md), [계산을 기다리는 동안 다른 작업을 이어갈 수 있습니다](agent-interface/README.md). [0.8.0 변경 사항](documentation/changes-0.8.0.md) · [짧은 실습](methods/README.md). 상세 안내는 영어입니다.
+
+**0.9.0 · [research-ui 0.2.6](research-ui/README.md)** · 저장된 결과와 내장 그림을 읽고 코드 블록을 접을 수 있습니다. 저장, 실행, 메시지 전송은 각 앱이 담당합니다.
 
 **어떤 기록을 빼도 될까요?** 03/04는 4월 3일일까요, 3월 4일일까요? [오프라인 실습](methods/ontology-decisions/views/report.html) · [요약 슬라이드](methods/ontology-decisions/views/slides.html) · [표로 따라 해 보기](methods/ontology-decisions/README.md) · [0.7.0 변경 사항](documentation/changes-0.7.0.md). 상세 자료는 영어입니다.
 
@@ -72,11 +80,14 @@ mBLA 회귀 검증. 저장된 CASE2 기준 조건은 공칭 TMP 1.15 kPa, b = 1�
 
 ## 템플릿
 
+표의 13개 항목에서 15가지 복사 대상을 선택할 수 있습니다. mBLA 전체 외에 `mbla-cpp-modern-lv1`과 `mbla-cpp-modern-lv2`를 개별적으로 복사할 수 있습니다.
+
 | 템플릿 | 사용할 수 있는 출발점 | 검증 범위와 경계 |
 |---|---|---|
 | [플롯 스타일 — 영어](plot-styles/README.md) | 공통 personal 스타일, 흑백, 컬러 모드, 패널, 범례 예제 | 표현과 합성 예제. 컬렉션 MIT 및 외부 출처 고지. |
 | [wb-style — 영어](wb-style/README.md) | 연구자 원본 script 기반 스타일과 중립적인 합성 CSV 예제 | `wb_style` import. 컬렉션 MIT 및 외부 출처 고지. |
 | [CSV 데이터 I/O — 영어](scientific-io/README.md) | 명시적 열 선택과 유한 수치 검증 | 헤더를 검사하고 명시한 수치 열을 읽습니다. |
+| [문서 작성 도구(영문)](documentation/README.md#use-a-document-structure) | 문서 형식 선택, 안내서 설계, 도식과 원본 대조 | 1.1.0에서 13가지 문서 구조를 제공합니다. 도식 검증에는 wb-ontology가 따로 필요합니다. |
 | [Quarto 문서 — 영어](documentation/examples/quarto-comparison/README.md) | 연속형 보고서, 슬라이드 및 소스 편집 안내 | 물리량과 코드 비교 합성 예제 및 로컬 빌드 입력. |
 | [wb-bd-mc (영어)](wb-bd-mc/README.md) | C++17/Python 과학 코드 현대화 예제 | 원본 기능 일부를 검사했습니다. RPY, SD, 후처리의 과학적 검증은 남아 있습니다. |
 | [온톨로지 — 영어](ontology/README.md) | 판단의 근거를 비교하거나 다른 개념 체계로 보관 공간을 집계합니다. | `ontology` 1.0.0을 복사합니다. 직접 계산하려면 wb-plugins의 wb-ontology 0.1.0과 POSIX 환경의 Python 3.11 이상이 필요합니다. |
@@ -101,7 +112,7 @@ CASE2 (`b = 1`, 공칭 TMP 1.15 kPa)에서 바로 열립니다. 축방향 200개
 `y/δ_CP`가 표시됩니다. Level 3 제공자 예제를 빌드할 때는 같은 mBLA
 패키지에 Level 2 솔버를 함께 둡니다.
 
-SDK가 반환한 요청 스키마를 확인한 후 실제 작업이 필요할 때 해당 기능을 설정합니다. 기존 결과를 읽으려면 담당 서비스, 선택한 Session Profile과 Thread, 기존 작업의 영수증이 필요합니다. Jupyter, Host Client 또는 대화형 Studio에는 별도의 배포가 필요합니다. [SDK 사용 안내 — 영어](documentation/wb-python-preset.md)
+SDK가 반환한 요청 스키마를 확인한 후 실제 작업이 필요할 때 해당 기능을 설정합니다. 열람이 허용된 저장본은 오프라인으로 읽을 수 있습니다. 관리형 요청의 처리 결과를 다시 조회하려면 담당 서비스, 선택한 Session Profile과 Thread, 기존 작업의 영수증이 필요합니다. Jupyter, Host Client 또는 대화형 Studio에는 별도의 배포가 필요합니다. [SDK 사용 안내 — 영어](documentation/wb-python-preset.md)
 
 [BD–MC Carnahan–Starling 예제 — 영어](examples/bdmc-eos/README.md)에서 soft-repulsive BD와
 hard-sphere MC의 결과 CSV와 PDF, PNG 및 샘플링 범위를 확인할 수 있습니다.

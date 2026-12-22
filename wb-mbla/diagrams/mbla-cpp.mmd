@@ -1,0 +1,17 @@
+flowchart TD
+    accTitle: Which mBLA level should I open?
+    n_ask["Calculation goal"]
+    n_level{"Which capability?"}
+    n_lone["Level 1 portable replay"]
+    n_ltwo["Level 2 numerical organization"]
+    n_lthree["Select a Level 3 transport provider"]
+    n_ok{"Within its supported range?"}
+    n_no["Revisit the closure and test domain"]
+    n_done["Compare against the Level 2 reference"]
+    n_ask --> n_level
+    n_level -->|Replay| n_lone
+    n_level -->|Inspect| n_ltwo
+    n_level -->|Compose| n_lthree
+    n_lthree --> n_ok
+    n_ok -->|No| n_no
+    n_ok -->|Yes| n_done

@@ -1,0 +1,54 @@
+{
+  "schema": "wb.documentation.template.v1",
+  "id": "architecture",
+  "version": "1.0.0",
+  "title": "Architecture",
+  "definitions": "../../definitions/common.json",
+  "sections": [
+    {
+      "id": "section-1",
+      "title": "Context and goals",
+      "required": true
+    },
+    {
+      "id": "section-2",
+      "title": "System boundaries",
+      "required": true
+    },
+    {
+      "id": "section-3",
+      "title": "Components and responsibilities",
+      "required": true
+    },
+    {
+      "id": "section-4",
+      "title": "Data and control flow",
+      "required": true
+    },
+    {
+      "id": "section-5",
+      "title": "Decisions and alternatives",
+      "required": true
+    },
+    {
+      "id": "section-6",
+      "title": "Extension invariants",
+      "required": true
+    },
+    {
+      "id": "section-7",
+      "title": "Limits",
+      "required": true
+    }
+  ],
+  "outputs": [
+    "html"
+  ],
+  "source_format": "markdown",
+  "execution_mode": "task-input",
+  "registry_schemas": {
+    "sources": "../../schemas/source-registry.schema.json",
+    "evidence": "../../schemas/evidence-registry.schema.json",
+    "assets": "../../schemas/asset-registry.schema.json"
+  }
+}

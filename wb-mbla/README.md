@@ -1,5 +1,7 @@
 # mBLA C++
 
+[AI-generated text](#diagram-credit) · Project direction by **Gunwoo Park**
+
 [Open mBLA interactive validation](modern-lv2/tools/profile-explorer.html)
 
 Select a recorded case to compare the archive, Level 1 and Level 2
@@ -117,3 +119,37 @@ and the historical first-order velocity reconstruction used by the frozen fixtur
 comparison uses a separate semi-analytic Python solver for non-cake
 conditions. The Level 2 Python/Numba implementation covers the inner
 cake search.
+
+## Which mBLA level should I open?
+
+Choose Level 1 to reproduce the portable baseline, Level 2 to inspect the solver organization or Level 3 to connect a transport provider through the Level 2 case driver.
+
+<!-- wb:diagram mbla-cpp -->
+```mermaid
+flowchart TD
+    accTitle: Which mBLA level should I open?
+    n_ask["Calculation goal"]
+    n_level{"Which capability?"}
+    n_lone["Level 1 portable replay"]
+    n_ltwo["Level 2 numerical organization"]
+    n_lthree["Select a Level 3 transport provider"]
+    n_ok{"Within its supported range?"}
+    n_no["Revisit the closure and test domain"]
+    n_done["Compare against the Level 2 reference"]
+    n_ask --> n_level
+    n_level -->|Replay| n_lone
+    n_level -->|Inspect| n_ltwo
+    n_level -->|Compose| n_lthree
+    n_lthree --> n_ok
+    n_ok -->|No| n_no
+    n_ok -->|Yes| n_done
+```
+<!-- /wb:diagram -->
+
+This example uses the published parent a49049c. Use the evidence for the selected numerical convention and physical regime. A comparison in a local equilibrium example cannot validate a new transport law or a cake regime.
+
+[Mermaid source](diagrams/mbla-cpp.mmd)
+
+## Diagram credit
+
+OpenAI Codex (GPT-6) assisted with the English decision guide and drawing on 22 December 2026. Preserve the component license and the notices for any tools you redistribute. GitHub selects its Mermaid renderer.

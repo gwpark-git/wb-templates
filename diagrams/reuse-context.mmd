@@ -1,0 +1,15 @@
+flowchart TD
+    accTitle: Can a selected passage leave its source?
+    n_r["Selected passage and source revision"]
+    n_same{"Is the source still current?"}
+    n_no["Reopen and select the intended text"]
+    n_preview["Review the exact passage and recipient"]
+    n_grant{"May the application send it there?"}
+    n_stop["Retain the local selection"]
+    n_yes["Pass the approved slice to the application"]
+    n_r --> n_same
+    n_same -->|No| n_no
+    n_same -->|Yes| n_preview
+    n_preview --> n_grant
+    n_grant -->|No| n_stop
+    n_grant -->|Yes| n_yes

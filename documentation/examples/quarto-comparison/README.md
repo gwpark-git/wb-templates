@@ -128,3 +128,31 @@ wb-templates repository: <https://github.com/gwpark-git/wb-templates>
 OpenAI Codex assisted with documentation drafting and editing under Gunwoo
 Park's direction. Publication uses wb-plugins Publication Support and
 User-in-Loop Review.
+
+## How can I check the report and slides together?
+
+Copy the comparison example with its data and notices. Make a change in the copy and render to a fresh directory. Compare one value in both outputs with the supplied CSV.
+
+<!-- wb:diagram documentation-quarto -->
+```mermaid
+flowchart TD
+    accTitle: How can I check the report and slides together?
+    n_reader["Reader comparing two formats"]
+    n_pick["Copy the example and choose a new directory"]
+    n_source["Local assets, CSV, Python and Quarto"]
+    n_ok{"Is the renderer ready and the output new?"}
+    n_no["Check prerequisites and destination"]
+    n_show["Build the report and slides together"]
+    n_done["Check one value against the source in both"]
+    n_reader --> n_pick
+    n_pick --> n_source
+    n_source --> n_ok
+    n_ok -->|No| n_no
+    n_ok -->|Yes| n_show
+    n_show --> n_done
+```
+<!-- /wb:diagram -->
+
+Keep the local assets and notices together. These synthetic examples teach report preparation. A successful build alone cannot verify a scientific result.
+
+[Mermaid source](diagrams/documentation-quarto.mmd) · [Diagram provenance](#ai-assistance)

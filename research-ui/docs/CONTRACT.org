@@ -1,5 +1,5 @@
 #+title: Research UI — inert reading, mathematical notation and source-bound context
-#+date: 2026-12-14
+#+date: 2026-12-18
 #+language: en
 
 * Ownership and inspected source
@@ -284,8 +284,12 @@ paths under its own policy. Omit the resolver for a text-only edition.
 PNG data URLs. Decode and re-encode selected local images in the host
 before release to the renderer. The limits are 24 images and 30 million
 data URL characters in total. Check the returned omission notes.
-=ARCHIVE=, =COMMENT= and =noexport= subtrees are omitted. Source and author visibility
-default to off. This is a reading copy, not a private-data detector.
+=ARCHIVE=, =COMMENT= and =noexport= subtrees are omitted. Source, author
+and AI question visibility default to off. For a plan with =questions=,
+an explicit =questions: true= includes complete AI block bodies as escaped
+text. Including ordinary code does not include questions. Fixed-width
+results remain visible, including the AI response label when its question
+is omitted. A response may repeat private information.
 Review prose, diagrams and link destinations before sharing.
 
 [[file:../src/org-workspace/print-dialog.d.ts][showExport]] owns preview and invalidation. The preview uses an isolated
@@ -305,3 +309,215 @@ against the public declarations. Run the [[file:../tests/org-workspace.test.ts][
 alongside parser, math, selection, frame and safety cases. Check independent
 browser and application workflows after any dialog or focus change. A
 synthetic browser check cannot establish filesystem or deployment rights.
+
+* Optional Org research tools
+:PROPERTIES:
+:CUSTOM_ID: org-research
+:END:
+
+Project direction by Gunwoo Park. [[file:../provenance.json][AI-generated text and edition details]].
+Version 0.2.1 introduced [[file:../src/org-workspace/research.d.ts][org-research]] beside the [[#org-workspace][reading workspace]].
+Import individual functions from =@wb/research-ui/org-research=.
+A host can adopt text planning without adding a browser, a kernel or a
+provider. The separate toolbar and template forms need a DOM. The
+calibration example continues to use the smaller reading surface.
+
+** Plan one edit
+
+Pass LF text and an editor offset measured in UTF-16 units to
+[[file:../src/org-workspace/authoring.js][treeAt]]. The section body stops at its first child. The subtree includes
+all descendants up to the next peer or ancestor. An edit plan gives a
+half-open replacement range, inserted text and final cursor. Apply it
+only if the exact document and text still match. These offsets differ
+from the Unicode positions in a passage reference.
+
+For example, the following builds a child of Sample before Next.
+Use the editor's undo transaction for the replacement.
+
+#+begin_src js :eval never
+import {templatePlan} from "@wb/research-ui/org-research";
+const source = "* Sample\nA difference.\n* Next\n";
+const plan = templatePlan(source, source.indexOf("difference"), {
+  kind: "question", title: "Slope", body: "Which point gives this slope?"
+});
+const preview = source.slice(0, plan.from) + plan.insert + source.slice(plan.to);
+#+end_src
+
+The [[file:../src/org-workspace/toolbar.js][strip]] emits action keys. Supply explicit callbacks for file, network,
+editor and kernel actions. Missing metadata goes at the top. A child or
+peer follows the current branch. A block follows its enclosing block.
+Preserve existing metadata, affiliation lines and selected text. Preview
+the local date and author before storing them. A question is text until
+the host obtains separate consent to send.
+
+** Plan an Org block
+:PROPERTIES:
+:CUSTOM_ID: org-blocks
+:END:
+
+Version 0.2.4 adds [[file:../src/org-workspace/blocks.js][structural edits]] and [[file:../tests/blocks.test.ts][bounded examples]]. The
+third argument to =researchBar(invoke, allowSend, allowBlocks)= enables
+block actions. Its default keeps the earlier form-based strip. Supply
+the current =block= kind, selection, viewer and busy state. A host that
+enables block actions must implement insertion, explicit execution,
+manual review, history and the cursor and permission checks below.
+
+| Plan or observation | Responsibility |
+|---------------------+----------------|
+| =structurePlan= | Expand a short form on its own line, wrap a plain region or insert at a safe boundary. Supply one LF buffer and UTF-16 offsets. Apply one undoable edit and put point inside it. |
+| =headingPlan= | Continue an ordinary heading or list, or create a peer after the subtree. Keep linked passages and managed results together. |
+| =blockLocation= and =blockFold= | Locate an input or a foldable unit. Neither check permits sending or execution. |
+| =bindBlock= | Check one complete special AI block or Python source, its optional unique name and any attached result. Record the input, previous output and the original start. |
+| =moveBlock= and =matchBlock= | Map that start through each editor change. Reparse and compare the entire unit before using a result. Changes inside the unit invalidate the match. Do not search for an identical copy. |
+| =resultPlan= | Return fixed-width text, inert control syntax, optional relative PNG links and the result digest. Keep the unmodified answer available through the host. |
+
+The browser host owns the lifetime of a live request, explicit user
+intent, authorization, recipient and operation identity. Recheck after
+asynchronous work. Serialize edits to the same buffer, preserve point
+and selection, and keep a failed or stale return available for review.
+Do not start a request from a read, fold, recovery or export.
+An Emacs reader can recognize a special block, fixed-width reply, source
+and link without providing an execution mechanism for AI.
+
+** Display an embedded figure
+:PROPERTIES:
+:CUSTOM_ID: org-images
+:END:
+
+Version 0.2.6 adds [[file:../src/org-workspace/pictures.ts][a bounded picture reader]]. Use =orgPictures= on the
+current parsed edition and =answerPictures= for one literal reply.
+=pictureParts= returns the remaining prose with one-based source lines
+and a visual for each accepted image. One unique definition resolves
+a Markdown reference in the same section or reply. Draw a standalone
+inline image, a plain SVG, or an SVG in an XML or SVG block. Treat a
+fixed AI result as one answer. Ignore ordinary code, prompts, drawers,
+comments, incomplete sources and cross-section matches. Never infer
+consent to fetch, write, send or evaluate from this view.
+
+A browser XML parser checks static geometry, labels and local paint
+or marker references. A use can refer to one leaf shape. No style,
+script, external resource, entity declaration or arbitrary element
+qualifies. The sink is an isolated image. In a runtime without a DOM,
+retain SVG as text. Bound the input to 600,000 UTF-16 units, 14,000
+lines and the image plan to 24 figures, 24 million pixels and 2.4
+million encoded characters. Individual images have an upper bound
+of 4,096 pixels on either side and six million pixels overall.
+The embedded PNG reader checks dimensions and framing. The browser
+must still decode the image.
+
+For reading copies call =preparePictures(handle)= on an export plan
+with embedded figures. Await completion before =printHTML=. The
+[[file:../src/org-workspace/print-dialog.js][shared print dialog]] does this automatically. Only a new PNG enters
+the reading copy. Local file references still require separate
+selection. Keep exact source and original copy paths available. Run
+the [[file:../tests/pictures.test.ts][line and boundary tests]] and exercise browser decoding, renderer
+exclusions, visible selection and offline print with the host.
+
+** Show a source header and its results
+:PROPERTIES:
+:CUSTOM_ID: org-fold-code
+:END:
+
+Version 0.2.5 adds =codeSummary=, =codeRanges=, =figureLink= and
+=managedFigure= to [[file:../src/org-workspace/tools.d.ts][org-tools]]. Use the exact parsed edition. A range uses
+UTF-16 offsets from the end of the source header to the end of its
+closing delimiter. Only a complete, nonempty source block qualifies.
+AI prompts, prose, linked comments and output are separate. Do not
+infer execution eligibility from a display range.
+
+Give the [[file:../src/OrgViewer.tsx][viewer]] a boolean =foldCode= for a native disclosure and
+increment =foldRevision= to reapply a bulk choice. An unchanged rendered
+block retains its local disclosure through an ordinary refresh. Source
+search reveals a matched block. Omitting the option preserves static
+rendering. Pass a fourth true argument to =researchBar= only when the
+host handles =fold-code= and =show-code=. Host shortcuts and browser
+preferences remain outside the parser. A host that offers direct
+sending checks the requested offsets against its hidden ranges.
+
+Only a literal relative generated PNG name with a lowercase hexadecimal
+UUID and an index from 1 through 8 is a managed figure. Read that
+basename alone for compatibility or under =figures/=. A new Jupyter
+write always uses the latter. Keep captions and ordinary file links
+under the host's normal navigation and export rules. The pure package
+has no filesystem capability. See [[file:../tests/folding.test.ts][range and replacement tests]].
+
+** Bind a discussion
+
+Pass a simple Org basename, the source and either the exact companion
+text or null to [[file:../src/org-workspace/annotations.js][inspectNotes]]. Supply SHA-256 over UTF-8. Use =editNote=
+with a unique 16–32 digit lowercase hexadecimal key and a one-based
+line, or an existing key for a status change. Readers also recognize
+legacy 8–15 digit keys. One prose line has one discussion. The native
+target and C-number link sit at its end. For an equation, source, table,
+list or quotation the standalone marker follows the intact block.
+The companion is a sibling named after the stem with =.notes.org=.
+Its heading contains TODO or DONE, a unique custom ID, the source
+digest and a relative return link. Replies are literal text and reopen
+the thread. The format admits 200 discussions, 64 messages per discussion
+and 4,096 UTF-16 units per message, subject to a 512,000-unit file limit.
+
+[[file:../src/org-workspace/attachments.js][Group a managed result]] with its source and marker. The hash for a
+discussion covers the original block or prose line before its marker.
+Validate any intervening generated result separately. A verified rerun
+can change that output. A new block template goes after the complete
+group. A stale passage, a broken pair, a foreign intervening result or
+an edited result requires review. Keep the two editions, never infer a
+replacement from line numbers alone. The older downloadable JSON notes
+retain their independent selection and edition checks.
+
+** Ask about a passage
+:PROPERTIES:
+:CUSTOM_ID: passage-questions
+:END:
+
+Version 0.2.3 keeps the preview callbacks and adds a separate immediate
+action. For =OrgViewer= supply =onAsk= for composition and =onSend= for
+submission. For the [[file:../src/org-workspace/OrgReader.tsx][workspace reader]] use =host.ask(snapshot, target)= and
+=host.send(snapshot, target)=. Only the callbacks a host supplies are
+available. An older host that supplies =ask= alone still offers a
+preview. Pass =true= as the second argument to =researchBar= only if
+the host implements the immediate =send= command for a single visible
+selection. Set =sending= while a submission is being prepared or checked.
+
+A target contains the half-open UTF-16 range =from= through =to= in
+the exact LF snapshot. Check version, object, source and locator before
+converting Unicode positions. An equation includes its original delimiters.
+Keep the existing 16 KiB note quote limit. Check the complete outgoing
+message against the host transport limit separately. A rendered highlight
+without precise source positions offers a labelled line preview. The
+line action exposes the source range separately. A heading action covers
+one heading line. A changed =selectionReset= clears the old selection.
+
+| Kind | Immediate action | Optional preview |
+|------+------------------+------------------|
+| passage | Send only the selected source or passage as the question. Use =viewerExcerpt= to omit managed discussion suffixes. | Offer the passage as context for a separate question. |
+| draft | Use the draft body as the question and its passage as context. | Edit a copy. Preserve the draft on both routes. |
+| note | Quote the chosen kept or imported comment with its passage. | Keep that quoted evidence separate from editable instructions. |
+| linked | Check body, key, index and companion revision. Quote only that message with its passage. | Recheck the same inputs before sending a composed question. |
+
+The host owns recipient selection, authorization, transport, result checking
+and manual placement. A direct button is the sending gesture. Mere selection,
+typing, a displayed preview or an existing message cannot trigger it.
+No callback follows a file link on behalf of the model. Recheck the
+first selected position and original edition before applying a response.
+Preserve copy access if placement fails. The discussion format and content
+hash are unchanged. Only a verified projection has a =passage= property.
+
+** Return text or figures
+
+[[file:../src/org-workspace/returns.js][answerPlan]] binds one operation to one request. It returns a child
+branch and optionally a sibling document with a reciprocal link. The
+automatic choice uses a file above 4,800 UTF-16 units or 90 lines.
+Recognized headings are nested relative to the response. Code fences
+become source blocks with evaluation and tangling disabled. Check
+the original when syntax falls outside this subset. The conversion
+is an editing aid. Treat all generated material as untrusted input.
+
+=pythonAt= checks an explicit, complete Python block. A host must still
+obtain execution consent. =resultPlan= accepts text and validated figure
+names. Replacing a prior result needs the same name, supported structure
+and a matching result digest. Authorization, safe byte handling, saving a
+new file before changing the source, readback and partial-write recovery
+belong to the host. A digest detects a change and establishes no authority.
+Use the [[file:../tests/research.test.ts][research tests]] to check both placement orders, nested replies, neutral
+code, stale edits, missing links and altered results.

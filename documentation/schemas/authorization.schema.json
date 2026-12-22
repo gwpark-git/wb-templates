@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "$id": "wb.documentation.authorization.v1",
+  "required": [
+    "schema",
+    "task_id",
+    "mode",
+    "recipe_id",
+    "authorized",
+    "runner",
+    "source_pins",
+    "privileges"
+  ],
+  "properties": {
+    "schema": {
+      "const": "wb.documentation.authorization.v1"
+    },
+    "task_id": {
+      "type": "string"
+    },
+    "mode": {
+      "const": "executable-verification"
+    },
+    "recipe_id": {
+      "const": "studio-session-org"
+    },
+    "authorized": {
+      "const": true
+    },
+    "runner": {
+      "type": "object",
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "source_pins": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "sha256"
+        ],
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "role": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "privileges": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "boolean"
+      }
+    }
+  }
+}

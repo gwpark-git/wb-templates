@@ -1,0 +1,16 @@
+#+title: Review a chart
+* Access
+:PROPERTIES:
+:CUSTOM_ID: access
+:END:
+Use these actions in a read-only teaching copy.
+** Open
+:PROPERTIES:
+:CUSTOM_ID: open
+:END:
+Read the saved chart.
+** Save
+:PROPERTIES:
+:CUSTOM_ID: save
+:END:
+Save the edited chart in the same folder.

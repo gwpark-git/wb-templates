@@ -1,0 +1,37 @@
+{
+  "schema": "wb.impact-input.v1",
+  "scope": {
+    "project": "sample",
+    "profile": "teaching",
+    "principal": "editor",
+    "audience": "internal",
+    "grant": "local-copy"
+  },
+  "inventory_owner": "editor",
+  "facts": {},
+  "holds": {},
+  "features": {
+    "access": {
+      "controls": [],
+      "sections": [
+        "guide.org#access"
+      ]
+    },
+    "open": {
+      "controls": [
+        "Open"
+      ],
+      "sections": [
+        "guide.org#open"
+      ]
+    },
+    "save": {
+      "controls": [
+        "Save"
+      ],
+      "sections": [
+        "guide.org#save"
+      ]
+    }
+  }
+}

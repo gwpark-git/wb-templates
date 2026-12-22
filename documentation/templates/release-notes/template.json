@@ -1,0 +1,49 @@
+{
+  "schema": "wb.documentation.template.v1",
+  "id": "release-notes",
+  "version": "1.0.0",
+  "title": "Release notes",
+  "definitions": "../../definitions/common.json",
+  "sections": [
+    {
+      "id": "section-1",
+      "title": "Release identity",
+      "required": true
+    },
+    {
+      "id": "section-2",
+      "title": "Changed behavior",
+      "required": true
+    },
+    {
+      "id": "section-3",
+      "title": "Compatibility and migration",
+      "required": true
+    },
+    {
+      "id": "section-4",
+      "title": "Fixes",
+      "required": true
+    },
+    {
+      "id": "section-5",
+      "title": "Validation evidence",
+      "required": true
+    },
+    {
+      "id": "section-6",
+      "title": "Known issues",
+      "required": true
+    }
+  ],
+  "outputs": [
+    "html"
+  ],
+  "source_format": "markdown",
+  "execution_mode": "task-input",
+  "registry_schemas": {
+    "sources": "../../schemas/source-registry.schema.json",
+    "evidence": "../../schemas/evidence-registry.schema.json",
+    "assets": "../../schemas/asset-registry.schema.json"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "schema": "wb.documentation.template.v1",
+  "id": "verification-report",
+  "version": "1.0.0",
+  "title": "Verification report",
+  "definitions": "../../definitions/common.json",
+  "sections": [
+    {
+      "id": "section-1",
+      "title": "Scope and source version",
+      "required": true
+    },
+    {
+      "id": "section-2",
+      "title": "Publication QA",
+      "required": true
+    },
+    {
+      "id": "section-3",
+      "title": "Requirement-to-test traceability",
+      "required": true
+    },
+    {
+      "id": "section-4",
+      "title": "Executed results",
+      "required": true
+    },
+    {
+      "id": "section-5",
+      "title": "Existing evidence",
+      "required": true
+    },
+    {
+      "id": "section-6",
+      "title": "Failures and blocked scenarios",
+      "required": true
+    },
+    {
+      "id": "section-7",
+      "title": "Researcher review",
+      "required": true
+    },
+    {
+      "id": "section-8",
+      "title": "Limitations",
+      "required": true
+    }
+  ],
+  "outputs": [
+    "html"
+  ],
+  "source_format": "markdown",
+  "execution_mode": "task-input",
+  "registry_schemas": {
+    "sources": "../../schemas/source-registry.schema.json",
+    "evidence": "../../schemas/evidence-registry.schema.json",
+    "assets": "../../schemas/asset-registry.schema.json"
+  }
+}

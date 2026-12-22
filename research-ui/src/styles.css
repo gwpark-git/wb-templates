@@ -43,6 +43,24 @@
 .wb-org blockquote { margin:.4rem 0; padding:.3rem .8rem; border-left:2px solid var(--wb-line); }
 .wb-org-comment { color:var(--wb-muted); font-size:.8rem; }
 .wb-org-comment>summary { cursor:pointer; }
+.wb-org .wb-org-question pre,.wb-org pre.wb-org-result { border-left:3px solid var(--wb-accent,#087967); margin:4px 0; padding:8px 14px; }
+.wb-org .wb-org-question pre { font-family:inherit; font-size:inherit; }
+.wb-org pre.wb-org-result { border-color:#b78f4e; }
+.wb-org-passage-actions { float:right; display:inline-flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; max-width:100%; gap:4px; padding-left:6px; opacity:0; user-select:none; white-space:nowrap; }
+.wb-org-block:is(:hover,:focus-within)>.wb-org-passage-actions,.wb-org-section>summary:is(:hover,:focus-within)>.wb-org-passage-actions { opacity:1; }
+.wb-org-passage-actions .wb-org-comment-action { float:none; opacity:1; }
+.wb-org .wb-org-passage-actions button { padding:2px 6px; font-size:.75rem!important; line-height:1.4; }
+.wb-org button.wb-org-ask { color:var(--wb-accent); border-color:var(--wb-line); font-weight:600; }
+.wb-org button.wb-org-ask:enabled:is(:hover,:focus-visible) { color:white; background:var(--wb-accent); }
+.wb-org button.wb-org-send { color:white; background:#086b61; border:1px solid #086b61; font-weight:600; }
+.wb-org button.wb-org-send:enabled:is(:hover,:focus-visible) { color:white; background:#054e46; }
+.wb-org button.wb-org-send:disabled { opacity:.55; cursor:default; }
+@media (hover:none),(max-width:700px) { .wb-org-passage-actions { opacity:1; } }
+@media (max-width:700px) {
+  .wb-org-block>.wb-org-passage-actions:has(.wb-org-send) { float:none; display:flex; padding:0 4px 5px 0; }
+  .wb-org-section>summary:has(.wb-org-send) { flex-wrap:wrap; gap:4px; }
+  .wb-org-section>summary>.wb-org-passage-actions:has(.wb-org-send) { flex-basis:100%; }
+}
 .wb-org-comment-action { float:right; font-size:.75rem!important; color:var(--wb-muted)!important; opacity:0; }
 .wb-org-block:hover>.wb-org-comment-action,.wb-org-block:focus-within>.wb-org-comment-action,.wb-org-section>summary:hover>.wb-org-comment-action,.wb-org-comment-action:focus { opacity:1; }
 .wb-org [data-reference-target=true] { outline:2px solid var(--wb-accent); outline-offset:3px; }
@@ -90,3 +108,18 @@
   color:var(--wb-ink); background:var(--wb-paper); font:inherit;
   border:1px solid var(--wb-line); border-radius:3px;
 }
+
+/* Native disclosure keeps keyboard, copy, search and print semantics. */
+.wb-org details.wb-org-code {
+  margin:.28rem 0;border-left:3px solid #457aab;
+  background:color-mix(in srgb,#4786c9 6%,transparent);
+}
+.wb-org .wb-org-code>summary {
+  cursor:pointer; padding:.46rem .68rem; font-size:.88rem;
+  font-weight:550; overflow-wrap:anywhere; color:inherit;
+}
+.wb-org .wb-org-code>summary::marker { color:#457aab; }
+.wb-org .wb-org-code>summary:hover { background:color-mix(in srgb,#4786c9 9%,transparent); }
+.wb-org .wb-org-code>summary:focus-visible { outline:2px solid currentColor; }
+.wb-org .wb-org-code[open]>.wb-org-passage-actions { opacity:1;float:none; }
+.wb-org .wb-org-code>pre { margin:0; }

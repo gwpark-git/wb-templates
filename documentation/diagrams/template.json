@@ -1,0 +1,188 @@
+{
+  "schema": "wb.ontology.template.v1",
+  "id": "wb-workflows",
+  "version": "1",
+  "domain": "operational",
+  "title": "Which operation can follow and what would stop it?",
+  "kinds": {
+    "actor": "A person or a service acting in a stated role. A role label cannot authenticate its holder.",
+    "record": "A selected input, receipt or stored identity read within scope.",
+    "action": "A bounded action by the indicated actor or component.",
+    "choice": "A choice of route or stage without an implied permission.",
+    "gate": "A condition that must be satisfied for the indicated route.",
+    "result": "The observed or expected outcome, subject to the statement limit.",
+    "stop": "The refusal, safe fallback or recovery when a condition fails."
+  },
+  "predicates": {
+    "starts": {
+      "meaning": "An actor initiates this step. No authorization follows from the request.",
+      "pairs": [
+        ["actor", "action"],
+        ["actor", "choice"],
+        ["actor", "gate"],
+        ["actor", "record"],
+        ["actor", "result"]
+      ],
+      "witness": "forbidden"
+    },
+    "supplies": {
+      "meaning": "The selected record supplies this input within the stated scope.",
+      "pairs": [
+        ["record", "action"],
+        ["record", "choice"],
+        ["record", "gate"],
+        ["record", "record"],
+        ["record", "result"]
+      ],
+      "witness": "forbidden"
+    },
+    "next": {
+      "meaning": "The next step in this procedure. Check frequency and conditions with its owner.",
+      "pairs": [
+        ["action", "action"],
+        ["action", "choice"],
+        ["action", "gate"],
+        ["action", "record"],
+        ["action", "result"]
+      ],
+      "witness": "forbidden"
+    },
+    "route": {
+      "meaning": "A named option, operating state or user intention selects this step.",
+      "pairs": [
+        ["choice", "action"],
+        ["choice", "choice"],
+        ["choice", "gate"],
+        ["choice", "record"],
+        ["choice", "result"],
+        ["choice", "stop"]
+      ],
+      "witness": "forbidden"
+    },
+    "passes": {
+      "meaning": "If the stated condition is satisfied, follow this route within its limit.",
+      "pairs": [
+        ["gate", "action"],
+        ["gate", "choice"],
+        ["gate", "gate"],
+        ["gate", "record"],
+        ["gate", "result"]
+      ],
+      "witness": "forbidden"
+    },
+    "fails": {
+      "meaning": "If the condition fails, stop or fall back as shown. No additional permission.",
+      "pairs": [
+        ["gate", "stop"]
+      ],
+      "witness": "forbidden"
+    },
+    "recovers": {
+      "meaning": "An explicit recovery step rechecks authority or reconciles the original operation.",
+      "pairs": [
+        ["stop", "action"],
+        ["stop", "gate"],
+        ["stop", "choice"],
+        ["stop", "record"]
+      ],
+      "witness": "forbidden"
+    }
+  },
+  "roles": {
+    "basis": "require",
+    "restriction": "limit"
+  },
+  "tables": {
+    "sheets": {
+      "key": [
+        "id"
+      ],
+      "fields": {
+        "id": "text",
+        "title": "text",
+        "section": "text",
+        "component": "text",
+        "entry": "text",
+        "source": "text",
+        "first": "ref",
+        "edition": "text"
+      }
+    },
+    "captions": {
+      "key": [
+        "edge"
+      ],
+      "fields": {
+        "edge": "ref",
+        "label": "text"
+      }
+    }
+  },
+  "views": {
+    "routes": {
+      "title": "What does each directed statement say?",
+      "from": "links",
+      "columns": [
+        "id",
+        "scope",
+        "subject",
+        "predicate",
+        "object",
+        "owner",
+        "source",
+        "revision",
+        "limit",
+        "state"
+      ]
+    },
+    "conditions": {
+      "title": "Which condition must be checked before proceeding?",
+      "from": "items",
+      "where": {
+        "kind": "gate"
+      },
+      "columns": [
+        "id",
+        "label",
+        "source",
+        "limit",
+        "state"
+      ]
+    },
+    "refusals": {
+      "title": "What happens if a check fails?",
+      "from": "links",
+      "where": {
+        "predicate": "fails"
+      },
+      "columns": [
+        "scope",
+        "subject",
+        "object",
+        "state"
+      ]
+    },
+    "coverage": {
+      "title": "Which diagrams document each component?",
+      "from": "table.sheets",
+      "columns": [
+        "component",
+        "id",
+        "title",
+        "entry",
+        "source",
+        "edition",
+        "availability"
+      ]
+    },
+    "readiness": {
+      "title": "Does the documentation retain the required decision and limit?",
+      "from": "questions",
+      "columns": [
+        "id",
+        "status",
+        "evidence_complete"
+      ]
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "schema": "wb.documentation.template.v1",
+  "id": "python-package-guide",
+  "version": "1.0.0",
+  "title": "Python package guide",
+  "definitions": "../../definitions/common.json",
+  "sections": [
+    {"id": "purpose", "title": "Purpose", "required": true},
+    {"id": "installation", "title": "Installation", "required": true},
+    {"id": "first-use", "title": "First useful run", "required": true},
+    {"id": "api-reference", "title": "API reference", "required": true},
+    {"id": "troubleshooting", "title": "Troubleshooting and scope", "required": true},
+    {"id": "author-and-project-information", "title": "Author and project information", "required": true}
+  ],
+  "outputs": ["html"],
+  "source_format": "markdown",
+  "execution_mode": "task-input",
+  "registry_schemas": {
+    "sources": "../../schemas/source-registry.schema.json",
+    "evidence": "../../schemas/evidence-registry.schema.json",
+    "assets": "../../schemas/asset-registry.schema.json"
+  }
+}

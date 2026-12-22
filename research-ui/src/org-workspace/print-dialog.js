@@ -1,5 +1,5 @@
 /** Shared preview. Its document is produced only by this module's paired, inert exporter. */
-import {plan,printHTML} from './export.js';
+import {plan,printHTML,preparePictures} from './export.js';
 import {box as defaultDialog,check,el,field,input,row} from './dialogs.js';
 
 export async function showExport(host){
@@ -11,10 +11,11 @@ export async function showExport(host){
   q.root.style.width='min(1080px,94vw)';
   const settings=el('div');
   const [code,codeField]=check('Show source code',false);
+  const [questions,questionField]=check('Include AI questions',false);
   const [tasks,tasksField]=check('Show task states and planning dates',true);
   const [numbered,numberField]=check('Number sections',true);
   const [author,authorField]=check('Include author',false);
-  settings.append(field('Document title',title),row(numberField,tasksField,codeField,...(model.metadata.author?[authorField]:[])));
+  settings.append(field('Document title',title),row(numberField,tasksField,codeField,...(model.questions?[questionField]:[]),...(model.metadata.author?[authorField]:[])));
   const figures=[];
   if(model.files.length){
     const assets=el('details');assets.append(el('summary','Local figures · select files to include'));
@@ -49,7 +50,7 @@ export async function showExport(host){
     const seq=rev;
     if(!title.value.trim())throw Error('Give the document a title.');
     const paths=figures.filter(([,node])=>node.checked).map(([path])=>path);
-    if(paths.length>24)throw Error('Select up to 24 figures per edition.');
+    if(paths.length+model.embedded>24)throw Error('Select up to 24 figures per edition.');
     const images=new Map();let total=0;
     for(const path of paths){
       q.say('Preparing '+path);
@@ -58,8 +59,13 @@ export async function showExport(host){
       if((total+=data.length)>30000000)throw Error('Choose fewer or smaller figures.');
       images.set(path,data);
     }
+    if(model.embedded){
+      q.say('Preparing embedded figures…');
+      await preparePictures(model);
+      if(!q.root.open||seq!==rev)return;
+    }
     verify();
-    const result=printHTML(model,{title:title.value.trim(),code:code.checked,tasks:tasks.checked,author:author.checked,images,numbered:numbered.checked});
+    const result=printHTML(model,{title:title.value.trim(),code:code.checked,questions:questions.checked,tasks:tasks.checked,author:author.checked,images,numbered:numbered.checked});
     const f=el('iframe');f.title='Org print preview';
     f.style.cssText='display:block;width:100%;height:44vh;border:1px solid #d6dcd7;background:white';
     f.sandbox='allow-same-origin allow-modals';f.referrerPolicy='no-referrer';
@@ -90,7 +96,7 @@ export async function showExport(host){
       for(const msg of result.notes.slice(0,20))warn.append(el('p',msg));
       notes.append(warn);
     }
-    q.say('Ready · '+images.size+' of '+model.files.length+' local figure files included. Check the text for private details before sharing.');
+    q.say('Ready · '+(model.embedded?model.embedded+' embedded, ':'')+images.size+' of '+model.files.length+' local figure files included. Check the text for private details before sharing.');
   };
   const preview=q.action('Preview',prepare);
   settings.oninput=invalidate;

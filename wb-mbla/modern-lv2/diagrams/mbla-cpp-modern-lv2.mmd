@@ -1,0 +1,15 @@
+flowchart TD
+    accTitle: Where do I inspect an iteration?
+    n_input["Validated case and workspace"]
+    n_axial["Solve axial hydraulics"]
+    n_cross["Compute transverse quantities"]
+    n_wall["Inspect the wall and cake update"]
+    n_ok{"Did the iteration meet its criterion?"}
+    n_no["Inspect the residual and stop reason"]
+    n_done["Read the matching analysis output"]
+    n_input --> n_axial
+    n_axial --> n_cross
+    n_cross --> n_wall
+    n_wall --> n_ok
+    n_ok -->|No| n_no
+    n_ok -->|Yes| n_done

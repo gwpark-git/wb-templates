@@ -2,6 +2,8 @@
 import {parseOrg} from '../org';
 import {localDay as day} from './agenda';
 export {parseOrg};
+export {managedFigure,figureLink,codeSummary,codeRanges} from '../org';
+export {orgPictures,answerPictures,pictureParts,hasPictureSyntax} from './pictures';
 export {agendaRows, calendarDate, compare, entryTime, included} from './agenda';
 
 /** Return -1 for a manual refresh. The host can pause earlier for a hidden or composing editor. */

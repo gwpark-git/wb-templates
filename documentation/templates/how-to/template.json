@@ -1,0 +1,49 @@
+{
+  "schema": "wb.documentation.template.v1",
+  "id": "how-to",
+  "version": "1.0.0",
+  "title": "How-to guide",
+  "definitions": "../../definitions/common.json",
+  "sections": [
+    {
+      "id": "section-1",
+      "title": "Goal",
+      "required": true
+    },
+    {
+      "id": "section-2",
+      "title": "Before you start",
+      "required": true
+    },
+    {
+      "id": "section-3",
+      "title": "Procedure",
+      "required": true
+    },
+    {
+      "id": "section-4",
+      "title": "Check the result",
+      "required": true
+    },
+    {
+      "id": "section-5",
+      "title": "Failure and recovery",
+      "required": true
+    },
+    {
+      "id": "section-6",
+      "title": "Related reference",
+      "required": true
+    }
+  ],
+  "outputs": [
+    "html"
+  ],
+  "source_format": "markdown",
+  "execution_mode": "task-input",
+  "registry_schemas": {
+    "sources": "../../schemas/source-registry.schema.json",
+    "evidence": "../../schemas/evidence-registry.schema.json",
+    "assets": "../../schemas/asset-registry.schema.json"
+  }
+}
