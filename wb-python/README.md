@@ -1,4 +1,4 @@
-# wb-python 0.10.0
+# wb-python 0.10.1
 
 [AI-generated text](#ai-assistance)
 

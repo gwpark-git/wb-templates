@@ -38,6 +38,7 @@ include examples/receipt_readback.py
 include examples/selected_request.py
 include examples/selected_templates.py
 include tests/test_agent_visits.py
+include tests/test_api_context_preflight.py
 include tests/test_api_transcript.py
 include tests/test_connection_capacity.py
 include tests/test_endpoint.py

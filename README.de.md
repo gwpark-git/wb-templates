@@ -1,6 +1,6 @@
 # wb-templates
 
-[KI-generierter Text](#ki-einsatz-bei-der-dokumentation) · Projektleitung **Gunwoo Park** · wb-templates 0.9.0
+[KI-generierter Text](#ki-einsatz-bei-der-dokumentation) · Projektleitung **Gunwoo Park** · wb-templates 0.9.1
 
 **Wie prüfe ich ein Ergebnis?** Wählen Sie die gespeicherte Tabelle mit Einheiten, folgen Sie einem dokumentierten Beispiel oder benennen Sie die Annahmen für eine neue Berechnung. Prüfen Sie vor dem Kopieren die Abhängigkeiten. Verwenden Sie einen neuen Ausgabeordner und bewahren Sie die Quellen auf. Beurteilen Sie die Übertragbarkeit unter den vorgesehenen Bedingungen.
 
@@ -22,7 +22,7 @@ Tests und Herkunftsnachweisen und passen Sie es an Ihre Fragestellung an.
 
 **Von einer gespeicherten Frage ausgehen.** [Ein Notebook zum Lesen aufbereiten](scientific-publishing/docs/NOTEBOOK.org), [eine Gleichung in der Org-Ansicht finden](research-ui/examples/org-workspace/README.md) oder [während einer Berechnung weiterarbeiten](agent-interface/README.md). [Änderungen in 0.8.0](documentation/changes-0.8.0.md) · [Kurze Übungen](methods/README.md). Ausführliche Anleitungen auf Englisch.
 
-**0.9.0 · [research-ui 0.2.6](research-ui/README.md)** · Ein Ergebnis lesen, einen Codeblock einklappen oder eine eingebettete Abbildung prüfen. Die Anwendung steuert Speichern, Ausführung und Nachrichten.
+**0.9.1 · [research-ui 0.2.6](research-ui/README.md)** · Ein Ergebnis lesen, einen Codeblock einklappen oder eine eingebettete Abbildung prüfen. Die Anwendung steuert Speichern, Ausführung und Nachrichten.
 
 **Auf welche Unterlagen können wir verzichten?** Bedeutet 03/04 den 3. April oder den 4. März? [Interaktives Arbeitsblatt](methods/ontology-decisions/views/report.html), [Folien](methods/ontology-decisions/views/slides.html) und [Beispiel zum Nachvollziehen](methods/ontology-decisions/README.md) sind auf Englisch und offline nutzbar. [Änderungen in 0.7.0](documentation/changes-0.7.0.md)
 
@@ -115,7 +115,7 @@ Die 13 Tabellenzeilen ergeben 15 Exportmöglichkeiten. Neben dem gesamten mBLA-B
 | [research-ui](research-ui/README.md) | Org-Ansicht und Quellen | Ein Protokoll bearbeiten, einen datierten Eintrag kopieren und die Lesefassung exportieren. Für den ersten Build wird Node benötigt. |
 | [agent-interface](agent-interface/README.md) | Lokale Aufgaben und Ergebnisse | Einen Auftrag per ID verfolgen. Die Installation startet keinen Dienst. |
 | [scientific-publishing](scientific-publishing/README.md) | Notebook und Org mit Quarto | Das Beispiel offline lesen, ohne die Berechnung zu wiederholen. Quarto wird separat installiert. |
-| [wb-python](wb-python/README.md) | Installierbares Python-SDK 0.10.0 | Die lokale Anfrageprüfung läuft offline. Verwaltete Vorgänge setzen die konfigurierten Dienste voraus. |
+| [wb-python](wb-python/README.md) | Installierbares Python-SDK 0.10.1 | Die lokale Anfrageprüfung läuft offline. Verwaltete Vorgänge setzen die konfigurierten Dienste voraus. |
 | [wb-studio](wb-studio/README.md) | Generator 0.4.0 für synthetische Arbeitsbereiche | POSIX und Python ab 3.11. Die erzeugte Konfiguration startet keinen Dienst. |
 | [wb-mbla](wb-mbla/README.md) | Löserpakete für Level 1 und 2, eine Transportschnittstelle für Level 3, eine Filterkuchensuche mit Python/Numba und ein [Offline Profile Explorer](wb-mbla/modern-lv2/tools/profile-explorer.html) | Der Explorer öffnet den dokumentierten Referenzvergleich mit allen acht vollständigen Fällen und drei Übersichten zur Abdeckung. Siehe [Anleitung zum Profile Explorer](wb-mbla/modern-lv2/docs/PROFILE_EXPLORER.md). |
 

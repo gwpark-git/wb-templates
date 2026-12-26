@@ -3,3 +3,25 @@
 After installation run =python -I -m unittest discover -s tests -v= from the exported child. The synthetic tests cover request validation, scoped result reads, endpoint authorization, and recovery after unknown acceptance. Optional modules require the corresponding package extras. [[file:SDK.org][Install and choose an interface]].
 * Configured Linux fixtures
 The managed scripts create temporary synthetic roots and a deterministic loopback provider. A compatible native executable, UID switching capability and exact public owner sources are separate prerequisites. See [[file:../compatibility/managed/README.md][fixture commands]]. A successful return fixture checks the matching parent input and completed Turn. A visit fixture exercises independent recipients, source recall, revocation and operation ID recovery. Model output in these fixtures is deterministic.
+
+* Verify the selected chat reader and Main
+:PROPERTIES:
+:CUSTOM_ID: verify-entry
+:END:
+From the extracted SDK source, set =sdk_python= to the absolute path
+of the interpreter where you installed this wheel. With the temporary
+environment in [[file:SDK.org][the SDK guide]], use =sdk_python="$sdk_env/venv/bin/python"=
+in the same shell. Confirm version 0.10.1 before running the two checks.
+
+#+begin_src sh :eval never
+"${sdk_python:?select the installed SDK interpreter}" -IB -c 'from importlib.metadata import version; print(version("wb-python"))'
+"$sdk_python" -IB -m unittest discover -s tests -p test_api_context_preflight.py
+"$sdk_python" -IB -m unittest discover -s tests -p test_foundation.py
+#+end_src
+
+Check stale and missing helper refusals before client or Session creation,
+unchanged Workspace access and refusal on later drift. Check a mismatched
+Main Session, a changed activation and a busy or unknown Thread with zero
+resume calls. A matching unloaded Main should resume once. A changed
+designation after dispatch must stop attachment without replay. These
+fixtures exercise local contracts and grant no real Thread access.

@@ -151,6 +151,30 @@ class ApiWorkbench:
     def _checked_helper(self, name):
         return self.check_helper_pin(self.helpers.get(name), name)
 
+    def preflight_context(self, scope_path, agent_profile, *, sections=False):
+        """Check the selected Org reader before chat creates a Session.
+
+        This reads no document and grants no access. Activation still validates
+        the complete Scope and each external read checks its helper again.
+        """
+        self.verify_configuration()
+        if scope_path is not None:
+            from .workbench_tools import json_record
+            with operation("load_workbench_scope", scope_path, recovery="restart"):
+                scope, _ = json_record(self.local(scope_path))
+                require(isinstance(scope, dict), "scope_mismatch", "Select a Workbench scope object.")
+                if "provider_read_roots" in scope:
+                    return  # Workspace reads sections in process.
+                startup = scope.get("startup")
+                if startup is not None:
+                    require(isinstance(startup, dict) and isinstance(startup.get("sources"), list),
+                            "invalid_startup_scope", "Select an Agent Profile startup packet.")
+                    if startup.get("agent_profile") == agent_profile:
+                        sections = sections or any(isinstance(source, dict) and source.get("heading") is not None
+                                                   for source in startup["sources"])
+        if sections:
+            self._checked_helper("context")
+
     def check_helper_pin(self, helper, name):
         resource = helper["path"] if helper else name
         with operation("verify_helper", resource, recovery="repair",

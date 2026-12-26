@@ -15,7 +15,7 @@ format:
 [AI-generated text](#ai-assistance)
 
 ::: {.small}
-Public catalog version: 0.9.0\
+Public catalog version: 0.9.1\
 Documentation edition: 2026-12-22
 :::
 

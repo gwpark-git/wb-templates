@@ -10,7 +10,7 @@ same Profile authority and its separately configured Responses transport.
 :CUSTOM_ID: wbpy-runtime-selection
 :END:
 
-The public distribution is =wb-python= 0.10.0 for POSIX Python 3.11+. Install the SDK from this collection or a wheel built from its source distribution. The preceding public GitHub edition supplied the 0.2.0 reader guide. See [[file:SDK.org][installation, ownership and recovery]] for the current interface. Installable scientific children retain their own dependencies and tests.
+The public distribution is =wb-python= 0.10.1 for POSIX Python 3.11+. Install the SDK from this collection or a wheel built from its source distribution. The preceding public GitHub edition supplied the 0.2.0 reader guide. See [[file:SDK.org][installation, ownership and recovery]] for the current interface. Installable scientific children retain their own dependencies and tests.
 
 | Use | Entry and dependency | Authority, observable result and recovery |
 |-----+----------------------+-------------------------------------------|
@@ -279,14 +279,22 @@ is exposed by the operator's Session Protocols helper and local Notebook panel.
 Use [[file:MANAGED_STUDIES.org][ManagedStudies and the standalone operator]] for enrolled Main/Sub bindings, dated observations, selected partner delivery, operation readback and verified retirement.
 
 * Resolve a designated Main
+:PROPERTIES:
+:CUSTOM_ID: designated-main
+:END:
 
 With a pinned Session Protocols 0.10.0 helper,
 =ProfileAccess.main_target(profile)= returns the selected Profile's Main
 identity or a designation state. =Workbench.attach_main(profile)= validates
-the native Session and the existing Thread allowlist, and checks whether the
-designation changed during attach. Explicit =resume=True= goes through the
-owner fence at the native effect. Ordinary =attach= also respects the
-configured writer boundary. Independent managed Sub operations remain on
+the native Session and the existing Thread allowlist. For explicit
+=resume=True=, wb-python 0.10.1 compares the native Session ID with
+the designation and rereads the selected Main under the writer lock
+before calling resume. A missing, active or unrecognized destination
+cannot start work. The native result and designation must still match
+on return. On a changed or uncertain result, inspect the original
+Thread before any retry. A rejection after dispatch cannot undo a
+resume. Ordinary =attach= preserves separate Thread and Session IDs
+and respects the configured writer boundary. Independent managed Sub operations remain on
 =ManagedStudies= and its authenticated broker.
 
 * Notebook-specific instructions and documents

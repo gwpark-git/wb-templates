@@ -551,6 +551,8 @@ def main(argv=None):
                     raise
             else:
                 recovery_copy = (args.resume_campaign, saved.get("workdirs", []))
+        stage = "preflight_context"
+        wb.preflight_context(args.workbench_scope, agent, sections=bool(args.section))
         stage = "connect_sdk"
         with openai_client(args.environment) as client:
             stage = "open_session"

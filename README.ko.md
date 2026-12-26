@@ -1,6 +1,6 @@
 # wb-templates
 
-[AI 생성 텍스트](#ai-assistance) · 프로젝트 책임자 **Gunwoo Park** · wb-templates 0.9.0
+[AI 생성 텍스트](#ai-assistance) · 프로젝트 책임자 **Gunwoo Park** · wb-templates 0.9.1
 
 **어떤 자료로 결과를 확인하나요?** 저장된 표와 단위를 확인하거나, 문서의 예제를 따라 하거나, 새 계산에 필요한 가정을 정합니다. 복사 전에 의존성을 확인하세요. 원본은 보관하고 결과는 새 폴더에 저장합니다. 자료를 다시 쓸 때는 새 조건에서도 근거가 유효한지 확인하세요.
 
@@ -21,7 +21,7 @@
 
 **저장한 질문에서 시작해 보세요.** [노트북을 읽기용 문서로 만들거나](scientific-publishing/docs/NOTEBOOK.org), [Org 화면에서 식의 원문을 찾고](research-ui/examples/org-workspace/README.md), [계산을 기다리는 동안 다른 작업을 이어갈 수 있습니다](agent-interface/README.md). [0.8.0 변경 사항](documentation/changes-0.8.0.md) · [짧은 실습](methods/README.md). 상세 안내는 영어입니다.
 
-**0.9.0 · [research-ui 0.2.6](research-ui/README.md)** · 저장된 결과와 내장 그림을 읽고 코드 블록을 접을 수 있습니다. 저장, 실행, 메시지 전송은 각 앱이 담당합니다.
+**0.9.1 · [research-ui 0.2.6](research-ui/README.md)** · 저장된 결과와 내장 그림을 읽고 코드 블록을 접을 수 있습니다. 저장, 실행, 메시지 전송은 각 앱이 담당합니다.
 
 **어떤 기록을 빼도 될까요?** 03/04는 4월 3일일까요, 3월 4일일까요? [오프라인 실습](methods/ontology-decisions/views/report.html) · [요약 슬라이드](methods/ontology-decisions/views/slides.html) · [표로 따라 해 보기](methods/ontology-decisions/README.md) · [0.7.0 변경 사항](documentation/changes-0.7.0.md). 상세 자료는 영어입니다.
 
@@ -94,7 +94,7 @@ mBLA 회귀 검증. 저장된 CASE2 기준 조건은 공칭 TMP 1.15 kPa, b = 1�
 | [research-ui](research-ui/README.md) | Org 편집 화면과 원문 연결 | 예제에서 측정 기록을 수정하고 날짜가 있는 항목을 복사한 뒤 문서로 내보냅니다. 최초 빌드에는 Node가 필요합니다. |
 | [agent-interface](agent-interface/README.md) | 비동기 작업과 산출물 | ID로 작업을 조회합니다. 설치할 때 서비스는 시작되지 않습니다. |
 | [scientific-publishing](scientific-publishing/README.md) | Notebook과 Org 기반 Quarto 문서 | 계산을 다시 실행하지 않고 숫자 예제를 오프라인으로 살펴봅니다. 렌더링에는 Quarto를 따로 설치합니다. |
-| [wb-python (영어)](wb-python/README.md) | 설치 가능한 Python SDK 0.10.0 | 기본 요청 검사는 오프라인입니다. 관리형 작업에는 별도로 설정된 담당 구성 요소가 필요합니다. |
+| [wb-python (영어)](wb-python/README.md) | 설치 가능한 Python SDK 0.10.1 | 기본 요청 검사는 오프라인입니다. 관리형 작업에는 별도로 설정된 담당 구성 요소가 필요합니다. |
 | [wb-studio (영어)](wb-studio/README.md) | 0.4.0 작업공간 생성 도구 | POSIX, Python 3.11 이상. 생성된 recipe 파일은 자동 실행되지 않습니다. |
 | [wb-mbla (영어)](wb-mbla/README.md) | Level 1과 2 솔버, Level 3 수송 인터페이스, Python/Numba 케이크 탐색, [프로파일 탐색기](wb-mbla/modern-lv2/tools/profile-explorer.html) | 탐색기에서 원래 레퍼런스의 전체 비교 8개와 피복률 요약 3개가 열립니다. [데이터 안내](wb-mbla/modern-lv2/docs/PROFILE_EXPLORER.md) |
 

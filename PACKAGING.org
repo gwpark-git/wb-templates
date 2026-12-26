@@ -8,9 +8,15 @@ dependencies, scientific assumptions and applicable licenses.
 
 * Workflows and reusable documents
 
-Collection 0.9.0 lists fifteen selectors. The [[file:WORKFLOWS.md][nineteen source diagrams]] include four shared decisions. Check their [[file:diagrams/records.json][records]] with the [[file:documentation/diagrams/README.md][projection tools]] and a reviewed wb-ontology 0.1.0. The HTML versions have static diagrams. The [[file:SCRIPTS.md][nine commands]] include a refusal at an existing workspace. The [[file:documentation/docs/VERIFICATION.org::#verification-list][verification list]] explains when a single observed route can replace repeated setup.
+Collection 0.9.1 lists fifteen selectors. The [[file:WORKFLOWS.md][nineteen source diagrams]] include four shared decisions. Check their [[file:diagrams/records.json][records]] with the [[file:documentation/diagrams/README.md][projection tools]] and a reviewed wb-ontology 0.1.0. The HTML versions have static diagrams. The [[file:SCRIPTS.md][nine commands]] include a refusal at an existing workspace. The [[file:documentation/docs/VERIFICATION.org::#verification-list][verification list]] explains when a single observed route can replace repeated setup.
 
 Copy =documentation= for the command-line tools, thirteen document structures and their grants. Copy =documentation-quarto= for the comparison lesson alone. A full documentation child contains links to sibling templates for related examples. A document build requires the separate publishing child and local tools. Keep the examples and their notices together.
+
+* Check the Python receiver
+Use wb-python 0.10.1 and its [[file:wb-python/docs/VALIDATION.org][standalone checks]]. For Notebook local
+access, verify that the chosen server accepts this SDK. The matching
+0.8.0rc15 local extra accepts it. The previous rc14 local extra stops
+at 0.10.0. Preserve each earlier installation in its own environment.
 
 * Verify and copy
 Run =python3 tools/verify_manifest.py= to compare distributed paths, byte

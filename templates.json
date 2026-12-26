@@ -1,7 +1,7 @@
 {
   "schema": "wb.templates.catalog.v1",
   "name": "wb-templates",
-  "version": "0.9.0",
+  "version": "0.9.1",
   "templates": [
     {
       "id": "plot-styles",
@@ -79,7 +79,7 @@
       "id": "wb-python",
       "path": "wb-python",
       "entry": "README.md",
-      "version": "0.10.0",
+      "version": "0.10.1",
       "kind": "sdk",
       "rights": "MIT; see LICENSE and NOTICE.md",
       "python_import": "wb_python",

@@ -1,5 +1,13 @@
 #+title: wb-python public edition history
 
+* 0.10.1 — Check context and Main identity before starting work
+Before opening a Session, =wb-api chat= checks the selected Org helper for
+explicit sections and matching startup headings. Workspace sections use
+the local reader. A different native Session or changed Main designation
+stops =attach_main(..., resume=True)= before the resume call. Check a
+changed destination after a call before doing any further work. Keep
+the original binding, helper selection and recovery records.
+
 * 0.10.0
 Add the optional local [[file:API.org::#application-link][ApplicationLink]] for a saved cell and a reviewed source excerpt. The former wire, entry points and base dependency set are unchanged. The site supplies authorization, storage and an independent Client 0.2.5. Retain the protected link database for recovery.
 

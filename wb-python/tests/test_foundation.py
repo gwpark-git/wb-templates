@@ -190,6 +190,31 @@ class Foundation(unittest.TestCase):
         self.assertEqual(ref, self.session)
         self.assertEqual(self.native.writes, [("resume", THREAD)])
 
+    def test_selected_main_must_match_before_resume_and_after_return(self):
+        selected = dict(profile="selected", state="MAIN", thread=THREAD, session=SESSION, activation=1)
+        changed = dict(selected, activation=2)
+        self.native.state = "notLoaded"
+        resume = lambda: self.wb.attach_main("selected", resume=True)
+        for sequence in ([dict(selected, session=OTHER)], [selected, changed]):
+            with patch.object(self.profiles, "main_target", create=True, side_effect=sequence):
+                self.refusal("main_changed", resume)
+                self.assertEqual(self.native.writes, [])
+        with patch.object(self.profiles, "main_target", create=True, side_effect=[selected, selected, changed]):
+            self.refusal("main_changed", resume)
+            self.assertEqual(self.native.writes, [("resume", THREAD)])
+
+    def test_selected_main_keeps_distinct_session_and_thread_ids(self):
+        selected = dict(profile="selected", state="MAIN", thread=THREAD, session=SESSION, activation=1)
+        with patch.object(self.profiles, "main_target", create=True, return_value=selected):
+            for state, error in (("active", "thread_busy"), ("unknown", "invalid_native_response")):
+                self.native.state = state
+                self.refusal(error, lambda: self.wb.attach_main("selected", resume=True))
+            self.native.state = "notLoaded"
+            self.assertEqual(self.wb.attach_main("selected"), self.session)
+            self.assertEqual(self.native.writes, [])
+            self.assertEqual(self.wb.attach_main("selected", resume=True), self.session)
+            self.assertEqual(self.native.writes, [("resume", THREAD)])
+
     def test_native_queue_turn_receipts_and_fresh_client_reconnect(self):
         queued = self.submit()
         self.assertEqual(self.wb.status(queued)["state"], "queued")

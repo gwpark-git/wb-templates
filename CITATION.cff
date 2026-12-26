@@ -6,4 +6,4 @@ authors:
   - family-names: Park
     given-names: Gunwoo
 abstract: "Reusable scientific software, a Python SDK, an Org workspace, documentation tools and worked examples directed by Gunwoo Park. No software DOI or released software version is claimed by this metadata."
-version: "0.9.0"
+version: "0.9.1"

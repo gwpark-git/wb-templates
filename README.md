@@ -1,6 +1,6 @@
 # wb-templates
 
-[AI-generated text](#ai-assistance) · Project direction by **Gunwoo Park** · wb-templates 0.9.0
+[AI-generated text](#ai-assistance) · Project direction by **Gunwoo Park** · wb-templates 0.9.1
 
 **How should I check a result?** Pick the saved table and its units, follow a documented example or specify the assumptions for a new calculation. Verify the dependencies before making a copy. Use a fresh output directory and retain the original sources. Each reuse decision needs evidence for the intended conditions.
 
@@ -20,7 +20,7 @@ assumptions, examples, tests and provenance, then adapt it to your problem.
 
 **Work from a saved question.** [Turn a notebook into a reading](scientific-publishing/docs/NOTEBOOK.org), [find an equation in a two-pane Org view](research-ui/examples/org-workspace/README.md) or [follow a job without blocking the next question](agent-interface/README.md). [What changed in 0.8.0](documentation/changes-0.8.0.md) · [Short exercises](methods/README.md)
 
-**0.9.0 · [research-ui 0.2.6](research-ui/README.md)** · Read a saved result, fold a code block or inspect an embedded image. The application controls saving, execution and messaging.
+**0.9.1 · [research-ui 0.2.6](research-ui/README.md)** · Read a saved result, fold a code block or inspect an embedded image. The application controls saving, execution and messaging.
 
 **Which records can we afford to lose?** Does 03/04 mean 3 April or 4 March? [Try the offline worksheet](methods/ontology-decisions/views/report.html), [view the slides](methods/ontology-decisions/views/slides.html) or [follow the example by hand](methods/ontology-decisions/README.md). [What changed in 0.7.0](documentation/changes-0.7.0.md)
 
@@ -157,7 +157,7 @@ The 13 rows in this overview give 15 export choices. In addition to the complete
 | [research-ui](research-ui/README.md) | Org workspace and source references | Edit an invented calibration note, copy a dated entry and export the reading. Supply Node to build the example once. |
 | [agent-interface](agent-interface/README.md) | Local tasks and typed artifacts | Follow an asynchronous example by job ID. No service is started on installation. |
 | [scientific-publishing](scientific-publishing/README.md) | Saved Notebook and Org to Quarto | Keep code inert and inspect a numerical example offline. Rendering needs a separate Quarto installation. |
-| [wb-python](wb-python/README.md) | Installable 0.10.0 Python SDK for work requests and Profile interfaces | Base validation is offline. Native operations require the named owner and deployment. |
+| [wb-python](wb-python/README.md) | Installable 0.10.1 Python SDK for work requests and Profile interfaces | Base validation is offline. Native operations require the named owner and deployment. |
 | [wb-studio](wb-studio/README.md) | 0.4.0 workspace creation kit | Runs locally with Python 3.11+ on POSIX. The generated recipe is inert. |
 | [wb-mbla](wb-mbla/README.md) | Level 1 and 2 solver packages, Level 3 transport interface, Python/Numba cake search and [offline profile explorer](wb-mbla/modern-lv2/tools/profile-explorer.html) | The explorer opens the recorded reference comparison, with all eight full cases and three coverage summaries. See the [data guide](wb-mbla/modern-lv2/docs/PROFILE_EXPLORER.md). |
 

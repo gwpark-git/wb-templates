@@ -41,7 +41,7 @@ From the repository root, run `python3 tools/verify_manifest.py`, then `python3 
 | `mbla-cpp-modern-lv2` | `wb-mbla/modern-lv2/`, standalone solver | CMake project 0.1.0, C++17 and GSL. Python/Numba is an alternative inner cake-search implementation. |
 | `documentation` | [Documentation tools](../README.md#use-a-document-structure), 1.1.0 | Choose a structure, plan a guide, compare diagram records and retain verification outcomes. |
 | `documentation-quarto` | `documentation/examples/quarto-comparison/`, report and slides | Source edition pinned by the collection manifest. Supply Quarto for rendering. |
-| `wb-python` | `wb-python/`, SDK | 0.10.0, POSIX and Python 3.11+. Base request validation works offline after installation. |
+| `wb-python` | `wb-python/`, SDK | 0.10.1, POSIX and Python 3.11+. Base request validation works offline after installation. |
 | `agent-interface` | [agent-interface](../../agent-interface/README.md), Python library | 0.2.0, Python 3.11+. Local task and artifact contracts. |
 | `research-ui` | [research-ui](../../research-ui/README.md), TypeScript | 0.2.0, Node 24 and npm 11 for the example build. Use a copy with the lockfile. |
 | `scientific-publishing` | [scientific-publishing](../../scientific-publishing/README.md), Python and Quarto | 0.4.0, Python 3.11+, Quarto 1.8.26 for rendering and Chromium for the optional print path. |

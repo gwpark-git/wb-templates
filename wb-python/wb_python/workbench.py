@@ -95,6 +95,9 @@ class Workbench:
 
     def attach(self, profile, thread_id, *, resume=False):
         """Validate a reference; resume=True invokes the existing native resume API."""
+        return self._attach(profile, thread_id, resume)
+
+    def _attach(self, profile, thread_id, resume, *, main=None):
         require(type(resume) is bool, "invalid_contract", "Resume is an explicit boolean operation choice.")
         reference, native, binding, recovery = self._attachment(profile, thread_id)
         if resume:
@@ -103,23 +106,29 @@ class Workbench:
                     "thread_busy", "Native Thread must be idle before explicit resume.")
             previous = reference
             with self._legacy_guard(profile, thread_id):
+                if main is not None:
+                    self._check_main(reference, main)
                 native = self._native.resume(thread_id)
             thread_state(native)
             reference = resolve_session_reference(profile, thread_id, self.workspace, binding, recovery, native)
             require(reference == previous, "session_changed", "Resume returned a different native Session.")
             if (recovery.get("relation") or {}).get("kind") == "branch":
                 self._branch_guard(reference)
+        if main is not None:
+            self._check_main(reference, main)
         return reference
+
+    def _check_main(self, reference, selected):
+        require(reference.session_id == selected.get("session")
+                and self.profiles.main_target(reference.profile) == selected,
+                "main_changed", "Main authority changed during attachment.")
 
     def attach_main(self, profile, *, resume=False):
         """Attach to the exact selected Main within the existing Thread allowlist."""
-        selected = self.profiles.main_target(profile)
-        require(selected.get("state") == "MAIN", "main_unavailable",
+        selected = dict(self.profiles.main_target(profile))
+        require(selected.get("state") == "MAIN" and selected.get("profile") == profile, "main_unavailable",
                 "The selected Profile needs a confirmed Main before attachment.")
-        reference = self.attach(profile, selected["thread"], resume=resume)
-        require(reference.session_id == selected["session"] and self.profiles.main_target(profile) == selected,
-                "main_changed", "Main authority changed during attachment.")
-        return reference
+        return self._attach(profile, selected["thread"], resume, main=selected)
 
     def _refresh(self, session):
         require(type(session) is SessionReference, "invalid_contract", "Use a validated Session reference.")

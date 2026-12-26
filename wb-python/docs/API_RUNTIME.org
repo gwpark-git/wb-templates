@@ -165,6 +165,25 @@ Inspect the journal or Case before discarding it with =/cancel=. Use =/wake=
 explicitly to re-arm observation after reconciliation and =/park SUMMARY=
 to save a verified handoff through the existing lifecycle.
 
+* Check the context reader before chat
+:PROPERTIES:
+:CUSTOM_ID: context-preflight
+:END:
+
+In 0.10.1, =wb-api chat= checks the selected context helper before
+connecting the SDK or binding a Session when =--section= or a matching
+Agent Profile startup heading needs that helper. Whole documents and
+another Agent Profile's startup packet do not require it. A Workspace
+scope with =provider_read_roots= reads sections and references in process.
+All normal Scope and document checks still apply at use.
+
+On =helper_changed= or =missing_helper=, restore the reviewed helper or
+ask the operator to select an independently reviewed edition. A matching
+digest only identifies bytes. Never edit a stored digest just to clear
+the refusal. For an older failed launch, inspect its Session status and
+journal before retrying. It may have bound a Session before reading
+the first heading. Later failures can still leave a Session to recover.
+
 * Local diagnostics and improvement
 :PROPERTIES:
 :CUSTOM_ID: runtime-diagnostics

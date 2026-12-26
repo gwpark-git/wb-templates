@@ -337,7 +337,7 @@ Keep code inert and generated files separate. A local page or a slide deck is a 
 
 ## Which Python interface do I need?
 
-**wb-python** · 0.10.0
+**wb-python** · 0.10.1
 
 Use the base SDK to validate a request offline. For work in a Profile, choose its existing owner and a compatible runtime. For managed studies, use an enrolled service and the actual assignment.
 
