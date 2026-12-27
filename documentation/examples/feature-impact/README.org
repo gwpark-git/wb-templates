@@ -9,23 +9,14 @@
 :CUSTOM_ID: exercise
 :END:
 
-Open the [[file:before/guide.org][original guide]] and the [[file:after/guide.org][proposed guide]]. Compare the
-=Access= condition before reading =Open= and =Save=. Both children
-retain exactly the same text. In a read-only teaching copy, the
-instruction to save in the same folder is now suspect. Ask the owner
-to correct it or document where saving is permitted. Check that viewing
-still works. Leave both obligations open until there is evidence.
-This synthetic exercise runs no chart application.
+Open the [[file:before/guide.org][original guide]] and the [[file:after/guide.org][proposed guide]]. Compare the =Access= condition before reading =Open= and =Save=. Both children retain exactly the same text. In a read-only teaching copy, the instruction to save in the same folder is now suspect. Ask the owner to correct it or document where saving is permitted. Check that viewing still works. Leave both obligations open until there is evidence. This synthetic exercise runs no chart application.
 
 * Optional replay
 :PROPERTIES:
 :CUSTOM_ID: replay
 :END:
 
-For automation use an independently reviewed copy of wb Active Development
-0.2.14 or a compatible version. Set =entry= to its absolute
-=scripts/active_development.py= path. Begin here with Python 3.11+ on Linux.
-Only the shell saves output. The template works without the plugin.
+For automation use an independently reviewed copy of wb Active Development 0.2.14 or a compatible version. Set =entry= to its absolute =scripts/active_development.py= path. Begin here with Python 3.11+ on Linux. Only the shell saves output. The template works without the plugin.
 
 #+begin_src sh :eval never
 (
@@ -46,18 +37,11 @@ python3 -IB "$entry" impact compare review.json before.json plan.json after.json
 )
 #+end_src
 
-Expect exit 3. In =observed.json= look for =open= and =save= under
-=coverage.observed_only=. Both changes have only the =context= dimension.
-The parent edit brought both obligations into view. No receipts have
-been supplied. A supported result requires actual review and evidence.
-The separate =wb_documentation impact= command works on document plans.
-See the [[file:../../docs/CONTRACT.org::#feature-impact][contract]] for the boundary.
+Expect exit 3. In =observed.json= look for =open= and =save= under =coverage.observed_only=. Both changes have only the =context= dimension. The parent edit brought both obligations into view. No receipts have been supplied. A supported result requires actual review and evidence. The separate =wb_documentation impact= command works on document plans. See the [[file:../../docs/CONTRACT.org::#feature-impact][contract]] for the boundary.
 
 * Provenance
 :PROPERTIES:
 :CUSTOM_ID: provenance
 :END:
 
-Gunwoo Park directed the work. OpenAI Codex drafted the synthetic
-guides, review inputs and instructions. The example uses no research
-data. Keep the [[file:../../LICENSE][template license]] with a copy.
+Gunwoo Park directed the work. OpenAI Codex drafted the synthetic guides, review inputs and instructions. The example uses no research data. Keep the [[file:../../LICENSE][template license]] with a copy.

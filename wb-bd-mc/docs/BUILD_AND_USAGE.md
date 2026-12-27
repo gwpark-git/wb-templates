@@ -35,9 +35,7 @@ make test-unit
 
 Make builds the modified legacy simulator and two explicit-column analysis tools under `build/<compiler-name>/`. Legacy Make/CMake modes require GSL and OpenMP. CMake legacy mode uses `-DBDMC_BUILD_LEGACY=ON`; it is not enabled by default. `short_test.inp` is the original example input, not a proof of a fully validated production setup. Prefer a fresh, small declared input for initial legacy checks; the Python `LegacyRunner` adapter enforces its documented 3D/quiescent/fresh-start limits. Inspect its supported parameters before using it.
 
-For periodic hard-sphere equilibrium sampling, enable `BDMC_BUILD_HARD_SPHERE_MC`
-in CMake. The [equilibrium guide](EQUILIBRIUM_EOS.org) gives the standalone
-producer build, fixed-seed sample and detached NumPy consumer.
+For periodic hard-sphere equilibrium sampling, enable `BDMC_BUILD_HARD_SPHERE_MC` in CMake. The [equilibrium guide](EQUILIBRIUM_EOS.org) gives the standalone producer build, fixed-seed sample and detached NumPy consumer.
 
 With `-DBDMC_ENABLE_MPI=ON`, CTest also launches actual short independent-run MPI comparisons. Its Python launcher pins this checkout's pure Python helpers, even if another checkout has an editable installation. CTest scratch stays in the build directory and uses a disposable 2 MB test-only allowance (1.5 MB stop point); it grants no production data budget. Direct invocation of `modern/tests/test_mpi_ensemble.py` can instead select an existing `--budget` and a registered `--scratch-root`. Importing this CLI harness during pytest collection does not change package selection. MPI launch configuration remains platform-specific; these cases make no speedup claim.
 

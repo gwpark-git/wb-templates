@@ -8,17 +8,8 @@ The SD implementation ports selected JFSD invariant-tensor formulas and the nonz
 
 ## Implementation status
 
-RPY and SD are additional development with scientific validation pending. The
-native C++ SD reference ports selected JFSD formulas and resistance data and
-computes deterministic instantaneous free-space responses for up to 64
-particles. A separate reduced integrator uses the resulting mobility in a
-two-particle thermal benchmark. Periodic thermal RPY/SD, production transport
-and native Apple Metal performance require separate evidence.
+RPY and SD are additional development with scientific validation pending. The native C++ SD reference ports selected JFSD formulas and resistance data and computes deterministic instantaneous free-space responses for up to 64 particles. A separate reduced integrator uses the resulting mobility in a two-particle thermal benchmark. Periodic thermal RPY/SD, production transport and native Apple Metal performance require separate evidence.
 
 ## Equilibrium pair benchmark and transport observables
 
-[The equilibrium HI benchmark](HI_EQUILIBRIUM.org) compares pure BD
-(\(K_\mathrm{sed}=1\)), thermal RPY and thermal evolution using the
-deterministic SD pair mobility. It gives the diffusivity, finite
-configurational viscosity and pressure definitions, reproducible values,
-and the reasoning that limits the comparison to free-space pairs.
+[The equilibrium HI benchmark](HI_EQUILIBRIUM.org) compares pure BD (\(K_\mathrm{sed}=1\)), thermal RPY and thermal evolution using the deterministic SD pair mobility. It gives the diffusivity, finite configurational viscosity and pressure definitions, reproducible values, and the reasoning that limits the comparison to free-space pairs.

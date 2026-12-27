@@ -22,6 +22,10 @@ class GeneratorTests(unittest.TestCase):
             config = json.loads((target / "config.json").read_text())
             self.assertEqual(config["file_scopes"], [])
             self.assertEqual(config["native_sessions"], [])
+            welcome = (target / "documents/WELCOME.org").read_text(encoding="utf-8")
+            self.assertIn("comments and context. No research result", welcome)
+            self.assertIn("exact source excerpt.\n\nThe illustrative relation", welcome)
+            self.assertIn("Application SQLite", (target / "WORKSPACE.org").read_text(encoding="utf-8"))
             self.assertGreater(subprocess.run(args, capture_output=True).returncode, 0)
             alias = Path(parent) / "alias"
             alias.symlink_to(target, target_is_directory=True)

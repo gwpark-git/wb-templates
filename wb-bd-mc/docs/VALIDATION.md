@@ -10,11 +10,7 @@ Build checks establish that selected configurations can run. Frozen-trajectory c
 
 ## Modernization status
 
-The modernization claim covers selected checks of capabilities already in the
-original BD–MC package. Full workflow equivalence remains open. RPY and SD are
-additional development with scientific validation pending. Post-processing
-also awaits end-to-end scientific validation. See [modernization levels](MODERNIZATION_LEVELS.org)
-for the relationship between tested capabilities and each level.
+The modernization claim covers selected checks of capabilities already in the original BD–MC package. Full workflow equivalence remains open. RPY and SD are additional development with scientific validation pending. Post-processing also awaits end-to-end scientific validation. See [modernization levels](MODERNIZATION_LEVELS.org) for the relationship between tested capabilities and each level.
 
 ## Three verification steps
 
@@ -40,10 +36,7 @@ The [post-processing tests](../tests/python/test_postprocessing.py) exercise exp
 
 The [Metal transport benchmark](METAL_BENCHMARK.org) defines a paired runtime and numerical comparison. The Linux CPU reference and explicit Metal-unavailable status were exercised. Native Apple throughput and float32 transport accuracy still need device evidence.
 
-The [equilibrium free-space pair benchmark](HI_EQUILIBRIUM.org) uses the
-existing RPY/SD mobility and a reversible thermal pair integrator. It compares
-matched equilibrium observables against a pure-BD unit-mobility reference.
-It is a two-sphere verification case for mobility and stress relaxation.
+The [equilibrium free-space pair benchmark](HI_EQUILIBRIUM.org) uses the existing RPY/SD mobility and a reversible thermal pair integrator. It compares matched equilibrium observables against a pure-BD unit-mobility reference. It is a two-sphere verification case for mobility and stress relaxation.
 
 ## Unchecked or incomplete scope
 

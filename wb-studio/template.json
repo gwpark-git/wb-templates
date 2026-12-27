@@ -1,7 +1,7 @@
 {
   "schema": "wb.studio.creation-template.v1",
   "id": "wb-studio",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "entry": "README.md",
   "cli": "create_workspace.py",
   "dependencies": {

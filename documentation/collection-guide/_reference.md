@@ -1,8 +1,6 @@
 ## Functional reference
 
-Use these links to check the implementation behind a task. For each package,
-start with its entry point, then follow its source, configuration, data and
-verification notes. The owning guides describe the individual operations.
+Use these links to check the implementation behind a task. For each package, start with its entry point, then follow its source, configuration, data and verification notes. The owning guides describe the individual operations.
 
 | Area | Use and configuration | Implementation, data and checks |
 |---|---|---|
@@ -22,8 +20,7 @@ verification notes. The owning guides describe the individual operations.
 | mBLA regression and profile viewer | [Open the recorded comparison](../../wb-mbla/modern-lv2/tools/profile-explorer.html), [modernization and evidence scope](../../wb-mbla/docs/MODERNIZATION.md) | [Coordinate selection, saved profile format, case coverage and verification](../../wb-mbla/modern-lv2/docs/PROFILE_EXPLORER.md) |
 | Quarto comparison example | [Copy and render the example](../examples/quarto-comparison/README.md), [project settings](../examples/quarto-comparison/_quarto.yml) | [Models and source comparison](../examples/quarto-comparison/_code.md), [data and figure generator](../examples/quarto-comparison/tools/make_example.py), [render command](../examples/quarto-comparison/render.sh), [portable PDF links](../examples/quarto-comparison/tools/portable_pdf.py), [software credits](../examples/quarto-comparison/_software-notices.md), [table generator](../examples/quarto-comparison/tools/digest_table.py) |
 
-See the [collection license scope](../../LICENSE_SCOPE.md) and
-[documentation provenance](../../provenance/DOCUMENTATION_PROVENANCE.json).
+See the [collection license scope](../../LICENSE_SCOPE.md) and [documentation provenance](../../provenance/DOCUMENTATION_PROVENANCE.json).
 
 
 ## Independent exports
@@ -39,14 +36,14 @@ From the repository root, run `python3 tools/verify_manifest.py`, then `python3 
 | `mbla-cpp` | `wb-mbla/`, complete solver package | CMake project 0.1.0, C++17 and GSL. Export this ID for the nested Level 3 interface. |
 | `mbla-cpp-modern-lv1` | `wb-mbla/modern-lv1/`, standalone solver | CMake project 0.1.0, C++17 and GSL. Use its pressure-inlet example and legacy replay control. |
 | `mbla-cpp-modern-lv2` | `wb-mbla/modern-lv2/`, standalone solver | CMake project 0.1.0, C++17 and GSL. Python/Numba is an alternative inner cake-search implementation. |
-| `documentation` | [Documentation tools](../README.md#use-a-document-structure), 1.1.0 | Choose a structure, plan a guide, compare diagram records and retain verification outcomes. |
+| `documentation` | [Documentation tools](../README.md#use-a-document-structure), 1.3.0 | Choose a structure, plan a guide, compare decision records and retain verification outcomes. |
 | `documentation-quarto` | `documentation/examples/quarto-comparison/`, report and slides | Source edition pinned by the collection manifest. Supply Quarto for rendering. |
-| `wb-python` | `wb-python/`, SDK | 0.10.1, POSIX and Python 3.11+. Base request validation works offline after installation. |
+| `wb-python` | `wb-python/`, SDK | 0.10.2, POSIX and Python 3.11+. Base request validation works offline after installation. |
 | `agent-interface` | [agent-interface](../../agent-interface/README.md), Python library | 0.2.0, Python 3.11+. Local task and artifact contracts. |
 | `research-ui` | [research-ui](../../research-ui/README.md), TypeScript | 0.2.0, Node 24 and npm 11 for the example build. Use a copy with the lockfile. |
 | `scientific-publishing` | [scientific-publishing](../../scientific-publishing/README.md), Python and Quarto | 0.4.0, Python 3.11+, Quarto 1.8.26 for rendering and Chromium for the optional print path. |
-| `ontology` | `ontology/`, template | 1.0.0. For local calculation supply wb-ontology 0.1.0 from wb-plugins, POSIX and Python 3.11+. The [companion example](../../methods/ontology-decisions/README.md) belongs to the collection. |
-| `wb-studio` | `wb-studio/`, workspace scaffold | 0.4.0, POSIX and Python 3.11+. Supplies a generator and its inputs. |
+| `ontology` | `ontology/`, template | 1.0.0. For local calculation supply wb-ontology 0.1.1 from wb-plugins, POSIX and Python 3.11+. The [companion example](../../methods/ontology-decisions/README.md) belongs to the collection. |
+| `wb-studio` | `wb-studio/`, workspace scaffold | 0.4.1, POSIX and Python 3.11+. Supplies a generator and its inputs. |
 
 The exporter adds `LICENSE.NEW` to mBLA child copies alongside their specific scope and retained notices. For the three-role exercise, copy the complete `examples/affiliated-agents/` folder and retain the collection MIT grant. It is a worked example shared across the collection. [Catalog and rights fields](../../templates.json) · [License scope](../../LICENSE_SCOPE.md) · [November to December](../changes-0.6.0.md) · [Reader changes](../changes-0.6.1.md) · [Ontology addition](../changes-0.7.0.md)
 

@@ -1,115 +1,74 @@
 #+title: Documentation system — source and execution contract
 #+language: en
-#+date: 2026-11-19
+#+date: 2026-12-27
 
-* Workflow diagrams in documentation 1.1.0
+* Workflow guides in documentation 1.3.0
 :PROPERTIES:
 :CUSTOM_ID: workflow-figures
 :END:
 
-The [[file:../diagrams/README.md][diagram tools]] project the three development catalogs into component guides. The thirteen document structures retain their own versions. Each collection owns its operational =diagrams/records.json=. Every sheet links one question to its steps, typed directions, captions, owner guide and edition. A refusal limits a decision. A withdrawn or missing basis blocks the projection. A reviewed enabled route describes a procedure without authorizing an operation.
+The [[file:../diagrams/README.md][workflow tools]] check documented decisions for each catalog entry. The thirteen reusable structures retain their own versions. Each collection owns =diagrams/records.json=. Use the =wb-workflows@2= record template. Preserve each question, responsible source, edition, purpose, limit and evidence. A plain answer can cite one fact. Typed procedural steps retain all branches and adverse outcomes, including those best explained in a table. Missing or withdrawn evidence blocks projection.
 
-Use the explicit, trusted wb-ontology 0.1.0 source to validate the records. The projection checks catalog membership, source locations, available evidence, directed decisions, reachability and a route to an outcome. It generates one Mermaid file per question, the collection guide and exact fenced copies at named placements. Existing prose outside a fence stays with its author. A candidate always uses a new directory. Review edits to the surrounding explanation with any changed diagram.
+Choose the simplest useful representation. Text, examples, tables and small indented structures cover many reader needs. Use a drawing when an interaction, change of owner or branching decision is difficult to follow without it. A sheet selects =text=, =guide= or =entry= in =display=. Only the latter two generate a Mermaid source. Place it once and link other explanations to it. Check the actual reader outcome, including refusals and recovery. No diagram is required for coverage.
 
-The optional figure renderer accepts the checked projection. It uses a selected local Mermaid build and a local browser to create static SVG for a continuous reader. Keep its rendering tools outside the delivery. Readers need no executable. This route does not parse a task manifest, call a model, render a Quarto project or change the scientific publisher contract. Site admissions and verification of actual application behavior stay with each operator.
+The trusted wb-ontology 0.1.1 reader checks the records. The projection checks catalog membership, sources, evidence, reachability and a route to an outcome. It writes a full guide and any selected files in a fresh directory. It preserves entry prose outside named fences. Review the surrounding explanation and dependencies before changing a placement. In check mode an obsolete matching file or extra placement is an error.
+
+A local browser and converter produce the optional static HTML. Only a selected chart needs a local Mermaid engine. Keep these tools outside the delivery. Readers need no executable. Site admissions and verification of application behavior remain separate. The task manifest, model, scientific publisher and Quarto project contracts are unchanged.
 
 ** Portable application catalogs
 
 For =wb.public-applications.catalog.v1= provide the collection name and three lists. The =applications= group identifies the Client, =local_candidates= the supplied Notebook and =support_components= the kit guide. Each entry has a unique =id= and a direct relative =path= to a directory with =README.md=. Read =version=, =working_version= or =documented_version= as applicable. Reject conflicting values. Use a dated documentary edition for a support entry without a version. The historical =committed_candidate= is a separate fact. Check the actual application manifest and dependencies independently.
 
-=membership= checks these inputs and assigns their diagrams to the collection entry. The component files keep their own inventories. A catalog of optional downloads alone cannot be used to verify a complete delivery. The development catalog retains its existing component placements. See the [[file:../diagrams/test_diagrams.py][portable identity example]].
+=membership= checks these inputs and routes their answers to the collection entry. The component files keep their own inventories. A catalog of optional downloads alone cannot be used to verify a complete delivery. The development catalog retains its existing component placements. See the [[file:../diagrams/test_diagrams.py][portable identity example]].
+
+* Paragraphs in AI replies and documents
+:PROPERTIES:
+:CUSTOM_ID: paragraphs
+:END:
+
+Write each ordinary paragraph on one physical source line. Never insert a new line after each sentence or at a fixed width. Use a blank line between paragraphs. Let the reading view wrap long lines. Preserve each list item and keep ordinary paragraphs together inside it. Retain the structure of metadata, headings, tables, equations, code, verse and intentional breaks. Preserve exact examples, quotations, human contributions, research evidence and earlier editions.
+
+The optional [[file:../wb_documentation/paragraphs.py][paragraph check]] accepts =--format org= or =--format md= and at most 4 MiB of UTF-8 on standard input with LF or CRLF line endings. Its JSON result counts =possible_breaks= and the subset =after_punctuation=. Consecutive candidates share a one-based inclusive range in =lines=. Only the first 100 ranges appear. =omitted_ranges= counts additional ranges. The check returns no source text and does not follow links, execute examples or write files.
+
+| Exit | Meaning | Next action |
+|------+---------+-------------|
+| 0 | No candidate under these rules | Check the actual reader outcome when it matters. |
+| 3 | One or more candidates | Inspect authorship, format and meaning before joining lines. |
+| 2 | Invalid input or arguments | Correct the input, size or option and retry. |
+
+This separate command leaves the planner, its exit codes, task modes and execution permissions unchanged. It can miss complex markup and flag intentional breaks. Use the [[file:VERIFICATION.org::#paragraph-check][reading checks]] before accepting a change.
 
 * Ownership and stages
-The catalog and versioned template manifests own reusable structures. Common
-definitions own the mode/status vocabulary. Applications own concrete prose,
-scientific interpretation, input registries and verification recipes. An agent
-authors content deliberately; the CLI does not call a model or invent prose.
+The catalog and versioned template manifests own reusable structures. Common definitions own the mode/status vocabulary. Applications own concrete prose, scientific interpretation, input registries and verification recipes. An agent authors content deliberately; the CLI does not call a model or invent prose.
 
-Catalog =families= names reusable groups by reader purpose. Each indexed
-template's =family= refers to one of those IDs. Task =template= still selects
-the versioned structure. Choose output formats through the task's publication
-fields or a worked example's renderer. The =python-package-guide= structure
-has a separate Pandoc reader layout and a static example in the documentation
-child. See [[file:../examples/python-package/README.md][the Python package example]]
-for its render inputs and the meaning of its edition fields.
+Catalog =families= names reusable groups by reader purpose. Each indexed template's =family= refers to one of those IDs. Task =template= still selects the versioned structure. Choose output formats through the task's publication fields or a worked example's renderer. The =python-package-guide= structure has a separate Pandoc reader layout and a static example in the documentation child. See [[file:../examples/python-package/README.md][the Python package example]] for its render inputs and the meaning of its edition fields.
 
-Discover -> plan -> author inputs -> build -> publication-qa -> optional review
-and verification report -> registration metadata are separately callable stages.
-Discovery, planning, review, report and registration start no subprocess. Build
-uses the separately supplied scientific-publishing APIs and fixed Quarto commands
-with =--no-execute=. Registration writes local metadata only; it transmits nothing.
+Discover -> plan -> author inputs -> build -> publication-qa -> optional review and verification report -> registration metadata are separately callable stages. Discovery, planning, review, report and registration start no subprocess. Build uses the separately supplied scientific-publishing APIs and fixed Quarto commands with =--no-execute=. Registration writes local metadata only; it transmits nothing.
 
 * Entry, reusable implementation and application content
-Start at [[file:../README.md][the documentation template entry]] for reusable structures,
-formats and examples. Its small [[file:../examples/quarto-comparison/README.md][Quarto comparison kit]]
-renders edited Markdown through the selected CLI. The structured workbench
-adds explicit task/source/evidence contracts and delegates rendering to the
-scientific-publishing companion. Both routes can use the same content and
-reader feedback conventions.
+Start at [[file:../README.md][the documentation template entry]] for reusable structures, formats and examples. Its small [[file:../examples/quarto-comparison/README.md][Quarto comparison kit]] renders edited Markdown through the selected CLI. The structured workbench adds explicit task/source/evidence contracts and delegates rendering to the scientific-publishing companion. Both routes can use the same content and reader feedback conventions.
 
-wb-plugins Publication Support owns documentation entry across environments,
-source selection, authoring, review and handoff. Its direct workflow can
-prepare a deliverable from the current project's sources. The optional
-documentation and scientific-publishing templates supply reusable composition
-and rendering respectively, including presets and examples.
+wb-plugins Publication Support owns documentation entry across environments, source selection, authoring, review and handoff. Its direct workflow can prepare a deliverable from the current project's sources. The optional documentation and scientific-publishing templates supply reusable composition and rendering respectively, including presets and examples.
 
-Concrete documentation belongs with the project it documents. Use an
-application entry when a product provides a distinct UI or integration for
-that content. A standalone report or deck is usable by copying the kit.
+Concrete documentation belongs with the project it documents. Use an application entry when a product provides a distinct UI or integration for that content. A standalone report or deck is usable by copying the kit.
 
 * Task v1
-See =schemas/task.schema.json=. The runtime enforces path, mode, supported format,
-source intake and source/evidence identity boundaries using the standard library;
-JSON Schemas are portable descriptive contracts, not a separate validation engine.
+See =schemas/task.schema.json=. The runtime enforces path, mode, supported format, source intake and source/evidence identity boundaries using the standard library; JSON Schemas are portable descriptive contracts, not a separate validation engine.
 
-Required: schema =wb.documentation.task.v1=, id, title, template, template_version,
-document_version, entry and sources. Optional: language, source_root (default
-relative =.= beside the task), mode, assets, evidence, claims, exclusions,
-publication, verification, requirements, review and description. Unknown task or
-publication fields are rejected. No field accepts a shell command or import path.
+Required: schema =wb.documentation.task.v1=, id, title, template, template_version, document_version, entry and sources. Optional: language, source_root (default relative =.= beside the task), mode, assets, evidence, claims, exclusions, publication, verification, requirements, review and description. Unknown task or publication fields are rejected. No field accepts a shell command or import path.
 
-Sources are an explicit ordered list. Entry must be present. Each source is
-Markdown, Org or inert QMD. All dependencies remain under source_root, outside
-explicit exclusions; absolute members, =..=, symlink routes and the excluded
-reference-tree name are rejected before source access. There is no input crawl.
-Build outputs must be separate from source_root and start in a new directory.
-This is an application boundary, not OS isolation against the same user.
+Sources are an explicit ordered list. Entry must be present. Each source is Markdown, Org or inert QMD. All dependencies remain under source_root, outside explicit exclusions; absolute members, =..=, symlink routes and the excluded reference-tree name are rejected before source access. There is no input crawl. Build outputs must be separate from source_root and start in a new directory. This is an application boundary, not OS isolation against the same user.
 
-publication.outputs contains html for a website, or revealjs/pptx for a deck.
-Optional navigation is an array of ={title,sources:[explicit source names]}=.
-The adapter groups publisher-generated content by source, preserves heading
-depth and records prepared input hashes after adding fixed navigation options.
-The existing publisher's original manifest, content AST and toolchain identities
-remain intact. No source-provided filters/includes/code execution are adopted.
-Only the generated standalone site's CSP allows same-origin connections for its
-local search JSON. Serve that static origin without privileged application APIs;
-the adapter does not change the publisher source or a host application's policy.
+publication.outputs contains html for a website, or revealjs/pptx for a deck. Optional navigation is an array of ={title,sources:[explicit source names]}=. The adapter groups publisher-generated content by source, preserves heading depth and records prepared input hashes after adding fixed navigation options. The existing publisher's original manifest, content AST and toolchain identities remain intact. No source-provided filters/includes/code execution are adopted. Only the generated standalone site's CSP allows same-origin connections for its local search JSON. Serve that static origin without privileged application APIs; the adapter does not change the publisher source or a host application's policy.
 
-=impact --task TASK --baseline PLAN_OR_BUILD= compares explicit current pins with
-a previous record and lists added, changed and removed inputs, rebuild need and
-conservative affected claims. Source/source-registry changes require claim
-review; no source crawl or test execution follows. Unresolved external locators
-are not inspected. Applications own refreshing their actual source registries.
+=impact --task TASK --baseline PLAN_OR_BUILD= compares explicit current pins with a previous record and lists added, changed and removed inputs, rebuild need and conservative affected claims. Source/source-registry changes require claim review; no source crawl or test execution follows. Unresolved external locators are not inspected. Applications own refreshing their actual source registries.
 
 * Registries and traceability
-For an application-authored feature-help set, read [[file:FEATURE_HELP.org][feature-help pairing and
-coverage]] before preparing its sources. That guide owns optional layer/anchor
-pairing and a finite full-feature check; it introduces no accepted task field,
-new runtime dependency or automatic application test.
+For an application-authored feature-help set, read [[file:FEATURE_HELP.org][feature-help pairing and coverage]] before preparing its sources. That guide owns optional layer/anchor pairing and a finite full-feature check; it introduces no accepted task field, new runtime dependency or automatic application test.
 
-Source, evidence, asset and requirements schemas live under =schemas/=. Input
-registries can themselves be explicitly selected assets. A claim carries id,
-text, source_version, status and registered evidence IDs. Existing-evidence
-support additionally requires matching evidence.source_version and an explicit
-supports mapping. Evidence identifies its type, immutable receipt hash and scope.
-Newly authored summaries may honestly cite retained evidence but cannot become
-executed-test proof. Unresolved source locators carry =checked:false= and remain
-unread; a hash is byte identity, not authentication or scientific corroboration.
+Source, evidence, asset and requirements schemas live under =schemas/=. Input registries can themselves be explicitly selected assets. A claim carries id, text, source_version, status and registered evidence IDs. Existing-evidence support additionally requires matching evidence.source_version and an explicit supports mapping. Evidence identifies its type, immutable receipt hash and scope. Newly authored summaries may honestly cite retained evidence but cannot become executed-test proof. Unresolved source locators carry =checked:false= and remain unread; a hash is byte identity, not authentication or scientific corroboration.
 
-Local evidence source_pins are checked against current bytes. A mismatch blocks
-the report and invalidates earlier support for this edition. Requirements map
-requirement -> tests (trigger/oracle/result/evidence) -> implementation locators
-with hashes. Empty results remain not-evaluated, never a silent pass.
+Local evidence source_pins are checked against current bytes. A mismatch blocks the report and invalidates earlier support for this edition. Requirements map requirement -> tests (trigger/oracle/result/evidence) -> implementation locators with hashes. Empty results remain not-evaluated, never a silent pass.
 
 * Three modes
 | Mode | Allowed behavior | Forbidden inference |
@@ -118,61 +77,22 @@ with hashes. Empty results remain not-evaluated, never a silent pass.
 | evidence-review | Review existing versioned evidence; no new app tests | Existing result establishes a changed source edition |
 | executable-verification | Explicit caller authorization gate and source-pinned fixed recipe receipt | Mode grants execution or privileges |
 
-Exact statuses: not-evaluated, supported-by-existing-evidence,
-verified-by-executed-test, failed, blocked, requires-researcher-review. Publication
-QA uses the publisher's PASS/FAIL separately and cannot upgrade these statuses.
-The renderer does not evaluate scientific truth or native application behavior.
+Exact statuses: not-evaluated, supported-by-existing-evidence, verified-by-executed-test, failed, blocked, requires-researcher-review. Publication QA uses the publisher's PASS/FAIL separately and cannot upgrade these statuses. The renderer does not evaluate scientific truth or native application behavior.
 
 * Explicit verification gate
-=from wb_documentation import verification_gate=. Signature:
-=verification_gate(task_path, authorization_path=None, recipe="studio-session-org", request=None)=.
-It returns a =wb.documentation.gate.v1= record with allowed, status, reason,
-source_pins and gate_sha256. It never imports or executes the runner, creates a
-fixture or grants authority. A/B return blocked before reading authorization.
-Only the named C recipe is supported. The caller must check allowed before any
-runtime side effect and retain the gate receipt.
+=from wb_documentation import verification_gate=. Signature: =verification_gate(task_path, authorization_path=None, recipe="studio-session-org", request=None)=. It returns a =wb.documentation.gate.v1= record with allowed, status, reason, source_pins and gate_sha256. It never imports or executes the runner, creates a fixture or grants authority. A/B return blocked before reading authorization. Only the named C recipe is supported. The caller must check allowed before any runtime side effect and retain the gate receipt.
 
-Authorization =wb.documentation.authorization.v1= includes task_id, exact mode,
-recipe_id, authorized:true, runner:{path,sha256}, exact current source_pins and
-privileges:{name:boolean}. The explicit record is a caller/user attestation,
-not an ACL or cryptographic approval. Any required_privileges not explicitly
-available produces blocked before launch. The task cannot add a runner command.
+Authorization =wb.documentation.authorization.v1= includes task_id, exact mode, recipe_id, authorized:true, runner:{path,sha256}, exact current source_pins and privileges:{name:boolean}. The explicit record is a caller/user attestation, not an ACL or cryptographic approval. Any required_privileges not explicitly available produces blocked before launch. The task cannot add a runner command.
 
-Caller execution receipt =wb.documentation.execution.v1= includes task_id,
-recipe_id, gate_sha256, runner:{path,sha256}, source_pins, executed_at, scenarios
-and limitations, with =application_tests_executed:true=. Each scenario has id,
-optional claim_id, exact status and its retained outcome/evidence. A matching
-scenario's explicit claim_id, or its id when no claim_id is supplied, can derive
-a C claim status from an initially not-evaluated claim. No preregistered evidence
-asset pointing back to that receipt is required; such a cycle would change
-authorized input pins. A missing scenario leaves that claim unevaluated, and a
-failed/blocked required scenario cannot be converted into a passed claim by a
-top-level receipt status. A/B refuse a new execution receipt.
+Caller execution receipt =wb.documentation.execution.v1= includes task_id, recipe_id, gate_sha256, runner:{path,sha256}, source_pins, executed_at, scenarios and limitations, with =application_tests_executed:true=. Each scenario has id, optional claim_id, exact status and its retained outcome/evidence. A matching scenario's explicit claim_id, or its id when no claim_id is supplied, can derive a C claim status from an initially not-evaluated claim. No preregistered evidence asset pointing back to that receipt is required; such a cycle would change authorized input pins. A missing scenario leaves that claim unevaluated, and a failed/blocked required scenario cannot be converted into a passed claim by a top-level receipt status. A/B refuse a new execution receipt.
 
-Claims derived from execution require a nonempty source_version. Receipt version
-context is its explicit source_version or, when present, the canonical SHA256 of
-its implementation_pins locator-to-hash map; claim and receipt versions must
-match. C report import checks current task/source and runner identities and
-retains the implementation context, time, receipt SHA256 and original limitations.
-It does not independently read or execute the implementation from those locators.
-Receipt import alone does not prove execution. Application-owned tests and their
-actual logs remain required; a source-pinned caller attestation stays labelled.
+Claims derived from execution require a nonempty source_version. Receipt version context is its explicit source_version or, when present, the canonical SHA256 of its implementation_pins locator-to-hash map; claim and receipt versions must match. C report import checks current task/source and runner identities and retains the implementation context, time, receipt SHA256 and original limitations. It does not independently read or execute the implementation from those locators. Receipt import alone does not prove execution. Application-owned tests and their actual logs remain required; a source-pinned caller attestation stays labelled.
 
 * Copying and limits
-Copy this child with LICENSE and the separately required scientific-publishing
-child. No hooks, provider, model calls, native trust or dependency installation
-are supplied. The executable Quarto and publisher root are explicit operator
-inputs whose intake remains the receiver's responsibility. This protocol does
-not authorize public release or reading private sources.
+Copy this child with LICENSE and the separately required scientific-publishing child. No hooks, provider, model calls, native trust or dependency installation are supplied. The executable Quarto and publisher root are explicit operator inputs whose intake remains the receiver's responsibility. This protocol does not authorize public release or reading private sources.
 
 * Source-unit documentation
-Use wb Publication Support's source-unit review for the declared edition.
-Task input lists and pins bound the documentation build. Record a separate
-review map from each code unit, script stage, config section and data schema
-to its inline comment or companion and its maintained technical description.
-The renderer handles documents. Semantic review belongs to the author and
-reviewer and needs its own evidence. Unresolved owner questions stay in the
-consumer review record.
+Use wb Publication Support's source-unit review for the declared edition. Task input lists and pins bound the documentation build. Record a separate review map from each code unit, script stage, config section and data schema to its inline comment or companion and its maintained technical description. The renderer handles documents. Semantic review belongs to the author and reviewer and needs its own evidence. Unresolved owner questions stay in the consumer review record.
 
 * Implementation units and configuration routes
 | Unit family | Owner and contract |
@@ -185,23 +105,11 @@ consumer review record.
 | Presentation | =presentation/layout.py=: =prepare_layout= checks slide IDs and pairs Reveal and PPTX geometry. =_reference= and =_write_zip= produce local Open XML members. =postprocess_pptx= applies editable labels and credit, using geometry in EMU and text sizes in Open XML units. =sha= pins the prepared assets. The SCSS defaults set the palette/font and its rules control slide typography, figures, outline and navigation. |
 | Tests | =tests/test_documentation.py= exercises authorized path/mode boundaries, static intake, evidence identity, output-pair failure and affected-claim routing. Test docstrings describe individual oracles. |
 
-=catalog.json= identifies the release and definitions, and lists each
-template by =id=, =title=, =version=, =manifest= and =starter=.
-=definitions/common.json= defines documented modes/statuses, default mode,
-requirements, source formats and the authority boundary. A
-=templates/<id>/template.json= lists ordered =sections= with =id=, =title=
-and =required=, =outputs=, =source_format=, =execution_mode= and the
-relative =registry_schemas=. These files are strict UTF-8 JSON. Their .schema
-files describe actual fields for tasks, sources, evidence, assets,
-verification authorization, execution receipts, requirements and reports.
+=catalog.json= identifies the release and definitions, and lists each template by =id=, =title=, =version=, =manifest= and =starter=. =definitions/common.json= defines documented modes/statuses, default mode, requirements, source formats and the authority boundary. A =templates/<id>/template.json= lists ordered =sections= with =id=, =title= and =required=, =outputs=, =source_format=, =execution_mode= and the relative =registry_schemas=. These files are strict UTF-8 JSON. Their .schema files describe actual fields for tasks, sources, evidence, assets, verification authorization, execution receipts, requirements and reports.
 
 * Optional feature comparison
 :PROPERTIES:
 :CUSTOM_ID: feature-impact
 :END:
 
-The [[file:FEATURE_HELP.org::#change-review][feature review]] uses a separate task, selection and owner
-inventory. The document planner's =impact= operation compares document
-plans. Its result cannot verify a changed product or a Profile's access.
-No runtime extension or change to the thirteen structure schemas is
-required for the separate feature example.
+The [[file:FEATURE_HELP.org::#change-review][feature review]] uses a separate task, selection and owner inventory. The document planner's =impact= operation compares document plans. Its result cannot verify a changed product or a Profile's access. No runtime extension or change to the thirteen structure schemas is required for the separate feature example.

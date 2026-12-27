@@ -3,58 +3,26 @@
 #+language: en
 
 * Responsibility and API
-This child owns appearance. Data parsing, physical interpretation, analysis and
-natural-language interpretation remain with separate owners. Standard Matplotlib
-owns plotting. This package needs no agent, notebook or plotting companion.
+This child owns appearance. Data parsing, physical interpretation, analysis and natural-language interpretation remain with separate owners. Standard Matplotlib owns plotting. This package needs no agent, notebook or plotting companion.
 
 - =PRESETS= is =(personal,)=. =COLOR_MODES= is =(color, monochrome)=.
-- =plot_defaults(name="personal")= returns a fresh dictionary with figsize, dpi,
-  linewidth, markersize, labelsize, tick_labelsize and bbox_inches.
-- =style_context(name="personal", overrides=None, *, color_mode="color")=
-  yields name, canonical_name, color_mode, version, defaults, font, text_engine
-  and notes. It restores rcParams after normal/error exit and nesting.
-- =dash_pattern(pattern, preset="personal")= retains source-derived custom dash
-  tuples independently of mode; =batlow_colors(positions)= returns installed
-  cmcrameri RGBA values without global colormap registration.
-- =helpers.HandlerXoffset= and =helpers.draw_matrix_legend= retain the two legend
-  mechanisms. Three layout/legend examples remain explicitly synthetic.
+- =plot_defaults(name="personal")= returns a fresh dictionary with figsize, dpi, linewidth, markersize, labelsize, tick_labelsize and bbox_inches.
+- =style_context(name="personal", overrides=None, *, color_mode="color")= yields name, canonical_name, color_mode, version, defaults, font, text_engine and notes. It restores rcParams after normal/error exit and nesting.
+- =dash_pattern(pattern, preset="personal")= retains source-derived custom dash tuples independently of mode; =batlow_colors(positions)= returns installed cmcrameri RGBA values without global colormap registration.
+- =helpers.HandlerXoffset= and =helpers.draw_matrix_legend= retain the two legend mechanisms. Three layout/legend examples remain explicitly synthetic.
 
 * Common baseline and modes
-The existing personal baseline is preserved: 6×6 inches, line 2.5 pt, marker
-8 pt, label/tick text 15 pt; inward major ticks 6/1.2 pt, minor 3/.8 pt, spines
-1.5 pt. DejaVu Sans and Mathtext are portable choices. 300 dpi is an explicit
-export fallback. The researcher clarified a shared style with black-and-white
-or color presentation; year/author labels no longer select different geometry.
+The existing personal baseline is preserved: 6×6 inches, line 2.5 pt, marker 8 pt, label/tick text 15 pt; inward major ticks 6/1.2 pt, minor 3/.8 pt, spines 1.5 pt. DejaVu Sans and Mathtext are portable choices. 300 dpi is an explicit export fallback. The researcher clarified a shared style with black-and-white or color presentation; year/author labels no longer select different geometry.
 
-Color uses authentic batlow .2/.7. Monochrome cycles black lines with solid,
-dashed, dash-dot and dotted styles to distinguish curves without color.
-Explicit artist arguments and validated appearance overrides take precedence.
-Markers/fills are caller choices; no forced scatter fill is inferred. Line2D
-and PathCollection keep distinct normal Matplotlib semantics.
+Color uses authentic batlow .2/.7. Monochrome cycles black lines with solid, dashed, dash-dot and dotted styles to distinguish curves without color. Explicit artist arguments and validated appearance overrides take precedence. Markers/fills are caller choices; no forced scatter fill is inferred. Line2D and PathCollection keep distinct normal Matplotlib semantics.
 
-Friendly overrides are the seven defaults; direct overrides use the finite
-numeric/color rc allowlists, tick direction and legend.frameon. Invalid values,
-unknown modes and nonappearance keys fail before state mutation. Backend, TeX
-execution, physical quantities, scales, limits or transforms are not overrides.
+Friendly overrides are the seven defaults; direct overrides use the finite numeric/color rc allowlists, tick direction and legend.frameon. Invalid values, unknown modes and nonappearance keys fail before state mutation. Backend, TeX execution, physical quantities, scales, limits or transforms are not overrides.
 
 * Migration and provenance
-Version 0.2.0 deliberately removes the earlier author/year API and aliases.
-Retain common =personal= calls; replace an edition selection with =color_mode=
-and explicit figsize/text overrides when desired. Earlier environment snapshots
-retain old behavior; this interface does not silently reinterpret a year name.
-The independent =wb-style= package provides source-derived single-axis defaults;
-there is no runtime dependency between the two packages. Detailed private source
-lineage is retained by the development owner outside the public distribution.
-Original paper scripts/style were researcher-authored by Gunwoo Park, not AI.
-Gunwoo Park directed the reusable adaptation, examples, tests and documentation.
-See REFERENCES.md for actual paper and color-resource citations and obligations.
+Version 0.2.0 deliberately removes the earlier author/year API and aliases. Retain common =personal= calls; replace an edition selection with =color_mode= and explicit figsize/text overrides when desired. Earlier environment snapshots retain old behavior; this interface does not silently reinterpret a year name. The independent =wb-style= package provides source-derived single-axis defaults; there is no runtime dependency between the two packages. Detailed private source lineage is retained by the development owner outside the public distribution. Original paper scripts/style were researcher-authored by Gunwoo Park, not AI. Gunwoo Park directed the reusable adaptation, examples, tests and documentation. See REFERENCES.md for actual paper and color-resource citations and obligations.
 
 * Verification and boundaries
-Tests check actual line/errorbar/scatter behavior, common geometry, raw data,
-nested/error restoration, explicit overrides, invalid modes/old selectors and
-legend artist geometry. Detached wheel/example verification is recorded by the
-consumer. No pixel identity, scientific validity or host-data isolation claim
-follows. [[file:../LICENSE][MIT]] covers project-owned style and adaptations. The Matplotlib and cmcrameri notices record upstream terms.
+Tests check actual line/errorbar/scatter behavior, common geometry, raw data, nested/error restoration, explicit overrides, invalid modes/old selectors and legend artist geometry. Detached wheel/example verification is recorded by the consumer. No pixel identity, scientific validity or host-data isolation claim follows. [[file:../LICENSE][MIT]] covers project-owned style and adaptations. The Matplotlib and cmcrameri notices record upstream terms.
 
 * Implementation and example units
 | Source | Unit | Contract |
@@ -73,8 +41,7 @@ follows. [[file:../LICENSE][MIT]] covers project-owned style and adaptations. Th
 | tests/test_styles.py | PresetBehavior, HelperBehavior | Check presets and rejection paths, actual artists, rc restoration, data invariance, helper geometry and no partial table after invalid input. Individual test docstrings identify their oracles. |
 
 * Data and configuration
-=wb_plot_styles/presets.json= is a UTF-8 JSON resource. The runtime reads
-=personal= and expects four field groups:
+=wb_plot_styles/presets.json= is a UTF-8 JSON resource. The runtime reads =personal= and expects four field groups:
 
 | Field/group | Type and meaning |
 |-------------+------------------|
@@ -87,28 +54,9 @@ follows. [[file:../LICENSE][MIT]] covers project-owned style and adaptations. Th
 | notes | Ordered strings recording how defaults were selected. |
 | dash_patterns | Exact name to nonempty alternating stroke/gap point lengths; list order is meaningful. The API supplies a zero offset. |
 
-For example, =dashdotdotted= stores =[3,5,1,5,1,5]= and yields
-=(0,(3,5,1,5,1,5))=. Relative to the Matplotlib v3.10.7 gallery, named
-=dotted= is =[1,1]= here, with the gallery's other eleven shared named
-rows retained. =-..=, =-...= and =:= are local lookup aliases. See
-[[file:../REFERENCES.md][dash and palette provenance]].
+For example, =dashdotdotted= stores =[3,5,1,5,1,5]= and yields =(0,(3,5,1,5,1,5))=. Relative to the Matplotlib v3.10.7 gallery, named =dotted= is =[1,1]= here, with the gallery's other eleven shared named rows retained. =-..=, =-...= and =:= are local lookup aliases. See [[file:../REFERENCES.md][dash and palette provenance]].
 
-=pyproject.toml= defines build backend, Python and dependency requirements,
-the installed package, the JSON resource, and license-notice inclusion.
-=provenance.json= records the style identity and source, dependency pins,
-license, attribution, source hashes and versioned decisions. It is descriptive
-and does not configure Matplotlib. The example's =rendering.json= contains
-=synthetic=, a =vertical= context and =presets= in color-mode order. Each
-context exposes the mode, defaults, selected and requested font, text engine,
-version and notes. Generated PNG/PDF files represent the synthetic display.
+=pyproject.toml= defines build backend, Python and dependency requirements, the installed package, the JSON resource, and license-notice inclusion. =provenance.json= records the style identity and source, dependency pins, license, attribution, source hashes and versioned decisions. It is descriptive and does not configure Matplotlib. The example's =rendering.json= contains =synthetic=, a =vertical= context and =presets= in color-mode order. Each context exposes the mode, defaults, selected and requested font, text engine, version and notes. Generated PNG/PDF files represent the synthetic display.
 
 * Notebook presentation in 0.2.1
-=wb_plot_styles.notebook.notebook_style= layers the owner JSON Notebook geometry
-and display DPI on the ordinary personal color or monochrome context. The
-standalone API retains the common 6×6 geometry. Figure and axes aspect are
-independent. Explicit figure size overrides take precedence. Entering and
-leaving the context restores the caller's rcParams. The optional
-=interactive_plot(draw, controls)= passes one Axes and the current named widget
-values to the caller on each change. A native VBox contains the controls and
-inline PNG in document flow. No kernel extension, figure file or widget backend
-is required. The optional widget manager must be available to the frontend.
+=wb_plot_styles.notebook.notebook_style= layers the owner JSON Notebook geometry and display DPI on the ordinary personal color or monochrome context. The standalone API retains the common 6×6 geometry. Figure and axes aspect are independent. Explicit figure size overrides take precedence. Entering and leaving the context restores the caller's rcParams. The optional =interactive_plot(draw, controls)= passes one Axes and the current named widget values to the caller on each change. A native VBox contains the controls and inline PNG in document flow. No kernel extension, figure file or widget backend is required. The optional widget manager must be available to the frontend.

@@ -1,6 +1,6 @@
 # BD–MC modernization template (`AI_modulated_bd_mc`)
 
-[AI-generated text](#diagram-credit) · Project direction by **Gunwoo Park**
+[AI-generated text](#workflow-credit) · Project direction by **Gunwoo Park**
 
 [Modernization scope](docs/AI_UPDATE_SCOPE.md) / [Validation](docs/VALIDATION.md)
 
@@ -12,10 +12,7 @@
 
 [Self and collective diffusion](docs/DIFFUSION.org)
 
-The equilibrium path is a bounded Level 3 example. A standalone C11 sampler
-exports static hard-sphere observations for an independent EOS analysis.
-The guide covers the soft-cosine BD comparator, physical time and transport
-limits, a detached smoke run, and the evidence for scientific reuse.
+The equilibrium path is a bounded Level 3 example. A standalone C11 sampler exports static hard-sphere observations for an independent EOS analysis. The guide covers the soft-cosine BD comparator, physical time and transport limits, a detached smoke run, and the evidence for scientific reuse.
 
 ## Origin and status
 
@@ -31,23 +28,14 @@ This standalone source package derives from the `colloidal_dynamics` branch at `
 
 ## Modernization and validation
 
-- **Level 1:** the portable legacy simulator passes selected frozen current-port
-  regressions, including simple and step shear.
-- **Level 2:** tests compare selected topology, transition and kinetic-clock
-  operations with legacy laws. The complete active-shear workflow remains open.
-- **Level 3:** a standalone hard-sphere MC sampler exports equilibrium data for
-  independent pressure and structure analysis. Its sweep count is a trial clock.
+- **Level 1:** the portable legacy simulator passes selected frozen current-port regressions, including simple and step shear.
+- **Level 2:** tests compare selected topology, transition and kinetic-clock operations with legacy laws. The complete active-shear workflow remains open.
+- **Level 3:** a standalone hard-sphere MC sampler exports equilibrium data for independent pressure and structure analysis. Its sweep count is a trial clock.
 
-The [modernization levels guide](docs/MODERNIZATION_LEVELS.org) links each level
-to its test procedure. Two related areas still need scientific validation.
+The [modernization levels guide](docs/MODERNIZATION_LEVELS.org) links each level to its test procedure. Two related areas still need scientific validation.
 
-- **Additional development:** RPY and Stokesian dynamics (SD) are under
-  development. Scientific validation is pending. The native C++ SD reference
-  computes bounded deterministic free-space responses using selected formulas
-  and tables ported from JFSD. See [HI implementation and evidence](docs/HI_SD.md).
-- **Post-processing:** scientific validation of the analysis workflows is
-  pending. Unit and reconstruction checks cover specific estimators and cases.
-  See [observable definitions](docs/POSTPROCESSING.md).
+- **Additional development:** RPY and Stokesian dynamics (SD) are under development. Scientific validation is pending. The native C++ SD reference computes bounded deterministic free-space responses using selected formulas and tables ported from JFSD. See [HI implementation and evidence](docs/HI_SD.md).
+- **Post-processing:** scientific validation of the analysis workflows is pending. Unit and reconstruction checks cover specific estimators and cases. See [observable definitions](docs/POSTPROCESSING.md).
 
 ## What is included
 
@@ -88,34 +76,8 @@ The [component guide](docs/CODE_GUIDE.org) explains owned physical state, replac
 
 Select the model and observable before comparing runs. The portable baseline, modern component tests and equilibrium exchange use different references. For equilibrium pressure, pair the saved observations with their sampling conditions.
 
-<!-- wb:diagram bd-mc -->
-```mermaid
-flowchart TD
-    accTitle: Which BD-MC result can I compare?
-    n_ask["Model and observable"]
-    n_select{"Which question?"}
-    n_one["Compare baseline replay"]
-    n_two["Inspect topology and clock tests"]
-    n_three["Read equilibrium observations"]
-    n_gate{"Same conditions and observable?"}
-    n_no["Report the differences in scope"]
-    n_ok["Compare with the matching reference"]
-    n_ask --> n_select
-    n_select -->|Portability| n_one
-    n_select -->|Component| n_two
-    n_select -->|Equilibrium| n_three
-    n_one --> n_gate
-    n_two --> n_gate
-    n_three --> n_gate
-    n_gate -->|No| n_no
-    n_gate -->|Yes| n_ok
-```
-<!-- /wb:diagram -->
-
 An MC sweep counts attempts. It supplies no physical transport time. Equilibrium agreement cannot establish the behavior of the active shear controller.
 
-[Mermaid source](diagrams/bd-mc.mmd)
+## Workflow credit
 
-## Diagram credit
-
-OpenAI Codex (GPT-6) assisted with the English decision guide and drawing on 22 December 2026. Preserve the component license and the notices for any tools you redistribute. GitHub selects its Mermaid renderer.
+OpenAI Codex (GPT-6) assisted with the English decision guide on 26 December 2026. Preserve the component license and the notices for any tools you redistribute.

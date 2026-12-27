@@ -2,7 +2,7 @@
   "schema": "wb.ontology.records.v1",
   "project": "wb-templates",
   "audience": "Researchers, package maintainers and authorized local operators",
-  "template": "wb-workflows@1",
+  "template": "wb-workflows@2",
   "scopes": {
     "choose-input": {
       "purpose": "To check a number, start with the saved table and its units. To learn a method, use the named synthetic example. To begin a study, choose the scientific scope and inputs first.",
@@ -17,8 +17,8 @@
       "limit": "Read the continuous page beside the original. Check the first useful result and one recovery path. A request to document a program does not authorize running it."
     },
     "ontology-views": {
-      "purpose": "One row in the sheet table names the component, question, owner guide, edition and starting step. Directed links join the typed steps. A gate has both a permitted route and a refusal.",
-      "limit": "Edit the records and review the owner when a policy changes. Rebuild the individual Mermaid file and its fenced copies together. A local rendering check cannot predict the exact GitHub renderer edition."
+      "purpose": "Each sheet identifies a question, component, guide, edition, starting record and display choice. A single fact needs a cited source. Directed steps preserve the permitted and refused routes at each gate.",
+      "limit": "Correct the rule with its owner first. Rebuild the guide and any selected Mermaid file from the records. Check the one placement against its source. Local rendering leaves the GitHub renderer untested."
     },
     "documentation": {
       "purpose": "Start with a user action and the result they should recognize. Pick a structure from the catalog, keep its version and identify a source for the claim. Use a short example with its prerequisites and side effects.",
@@ -87,7 +87,7 @@
       "scope": "choose-input",
       "owner": "wb-templates",
       "source": "PACKAGING.org",
-      "revision": "2026-12-22",
+      "revision": "2026-12-27",
       "limit": "See the scope limit for choose-input.",
       "kind": "actor",
       "label": "Researcher"
@@ -97,7 +97,7 @@
       "scope": "choose-input",
       "owner": "wb-templates",
       "source": "PACKAGING.org",
-      "revision": "2026-12-22",
+      "revision": "2026-12-27",
       "limit": "See the scope limit for choose-input.",
       "kind": "choice",
       "label": "What do you need?"
@@ -107,7 +107,7 @@
       "scope": "choose-input",
       "owner": "wb-templates",
       "source": "PACKAGING.org",
-      "revision": "2026-12-22",
+      "revision": "2026-12-27",
       "limit": "See the scope limit for choose-input.",
       "kind": "result",
       "label": "Inspect a saved table and its units"
@@ -117,7 +117,7 @@
       "scope": "choose-input",
       "owner": "wb-templates",
       "source": "PACKAGING.org",
-      "revision": "2026-12-22",
+      "revision": "2026-12-27",
       "limit": "See the scope limit for choose-input.",
       "kind": "action",
       "label": "Choose a documented example"
@@ -127,7 +127,7 @@
       "scope": "choose-input",
       "owner": "wb-templates",
       "source": "PACKAGING.org",
-      "revision": "2026-12-22",
+      "revision": "2026-12-27",
       "limit": "See the scope limit for choose-input.",
       "kind": "action",
       "label": "Define the model and inputs"
@@ -137,7 +137,7 @@
       "scope": "choose-input",
       "owner": "wb-templates",
       "source": "PACKAGING.org",
-      "revision": "2026-12-22",
+      "revision": "2026-12-27",
       "limit": "See the scope limit for choose-input.",
       "kind": "gate",
       "label": "Scope and dependencies confirmed?"
@@ -147,7 +147,7 @@
       "scope": "choose-input",
       "owner": "wb-templates",
       "source": "PACKAGING.org",
-      "revision": "2026-12-22",
+      "revision": "2026-12-27",
       "limit": "See the scope limit for choose-input.",
       "kind": "stop",
       "label": "Check the method before running"
@@ -157,7 +157,7 @@
       "scope": "choose-input",
       "owner": "wb-templates",
       "source": "PACKAGING.org",
-      "revision": "2026-12-22",
+      "revision": "2026-12-27",
       "limit": "See the scope limit for choose-input.",
       "kind": "result",
       "label": "Use a detached copy and fresh output"
@@ -167,7 +167,7 @@
       "scope": "reuse-context",
       "owner": "wb-templates",
       "source": "research-ui/docs/CONTRACT.org",
-      "revision": "2026-12-22",
+      "revision": "2026-12-27",
       "limit": "See the scope limit for reuse-context.",
       "kind": "record",
       "label": "Selected passage and source revision"
@@ -177,7 +177,7 @@
       "scope": "reuse-context",
       "owner": "wb-templates",
       "source": "research-ui/docs/CONTRACT.org",
-      "revision": "2026-12-22",
+      "revision": "2026-12-27",
       "limit": "See the scope limit for reuse-context.",
       "kind": "gate",
       "label": "Is the source still current?"
@@ -187,7 +187,7 @@
       "scope": "reuse-context",
       "owner": "wb-templates",
       "source": "research-ui/docs/CONTRACT.org",
-      "revision": "2026-12-22",
+      "revision": "2026-12-27",
       "limit": "See the scope limit for reuse-context.",
       "kind": "stop",
       "label": "Reopen and select the intended text"
@@ -197,7 +197,7 @@
       "scope": "reuse-context",
       "owner": "wb-templates",
       "source": "research-ui/docs/CONTRACT.org",
-      "revision": "2026-12-22",
+      "revision": "2026-12-27",
       "limit": "See the scope limit for reuse-context.",
       "kind": "action",
       "label": "Review the exact passage and recipient"
@@ -207,7 +207,7 @@
       "scope": "reuse-context",
       "owner": "wb-templates",
       "source": "research-ui/docs/CONTRACT.org",
-      "revision": "2026-12-22",
+      "revision": "2026-12-27",
       "limit": "See the scope limit for reuse-context.",
       "kind": "gate",
       "label": "May the application send it there?"
@@ -217,7 +217,7 @@
       "scope": "reuse-context",
       "owner": "wb-templates",
       "source": "research-ui/docs/CONTRACT.org",
-      "revision": "2026-12-22",
+      "revision": "2026-12-27",
       "limit": "See the scope limit for reuse-context.",
       "kind": "stop",
       "label": "Retain the local selection"
@@ -227,7 +227,7 @@
       "scope": "reuse-context",
       "owner": "wb-templates",
       "source": "research-ui/docs/CONTRACT.org",
-      "revision": "2026-12-22",
+      "revision": "2026-12-27",
       "limit": "See the scope limit for reuse-context.",
       "kind": "result",
       "label": "Pass the approved slice to the application"
@@ -237,7 +237,7 @@
       "scope": "document-build",
       "owner": "wb-templates",
       "source": "documentation/docs/CONTRACT.org",
-      "revision": "2026-12-22",
+      "revision": "2026-12-27",
       "limit": "See the scope limit for document-build.",
       "kind": "record",
       "label": "Reader task"
@@ -247,7 +247,7 @@
       "scope": "document-build",
       "owner": "wb-templates",
       "source": "documentation/docs/CONTRACT.org",
-      "revision": "2026-12-22",
+      "revision": "2026-12-27",
       "limit": "See the scope limit for document-build.",
       "kind": "action",
       "label": "Select a family and versioned structure"
@@ -257,7 +257,7 @@
       "scope": "document-build",
       "owner": "wb-templates",
       "source": "documentation/docs/CONTRACT.org",
-      "revision": "2026-12-22",
+      "revision": "2026-12-27",
       "limit": "See the scope limit for document-build.",
       "kind": "record",
       "label": "Registered source and scope"
@@ -267,7 +267,7 @@
       "scope": "document-build",
       "owner": "wb-templates",
       "source": "documentation/docs/CONTRACT.org",
-      "revision": "2026-12-22",
+      "revision": "2026-12-27",
       "limit": "See the scope limit for document-build.",
       "kind": "choice",
       "label": "What kind of evidence is available?"
@@ -277,7 +277,7 @@
       "scope": "document-build",
       "owner": "wb-templates",
       "source": "documentation/docs/CONTRACT.org",
-      "revision": "2026-12-22",
+      "revision": "2026-12-27",
       "limit": "See the scope limit for document-build.",
       "kind": "action",
       "label": "Describe what inspection establishes"
@@ -287,7 +287,7 @@
       "scope": "document-build",
       "owner": "wb-templates",
       "source": "documentation/docs/CONTRACT.org",
-      "revision": "2026-12-22",
+      "revision": "2026-12-27",
       "limit": "See the scope limit for document-build.",
       "kind": "action",
       "label": "Match an existing result to its inputs"
@@ -297,7 +297,7 @@
       "scope": "document-build",
       "owner": "wb-templates",
       "source": "documentation/docs/CONTRACT.org",
-      "revision": "2026-12-22",
+      "revision": "2026-12-27",
       "limit": "See the scope limit for document-build.",
       "kind": "gate",
       "label": "Is a new run authorized?"
@@ -307,7 +307,7 @@
       "scope": "document-build",
       "owner": "wb-templates",
       "source": "documentation/docs/CONTRACT.org",
-      "revision": "2026-12-22",
+      "revision": "2026-12-27",
       "limit": "See the scope limit for document-build.",
       "kind": "stop",
       "label": "State that the run was skipped"
@@ -317,7 +317,7 @@
       "scope": "document-build",
       "owner": "wb-templates",
       "source": "documentation/docs/CONTRACT.org",
-      "revision": "2026-12-22",
+      "revision": "2026-12-27",
       "limit": "See the scope limit for document-build.",
       "kind": "action",
       "label": "Run within scope and check the result"
@@ -327,7 +327,7 @@
       "scope": "document-build",
       "owner": "wb-templates",
       "source": "documentation/docs/CONTRACT.org",
-      "revision": "2026-12-22",
+      "revision": "2026-12-27",
       "limit": "See the scope limit for document-build.",
       "kind": "action",
       "label": "Build and inspect the guide"
@@ -337,7 +337,7 @@
       "scope": "document-build",
       "owner": "wb-templates",
       "source": "documentation/docs/CONTRACT.org",
-      "revision": "2026-12-22",
+      "revision": "2026-12-27",
       "limit": "See the scope limit for document-build.",
       "kind": "result",
       "label": "Keep the source and readable copy"
@@ -347,7 +347,7 @@
       "scope": "ontology-views",
       "owner": "wb-templates",
       "source": "documentation/docs/CONTRACT.org",
-      "revision": "2026-12-22",
+      "revision": "2026-12-27",
       "limit": "See the scope limit for ontology-views.",
       "kind": "record",
       "label": "Owner guide and component catalog"
@@ -357,27 +357,27 @@
       "scope": "ontology-views",
       "owner": "wb-templates",
       "source": "documentation/docs/CONTRACT.org",
-      "revision": "2026-12-22",
+      "revision": "2026-12-27",
       "limit": "See the scope limit for ontology-views.",
       "kind": "record",
-      "label": "Typed steps and directed links"
+      "label": "Record a fact or directed steps"
     },
     {
       "id": "ontology-views.valid",
       "scope": "ontology-views",
       "owner": "wb-templates",
       "source": "documentation/docs/CONTRACT.org",
-      "revision": "2026-12-22",
+      "revision": "2026-12-27",
       "limit": "See the scope limit for ontology-views.",
       "kind": "gate",
-      "label": "Source available and both routes present?"
+      "label": "Source and required routes complete?"
     },
     {
       "id": "ontology-views.fail",
       "scope": "ontology-views",
       "owner": "wb-templates",
       "source": "documentation/docs/CONTRACT.org",
-      "revision": "2026-12-22",
+      "revision": "2026-12-27",
       "limit": "See the scope limit for ontology-views.",
       "kind": "stop",
       "label": "Repair the record or withdraw the view"
@@ -387,37 +387,37 @@
       "scope": "ontology-views",
       "owner": "wb-templates",
       "source": "documentation/docs/CONTRACT.org",
-      "revision": "2026-12-22",
+      "revision": "2026-12-27",
       "limit": "See the scope limit for ontology-views.",
       "kind": "action",
-      "label": "Generate one Mermaid file"
+      "label": "Choose text or a useful figure"
     },
     {
       "id": "ontology-views.md",
       "scope": "ontology-views",
       "owner": "wb-templates",
       "source": "documentation/docs/CONTRACT.org",
-      "revision": "2026-12-22",
+      "revision": "2026-12-27",
       "limit": "See the scope limit for ontology-views.",
       "kind": "action",
-      "label": "Copy its text into each Markdown fence"
+      "label": "Project the reviewed answer"
     },
     {
       "id": "ontology-views.same",
       "scope": "ontology-views",
       "owner": "wb-templates",
       "source": "documentation/docs/CONTRACT.org",
-      "revision": "2026-12-22",
+      "revision": "2026-12-27",
       "limit": "See the scope limit for ontology-views.",
       "kind": "gate",
-      "label": "Are the copies identical?"
+      "label": "Does the view match its source?"
     },
     {
       "id": "ontology-views.no",
       "scope": "ontology-views",
       "owner": "wb-templates",
       "source": "documentation/docs/CONTRACT.org",
-      "revision": "2026-12-22",
+      "revision": "2026-12-27",
       "limit": "See the scope limit for ontology-views.",
       "kind": "stop",
       "label": "Rebuild affected copies"
@@ -427,17 +427,17 @@
       "scope": "ontology-views",
       "owner": "wb-templates",
       "source": "documentation/docs/CONTRACT.org",
-      "revision": "2026-12-22",
+      "revision": "2026-12-27",
       "limit": "See the scope limit for ontology-views.",
       "kind": "result",
-      "label": "Inspect the offline drawing and explanation"
+      "label": "Check the answer and any selected figure"
     },
     {
       "id": "documentation.reader",
       "scope": "documentation",
       "owner": "documentation",
       "source": "documentation/docs/CONTRACT.org",
-      "revision": "1.1.0",
+      "revision": "1.3.0",
       "limit": "See the scope limit for documentation.",
       "kind": "actor",
       "label": "Reader with a task"
@@ -447,7 +447,7 @@
       "scope": "documentation",
       "owner": "documentation",
       "source": "documentation/docs/CONTRACT.org",
-      "revision": "1.1.0",
+      "revision": "1.3.0",
       "limit": "See the scope limit for documentation.",
       "kind": "action",
       "label": "Choose a guide or tutorial"
@@ -457,7 +457,7 @@
       "scope": "documentation",
       "owner": "documentation",
       "source": "documentation/docs/CONTRACT.org",
-      "revision": "1.1.0",
+      "revision": "1.3.0",
       "limit": "See the scope limit for documentation.",
       "kind": "record",
       "label": "Current feature and evidence"
@@ -467,7 +467,7 @@
       "scope": "documentation",
       "owner": "documentation",
       "source": "documentation/docs/CONTRACT.org",
-      "revision": "1.1.0",
+      "revision": "1.3.0",
       "limit": "See the scope limit for documentation.",
       "kind": "gate",
       "label": "Does the example match this edition?"
@@ -477,7 +477,7 @@
       "scope": "documentation",
       "owner": "documentation",
       "source": "documentation/docs/CONTRACT.org",
-      "revision": "1.1.0",
+      "revision": "1.3.0",
       "limit": "See the scope limit for documentation.",
       "kind": "stop",
       "label": "Correct the example or label the gap"
@@ -487,7 +487,7 @@
       "scope": "documentation",
       "owner": "documentation",
       "source": "documentation/docs/CONTRACT.org",
-      "revision": "1.1.0",
+      "revision": "1.3.0",
       "limit": "See the scope limit for documentation.",
       "kind": "action",
       "label": "Show action and expected result"
@@ -497,7 +497,7 @@
       "scope": "documentation",
       "owner": "documentation",
       "source": "documentation/docs/CONTRACT.org",
-      "revision": "1.1.0",
+      "revision": "1.3.0",
       "limit": "See the scope limit for documentation.",
       "kind": "result",
       "label": "Include the recovery path"
@@ -717,7 +717,7 @@
       "scope": "wb-python",
       "owner": "wb-python",
       "source": "wb-python/docs/API.org",
-      "revision": "0.10.1",
+      "revision": "0.10.2",
       "limit": "See the scope limit for wb-python.",
       "kind": "actor",
       "label": "Python caller"
@@ -727,7 +727,7 @@
       "scope": "wb-python",
       "owner": "wb-python",
       "source": "wb-python/docs/API.org",
-      "revision": "0.10.1",
+      "revision": "0.10.2",
       "limit": "See the scope limit for wb-python.",
       "kind": "choice",
       "label": "What should happen?"
@@ -737,7 +737,7 @@
       "scope": "wb-python",
       "owner": "wb-python",
       "source": "wb-python/docs/API.org",
-      "revision": "0.10.1",
+      "revision": "0.10.2",
       "limit": "See the scope limit for wb-python.",
       "kind": "result",
       "label": "Validate explicit text offline"
@@ -747,7 +747,7 @@
       "scope": "wb-python",
       "owner": "wb-python",
       "source": "wb-python/docs/API.org",
-      "revision": "0.10.1",
+      "revision": "0.10.2",
       "limit": "See the scope limit for wb-python.",
       "kind": "action",
       "label": "Resolve the bound Profile"
@@ -757,7 +757,7 @@
       "scope": "wb-python",
       "owner": "wb-python",
       "source": "wb-python/docs/API.org",
-      "revision": "0.10.1",
+      "revision": "0.10.2",
       "limit": "See the scope limit for wb-python.",
       "kind": "action",
       "label": "Resolve the enrolled investigation"
@@ -767,7 +767,7 @@
       "scope": "wb-python",
       "owner": "wb-python",
       "source": "wb-python/docs/API.org",
-      "revision": "0.10.1",
+      "revision": "0.10.2",
       "limit": "See the scope limit for wb-python.",
       "kind": "gate",
       "label": "Correct runtime and current grant?"
@@ -777,7 +777,7 @@
       "scope": "wb-python",
       "owner": "wb-python",
       "source": "wb-python/docs/API.org",
-      "revision": "0.10.1",
+      "revision": "0.10.2",
       "limit": "See the scope limit for wb-python.",
       "kind": "stop",
       "label": "Retain the request locally"
@@ -787,7 +787,7 @@
       "scope": "wb-python",
       "owner": "wb-python",
       "source": "wb-python/docs/API.org",
-      "revision": "0.10.1",
+      "revision": "0.10.2",
       "limit": "See the scope limit for wb-python.",
       "kind": "result",
       "label": "Submit once and keep the operation ID"
@@ -867,7 +867,7 @@
       "scope": "wb-studio",
       "owner": "wb-studio",
       "source": "wb-studio/docs/CONTRACT.org",
-      "revision": "0.4.0",
+      "revision": "0.4.1",
       "limit": "See the scope limit for wb-studio.",
       "kind": "record",
       "label": "Selected workspace template"
@@ -877,7 +877,7 @@
       "scope": "wb-studio",
       "owner": "wb-studio",
       "source": "wb-studio/docs/CONTRACT.org",
-      "revision": "0.4.0",
+      "revision": "0.4.1",
       "limit": "See the scope limit for wb-studio.",
       "kind": "action",
       "label": "Choose a new destination"
@@ -887,7 +887,7 @@
       "scope": "wb-studio",
       "owner": "wb-studio",
       "source": "wb-studio/docs/CONTRACT.org",
-      "revision": "0.4.0",
+      "revision": "0.4.1",
       "limit": "See the scope limit for wb-studio.",
       "kind": "gate",
       "label": "Fresh path inside the permitted location?"
@@ -897,7 +897,7 @@
       "scope": "wb-studio",
       "owner": "wb-studio",
       "source": "wb-studio/docs/CONTRACT.org",
-      "revision": "0.4.0",
+      "revision": "0.4.1",
       "limit": "See the scope limit for wb-studio.",
       "kind": "stop",
       "label": "Preserve the existing location"
@@ -907,7 +907,7 @@
       "scope": "wb-studio",
       "owner": "wb-studio",
       "source": "wb-studio/docs/CONTRACT.org",
-      "revision": "0.4.0",
+      "revision": "0.4.1",
       "limit": "See the scope limit for wb-studio.",
       "kind": "action",
       "label": "Create synthetic inputs and configuration"
@@ -917,7 +917,7 @@
       "scope": "wb-studio",
       "owner": "wb-studio",
       "source": "wb-studio/docs/CONTRACT.org",
-      "revision": "0.4.0",
+      "revision": "0.4.1",
       "limit": "See the scope limit for wb-studio.",
       "kind": "result",
       "label": "Review before opening in Studio"
@@ -1479,7 +1479,7 @@
       "scope": "choose-input",
       "owner": "wb-templates",
       "source": "PACKAGING.org",
-      "revision": "2026-12-22",
+      "revision": "2026-12-27",
       "limit": "See the scope limit for choose-input.",
       "subject": "choose-input.u",
       "predicate": "starts",
@@ -1490,7 +1490,7 @@
       "scope": "choose-input",
       "owner": "wb-templates",
       "source": "PACKAGING.org",
-      "revision": "2026-12-22",
+      "revision": "2026-12-27",
       "limit": "See the scope limit for choose-input.",
       "subject": "choose-input.need",
       "predicate": "route",
@@ -1501,7 +1501,7 @@
       "scope": "choose-input",
       "owner": "wb-templates",
       "source": "PACKAGING.org",
-      "revision": "2026-12-22",
+      "revision": "2026-12-27",
       "limit": "See the scope limit for choose-input.",
       "subject": "choose-input.need",
       "predicate": "route",
@@ -1512,7 +1512,7 @@
       "scope": "choose-input",
       "owner": "wb-templates",
       "source": "PACKAGING.org",
-      "revision": "2026-12-22",
+      "revision": "2026-12-27",
       "limit": "See the scope limit for choose-input.",
       "subject": "choose-input.need",
       "predicate": "route",
@@ -1523,7 +1523,7 @@
       "scope": "choose-input",
       "owner": "wb-templates",
       "source": "PACKAGING.org",
-      "revision": "2026-12-22",
+      "revision": "2026-12-27",
       "limit": "See the scope limit for choose-input.",
       "subject": "choose-input.demo",
       "predicate": "next",
@@ -1534,7 +1534,7 @@
       "scope": "choose-input",
       "owner": "wb-templates",
       "source": "PACKAGING.org",
-      "revision": "2026-12-22",
+      "revision": "2026-12-27",
       "limit": "See the scope limit for choose-input.",
       "subject": "choose-input.new",
       "predicate": "next",
@@ -1545,7 +1545,7 @@
       "scope": "choose-input",
       "owner": "wb-templates",
       "source": "PACKAGING.org",
-      "revision": "2026-12-22",
+      "revision": "2026-12-27",
       "limit": "See the scope limit for choose-input.",
       "subject": "choose-input.ok",
       "predicate": "fails",
@@ -1556,7 +1556,7 @@
       "scope": "choose-input",
       "owner": "wb-templates",
       "source": "PACKAGING.org",
-      "revision": "2026-12-22",
+      "revision": "2026-12-27",
       "limit": "See the scope limit for choose-input.",
       "subject": "choose-input.ok",
       "predicate": "passes",
@@ -1567,7 +1567,7 @@
       "scope": "reuse-context",
       "owner": "wb-templates",
       "source": "research-ui/docs/CONTRACT.org",
-      "revision": "2026-12-22",
+      "revision": "2026-12-27",
       "limit": "See the scope limit for reuse-context.",
       "subject": "reuse-context.r",
       "predicate": "supplies",
@@ -1578,7 +1578,7 @@
       "scope": "reuse-context",
       "owner": "wb-templates",
       "source": "research-ui/docs/CONTRACT.org",
-      "revision": "2026-12-22",
+      "revision": "2026-12-27",
       "limit": "See the scope limit for reuse-context.",
       "subject": "reuse-context.same",
       "predicate": "fails",
@@ -1589,7 +1589,7 @@
       "scope": "reuse-context",
       "owner": "wb-templates",
       "source": "research-ui/docs/CONTRACT.org",
-      "revision": "2026-12-22",
+      "revision": "2026-12-27",
       "limit": "See the scope limit for reuse-context.",
       "subject": "reuse-context.same",
       "predicate": "passes",
@@ -1600,7 +1600,7 @@
       "scope": "reuse-context",
       "owner": "wb-templates",
       "source": "research-ui/docs/CONTRACT.org",
-      "revision": "2026-12-22",
+      "revision": "2026-12-27",
       "limit": "See the scope limit for reuse-context.",
       "subject": "reuse-context.preview",
       "predicate": "next",
@@ -1611,7 +1611,7 @@
       "scope": "reuse-context",
       "owner": "wb-templates",
       "source": "research-ui/docs/CONTRACT.org",
-      "revision": "2026-12-22",
+      "revision": "2026-12-27",
       "limit": "See the scope limit for reuse-context.",
       "subject": "reuse-context.grant",
       "predicate": "fails",
@@ -1622,7 +1622,7 @@
       "scope": "reuse-context",
       "owner": "wb-templates",
       "source": "research-ui/docs/CONTRACT.org",
-      "revision": "2026-12-22",
+      "revision": "2026-12-27",
       "limit": "See the scope limit for reuse-context.",
       "subject": "reuse-context.grant",
       "predicate": "passes",
@@ -1633,7 +1633,7 @@
       "scope": "document-build",
       "owner": "wb-templates",
       "source": "documentation/docs/CONTRACT.org",
-      "revision": "2026-12-22",
+      "revision": "2026-12-27",
       "limit": "See the scope limit for document-build.",
       "subject": "document-build.q",
       "predicate": "supplies",
@@ -1644,7 +1644,7 @@
       "scope": "document-build",
       "owner": "wb-templates",
       "source": "documentation/docs/CONTRACT.org",
-      "revision": "2026-12-22",
+      "revision": "2026-12-27",
       "limit": "See the scope limit for document-build.",
       "subject": "document-build.style",
       "predicate": "next",
@@ -1655,7 +1655,7 @@
       "scope": "document-build",
       "owner": "wb-templates",
       "source": "documentation/docs/CONTRACT.org",
-      "revision": "2026-12-22",
+      "revision": "2026-12-27",
       "limit": "See the scope limit for document-build.",
       "subject": "document-build.src",
       "predicate": "supplies",
@@ -1666,7 +1666,7 @@
       "scope": "document-build",
       "owner": "wb-templates",
       "source": "documentation/docs/CONTRACT.org",
-      "revision": "2026-12-22",
+      "revision": "2026-12-27",
       "limit": "See the scope limit for document-build.",
       "subject": "document-build.mode",
       "predicate": "route",
@@ -1677,7 +1677,7 @@
       "scope": "document-build",
       "owner": "wb-templates",
       "source": "documentation/docs/CONTRACT.org",
-      "revision": "2026-12-22",
+      "revision": "2026-12-27",
       "limit": "See the scope limit for document-build.",
       "subject": "document-build.mode",
       "predicate": "route",
@@ -1688,7 +1688,7 @@
       "scope": "document-build",
       "owner": "wb-templates",
       "source": "documentation/docs/CONTRACT.org",
-      "revision": "2026-12-22",
+      "revision": "2026-12-27",
       "limit": "See the scope limit for document-build.",
       "subject": "document-build.mode",
       "predicate": "route",
@@ -1699,7 +1699,7 @@
       "scope": "document-build",
       "owner": "wb-templates",
       "source": "documentation/docs/CONTRACT.org",
-      "revision": "2026-12-22",
+      "revision": "2026-12-27",
       "limit": "See the scope limit for document-build.",
       "subject": "document-build.read",
       "predicate": "next",
@@ -1710,7 +1710,7 @@
       "scope": "document-build",
       "owner": "wb-templates",
       "source": "documentation/docs/CONTRACT.org",
-      "revision": "2026-12-22",
+      "revision": "2026-12-27",
       "limit": "See the scope limit for document-build.",
       "subject": "document-build.saved",
       "predicate": "next",
@@ -1721,7 +1721,7 @@
       "scope": "document-build",
       "owner": "wb-templates",
       "source": "documentation/docs/CONTRACT.org",
-      "revision": "2026-12-22",
+      "revision": "2026-12-27",
       "limit": "See the scope limit for document-build.",
       "subject": "document-build.run",
       "predicate": "fails",
@@ -1732,7 +1732,7 @@
       "scope": "document-build",
       "owner": "wb-templates",
       "source": "documentation/docs/CONTRACT.org",
-      "revision": "2026-12-22",
+      "revision": "2026-12-27",
       "limit": "See the scope limit for document-build.",
       "subject": "document-build.run",
       "predicate": "passes",
@@ -1743,7 +1743,7 @@
       "scope": "document-build",
       "owner": "wb-templates",
       "source": "documentation/docs/CONTRACT.org",
-      "revision": "2026-12-22",
+      "revision": "2026-12-27",
       "limit": "See the scope limit for document-build.",
       "subject": "document-build.execute",
       "predicate": "next",
@@ -1754,7 +1754,7 @@
       "scope": "document-build",
       "owner": "wb-templates",
       "source": "documentation/docs/CONTRACT.org",
-      "revision": "2026-12-22",
+      "revision": "2026-12-27",
       "limit": "See the scope limit for document-build.",
       "subject": "document-build.hold",
       "predicate": "recovers",
@@ -1765,7 +1765,7 @@
       "scope": "document-build",
       "owner": "wb-templates",
       "source": "documentation/docs/CONTRACT.org",
-      "revision": "2026-12-22",
+      "revision": "2026-12-27",
       "limit": "See the scope limit for document-build.",
       "subject": "document-build.show",
       "predicate": "next",
@@ -1776,7 +1776,7 @@
       "scope": "ontology-views",
       "owner": "wb-templates",
       "source": "documentation/docs/CONTRACT.org",
-      "revision": "2026-12-22",
+      "revision": "2026-12-27",
       "limit": "See the scope limit for ontology-views.",
       "subject": "ontology-views.owner",
       "predicate": "supplies",
@@ -1787,7 +1787,7 @@
       "scope": "ontology-views",
       "owner": "wb-templates",
       "source": "documentation/docs/CONTRACT.org",
-      "revision": "2026-12-22",
+      "revision": "2026-12-27",
       "limit": "See the scope limit for ontology-views.",
       "subject": "ontology-views.records",
       "predicate": "supplies",
@@ -1798,7 +1798,7 @@
       "scope": "ontology-views",
       "owner": "wb-templates",
       "source": "documentation/docs/CONTRACT.org",
-      "revision": "2026-12-22",
+      "revision": "2026-12-27",
       "limit": "See the scope limit for ontology-views.",
       "subject": "ontology-views.valid",
       "predicate": "fails",
@@ -1809,7 +1809,7 @@
       "scope": "ontology-views",
       "owner": "wb-templates",
       "source": "documentation/docs/CONTRACT.org",
-      "revision": "2026-12-22",
+      "revision": "2026-12-27",
       "limit": "See the scope limit for ontology-views.",
       "subject": "ontology-views.valid",
       "predicate": "passes",
@@ -1820,7 +1820,7 @@
       "scope": "ontology-views",
       "owner": "wb-templates",
       "source": "documentation/docs/CONTRACT.org",
-      "revision": "2026-12-22",
+      "revision": "2026-12-27",
       "limit": "See the scope limit for ontology-views.",
       "subject": "ontology-views.file",
       "predicate": "next",
@@ -1831,7 +1831,7 @@
       "scope": "ontology-views",
       "owner": "wb-templates",
       "source": "documentation/docs/CONTRACT.org",
-      "revision": "2026-12-22",
+      "revision": "2026-12-27",
       "limit": "See the scope limit for ontology-views.",
       "subject": "ontology-views.md",
       "predicate": "next",
@@ -1842,7 +1842,7 @@
       "scope": "ontology-views",
       "owner": "wb-templates",
       "source": "documentation/docs/CONTRACT.org",
-      "revision": "2026-12-22",
+      "revision": "2026-12-27",
       "limit": "See the scope limit for ontology-views.",
       "subject": "ontology-views.same",
       "predicate": "fails",
@@ -1853,7 +1853,7 @@
       "scope": "ontology-views",
       "owner": "wb-templates",
       "source": "documentation/docs/CONTRACT.org",
-      "revision": "2026-12-22",
+      "revision": "2026-12-27",
       "limit": "See the scope limit for ontology-views.",
       "subject": "ontology-views.same",
       "predicate": "passes",
@@ -1864,7 +1864,7 @@
       "scope": "documentation",
       "owner": "documentation",
       "source": "documentation/docs/CONTRACT.org",
-      "revision": "1.1.0",
+      "revision": "1.3.0",
       "limit": "See the scope limit for documentation.",
       "subject": "documentation.reader",
       "predicate": "starts",
@@ -1875,7 +1875,7 @@
       "scope": "documentation",
       "owner": "documentation",
       "source": "documentation/docs/CONTRACT.org",
-      "revision": "1.1.0",
+      "revision": "1.3.0",
       "limit": "See the scope limit for documentation.",
       "subject": "documentation.pick",
       "predicate": "next",
@@ -1886,7 +1886,7 @@
       "scope": "documentation",
       "owner": "documentation",
       "source": "documentation/docs/CONTRACT.org",
-      "revision": "1.1.0",
+      "revision": "1.3.0",
       "limit": "See the scope limit for documentation.",
       "subject": "documentation.source",
       "predicate": "supplies",
@@ -1897,7 +1897,7 @@
       "scope": "documentation",
       "owner": "documentation",
       "source": "documentation/docs/CONTRACT.org",
-      "revision": "1.1.0",
+      "revision": "1.3.0",
       "limit": "See the scope limit for documentation.",
       "subject": "documentation.ok",
       "predicate": "fails",
@@ -1908,7 +1908,7 @@
       "scope": "documentation",
       "owner": "documentation",
       "source": "documentation/docs/CONTRACT.org",
-      "revision": "1.1.0",
+      "revision": "1.3.0",
       "limit": "See the scope limit for documentation.",
       "subject": "documentation.ok",
       "predicate": "passes",
@@ -1919,7 +1919,7 @@
       "scope": "documentation",
       "owner": "documentation",
       "source": "documentation/docs/CONTRACT.org",
-      "revision": "1.1.0",
+      "revision": "1.3.0",
       "limit": "See the scope limit for documentation.",
       "subject": "documentation.show",
       "predicate": "next",
@@ -2139,7 +2139,7 @@
       "scope": "wb-python",
       "owner": "wb-python",
       "source": "wb-python/docs/API.org",
-      "revision": "0.10.1",
+      "revision": "0.10.2",
       "limit": "See the scope limit for wb-python.",
       "subject": "wb-python.q",
       "predicate": "starts",
@@ -2150,7 +2150,7 @@
       "scope": "wb-python",
       "owner": "wb-python",
       "source": "wb-python/docs/API.org",
-      "revision": "0.10.1",
+      "revision": "0.10.2",
       "limit": "See the scope limit for wb-python.",
       "subject": "wb-python.route",
       "predicate": "route",
@@ -2161,7 +2161,7 @@
       "scope": "wb-python",
       "owner": "wb-python",
       "source": "wb-python/docs/API.org",
-      "revision": "0.10.1",
+      "revision": "0.10.2",
       "limit": "See the scope limit for wb-python.",
       "subject": "wb-python.route",
       "predicate": "route",
@@ -2172,7 +2172,7 @@
       "scope": "wb-python",
       "owner": "wb-python",
       "source": "wb-python/docs/API.org",
-      "revision": "0.10.1",
+      "revision": "0.10.2",
       "limit": "See the scope limit for wb-python.",
       "subject": "wb-python.route",
       "predicate": "route",
@@ -2183,7 +2183,7 @@
       "scope": "wb-python",
       "owner": "wb-python",
       "source": "wb-python/docs/API.org",
-      "revision": "0.10.1",
+      "revision": "0.10.2",
       "limit": "See the scope limit for wb-python.",
       "subject": "wb-python.profile",
       "predicate": "next",
@@ -2194,7 +2194,7 @@
       "scope": "wb-python",
       "owner": "wb-python",
       "source": "wb-python/docs/API.org",
-      "revision": "0.10.1",
+      "revision": "0.10.2",
       "limit": "See the scope limit for wb-python.",
       "subject": "wb-python.managed",
       "predicate": "next",
@@ -2205,7 +2205,7 @@
       "scope": "wb-python",
       "owner": "wb-python",
       "source": "wb-python/docs/API.org",
-      "revision": "0.10.1",
+      "revision": "0.10.2",
       "limit": "See the scope limit for wb-python.",
       "subject": "wb-python.grant",
       "predicate": "fails",
@@ -2216,7 +2216,7 @@
       "scope": "wb-python",
       "owner": "wb-python",
       "source": "wb-python/docs/API.org",
-      "revision": "0.10.1",
+      "revision": "0.10.2",
       "limit": "See the scope limit for wb-python.",
       "subject": "wb-python.grant",
       "predicate": "passes",
@@ -2293,7 +2293,7 @@
       "scope": "wb-studio",
       "owner": "wb-studio",
       "source": "wb-studio/docs/CONTRACT.org",
-      "revision": "0.4.0",
+      "revision": "0.4.1",
       "limit": "See the scope limit for wb-studio.",
       "subject": "wb-studio.t",
       "predicate": "supplies",
@@ -2304,7 +2304,7 @@
       "scope": "wb-studio",
       "owner": "wb-studio",
       "source": "wb-studio/docs/CONTRACT.org",
-      "revision": "0.4.0",
+      "revision": "0.4.1",
       "limit": "See the scope limit for wb-studio.",
       "subject": "wb-studio.dst",
       "predicate": "next",
@@ -2315,7 +2315,7 @@
       "scope": "wb-studio",
       "owner": "wb-studio",
       "source": "wb-studio/docs/CONTRACT.org",
-      "revision": "0.4.0",
+      "revision": "0.4.1",
       "limit": "See the scope limit for wb-studio.",
       "subject": "wb-studio.ok",
       "predicate": "fails",
@@ -2326,7 +2326,7 @@
       "scope": "wb-studio",
       "owner": "wb-studio",
       "source": "wb-studio/docs/CONTRACT.org",
-      "revision": "0.4.0",
+      "revision": "0.4.1",
       "limit": "See the scope limit for wb-studio.",
       "subject": "wb-studio.ok",
       "predicate": "passes",
@@ -2337,7 +2337,7 @@
       "scope": "wb-studio",
       "owner": "wb-studio",
       "source": "wb-studio/docs/CONTRACT.org",
-      "revision": "0.4.0",
+      "revision": "0.4.1",
       "limit": "See the scope limit for wb-studio.",
       "subject": "wb-studio.make",
       "predicate": "next",
@@ -2900,7 +2900,7 @@
       "scope": "choose-input",
       "owner": "wb-templates",
       "source": "PACKAGING.org",
-      "revision": "2026-12-22",
+      "revision": "2026-12-27",
       "limit": "Copy the complete child with its guide and notices. Keep output in a separate directory. A saved result shows what was recorded for one case. A fresh calculation has its own cost and authority.",
       "text": "Where should I start?",
       "uses": [
@@ -2951,7 +2951,7 @@
       "scope": "reuse-context",
       "owner": "wb-templates",
       "source": "research-ui/docs/CONTRACT.org",
-      "revision": "2026-12-22",
+      "revision": "2026-12-27",
       "limit": "A visible selection alone gives no authority to save, run code or contact a model. After an edit, resolve the passage against the current source and confirm any changed content.",
       "text": "Can a selected passage leave its source?",
       "uses": [
@@ -2992,7 +2992,7 @@
       "scope": "document-build",
       "owner": "wb-templates",
       "source": "documentation/docs/CONTRACT.org",
-      "revision": "2026-12-22",
+      "revision": "2026-12-27",
       "limit": "Read the continuous page beside the original. Check the first useful result and one recovery path. A request to document a program does not authorize running it.",
       "text": "How do I turn a source into a guide?",
       "uses": [
@@ -3068,19 +3068,19 @@
       "scope": "ontology-views",
       "owner": "wb-templates",
       "source": "documentation/docs/CONTRACT.org",
-      "revision": "2026-12-22",
-      "limit": "Edit the records and review the owner when a policy changes. Rebuild the individual Mermaid file and its fenced copies together. A local rendering check cannot predict the exact GitHub renderer edition.",
+      "revision": "2026-12-27",
+      "limit": "Correct the rule with its owner first. Rebuild the guide and any selected Mermaid file from the records. Check the one placement against its source. Local rendering leaves the GitHub renderer untested.",
       "text": "Where does a diagram come from?",
       "uses": [
         {
           "ref": "ontology-views.to-owner-records",
           "role": "basis",
-          "reason": "Typed steps and directed links"
+          "reason": "Record a fact or directed steps"
         },
         {
           "ref": "ontology-views.to-records-valid",
           "role": "basis",
-          "reason": "Source available and both routes present?"
+          "reason": "Source and required routes complete?"
         },
         {
           "ref": "ontology-views.to-valid-fail",
@@ -3090,17 +3090,17 @@
         {
           "ref": "ontology-views.to-valid-file",
           "role": "basis",
-          "reason": "If Yes, Generate one Mermaid file"
+          "reason": "If Yes, Choose text or a useful figure"
         },
         {
           "ref": "ontology-views.to-file-md",
           "role": "basis",
-          "reason": "Copy its text into each Markdown fence"
+          "reason": "Project the reviewed answer"
         },
         {
           "ref": "ontology-views.to-md-same",
           "role": "basis",
-          "reason": "Are the copies identical?"
+          "reason": "Does the view match its source?"
         },
         {
           "ref": "ontology-views.to-same-no",
@@ -3110,7 +3110,7 @@
         {
           "ref": "ontology-views.to-same-out",
           "role": "basis",
-          "reason": "If Yes, Inspect the offline drawing and explanation"
+          "reason": "If Yes, Check the answer and any selected figure"
         }
       ]
     },
@@ -3119,7 +3119,7 @@
       "scope": "documentation",
       "owner": "documentation",
       "source": "documentation/docs/CONTRACT.org",
-      "revision": "1.1.0",
+      "revision": "1.3.0",
       "limit": "If a command can change data, show its boundary before the example. Keep the approved source, expected observation and an explanation of how to recover from a typical error.",
       "text": "Which example belongs in a manual?",
       "uses": [
@@ -3288,7 +3288,7 @@
       "scope": "wb-python",
       "owner": "wb-python",
       "source": "wb-python/docs/API.org",
-      "revision": "0.10.1",
+      "revision": "0.10.2",
       "limit": "The SDK consumes existing authority. A local validation leaves all services idle. For an uncertain submission preserve the original operation and inspect its status before acting again.",
       "text": "Which Python interface do I need?",
       "uses": [
@@ -3380,7 +3380,7 @@
       "scope": "wb-studio",
       "owner": "wb-studio",
       "source": "wb-studio/docs/CONTRACT.org",
-      "revision": "0.4.0",
+      "revision": "0.4.1",
       "limit": "This package supplies only the workspace generator. The kit creates the starting files. The application owns the live workspace. Existing destinations and links that escape the approved path must be rejected.",
       "text": "How do I start with the Studio workspace template?",
       "uses": [
@@ -3760,7 +3760,8 @@
         "entry": "README.md",
         "source": "PACKAGING.org",
         "first": "choose-input.u",
-        "edition": "2026-12-22"
+        "edition": "2026-12-27",
+        "display": "text"
       },
       {
         "id": "reuse-context",
@@ -3770,7 +3771,8 @@
         "entry": "README.md",
         "source": "research-ui/docs/CONTRACT.org",
         "first": "reuse-context.r",
-        "edition": "2026-12-22"
+        "edition": "2026-12-27",
+        "display": "text"
       },
       {
         "id": "document-build",
@@ -3780,7 +3782,8 @@
         "entry": "README.md",
         "source": "documentation/docs/CONTRACT.org",
         "first": "document-build.q",
-        "edition": "2026-12-22"
+        "edition": "2026-12-27",
+        "display": "text"
       },
       {
         "id": "ontology-views",
@@ -3790,7 +3793,8 @@
         "entry": "README.md",
         "source": "documentation/docs/CONTRACT.org",
         "first": "ontology-views.owner",
-        "edition": "2026-12-22"
+        "edition": "2026-12-27",
+        "display": "text"
       },
       {
         "id": "documentation",
@@ -3800,7 +3804,8 @@
         "entry": "documentation/README.md",
         "source": "documentation/docs/CONTRACT.org",
         "first": "documentation.reader",
-        "edition": "1.1.0"
+        "edition": "1.3.0",
+        "display": "text"
       },
       {
         "id": "documentation-quarto",
@@ -3810,7 +3815,8 @@
         "entry": "documentation/examples/quarto-comparison/README.md",
         "source": "documentation/examples/quarto-comparison/README.md",
         "first": "documentation-quarto.reader",
-        "edition": "2026-12-12"
+        "edition": "2026-12-12",
+        "display": "text"
       },
       {
         "id": "ontology",
@@ -3820,7 +3826,8 @@
         "entry": "ontology/README.md",
         "source": "ontology/ADOPTION.org",
         "first": "ontology.need",
-        "edition": "1.0.0"
+        "edition": "1.0.0",
+        "display": "text"
       },
       {
         "id": "research-ui",
@@ -3830,7 +3837,8 @@
         "entry": "research-ui/README.md",
         "source": "research-ui/docs/CONTRACT.org",
         "first": "research-ui.doc",
-        "edition": "0.2.6"
+        "edition": "0.2.6",
+        "display": "text"
       },
       {
         "id": "scientific-publishing",
@@ -3840,7 +3848,8 @@
         "entry": "scientific-publishing/README.md",
         "source": "scientific-publishing/docs/ARCHITECTURE.org",
         "first": "scientific-publishing.orig",
-        "edition": "0.4.0"
+        "edition": "0.4.0",
+        "display": "text"
       },
       {
         "id": "wb-python",
@@ -3850,7 +3859,8 @@
         "entry": "wb-python/README.md",
         "source": "wb-python/docs/API.org",
         "first": "wb-python.q",
-        "edition": "0.10.1"
+        "edition": "0.10.2",
+        "display": "text"
       },
       {
         "id": "agent-interface",
@@ -3860,7 +3870,8 @@
         "entry": "agent-interface/README.md",
         "source": "agent-interface/docs/ARCHITECTURE.org",
         "first": "agent-interface.c",
-        "edition": "0.2.0"
+        "edition": "0.2.0",
+        "display": "text"
       },
       {
         "id": "wb-studio",
@@ -3870,7 +3881,8 @@
         "entry": "wb-studio/README.md",
         "source": "wb-studio/docs/CONTRACT.org",
         "first": "wb-studio.t",
-        "edition": "0.4.0"
+        "edition": "0.4.1",
+        "display": "text"
       },
       {
         "id": "scientific-io",
@@ -3880,7 +3892,8 @@
         "entry": "scientific-io/README.md",
         "source": "scientific-io/docs/CSV.org",
         "first": "scientific-io.t",
-        "edition": "0.1.1"
+        "edition": "0.1.1",
+        "display": "text"
       },
       {
         "id": "plot-styles",
@@ -3890,7 +3903,8 @@
         "entry": "plot-styles/README.md",
         "source": "plot-styles/docs/DEVELOPER.org",
         "first": "plot-styles.data",
-        "edition": "0.2.1"
+        "edition": "0.2.1",
+        "display": "text"
       },
       {
         "id": "wb-style",
@@ -3900,7 +3914,8 @@
         "entry": "wb-style/README.md",
         "source": "wb-style/docs/STYLE_AND_VALIDATION.org",
         "first": "wb-style.src",
-        "edition": "0.2.0"
+        "edition": "0.2.0",
+        "display": "text"
       },
       {
         "id": "bd-mc",
@@ -3910,7 +3925,8 @@
         "entry": "wb-bd-mc/README.md",
         "source": "wb-bd-mc/docs/MODERNIZATION_LEVELS.org",
         "first": "bd-mc.ask",
-        "edition": "0.1.0"
+        "edition": "0.1.0",
+        "display": "text"
       },
       {
         "id": "mbla-cpp",
@@ -3920,7 +3936,8 @@
         "entry": "wb-mbla/README.md",
         "source": "wb-mbla/README.md",
         "first": "mbla-cpp.ask",
-        "edition": "published-parent-a49049c"
+        "edition": "published-parent-a49049c",
+        "display": "text"
       },
       {
         "id": "mbla-cpp-modern-lv1",
@@ -3930,7 +3947,8 @@
         "entry": "wb-mbla/modern-lv1/README.md",
         "source": "wb-mbla/modern-lv1/docs/VALIDATION.org",
         "first": "mbla-cpp-modern-lv1.input",
-        "edition": "published-parent-a49049c"
+        "edition": "published-parent-a49049c",
+        "display": "text"
       },
       {
         "id": "mbla-cpp-modern-lv2",
@@ -3940,7 +3958,8 @@
         "entry": "wb-mbla/modern-lv2/README.md",
         "source": "wb-mbla/modern-lv2/docs/LEVEL_2.org",
         "first": "mbla-cpp-modern-lv2.input",
-        "edition": "published-parent-a49049c"
+        "edition": "published-parent-a49049c",
+        "display": "text"
       }
     ],
     "captions": [

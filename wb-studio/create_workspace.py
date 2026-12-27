@@ -13,7 +13,7 @@ import os
 from pathlib import Path
 import re
 
-VERSION = "0.4.0"
+VERSION = "0.4.1"
 
 
 def json_text(value):
@@ -46,13 +46,12 @@ def payloads(identity="studio-example", label="wb-studio · synthetic workspace"
 :PROPERTIES:
 :CUSTOM_ID: synthetic-purpose
 :END:
-This note is synthetic. Source text remains separate from comments and context.
-No research result, real Profile, agent session or scientific engine is included.
+This note is synthetic. Source text remains separate from comments and context. No research result, real Profile, agent session or scientific engine is included.
 
 * Review a passage
 Select this sentence, add it to Context, and preview the exact source excerpt.
-The illustrative relation $F = k x$ is a rendering fixture, not a physical claim.
-An [[#synthetic-purpose][internal heading link]] returns to the purpose.
+
+The illustrative relation $F = k x$ is a rendering fixture, not a physical claim. An [[#synthetic-purpose][internal heading link]] returns to the purpose.
 
 * Inert source
 Reading this block must never execute it:
@@ -77,22 +76,13 @@ Read the creation kit's contract before registering your own sources.
 #+language: en
 
 * What was created
-config.json registers synthetic documents, reported metadata, five declarative
-Workspace Templates and passive HTML. workspace-templates.json owns the local
-presentation catalog; it selects no Agent Profile or execution permission.
-All registered paths are relative to this workspace. No application, Session
-Profile, state database, token, engine, provider or running service was created.
+config.json registers synthetic documents, reported metadata, five declarative Workspace Templates and passive HTML. workspace-templates.json owns the local presentation catalog; it selects no Agent Profile or execution permission. All registered paths are relative to this workspace. No application, Session Profile, state database, token, engine, provider or running service was created.
 
 * Inspect the recipe
-Open recipe.json. Each listed SHA-256 digest describes a generated file. Check
-the hash before registering or editing it. The five template choices select
-presentation metadata. Live enrollment and service startup require separate
-decisions by the receiving operator. This workspace has no active grants.
+Open recipe.json. Each listed SHA-256 digest describes a generated file. Check the hash before registering or editing it. The five template choices select presentation metadata. Live enrollment and service startup require separate decisions by the receiving operator. This workspace has no active grants.
 
 * Retention
-Keep source/config.json and your notes under their actual owners. Application
-SQLite, source backups, saved conversations and tokens are private durable state;
-they must not be treated as disposable frontend build output.
+Keep source/config.json and your notes under their actual owners. Application SQLite, source backups, saved conversations and tokens are private durable state; they must not be treated as disposable frontend build output.
 """}
     # One maintained declarative catalog, copied as inert data. Open the known
     # package asset without following any source/destination symlink.

@@ -2,20 +2,29 @@
 #+language: en
 
 * Public contract and compatibility
-The current wire contract is wb public interface v1 (separately supplied).
-Endpoint development uses the [[file:../compatibility/v1/README.md][frozen Client compatibility gate]].
-The Endpoint projects native Workbench data to v1 and independently applies
-deployment policy. Existing valid v1 response shapes and operation admission
-are the compatibility baseline, including when internal tools or providers change.
+The default wire contract is wb public interface v1 (separately supplied). Endpoint development uses the [[file:../compatibility/v1/README.md][frozen Client compatibility gate]]. The Endpoint projects native Workbench data to v1 and independently applies deployment policy. Existing valid v1 response shapes and operation admission are the compatibility baseline, including when internal tools or providers change.
 
 * Implemented scope
-=wb-python-endpoint --policy /operator/private/endpoint-policy.json= handles one
-bounded JSON document from stdin and writes one JSON response to stdout, then
-exits. The input document is terminated by EOF. This is a restricted entrypoint,
-not a listener, SSH server, authentication system or remote deployment. The
-separate optional wb-client distribution (separately supplied) prepares the Host API/transport;
-actual Host-to-Sandbox deployment remains unverified. The existing wb/native
-authorities remain owners.
+=wb-python-endpoint --policy /operator/private/endpoint-policy.json= handles one bounded JSON document from stdin and writes one JSON response to stdout, then exits. The input document is terminated by EOF. This is a restricted entrypoint, not a listener, SSH server, authentication system or remote deployment. The separate optional wb-client distribution (separately supplied) prepares the Host API/transport; actual Host-to-Sandbox deployment remains unverified. The existing wb/native authorities remain owners.
+
+* Paired Main selection
+:PROPERTIES:
+:CUSTOM_ID: scoped-session
+:END:
+
+Use wb-python 0.10.2, Client 0.4.2 and Session Protocols 0.15.0 together for an ordinary designated Main. The Client selects the existing =wb.python.remote.v2= envelope with =Client(transport, scoped_sessions=True)=. A registry entry of kind =agent= or =sbx= can select the same pairing with =session_binding = "activation"=. A reviewed in-process factory can use =LocalTransport=. Imports do not open a destination.
+
+| Step | Evidence and effect |
+|------+---------------------|
+| Select | =session.list= and =session.attach= retain their v1 arguments. Each row returns the native IDs and =main_activation=. A positive integer names the observed Main activation. An unversioned destination returns null. |
+| Resume or submit | Add =session_id= and =main_activation= to the v1 arguments on the v2 envelope. The receiver checks the exact selection before each effect. Submit still uses the bounded v1 text body and acknowledgement. Resume returns the matching scoped row. |
+| Expand | Include the activation in =session.capacity=, =request.prepare=, =request.chunk= and =request.commit=. The quote binds the observed Main even if the model and both native IDs remain identical. |
+| Reconcile | Lookup checks the principal, original action and destination. It can return an accepted handle. An interrupted native write requires the original activation and exact queue evidence. An earlier unversioned row cannot acquire a new writer. |
+| Stop | On =main_changed= or =commit_unresolved=, keep the old reference. Check with the operator. Never replay an uncertain effect. Use a fresh attachment only for new work. |
+
+Request handles keep their existing operations. A prior receipt can be read without changing it. The live status and start paths check the current designation. A stale stage cannot be committed or discarded by a new activation and expires under normal staging cleanup.
+
+The closed v1 format remains available for legacy peers and policy-bound reads. A missing activation cannot authorize a designated Main write. The ordinary SDK native adapter admits Codex 0.171.0, 0.172.0, 0.175.0, 0.179.0 and 0.180.0. Direct Session owner checks on other versions confer no SDK support.
 
 * Wire version and identities
 Request schema is =wb.python.remote.v1= with exactly these fields:
@@ -24,30 +33,12 @@ Request schema is =wb.python.remote.v1= with exactly these fields:
 {"schema":"wb.python.remote.v1","id":"client-correlation-1","operation":"profile.list","arguments":{}}
 #+end_src
 
-Response has =schema,id= and exactly one of =result,error=. Error contains
-=code,message,acceptance_unknown= and, when known, selected native-reference IDs.
-Post-acknowledgement output failures preserve the known native IDs and stable
-request_handle. A receipt durability failure preserves known IDs without claiming
-a durable handle. =native_acknowledged:true= distinguishes a known native
-acknowledgement from an uncertain side effect; neither error is a retry instruction.
-Malformed envelopes may have null response id. A valid envelope with unsupported
-version/operation retains its bounded correlation id. Duplicate JSON fields,
-unknown fields, nonfinite JSON, unsupported operations and excessive bytes refuse.
-Input limit is65536bytes; output limit2097152bytes. The endpoint never retries.
+Response has =schema,id= and exactly one of =result,error=. Error contains =code,message,acceptance_unknown= and, when known, selected native-reference IDs. Post-acknowledgement output failures preserve the known native IDs and stable request_handle. A receipt durability failure preserves known IDs without claiming a durable handle. =native_acknowledged:true= distinguishes a known native acknowledgement from an uncertain side effect; neither error is a retry instruction. Malformed envelopes may have null response id. A valid envelope with unsupported version/operation retains its bounded correlation id. Duplicate JSON fields, unknown fields, nonfinite JSON, unsupported operations and excessive bytes refuse. Input limit is65536bytes; output limit2097152bytes. The endpoint never retries.
 
-The wire =id= correlates one client call. A published =request_handle= is the
-SHA256 content address of an immutable native queue-reference receipt in this
-deployment principal's namespace. It is an *application handle*, not a native
-request/Turn/queue ID, execution status or authority. Reconnect uses the same
-original handle even after the daemon auto-consumes the queue. Native
-=queued_submission_id,client_user_message_id,thread_id,session_id,turn_id=
-remain distinct fields under =native=. New recovered Turn/item receipts append;
-the original published handle is not rewritten. Native history remains state
-authority; there is no mirrored request-state manager/database.
+The wire =id= correlates one client call. A published =request_handle= is the SHA256 content address of an immutable native queue-reference receipt in this deployment principal's namespace. It is an *application handle*, not a native request/Turn/queue ID, execution status or authority. Reconnect uses the same original handle even after the daemon auto-consumes the queue. Native =queued_submission_id,client_user_message_id,thread_id,session_id,turn_id= remain distinct fields under =native=. New recovered Turn/item receipts append; the original published handle is not rewritten. Native history remains state authority; there is no mirrored request-state manager/database.
 
 * Closed operations and admission
-Every operation must occur in the trusted policy's explicit operations subset.
-Every selected Profile/Thread and every retained request read is scope-checked.
+Every operation must occur in the trusted policy's explicit operations subset. Every selected Profile/Thread and every retained request read is scope-checked.
 
 | Operation | Closed arguments | Authority/admission and result |
 |-----------+------------------+--------------------------------|
@@ -63,62 +54,22 @@ Every selected Profile/Thread and every retained request read is scope-checked.
 | request.result | request_handle | Own selected native agent messages/inert code and registered artifact descriptors; no reasoning/tool bodies. |
 | request.artifact | request_handle, artifact_id | Exact operator-registered native request/item descriptor and bounded verified owned bytes, base64 encoded; no caller path. |
 
-Native queue/add can start input automatically before the next call. Return the
-acknowledgement first, then poll status/result. No immediate start or resubmission
-is required. An idle native Thread may unload when a stateless connection exits.
-For a followup, choose =resume:true= explicitly on request.submit and authorize
-session.resume in policy; the endpoint resumes the same ID within that call's
-connection. A previous process's attach/resume does not promise a still-loaded
-Thread. Read-only result/history access does not automatically resume it.
+Native queue/add can start input automatically before the next call. Return the acknowledgement first, then poll status/result. No immediate start or resubmission is required. An idle native Thread may unload when a stateless connection exits. For a followup, choose =resume:true= explicitly on request.submit and authorize session.resume in policy; the endpoint resumes the same ID within that call's connection. A previous process's attach/resume does not promise a still-loaded Thread. Read-only result/history access does not automatically resume it.
 
-Session creation is deliberately unavailable through this endpoint. Use the
-already verified installed source-free AgentProfile bootstrap under existing
-authorization, retain its actual runtime/binding/lifecycle evidence, then have
-the operator admit that exact child Thread/Profile in the trusted policy. No new
-global registry is created to turn this partial feature into implicit permission.
+The endpoint cannot create a Session. For a designated Main use its confirmed Thread or a separately admitted managed Sub. The source-free Agent Profile bootstrap applies only to compatible legacy workspaces with single-Main enforcement off. A legacy operator still needs independent authorization, actual binding evidence and an exact child policy scope.
 
 * Trusted operator policy
-Only deployment supplies the policy path/principal; neither belongs in a wire
-request. Policy schema is =wb.python.endpoint-policy.v1= with required fields:
-=principal,operations,profiles,threads,workspace,profile_helper,native_socket,
-caller_thread,receipt_root=. Unknown fields refuse. =profile_helper= contains
-only =path,sha256=; =threads= maps at most32native UUIDs to selected Profile names.
-All paths are explicit trusted absolute paths. Optional =artifacts= contains
-=root,registrations=; registrations use the existing ArtifactRegistration fields.
-No examples contain real private configuration or credentials.
+Only deployment supplies the policy path/principal; neither belongs in a wire request. Policy schema is =wb.python.endpoint-policy.v1= with required fields: =principal,operations,profiles,threads,workspace,profile_helper,native_socket, caller_thread,receipt_root=. Unknown fields refuse. =profile_helper= contains only =path,sha256=; =threads= maps at most32native UUIDs to selected Profile names. All paths are explicit trusted absolute paths. Optional =artifacts= contains =root,registrations=; registrations use the existing ArtifactRegistration fields. No examples contain real private configuration or credentials.
 
-The policy file must be regular/single-link, reached without symlinks, private
-and owned by the endpoint account. The existing private receipt root holds a
-derived =principal-SHA256= subdirectory. Payloads cannot choose another namespace,
-inject a RequestReference, register artifacts or enlarge Profile/Thread scope.
-Every handle read verifies its content hash, namespace and current Profile/Thread/
-workspace subset before a native connection/read. A narrowed later policy refuses
-previously issued handles outside that scope.
+The policy file must be regular/single-link, reached without symlinks, private and owned by the endpoint account. The existing private receipt root holds a derived =principal-SHA256= subdirectory. Payloads cannot choose another namespace, inject a RequestReference, register artifacts or enlarge Profile/Thread scope. Every handle read verifies its content hash, namespace and current Profile/Thread/workspace subset before a native connection/read. A narrowed later policy refuses previously issued handles outside that scope.
 
-Principal labels and file mode checks are not authentication against a malicious
-same-user owner. The deployment must bind actual authenticated identity to the
-fixed policy/command. The subset narrows existing permission; it does not grant a
-native approval or replace the existing wb policy/lifecycle/request ledger.
+Principal labels and file mode checks are not authentication against a malicious same-user owner. The deployment must bind actual authenticated identity to the fixed policy/command. The subset narrows existing permission; it does not grant a native approval or replace the existing wb policy/lifecycle/request ledger.
 
 * Required external deployment and unavailable evidence
-An approved existing SSH mechanism may launch the fixed endpoint with stdio.
-The account/forced-command configuration must prevent selecting another command,
-policy or arbitrary shell, deny agent/port/X11 forwarding and reverse Host tools,
-and bound connection/stdin lifetime/resources. Merely authenticating an account
-that still has shell rights does not establish these restrictions. Model context
-transmission and Host/Sandbox process isolation remain separate boundaries.
+An approved existing SSH mechanism may launch the fixed endpoint with stdio. The account/forced-command configuration must prevent selecting another command, policy or arbitrary shell, deny agent/port/X11 forwarding and reverse Host tools, and bound connection/stdin lifetime/resources. Merely authenticating an account that still has shell rights does not establish these restrictions. Model context transmission and Host/Sandbox process isolation remain separate boundaries.
 
-This environment has no verified actual Host process or approved SSH relay/
-forced-command/account configuration. No sshd, listener, service, port, mount,
-key, account or native permission setting was changed. Local synthetic stdio and
-policy tests do not verify actual Host authentication, encryption, account
-restriction or private Host-data isolation. Supply the approved existing transport
-and fixed authenticated command/policy mapping before claiming end-to-end access.
+This environment has no verified actual Host process or approved SSH relay/forced-command/account configuration. No sshd, listener, service, port, mount, key, account or native permission setting was changed. Local synthetic stdio and policy tests do not verify actual Host authentication, encryption, account restriction or private Host-data isolation. Supply the approved existing transport and fixed authenticated command/policy mapping before claiming end-to-end access.
 
-Only explicitly supplied authorized message/context text is sent to native input.
-No files, environment, variables, interpreter/kernel/notebook state or history
-are implicitly attached. Returned code/base64 artifacts remain inert until a
-separate authorized execution. Unknown acceptance retains known native correlation
-IDs when available and requires reconciliation, not automatic replay.
+Only explicitly supplied authorized message/context text is sent to native input. No files, environment, variables, interpreter/kernel/notebook state or history are implicitly attached. Returned code/base64 artifacts remain inert until a separate authorized execution. Unknown acceptance retains known native correlation IDs when available and requires reconciliation, not automatic replay.
 
 Researcher direction: Gunwoo Park.

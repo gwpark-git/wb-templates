@@ -1,5 +1,16 @@
 #+title: wb-python public edition history
 
+* 0.10.2 — Prevent a previous Main activation from submitting new work
+Use the [[file:API.org::#main-activation][current Main reference]] after suspension or replacement.
+The application checks the activation with the Session owner before
+each native effect and rejects contradictory native origin metadata.
+The API helper preserves conflicting caller IDs for the Session owner.
+Read old receipts unchanged. Reattach before requesting new work.
+For a designated Main the [[file:REMOTE.org::#scoped-session][paired remote call]] requires Client 0.4.2.
+Pending transfers and lost replies retain their original activation.
+The ordinary adapter adds Codex 0.179.0 and 0.180.0 for the
+[[file:VALIDATION.org][verified local routes]]. Managed Study and visit versions stay unchanged.
+
 * 0.10.1 — Check context and Main identity before starting work
 Before opening a Session, =wb-api chat= checks the selected Org helper for
 explicit sections and matching startup headings. Workspace sections use

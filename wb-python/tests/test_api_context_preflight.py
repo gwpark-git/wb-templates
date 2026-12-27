@@ -3,6 +3,7 @@ from contextlib import redirect_stderr, redirect_stdout
 from hashlib import sha256
 from io import StringIO
 import json
+import os
 from pathlib import Path
 import tempfile
 import unittest
@@ -32,6 +33,21 @@ class ContextPreflight(unittest.TestCase):
         self.context = root / helpers["context"]["path"]
         self.scope = root / "scope.json"
         self.startup = {"agent_profile": "reader", "sources": [{"heading": "Units"}]}
+
+    def test_only_the_local_session_helper_receives_exact_caller_identifiers(self):
+        body = (b'import json, os\nprint(json.dumps({k:v for k,v in os.environ.items() '
+                b'if k.startswith("CODEX_")}))\n')
+        for key in ("session", "context"):
+            helper = self.wb.helpers[key]
+            (self.root / helper["path"]).write_bytes(body)
+            helper["sha256"] = sha256(body).hexdigest()
+        for identifiers in ({}, {"CODEX_THREAD_ID": "caller"}, {"CODEX_SESSION_ID": "foreign"},
+                            {"CODEX_THREAD_ID": "caller", "CODEX_SESSION_ID": "foreign"}):
+            with self.subTest(caller=identifiers), patch.dict(os.environ, identifiers, clear=True):
+                os.environ["CODEX_HOME"] = "private-home"
+                os.environ["CODEX_UNRELATED"] = "private"
+                self.assertEqual(self.wb.session_helper("profiles"), identifiers)
+                self.assertEqual(self.wb.call("context"), {})
 
     def test_chat_refuses_before_client_or_session(self):
         self.context.write_text("# changed")

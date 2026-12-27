@@ -92,7 +92,7 @@ class Transport(unittest.TestCase):
             self.refusal("invalid_handshake", wrong._handshake)
 
     def test_initialize_admits_only_selected_versions_and_advertises_current_app(self):
-        for version in ("0.171.0", "0.172.0", "0.175.0"):
+        for version in ("0.171.0", "0.172.0", "0.175.0", "0.179.0", "0.180.0"):
             for suffix in ("", " (Synthetic; owned peer)"):
                 with self.subTest(version=version, suffix=suffix):
                     peer = ScriptPeer(user_agent="codex-tui/" + version + suffix)
@@ -110,13 +110,22 @@ class Transport(unittest.TestCase):
         self.assertEqual([row["method"] for row in direct.calls], ["initialize", "initialized"])
         native.close()
 
+    def test_ordinary_native_qualification_keeps_protected_adapters_independent(self):
+        from wb_python._managed_native import ManagedNative
+        from wb_python._visit_native import VisitNative
+
+        self.assertEqual(ManagedNative.versions, {"0.172.0", "0.173.0", "0.175.0"})
+        self.assertEqual(VisitNative.versions, {"0.175.0"})
+
     def test_unknown_malformed_and_future_versions_close_before_native_operations(self):
         agents = [None, 172, {}, "", "codex-tui/0.167.0", "codex-tui/0.171.1", "codex-tui/0.172.1",
                   "codex-tui/0.173.0", "codex-tui/1.172.0", "codex-tui/0.172.00",
                   "codex-tui/0.172.0-dev", "codex-tui/0.172.0.1", "codex-tui/0.172",
                   "other-client/0.172.0", "prefix codex-tui/0.172.0", "xcodex-tui/0.171.0",
                   "wb-python/0.172.0", "wb-python/0.175.0-dev", "wb-python/0.176.0",
-                  "other-client/0.175.0"]
+                  "other-client/0.175.0", "codex-tui/0.179.1", "codex-tui/0.180.1",
+                  "codex-tui/0.179.0-rc.1", "codex-tui/0.180.0+build", "codex-tui/0.181.0",
+                  "wb-python/0.179.0", "wb-python/0.180.0", "other-client/0.180.0"]
         for agent in agents:
             with self.subTest(agent=agent):
                 peer = ScriptPeer(user_agent=agent)

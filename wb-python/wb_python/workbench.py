@@ -6,7 +6,7 @@ import time
 import uuid
 
 from .contracts import (MAX_RESULT_BYTES, RequestReference, SessionReference, build_request,
-                        encoded, native_id, resolve_session_reference)
+                        encoded, main_origin, native_id, resolve_session_reference)
 from .errors import WorkbenchError, require
 from .receipts import ReceiptLog
 from ._native import NativeClient
@@ -14,6 +14,7 @@ from ._native import NativeClient
 OPERATIONS = frozenset({"read", "resume", "submit", "start", "create"})
 TERMINAL = frozenset({"completed", "interrupted", "failed"})
 ACTIVE_FLAGS = frozenset({"waitingOnApproval", "waitingOnUserInput"})
+_CURRENT_ATTACHMENT = object()
 
 
 def thread_state(native):
@@ -68,10 +69,21 @@ class Workbench:
         guard = getattr(self.profiles, "legacy_guard", None)
         return guard(profile, thread_id) if guard is not None else nullcontext()
 
+    @staticmethod
+    def _check_activation(session, owner):
+        """Check the existing authority's observation inside its lock before each effect."""
+        if owner is None and session.main_activation is None:
+            return  # Older peers and paths without an ordinary Main designation.
+        require(type(owner) is dict and owner.get("state") == "MAIN"
+                and owner.get("profile") == session.profile and owner.get("thread") == session.thread_id
+                and owner.get("session") == session.session_id and type(owner.get("activation")) is int
+                and owner["activation"] == session.main_activation,
+                "main_changed", "Check prior acceptance and attach to the current Main before any new request.")
+
     def _attachment(self, profile, thread_id):
         self._operation("read", thread_id)
         # Check selection before reading any Profile recovery payload or native history.
-        with self._legacy_guard(profile, thread_id):
+        with self._legacy_guard(profile, thread_id) as owner:
             binding = self.profiles.binding(thread_id)
         require(type(binding) is dict and binding.get("profile") == profile,
                 "profile_unconfirmed", "The selected Thread has no matching confirmed Profile.")
@@ -83,34 +95,50 @@ class Workbench:
         native = self._native.read_thread(thread_id)
         thread_state(native)
         reference = resolve_session_reference(profile, thread_id, self.workspace, binding, recovery, native)
+        self._check_activation(reference, owner)
         if branch:
             self._branch_guard(reference)
         return reference, native, binding, recovery
 
-    def model_settings(self, profile, thread_id, session_id):
-        """Only selected Thread settings from the same authorized read, without history."""
+    def _capacity_snapshot(self, profile, thread_id, session_id):
         reference, native, _, _ = self._attachment(profile, thread_id)
         require(reference.session_id == session_id, "session_changed", "Selected native Session changed.")
-        return native.get("model"), native.get("reasoningEffort")
+        return reference, native.get("model"), native.get("reasoningEffort")
 
-    def attach(self, profile, thread_id, *, resume=False):
-        """Validate a reference; resume=True invokes the existing native resume API."""
-        return self._attach(profile, thread_id, resume)
+    def model_settings(self, profile, thread_id, session_id):
+        """Only selected Thread settings from the same authorized read, without history."""
+        _, model, effort = self._capacity_snapshot(profile, thread_id, session_id)
+        return model, effort
 
-    def _attach(self, profile, thread_id, resume, *, main=None):
+    def attach(self, profile, thread_id, *, resume=False, expected_activation=_CURRENT_ATTACHMENT, expected_session=None):
+        """Select now, or require the original writer when continuing a remote selection."""
+        return self._attach(profile, thread_id, resume, expected_activation=expected_activation,
+                            expected_session=expected_session)
+
+    def _attach(self, profile, thread_id, resume, *, main=None, expected_activation=_CURRENT_ATTACHMENT, expected_session=None):
         require(type(resume) is bool, "invalid_contract", "Resume is an explicit boolean operation choice.")
         reference, native, binding, recovery = self._attachment(profile, thread_id)
+        if expected_session is not None:
+            require(reference.session_id == native_id(expected_session), "session_changed",
+                    "The original native Session changed. Review the current destination.")
+        if expected_activation is not _CURRENT_ATTACHMENT:
+            reference.require_activation(expected_activation)
+        if main is not None:
+            main_origin(native)
         if resume:
             self._operation("resume", thread_id)
             require(native.get("status", {}).get("type") in {"idle", "notLoaded"},
                     "thread_busy", "Native Thread must be idle before explicit resume.")
             previous = reference
-            with self._legacy_guard(profile, thread_id):
+            with self._legacy_guard(profile, thread_id) as owner:
+                self._check_activation(reference, owner)
                 if main is not None:
                     self._check_main(reference, main)
                 native = self._native.resume(thread_id)
             thread_state(native)
             reference = resolve_session_reference(profile, thread_id, self.workspace, binding, recovery, native)
+            if main is not None:
+                main_origin(native)
             require(reference == previous, "session_changed", "Resume returned a different native Session.")
             if (recovery.get("relation") or {}).get("kind") == "branch":
                 self._branch_guard(reference)
@@ -120,6 +148,7 @@ class Workbench:
 
     def _check_main(self, reference, selected):
         require(reference.session_id == selected.get("session")
+                and (reference.main_activation is None or selected.get("activation") == reference.main_activation)
                 and self.profiles.main_target(reference.profile) == selected,
                 "main_changed", "Main authority changed during attachment.")
 
@@ -132,13 +161,10 @@ class Workbench:
 
     def _refresh(self, session):
         require(type(session) is SessionReference, "invalid_contract", "Use a validated Session reference.")
-        current = self.attach(session.profile, session.thread_id)
+        current, native, _, _ = self._attachment(session.profile, session.thread_id)
+        require(current.main_activation == session.main_activation, "main_changed",
+                "Check the original receipt. Attach to the current Main before submitting a new request.")
         require(current == session, "session_changed", "The existing native Session reference changed.")
-        native = self._native.read_thread(session.thread_id)
-        require(type(native) is dict and native.get("id") == session.thread_id
-                and native.get("sessionId") == session.session_id and native.get("cwd") == session.cwd,
-                "session_changed", "The native Session metadata changed during resolution.")
-        thread_state(native)
         return native
 
     def submit(self, session, request):
@@ -165,7 +191,9 @@ class Workbench:
         spec = ExpandedRequest(inputs[0]["text"], tuple(part["text"].removeprefix(prefix) for part in inputs[1:]))
         require(spec.sha256 == digest and spec.native_input() == inputs, "commit_unresolved", "Queue content differs.")
         ref = RequestReference(session, rows[0].get("id"), client_id, digest)
-        self.receipts.record(ref)
+        with self._legacy_guard(session.profile, session.thread_id) as owner:
+            self._check_activation(session, owner)
+            self.receipts.record(ref)
         return ref
 
     def _submit(self, session, specification, client_id):
@@ -175,7 +203,8 @@ class Workbench:
         require(native.get("status", {}).get("type") == "idle", "thread_busy",
                 "Submission to an active/unloaded/unknown Thread is refused; no steering is performed.")
         try:
-            with self._legacy_guard(session.profile, session.thread_id):
+            with self._legacy_guard(session.profile, session.thread_id) as owner:
+                self._check_activation(session, owner)
                 queued = self._native.submit(session.thread_id, client_id, specification)
         except WorkbenchError as error:
             if error.acceptance_unknown:
@@ -211,7 +240,8 @@ class Workbench:
         require(queued is not None and queued.get("clientUserMessageId") == reference.client_message_id,
                 "queue_not_resolved", "The exact acknowledged queue item is absent or mismatched; do not retry blindly.")
         try:
-            with self._legacy_guard(reference.session.profile, reference.session.thread_id):
+            with self._legacy_guard(reference.session.profile, reference.session.thread_id) as owner:
+                self._check_activation(reference.session, owner)
                 turn = self._native.start(reference.session.thread_id, reference.queue_id)
         except WorkbenchError as error:
             if error.acceptance_unknown:

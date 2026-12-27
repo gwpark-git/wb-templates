@@ -15,6 +15,13 @@ from wb_documentation import engine
 
 class DocumentationContracts(unittest.TestCase):
     """Exercise the explicit local documentation workflow with temporary fixtures."""
+    def test_catalog_matches_the_selected_engine(self):
+        """The public discover response must identify this build and its unchanged structure set."""
+        from wb_documentation import __version__
+        catalog = engine.discover()
+        self.assertEqual(catalog["version"], __version__)
+        self.assertEqual(len({t["id"] for t in catalog["templates"]}), 13)
+
     def setUp(self):
         """Write two selected sources and an isolated documentation task."""
         self.temp = tempfile.TemporaryDirectory()

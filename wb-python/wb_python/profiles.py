@@ -88,8 +88,8 @@ class ProfileAccess:
             try:
                 supports_bootstrap = callable(getattr(self._helper, "main_target", None))
                 options = {"bootstrap": True} if bootstrap and supports_bootstrap else {}
-                with guard(self._root, self._config, profile, thread, **options):
-                    yield
+                with guard(self._root, self._config, profile, thread, **options) as owner:
+                    yield owner
             except WorkbenchError:
                 raise
             except (ValueError, KeyError, OSError):

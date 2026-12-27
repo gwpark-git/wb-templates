@@ -9,10 +9,7 @@
 :PROPERTIES:
 :CUSTOM_ID: wbpy-start
 :END:
-Use wb-python inside the Sandbox to read a known Workbench request from a
-research script, retrieve a completed response for review, or submit new
-authorized work to a selected Thread. A separate client process can reopen
-an exact request without keeping the original Python process running.
+Use wb-python inside the Sandbox to read a known Workbench request from a research script, retrieve a completed response for review, or submit new authorized work to a selected Thread. A separate client process can reopen an exact request without keeping the original Python process running.
 
 | Task | Entry | Requirement |
 |------+-------+-------------|
@@ -22,21 +19,13 @@ an exact request without keeping the original Python process running.
 | Use the restricted Client API in the Sandbox | Independent =wb-client= with =LocalTransport= | An existing operator policy and admitted scope |
 | Plan Host-side readback | Independent =wb-client= with a reviewed fixed-command transport | A reviewed Host copy and an approved, verified deployment |
 
-The current adapter admits native Codex versions 0.171.0, 0.172.0 and 0.175.0. See
-[[file:VALIDATION.org][validation scope]] for the operations actually checked.
-wb-python 0.10.1 requires ordinary Python on POSIX. The core package uses the
-standard library, and a source build uses setuptools. A notebook and the
-independent Client are optional.
+The current adapter admits native Codex versions 0.171.0, 0.172.0, 0.175.0, 0.179.0 and 0.180.0. See [[file:VALIDATION.org][validation scope]] for the operations actually checked. wb-python 0.10.2 requires ordinary Python on POSIX. The core package uses the standard library, and a source build uses setuptools. A notebook and the independent Client are optional.
 
 * Prepare the Sandbox Python environment
 :PROPERTIES:
 :CUSTOM_ID: wbpy-first-use
 :END:
-Start in a writable directory inside the Sandbox with Python 3.11 or later and
-venv and pip available. Obtain the complete reviewed wb-python source or wheel
-from the operator. Keep the package and your actual work data in locations
-already approved for the environment. The wb-python child of this collection supplies the installable source,
-its references and the commands below. See [[file:SDK.org][the SDK guide]] for the offline example.
+Start in a writable directory inside the Sandbox with Python 3.11 or later and venv and pip available. Obtain the complete reviewed wb-python source or wheel from the operator. Keep the package and your actual work data in locations already approved for the environment. The wb-python child of this collection supplies the installable source, its references and the commands below. See [[file:SDK.org][the SDK guide]] for the offline example.
 
 #+begin_src bash
 read -r -p 'Reviewed wb-python source directory or wheel: ' WB_PYTHON_SOURCE
@@ -46,27 +35,24 @@ python3 -m venv "$WB_ENV"
 "$WB_ENV/bin/wb-python" --help
 #+end_src
 
-The command lists supported CLI operations. For an offline input check, supply
-only an ordinary text request and a short explicit context list.
+The command lists supported CLI operations. For an offline input check, supply only an ordinary text request and a short explicit context list.
 
 #+begin_src bash
 printf '%s\n' '{"message":"Propose a label for a synthetic concentration profile.","context":["Horizontal axis is position. Vertical axis is concentration."]}' |
   "$WB_ENV/bin/wb-python" validate
 #+end_src
 
-The result carries schema =wb.python.v1= with your selected text. This step
-does not connect to a Profile or submit a request. A JSON error means the
-input needs correction. [[file:API.org][API reference]] describes byte bounds and accepted fields.
+The result carries schema =wb.python.v1= with your selected text. This step does not connect to a Profile or submit a request. A JSON error means the input needs correction. [[file:API.org][API reference]] describes byte bounds and accepted fields.
 
 * Select the existing Profile and Thread
 :PROPERTIES:
 :CUSTOM_ID: wbpy-operator-inputs
 :END:
-Use a trusted operator's existing configuration. A Session Profile identifies
-the persistent grouping, and the native Thread ID identifies one conversation.
-A native =session_id= distinguishes a tree that can contain multiple Threads.
-A Turn ID identifies one execution within a Thread. The SDK receipt refers
-to a selected native request within those identities.
+Use a trusted operator's existing configuration. A Session Profile identifies the persistent grouping, and the native Thread ID identifies one conversation. A native =session_id= distinguishes a tree that can contain multiple Threads. A Turn ID identifies one execution within a Thread. The SDK receipt refers to a selected native request within those identities.
+
+For ordinary Main activation checks, use wb-python 0.10.2 with Session Protocols 0.15.1. After suspension and resumption, obtain a fresh reference even if the native Thread ID is unchanged. Earlier receipts preserve history. They cannot authorize new work.
+
+For a Client write to that Main, use wb-client 0.4.2 with =Client(transport, scoped_sessions=True)= and the matching endpoint above. Local use requires an approved =LocalTransport=. Reattach after a suspension. Check the original operation when a receipt is missing. Do not send it again on an uncertain outcome. Read access through v1 grants no write permission.
 
 | Value | Meaning |
 |-------+---------|
@@ -77,9 +63,7 @@ to a selected native request within those identities.
 | SDK receipt directory and hash | The private directory used by the submitting SDK and the original 64-character content hash |
 | Caller Thread | The actual caller's Thread ID, required for scope-checked native mutations |
 
-The read-only workflow needs a known Thread and its SDK receipt. The operator
-provides the workspace, helper pin and socket. Obtain those values in the
-same Bash session as the installation.
+The read-only workflow needs a known Thread and its SDK receipt. The operator provides the workspace, helper pin and socket. Obtain those values in the same Bash session as the installation.
 
 #+begin_src bash
 read -r -p 'Configured workspace: ' WB_WORKSPACE
@@ -94,19 +78,13 @@ read -r -p 'Original private SDK receipt directory: ' WB_RECEIPTS
 read -r -p 'Original SDK receipt hash: ' WB_RECEIPT
 #+end_src
 
-The profile list reads the installed registry. An empty list or a mismatched
-binding means the selection needs reconciliation with its owner. For a
-confirmed selection, the =recovery= subcommand with =--profile= and =--thread=
-asks the existing helper for that Profile's recovery. Keep its recovery output
-within the configured workspace.
+The profile list reads the installed registry. An empty list or a mismatched binding means the selection needs reconciliation with its owner. For a confirmed selection, the =recovery= subcommand with =--profile= and =--thread= asks the existing helper for that Profile's recovery. Keep its recovery output within the configured workspace.
 
 * Read back a saved request without submitting work
 :PROPERTIES:
 :CUSTOM_ID: wbpy-sdk-workflow
 :END:
-Use the exact original receipt. The following script keeps the connection
-read-only, verifies the receipt against the selected Session reference and
-reports whether terminal messages are available.
+Use the exact original receipt. The following script keeps the connection read-only, verifies the receipt against the selected Session reference and reports whether terminal messages are available.
 
 #+begin_src bash
 export WB_WORKSPACE WB_HELPER WB_HELPER_SHA256 WB_SOCKET WB_PROFILE WB_THREAD
@@ -140,23 +118,13 @@ except WorkbenchError as error:
 PY
 #+end_src
 
-A completed request with one response reports
-={"state": "completed", "message_count": 1, "code_execution": "inert_text_only"}=.
-Your script can read the message text from =result["messages"]=. You control
-where that content goes. For =queued=, =inProgress= or =unresolved=, preserve
-the original receipt and read again later. A =failed= or =interrupted= request
-is terminal, and requires interpreting the existing outcome before further work.
-The connection closes when the context block exits.
+A completed request with one response reports ={"state": "completed", "message_count": 1, "code_execution": "inert_text_only"}=. Your script can read the message text from =result["messages"]=. You control where that content goes. For =queued=, =inProgress= or =unresolved=, preserve the original receipt and read again later. A =failed= or =interrupted= request is terminal, and requires interpreting the existing outcome before further work. The connection closes when the context block exits.
 
 * Submit one authorized request and retain the acknowledgement
 :PROPERTIES:
 :CUSTOM_ID: wbpy-connected-workflow
 :END:
-Use this workflow only with actual task authorization, a permitted other Thread,
-an existing private SDK receipt directory, and the installed helper and socket
-from the earlier steps. Use the caller's true identity. The example can request
-same-ID resume when admitted, which an unloaded Thread may need before
-submission. A busy Thread requires reconciliation before a new submission.
+Use this workflow only with actual task authorization, a permitted other Thread, an existing private SDK receipt directory, and the installed helper and socket from the earlier steps. Use the caller's true identity. The example can request same-ID resume when admitted, which an unloaded Thread may need before submission. A busy Thread requires reconciliation before a new submission.
 
 #+begin_src bash
 read -r -p 'Actual caller Thread ID: ' WB_CALLER_THREAD
@@ -168,74 +136,31 @@ read -r -p 'Approved request text: ' WB_MESSAGE
   --enable resume --enable submit submit --resume --message="$WB_MESSAGE"
 #+end_src
 
-Submission sends the explicit text into the selected native runtime. The native
-queue may start an acknowledged input automatically. Keep the returned
-=receipt=, =queue_receipt= and native reference in the same private workflow.
-To read the exact request again in a fresh process, use the readback example
-with that receipt in =WB_RECEIPT=. Status can lag acknowledgement briefly.
-Check again with the same reference if the Turn has yet to be correlated.
-An unknown acknowledgement calls for reconciliation, since submitting again
-could duplicate an accepted input.
+Submission sends the explicit text into the selected native runtime. The native queue may start an acknowledged input automatically. Keep the returned =receipt=, =queue_receipt= and native reference in the same private workflow. To read the exact request again in a fresh process, use the readback example with that receipt in =WB_RECEIPT=. Status can lag acknowledgement briefly. Check again with the same reference if the Turn has yet to be correlated. An unknown acknowledgement calls for reconciliation, since submitting again could duplicate an accepted input.
 
 * Use a configured Agent Profile from an application
 :PROPERTIES:
 :CUSTOM_ID: wbpy-application-extension
 :END:
-The authorized local Python bridge can create a child Thread using an existing
-Agent Profile. An Agent Profile supplies a reusable role definition and
-invocation lifecycle, separate from the Session Profile. The actual parent
-Thread must already hold the confirmed Session Profile selection.
+The authorized local Python bridge can create a child Thread using an existing Agent Profile. An Agent Profile supplies a reusable role definition and invocation lifecycle, separate from the Session Profile. The actual parent Thread must already hold the confirmed Session Profile selection.
 
-The operator supplies the installed bootstrap package, existing configuration,
-reviewed source-pin mapping, private output and receipt roots, the exact
-existing Agent Profile name, parent Thread ID, and approved task text. Use the
-existing helper to list or inspect the intended role. In the local application,
-construct =ExistingBootstrap(installed_package, existing_config, source_pins,
-output_root)=, pass it as =bootstrap= to =Workbench= with =("read", "create")=
-enabled and the actual caller ID and private =ReceiptLog=, then call
-=create_session(session_profile, agent_profile, task)=.
+The operator supplies the installed bootstrap package, existing configuration, reviewed source-pin mapping, private output and receipt roots, the exact existing Agent Profile name, parent Thread ID, and approved task text. Use the existing helper to list or inspect the intended role. In the local application, construct =ExistingBootstrap(installed_package, existing_config, source_pins, output_root)=, pass it as =bootstrap= to =Workbench= with =("read", "create")= enabled and the actual caller ID and private =ReceiptLog=, then call =create_session(session_profile, agent_profile, task)=.
 
-The installed flow allocates the invocation, forwards the genuine parent
-selection after its gate, and returns the validated child Session reference.
-Keep =bootstrap.last_invocation= for evidence, readback and lifecycle handoff.
-The calling workflow saves the outcome and closes or parks the invocation
-with the installed helper. An explicitly authorized later submission can
-require same-ID resume as described in the previous section. A partial
-failure can leave invocation records to reconcile. The [[file:./API.org::#wbpy-api-bootstrap][bootstrap contract]]
-describes the local operator interface. The restricted endpoint has no
-remote Session creation operation.
+The installed flow allocates the invocation, forwards the genuine parent selection after its gate, and returns the validated child Session reference. Keep =bootstrap.last_invocation= for evidence, readback and lifecycle handoff. The calling workflow saves the outcome and closes or parks the invocation with the installed helper. An explicitly authorized later submission can require same-ID resume as described in the previous section. A partial failure can leave invocation records to reconcile. The [[file:./API.org::#wbpy-api-bootstrap][bootstrap contract]] describes the local operator interface. The restricted endpoint has no remote Session creation operation.
 
 * Read catalog metadata and inspect returned content
 :PROPERTIES:
 :CUSTOM_ID: wbpy-results
 :END:
-Local scripts may select named template metadata with
-=TemplateCatalog(exact_catalog, allowed_ids=(...))=. Supply the canonical
-catalog file and the exact IDs you need. =list()= reads selected entries,
-and =get(id)= returns a selected entry. An empty allowlist returns an empty
-tuple. The package reads only the catalog. A catalog result describes an
-entry and its rights status, and grants no import or execution authority.
+Local scripts may select named template metadata with =TemplateCatalog(exact_catalog, allowed_ids=(...))=. Supply the canonical catalog file and the exact IDs you need. =list()= reads selected entries, and =get(id)= returns a selected entry. An empty allowlist returns an empty tuple. The package reads only the catalog. A catalog result describes an entry and its rights status, and grants no import or execution authority.
 
-A terminal =Workbench.result()= returns agent-message text, native state,
-and optional operator-registered artifact descriptors. Read an artifact by its
-exact registered ID through =Workbench.artifact()= within the selected Turn.
-The returned code and bytes require separate handling from a result read.
-The optional Client can parse a whole =wb.generated-result.v1= JSON
-proposal with =parse_generated_result(text)=. It retains code as text and
-keeps reported validation distinct from independent verification. A missing,
-malformed or ambiguous generated response requires inspecting the original
-retained result.
+A terminal =Workbench.result()= returns agent-message text, native state, and optional operator-registered artifact descriptors. Read an artifact by its exact registered ID through =Workbench.artifact()= within the selected Turn. The returned code and bytes require separate handling from a result read. The optional Client can parse a whole =wb.generated-result.v1= JSON proposal with =parse_generated_result(text)=. It retains code as text and keeps reported validation distinct from independent verification. A missing, malformed or ambiguous generated response requires inspecting the original retained result.
 
 * Read a restricted Client handle inside the Sandbox
 :PROPERTIES:
 :CUSTOM_ID: wbpy-local-client
 :END:
-Use the optional independent wb-client with =LocalTransport= if the original
-request came through the restricted Client API. In the same virtual environment,
-install the reviewed Client source or wheel supplied by the operator. Obtain
-the existing policy for the same deployment principal and the original
-=request_handle= from the acknowledgement. It differs from a direct SDK
-receipt hash.
+Use the optional independent wb-client with =LocalTransport= if the original request came through the restricted Client API. In the same virtual environment, install the reviewed Client source or wheel supplied by the operator. Obtain the existing policy for the same deployment principal and the original =request_handle= from the acknowledgement. It differs from a direct SDK receipt hash.
 
 #+begin_src bash
 read -r -p 'Reviewed wb-client source directory or wheel: ' WB_CLIENT_SOURCE
@@ -261,33 +186,17 @@ with Client(LocalTransport(policy)) as client:
 PY
 #+end_src
 
-The fixed policy must admit the selected handle and the status operation. The
-second read requires =request.result= admission. If the handle is unknown to
-that principal or the policy changed, confirm the original handle and current
-scope with the operator. This workflow closes only its Client connection.
-It makes the same policy checks in process as the restricted endpoint.
+The fixed policy must admit the selected handle and the status operation. The second read requires =request.result= admission. If the handle is unknown to that principal or the policy changed, confirm the original handle and current scope with the operator. This workflow closes only its Client connection. It makes the same policy checks in process as the restricted endpoint.
 
 * Keep the Sandbox, Host and notebook paths distinct
 :PROPERTIES:
 :CUSTOM_ID: wbpy-host
 :END:
-Use direct =Workbench= with the trusted helper and socket inside the Sandbox.
-Use the restricted Client API with =LocalTransport= when the caller needs
-its fixed policy, operation scope and principal. The Client can list admitted
-Profiles and Sessions through that policy. Select an exact pair, and keep
-the returned =request_handle= if work is authorized.
+Use direct =Workbench= with the trusted helper and socket inside the Sandbox. Use the restricted Client API with =LocalTransport= when the caller needs its fixed policy, operation scope and principal. The Client can list admitted Profiles and Sessions through that policy. Select an exact pair, and keep the returned =request_handle= if work is authorized.
 
-Host Python uses a separately reviewed independent wb-client copy and the
-fixed-command transport described in the [[file:REMOTE.org][restricted endpoint guide]].
-The published validation evidence does not establish deployed Host SSH or
-Host-to-Sandbox isolation. Refer to the deployment operator for the approved
-transport and review of that Host artifact. Access through a local Unix
-socket is an existing Sandbox pathway.
+Host Python uses a separately reviewed independent wb-client copy and the fixed-command transport described in the [[file:REMOTE.org][restricted endpoint guide]]. The published validation evidence does not establish deployed Host SSH or Host-to-Sandbox isolation. Refer to the deployment operator for the approved transport and review of that Host artifact. Access through a local Unix socket is an existing Sandbox pathway.
 
-The optional wb-jupyter package provides IPython commands as a separate
-consumer of the Client. Its Sandbox mode can use =LocalTransport=. A Kernel
-can display a returned code proposal for review. Integrating and executing a
-cell are separate actions with separate authorization.
+The optional wb-jupyter package provides IPython commands as a separate consumer of the Client. Its Sandbox mode can use =LocalTransport=. A Kernel can display a returned code proposal for review. Integrating and executing a cell are separate actions with separate authorization.
 
 * Recover from a refused or uncertain operation
 :PROPERTIES:
@@ -304,17 +213,10 @@ cell are separate actions with separate authorization.
 | Result output deferred | Keep the same reference and seek the complete native result. |
 | Unsupported runtime or operation | Check the supported edition and operator's actual policy. |
 
-A timeout ends the caller's wait. Keep the original receipt or handle.
-The SDK reports the native state and observed notification metadata without
-an invented completion percentage. A terminal output does not certify
-scientific correctness.
+A timeout ends the caller's wait. Keep the original receipt or handle. The SDK reports the native state and observed notification metadata without an invented completion percentage. A terminal output does not certify scientific correctness.
 
 * Reference and evidence
 :PROPERTIES:
 :CUSTOM_ID: wbpy-evidence
 :END:
-Use the [[file:API.org][API reference]] for exact application interfaces,
-[[file:SECURITY.org][operating and data boundaries]] for deployment choices,
-[[file:REMOTE.org][the restricted wire interface]] for Host-side planning,
-and [[file:VALIDATION.org][validation scope]] for supported claims. The
-[[file:../README.md][package entry]] identifies the documentation scope and license.
+Use the [[file:API.org][API reference]] for exact application interfaces, [[file:SECURITY.org][operating and data boundaries]] for deployment choices, [[file:REMOTE.org][the restricted wire interface]] for Host-side planning, and [[file:VALIDATION.org][validation scope]] for supported claims. The [[file:../README.md][package entry]] identifies the documentation scope and license.

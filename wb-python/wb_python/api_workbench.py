@@ -203,8 +203,15 @@ class ApiWorkbench:
         require(interpreter in {"python", "sh"}, "invalid_helper_interpreter", "Select a supported checked interpreter.")
         command = ["/bin/sh"] if interpreter == "sh" else [sys.executable, "-E", "-s", "-B"]
         argv = [*command, str(path), *arguments]
+        environment = {"PATH": os.defpath, "LANG": "C.UTF-8"}
+        if Path(path) == self.workspace / self.helpers["session"]["path"]:
+            # Preserve a partial or conflicting caller as-is. The pinned local
+            # owner must never mistake an agent for an offline human operator.
+            for key in ("CODEX_THREAD_ID", "CODEX_SESSION_ID"):
+                if key in os.environ:
+                    environment[key] = os.environ[key]
         try:
-            with subprocess.Popen(argv, cwd=self.workspace, env={"PATH": os.defpath, "LANG": "C.UTF-8"},
+            with subprocess.Popen(argv, cwd=self.workspace, env=environment,
                                   stdin=subprocess.PIPE if stdin is not None else subprocess.DEVNULL,
                                   stdout=subprocess.PIPE, stderr=subprocess.PIPE, start_new_session=True) as child:
                 try:

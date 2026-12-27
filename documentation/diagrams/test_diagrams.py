@@ -41,7 +41,9 @@ class DiagramTests(unittest.TestCase):
             source = build.member_path(self.root, row["source"])
             source.parent.mkdir(parents=True, exist_ok=True)
             source.write_text("Fixture guide\n")
-            guide.write_text("Before\n\n<!-- wb:diagram " + row["id"] + " -->\n" + build.END + "\n\nAfter\n")
+            row["display"] = "text"
+            guide.write_text("Before\n\nAfter\n")
+        self.write()
         self.entry = self.root / member["entry"]
 
     def write(self):
@@ -53,7 +55,11 @@ class DiagramTests(unittest.TestCase):
                               capture_output=True, text=True, timeout=15)
 
     def test_candidate_check_and_stale_copy(self):
-        """Create the candidate outside the source and verify both representations."""
+        """One guide chart and one entry chart each have exactly one placement."""
+        for row in self.records["tables"]["sheets"]:
+            row["display"] = "entry" if row["id"] == "documentation" else "guide"
+        self.write()
+        self.entry.write_text("Before\n\n<!-- wb:diagram documentation -->\n" + build.END + "\n\nAfter\n")
         before = self.entry.read_bytes()
         dest = self.base / "candidate"
         result = self.command("--output", dest)
@@ -67,12 +73,69 @@ class DiagramTests(unittest.TestCase):
                 copy.write_bytes(file.read_bytes())
         raw = (self.root / "documentation/diagrams/documentation.mmd").read_text()
         self.assertIn(build.block("documentation", raw), self.entry.read_text())
-        self.assertIn(build.block("documentation", raw), (self.root / "WORKFLOWS.md").read_text())
+        guide = (self.root / "WORKFLOWS.md").read_text()
+        self.assertNotIn(build.block("documentation", raw), guide)
+        self.assertIn("[Diagram in the package](documentation/README.md)", guide)
+        self.assertIn(build.block("choose-input", (self.root / "diagrams/choose-input.mmd").read_text()), guide)
         self.assertTrue(self.entry.read_text().startswith("Before\n"))
         self.assertTrue(self.entry.read_text().endswith("After\n"))
         self.assertEqual(self.command().returncode, 0)
         self.entry.write_text(self.entry.read_text().replace("|No|", "|Yes|"))
         self.assertIn("Refresh documentation/README.md", self.command().stderr)
+
+    def test_text_without_illustrations(self):
+        """Plain decisions remain findable with no markers, Mermaid output or drawing runtime."""
+        files, questions, components = build.project(self.root, api)
+        self.assertEqual((questions, components), (2, 1))
+        self.assertEqual(set(files), {"WORKFLOWS.md"})
+        for scope in self.records["scopes"].values():
+            for sentence in scope.values():
+                self.assertIn(sentence, files["WORKFLOWS.md"])
+        self.assertNotIn("mermaid", files["WORKFLOWS.md"].lower())
+        (self.root / "WORKFLOWS.md").write_text(files["WORKFLOWS.md"])
+        result = self.command()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(json.loads(result.stdout)["questions"], 2)
+        self.assertEqual(json.loads(result.stdout)["diagrams"], 0)
+        (self.root / "diagrams/choose-input.mmd").write_text("stale")
+        self.assertIn("unselected drawing", self.command().stderr)
+        (self.root / "diagrams/choose-input.mmd").unlink()
+        self.assertEqual(self.command().returncode, 0)
+
+    def test_selection_is_explicit(self):
+        """Do not generate or discard a picture silently on an ambiguous or missing placement."""
+        row = self.records["tables"]["sheets"][0]
+        for value, error in (("auto", "Choose text"), ("entry", "Review placements")):
+            row["display"] = value
+            self.write()
+            with self.assertRaisesRegex(ValueError, error):
+                build.project(self.root, api)
+        row["display"] = "text"
+        self.write()
+        self.entry.write_text("<!-- wb:diagram documentation -->\n" + build.END)
+        with self.assertRaisesRegex(ValueError, "Review placements"):
+            build.project(self.root, api)
+
+    def test_cited_fact_has_no_invented_path(self):
+        """One cited item is sufficient for a short fact. A gate still needs both outcomes."""
+        records = self.records
+        tables = records["tables"]
+        row = next(s for s in tables["sheets"] if s["id"] == "documentation")
+        key = row["id"]
+        item = next(i for i in records["items"] if i["id"] == row["first"])
+        item["kind"] = "record"
+        records["items"] = [i for i in records["items"] if i["scope"] != key] + [item]
+        records["links"] = [e for e in records["links"] if e["scope"] != key]
+        tables["captions"] = [x for x in tables["captions"] if not x["edge"].startswith(key + ".")]
+        question = next(q for q in records["questions"] if q["scope"] == key)
+        question["uses"] = [dict(ref=row["first"], role="basis", reason="Cited record")]
+        self.write()
+        files, _, _ = build.project(self.root, api)
+        self.assertNotIn("mermaid", files["WORKFLOWS.md"].lower())
+        item["kind"] = "gate"
+        self.write()
+        with self.assertRaisesRegex(ValueError, "cited fact"):
+            build.project(self.root, api)
 
     def test_missing_refusal_and_withdrawn_basis(self):
         """A usable view needs the refusal as well as a currently available basis."""
@@ -144,7 +207,7 @@ class DiagramTests(unittest.TestCase):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("templates", type=Path, help="Local wb-templates development collection")
-    parser.add_argument("--ontology", type=Path, required=True, help="Reviewed wb-ontology 0.1.0")
+    parser.add_argument("--ontology", type=Path, required=True, help="Reviewed wb-ontology 0.1.1")
     selected = parser.parse_args()
     collection = build.safe_path(selected.templates)
     ontology = build.safe_path(selected.ontology)

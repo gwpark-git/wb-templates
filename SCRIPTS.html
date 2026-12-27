@@ -172,14 +172,15 @@
 </head>
 <body>
 <h1 id="make-and-check-a-document-from-the-terminal">Make and check a document from the terminal</h1>
-<p><a href="#ai-generation-details">AI-generated text</a> · Project direction by Gunwoo Park · Guide 1.0.0 · 22 December 2026</p>
-<p><a href="README.md">Collection</a> · <a href="WORKFLOWS.html">Decisions</a> · <a href="SCRIPTS.md">Markdown commands</a></p>
+<p><a href="#ai-generation-details">AI-generated text</a> · Project direction by Gunwoo Park · Guide 1.1.2 · 27 December 2026</p>
+<p><a href="README.md">Collection</a> · <a href="WORKFLOWS.md">Decisions</a> · <a href="SCRIPTS.html">Offline commands</a></p>
 <p>Choose an output before starting. The first examples list styles and plan a small document. The next ones render a Python guide or inventory saved cells without running them. The last group creates disposable copies and checks which decisions still need a human.</p>
 <p><a href="#document-planning">Document planning</a> · <a href="#rendered-guides-and-saved-cells">Rendered guides and saved cells</a> · <a href="#copies-and-safeguards">Copies and safeguards</a></p>
 <p>Start one directory above <code>wb-templates</code>. Use a POSIX shell and Python 3.11 or later on Linux. Read the selected code first. Copy one complete block at a time, including delimiters. Each starts independently. A block that writes files prints a private, new location. Keep it separate from working data. If a directory is unavailable, check your temporary storage and retry with a fresh destination. Avoid reusing a partial output. No sign-in, service, network or live research record is needed.</p>
+<p>With the sibling Plugins collection and Active Development 0.4.1, list these tasks with <code>python3 -IB wb-plugins/wb-active-development/scripts/active_development.py tools --guide wb-templates/SCRIPTS.md --list</code>. Check the requested output against the selected template and open the resulting document before relying on it.</p>
 <h2 id="document-planning">Document planning</h2>
 <h3 id="list-available-document-structures">List available document structures</h3>
-<p>Read only. Look for package <code>1.1.0</code> and <code>python-package-guide</code>. Families describe readers and purposes. Choose the output format separately. The source module commands enter a trusted directory before importing code.</p>
+<p>Read only. Look for package <code>1.3.0</code> and <code>python-package-guide</code>. Families describe readers and purposes. Choose the output format separately. The source module commands enter a trusted directory before importing code.</p>
 <pre class="sh"><code>(
   set -eu
   cd wb-templates/documentation
@@ -202,8 +203,8 @@ JSON
   cat &quot;$out/plan.json&quot;
   printf &#39;%s\n&#39; &quot;$out/plan.json&quot;
 )</code></pre>
-<h3 id="check-that-the-diagrams-still-match-the-catalog">Check that the diagrams still match the catalog</h3>
-<p>Read only. Requires the sibling <code>wb-plugins/wb-ontology</code> package. Expect 15 components and 19 diagrams. If the check names a stale file, use the <a href="documentation/diagrams/README.md">diagram procedure</a> to prepare a candidate and inspect the difference.</p>
+<h3 id="check-the-guide-against-the-catalog">Check the guide against the catalog</h3>
+<p>Read only. Requires the sibling <code>wb-plugins/wb-ontology</code> package. Expect 15 components and 19 questions and no drawings. If the check names a stale file, use the <a href="documentation/diagrams/README.md">workflow procedure</a> to prepare a candidate and inspect the difference.</p>
 <pre class="sh"><code>python3 -IB wb-templates/documentation/diagrams/build.py wb-templates \
   --ontology wb-plugins/wb-ontology</code></pre>
 <h2 id="rendered-guides-and-saved-cells">Rendered guides and saved cells</h2>
@@ -240,14 +241,14 @@ JSON
 )</code></pre>
 <h2 id="copies-and-safeguards">Copies and safeguards</h2>
 <h3 id="make-a-clean-copy-of-the-documentation-template">Make a clean copy of the documentation template</h3>
-<p>The local export creates a new directory. Look for the workflow diagram, the diagram builder and the catalog. A source copy grants no installation or publication. Keep the separately reviewed ontology reader available when checking collection diagrams.</p>
+<p>The local export creates a new directory. Look for the workflow template, builder and catalog. A source copy grants no installation or publication. Keep the separately reviewed ontology reader available when checking collection decisions.</p>
 <pre class="sh"><code>(
   set -eu
   umask 077
   out=$(mktemp -d)
   python3 -IB wb-templates/tools/export_template.py \
     --template documentation --destination &quot;$out/docs&quot;
-  test -s &quot;$out/docs/diagrams/documentation.mmd&quot;
+  test -s &quot;$out/docs/diagrams/template.json&quot;
   test -s &quot;$out/docs/diagrams/build.py&quot;
   printf &#39;%s\n&#39; &quot;$out/docs/catalog.json&quot;
 )</code></pre>
@@ -273,7 +274,7 @@ JSON
   printf &#39;%s\n&#39; &quot;Existing marker preserved in $out&quot;
 )</code></pre>
 <h2 id="author-and-project-information">Author and project information</h2>
-<p>Gunwoo Park is the author and Project Director of <a href="https://github.com/gwpark-git/agentic-workbench">Agentic Workbench</a>. See the <a href="WORKFLOWS.html">workflow diagrams</a> before adapting an example.</p>
+<p>Gunwoo Park is the author and Project Director of <a href="https://github.com/gwpark-git/agentic-workbench">Agentic Workbench</a>. See the <a href="WORKFLOWS.md">workflow guide</a> before adapting an example.</p>
 <h2 id="ai-generation-details">AI generation details</h2>
 <p>OpenAI Codex (GPT-6) assisted in drafting and checking the terminal examples. Observations apply to the selected local sources and synthetic inputs. Production destinations and study data have their own permissions.</p>
 <h2 id="software-citations-and-license-records">Software citations and license records</h2>
@@ -287,7 +288,7 @@ JSON
 <tbody>
 <tr>
 <td>wb Templates</td>
-<td>Gunwoo Park. Documentation 1.1.0, Scientific Publishing 0.4.0, Studio generator 0.4.0 and wb-ontology 0.1.0 supply the examples. Keep the <a href="LICENSE">collection license</a> and separate component notices.</td>
+<td>Gunwoo Park. Documentation 1.3.0, Scientific Publishing 0.4.0, Studio generator 0.4.1 and wb-ontology 0.1.1 supply the examples. Keep the <a href="LICENSE">collection license</a> and separate component notices.</td>
 </tr>
 <tr>
 <td>CPython 3.13.5</td>

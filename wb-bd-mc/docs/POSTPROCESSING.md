@@ -2,10 +2,7 @@
 
 [Overall scope](VALIDATION.md).
 
-**Scientific workflow validation pending.** Unit, estimator and retained-data
-reconstruction checks are development evidence for the specific operations
-and cases tested. The publication analysis and transport estimates require
-separate scientific validation on their intended datasets and conditions.
+**Scientific workflow validation pending.** Unit, estimator and retained-data reconstruction checks are development evidence for the specific operations and cases tested. The publication analysis and transport estimates require separate scientific validation on their intended datasets and conditions.
 
 Use `from bdmc import postprocessing as pp`. Numerical kernels require NumPy; the 2D RDF transform additionally requires SciPy. Read the function docstrings for argument/return schemas.
 

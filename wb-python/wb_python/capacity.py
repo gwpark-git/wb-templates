@@ -24,7 +24,8 @@ RESULT_CHUNK_BYTES = 512 * 1024
 TTL = 900
 MAX_ACTIVE = 16
 MAX_ACTIONS = 100000
-OPERATIONS = frozenset({"session.capacity", "request.prepare", "request.chunk", "request.commit",
+SCOPED = frozenset({"session.list", "session.attach", "session.resume", "request.submit"})
+OPERATIONS = SCOPED | frozenset({"session.capacity", "request.prepare", "request.chunk", "request.commit",
                          "request.lookup", "request.discard", "request.result_page", "request.activity"})
 LIMITS = ("message_bytes", "fragment_bytes", "fragment_count", "logical_request_bytes",
           "attachment_bytes", "logical_result_bytes", "returned_source_bytes")
@@ -184,19 +185,21 @@ def resolve_model(capacity, model, effort):
             'adjustments': [k for k in TOKEN_SETTINGS if requested[k] is not None and requested[k] != effective[k]]}
 
 
-def quote(endpoint, profile, thread, session, *, details=False):
+def _quote(endpoint, profile, thread, session, activation, *, details=False):
     policy = endpoint.policy
     admission(policy, profile, thread, session)
-    model, effort = endpoint._wb().model_settings(profile, thread, session)
+    ref, model, effort = endpoint._wb()._capacity_snapshot(profile, thread, session)
+    ref.require_activation(activation)
     settings = resolve_model(policy.capacity, model, effort)
     facts = base_facts(policy, profile, thread, session)
     facts.update(settings['effective'])
-    facts['policy_revision'] = policy_digest(policy, facts, model=model, reasoning_effort=effort)
-    return {'capacity': facts, 'model_settings': settings} if details else facts
+    version = {} if activation is None else {'main_activation': activation}
+    facts['policy_revision'] = policy_digest(policy, facts, model=model, reasoning_effort=effort, **version)
+    return ({'capacity': facts, 'model_settings': settings} if details else facts), ref
 
 
 def admit_legacy(endpoint, session, selected):
-    caps = quote(endpoint, session.profile, session.thread_id, session.session_id)
+    caps, _ = _quote(endpoint, session.profile, session.thread_id, session.session_id, session.main_activation)
     checked_request(encoded({'schema': REQUEST_SCHEMA, 'message': selected.message,
                              'context': list(selected.context)}), caps)
     enforce_model_ceiling(selected, caps)
@@ -219,6 +222,10 @@ def database(endpoint):
             db.execute('ALTER TABLE actions ADD COLUMN resume INTEGER NOT NULL DEFAULT 0')
         if 'destination' not in columns:
             db.execute('ALTER TABLE actions ADD COLUMN destination TEXT')
+        if 'activation' not in columns:
+            # Retained unversioned actions stay unversioned. Reopening their
+            # database never converts an old submit into a new Main's request.
+            db.execute('ALTER TABLE actions ADD COLUMN activation INTEGER')
         db.execute('CREATE TABLE IF NOT EXISTS parts (action TEXT REFERENCES actions(id) ON DELETE CASCADE, '
                    'offset INTEGER, value BLOB NOT NULL, PRIMARY KEY(action,offset))')
         db.execute("DELETE FROM actions WHERE state='staging' AND expires <= ?", (int(time.time()),))
@@ -231,10 +238,11 @@ def database(endpoint):
 
 
 def destination(endpoint, args):
-    caps = quote(endpoint, args['profile'], args['thread_id'], args['session_id'])
+    caps, session = _quote(endpoint, args['profile'], args['thread_id'], args['session_id'],
+                           args.get('main_activation'))
     require(args['policy_revision'] == caps['policy_revision'], 'policy_changed', 'Capacity or destination changed. Review the request.')
     native_id(args['action_id'])
-    return caps
+    return caps, session
 
 
 BASE = ('profile', 'thread_id', 'session_id', 'policy_revision', 'action_id')
@@ -251,25 +259,38 @@ def native_action_id(args):
     return str(uuid.uuid5(uuid.NAMESPACE_URL, name))
 
 
-def action_row(db, args):
-    row = db.execute('SELECT binding,size,digest,state,handle FROM actions WHERE id=?', (args['action_id'],)).fetchone()
+def action_row(db, args, session):
+    row = db.execute('SELECT binding,size,digest,state,handle,activation FROM actions WHERE id=?',
+                     (args['action_id'],)).fetchone()
     require(row is not None and row[0] == args['policy_revision'], 'action_unavailable',
             'This action is unavailable on the selected destination.')
-    return row
+    session.require_activation(row[5])
+    return row[:5]
+
+
+@contextmanager
+def staged_write(endpoint, session):
+    """Keep the original Session locked through the local staging transaction."""
+    with endpoint._legacy_guard(session.profile, session.thread_id) as owner:
+        endpoint._wb()._check_activation(session, owner)
+        with database(endpoint) as db:
+            yield db
 
 
 def prepare(endpoint, args):
-    fields(args, (*BASE, 'bytes', 'sha256', 'resume'))
+    fields(args, (*BASE, 'bytes', 'sha256', 'resume'), ('main_activation',))
     require(type(args['resume']) is bool, 'invalid_contract', 'Resume must be explicit.')
     if args['resume']:
         endpoint.policy.admit('session.resume')
-    caps = destination(endpoint, args)
+    caps, session = destination(endpoint, args)
     size = bounded_integer(args['bytes'], 1, caps['logical_request_bytes'], 'logical_request_bytes')
     digest = checked_digest(args['sha256'])
-    with endpoint._legacy_guard(args['profile'], args['thread_id']), database(endpoint) as db:
-        row = db.execute('SELECT binding,size,digest,state,resume FROM actions WHERE id=?', (args['action_id'],)).fetchone()
+    with staged_write(endpoint, session) as db:
+        row = db.execute('SELECT binding,size,digest,state,resume,activation FROM actions WHERE id=?',
+                         (args['action_id'],)).fetchone()
         if row:
             require(row[:3] == (caps['policy_revision'],size,digest) and row[4] == args['resume'], 'action_conflict', 'Action already bound to another selection.')
+            session.require_activation(row[5])
             state = row[3]
         else:
             count, active, total = db.execute("SELECT COUNT(*),COUNT(CASE WHEN state='staging' THEN 1 END),"
@@ -277,15 +298,15 @@ def prepare(endpoint, args):
             require(count < MAX_ACTIONS and active < MAX_ACTIVE and total + size <= MAX_MESSAGE * 4,
                     'transfer_quota', 'The principal staging quota is exhausted.')
             state = 'staging'
-            db.execute('INSERT INTO actions (id,binding,size,digest,expires,state,resume,destination) VALUES (?,?,?,?,?,?,?,?)',
+            db.execute('INSERT INTO actions (id,binding,size,digest,expires,state,resume,destination,activation) VALUES (?,?,?,?,?,?,?,?,?)',
                        (args['action_id'],caps['policy_revision'],size,digest,int(time.time())+TTL,state,args['resume'],
-                        destination_key(endpoint, args)))
+                        destination_key(endpoint, args), session.main_activation))
     return {'state': state, 'action_id': args['action_id']}
 
 
 def chunk(endpoint, args):
-    fields(args, (*BASE, 'offset', 'data', 'sha256'))
-    destination(endpoint, args)
+    fields(args, (*BASE, 'offset', 'data', 'sha256'), ('main_activation',))
+    _, session = destination(endpoint, args)
     offset = bounded_integer(args['offset'], 0, MAX_MESSAGE, 'offset')
     require(type(args['data']) is str and len(args['data']) <= 4*((CHUNK_BYTES+2)//3),
             'invalid_chunk', 'Invalid encoded chunk size.')
@@ -294,8 +315,8 @@ def chunk(endpoint, args):
     except (ValueError, TypeError):
         raise WorkbenchError('invalid_chunk', 'Invalid chunk encoding.') from None
     require(fingerprint(data) == checked_digest(args['sha256']), 'invalid_chunk', 'Chunk digest differs.')
-    with endpoint._legacy_guard(args['profile'], args['thread_id']), database(endpoint) as db:
-        _, total, _, state, _ = action_row(db, args)
+    with staged_write(endpoint, session) as db:
+        _, total, _, state, _ = action_row(db, args, session)
         require(state == 'staging' and offset % CHUNK_BYTES == 0 and offset < total
                 and len(data) == min(CHUNK_BYTES, total-offset), 'invalid_chunk', 'Invalid chunk extent or action state.')
         old = db.execute('SELECT value FROM parts WHERE action=? AND offset=?', (args['action_id'],offset)).fetchone()
@@ -307,10 +328,10 @@ def chunk(endpoint, args):
 
 
 def retained_action(endpoint, db, args):
-    row = db.execute('SELECT destination,binding,digest,state,handle FROM actions WHERE id=?',
+    row = db.execute('SELECT destination,binding,digest,state,handle,activation FROM actions WHERE id=?',
                      (native_id(args['action_id']),)).fetchone()
     require(row is not None, 'action_unavailable', 'Action unavailable on this destination.')
-    scope, binding, digest, state, handle = row
+    scope, binding, digest, state, handle, activation = row
     if scope is None:  # Prior edition recorded the original principal/policy/destination digest only.
         legacy = base_facts(endpoint.policy, args['profile'], args['thread_id'], args['session_id'])
         valid = binding == policy_digest(endpoint.policy, legacy)
@@ -318,14 +339,14 @@ def retained_action(endpoint, db, args):
         valid = scope == destination_key(endpoint, args)
     require(valid, 'action_unavailable', 'Action unavailable on this destination.')
     checked_digest(args['policy_revision'])
-    return binding, digest, state, handle
+    return binding, digest, state, handle, activation
 
 
 def recover(endpoint, args):
     fields(args, BASE)
     admission(endpoint.policy, args['profile'], args['thread_id'], args['session_id'])
     with database(endpoint) as db:
-        binding, digest, state, handle = retained_action(endpoint, db, args)
+        binding, digest, state, handle, activation = retained_action(endpoint, db, args)
     args = {**args, 'policy_revision': binding}
     if state == 'committing':
         # The native write may have succeeded before the final SQLite update.
@@ -333,7 +354,7 @@ def recover(endpoint, args):
         # If it has already left the queue, there may be no provable Queue ID.
         try:
             wb = endpoint._wb()
-            session = wb.attach(args['profile'], args['thread_id'])
+            session = wb.attach(args['profile'], args['thread_id'], expected_activation=activation)
             require(session.session_id == args['session_id'], 'session_changed', 'Session changed.')
             ref = wb.reconcile_expanded(session, native_action_id(args), digest)
             answer = endpoint._ack(ref)
@@ -351,21 +372,23 @@ def recover(endpoint, args):
 def discard(endpoint, args):
     fields(args, BASE)
     admission(endpoint.policy, args['profile'], args['thread_id'], args['session_id'])
-    with endpoint._legacy_guard(args['profile'], args['thread_id']), database(endpoint) as db:
-        _, _, state, _ = retained_action(endpoint, db, args)
+    with endpoint._legacy_guard(args['profile'], args['thread_id']) as owner, database(endpoint) as db:
+        _, _, state, _, activation = retained_action(endpoint, db, args)
+        require(activation == (owner['activation'] if owner else None), 'main_changed',
+                'This action belongs to a different activation. Uncommitted bytes expire automatically.')
         require(state == 'staging', 'action_not_staged', 'Only an uncommitted stage can be discarded.')
         db.execute('DELETE FROM actions WHERE id=?', (args['action_id'],))
     return {'action_id':args['action_id'], 'state':'discarded'}
 
 
 def commit(endpoint, args):
-    fields(args, (*BASE, 'resume'), ('inline',))
-    caps = destination(endpoint,args)
+    fields(args, (*BASE, 'resume'), ('inline','main_activation'))
+    caps, session = destination(endpoint,args)
     require(type(args['resume']) is bool, 'invalid_contract', 'Resume must be explicit.')
     if args['resume']:
         endpoint.policy.admit('session.resume')
-    with endpoint._legacy_guard(args['profile'], args['thread_id']), database(endpoint) as db:
-        _, size, digest, state, handle = action_row(db,args)
+    with staged_write(endpoint, session) as db:
+        _, size, digest, state, handle = action_row(db,args,session)
         authorized_resume = db.execute('SELECT resume FROM actions WHERE id=?',(args['action_id'],)).fetchone()[0]
         require(args['resume'] == authorized_resume,'action_conflict','Resume selection differs from the original action.')
         if state == 'accepted':
@@ -393,11 +416,10 @@ def commit(endpoint, args):
         db.execute('DELETE FROM parts WHERE action=?', (args['action_id'],))
     wb = endpoint._wb()
     try:
-        session = wb.attach(args['profile'], args['thread_id'])
-        require(session.session_id == args['session_id'], 'session_changed', 'Selected native session changed before commit.')
         if args['resume']:
             endpoint._mutation_attempted = True
-            session = wb.attach(args['profile'], args['thread_id'], resume=True)
+            session = wb.attach(args['profile'], args['thread_id'], resume=True,
+                                expected_activation=session.main_activation, expected_session=session.session_id)
             require(session.session_id == args['session_id'], 'session_changed', 'Selected native session changed on resume.')
             destination(endpoint, args)  # Resume may load different persisted model settings.
         endpoint._mutation_attempted = True
@@ -443,11 +465,15 @@ def result_page(endpoint, args):
 
 
 def dispatch(endpoint, operation, args):
+    if operation in SCOPED:
+        return endpoint._dispatch(operation, args, scoped=True)
     if operation == 'session.capacity':
-        fields(args, ('profile','thread_id','session_id'), ('model_settings',))
+        fields(args, ('profile','thread_id','session_id'), ('model_settings','main_activation'))
         require('model_settings' not in args or args['model_settings'] is True, 'invalid_contract',
                 'Select the supported configuration projection explicitly.')
-        return quote(endpoint,args['profile'],args['thread_id'],args['session_id'],details='model_settings' in args)
+        value, _ = _quote(endpoint,args['profile'],args['thread_id'],args['session_id'],
+                          args.get('main_activation'),details='model_settings' in args)
+        return value
     if operation == 'request.activity':
         from .activity import activity_page
         fields(args, ('request_handle','after','limit'))

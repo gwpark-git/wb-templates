@@ -1,5 +1,6 @@
 """Behavior oracles over synthetic authorities; no native mutation or AI calls."""
 from dataclasses import replace
+from contextlib import contextmanager
 import hashlib
 import json
 from pathlib import Path
@@ -214,6 +215,63 @@ class Foundation(unittest.TestCase):
             self.assertEqual(self.native.writes, [])
             self.assertEqual(self.wb.attach_main("selected", resume=True), self.session)
             self.assertEqual(self.native.writes, [("resume", THREAD)])
+
+    def test_same_id_requires_current_activation_at_submit_start_and_resume(self):
+        state = dict(profile="selected", state="MAIN", thread=THREAD, session=SESSION, activation=1)
+        recovered = self.profiles.recovery("selected", THREAD)
+        counts = {"locks": 0}
+        rotate = None
+
+        @contextmanager
+        def guarded(profile, thread):
+            counts["locks"] += 1
+            if counts["locks"] == rotate:
+                state["activation"] += 1
+            yield dict(state)
+
+        self.profiles.legacy_guard = guarded
+        self.profiles.main_target = lambda p: dict(state)
+        self.profiles.recovery = lambda p, t: dict(recovered, main_activation=state["activation"])
+        old = RequestReference(self.session, "old", CLIENT, "a" * 64)
+        old_hash = self.receipts.record(old)
+        self.assertNotIn("main_activation", old.as_dict()["session"])
+        self.assertEqual(self.receipts.read(old_hash), old)
+        self.refusal("main_changed", self.submit)
+        self.session = self.wb.attach_main("selected")
+        self.assertEqual(self.session.main_activation, 1)
+        state["activation"] += 1
+        self.refusal("main_changed", self.submit)
+        self.session = self.wb.attach_main("selected")
+        rotate = counts["locks"] + 2
+        self.refusal("main_changed", self.submit)
+        self.assertEqual(self.native.writes, [])
+        self.session = self.wb.attach_main("selected")
+        ref = self.submit()
+        self.assertEqual(ref.session.main_activation, 3)
+        self.assertEqual(RequestReference.from_dict(ref.as_dict()), ref)
+        self.assertEqual(self.receipts.read(self.receipts.reference_id(ref)), ref)
+        for invalid in (None, True, 0, -1, "3"):
+            raw = ref.as_dict()
+            raw["session"]["main_activation"] = invalid
+            self.refusal("invalid_contract", lambda: RequestReference.from_dict(raw))
+        rotate = counts["locks"] + 2
+        self.refusal("main_changed", lambda: self.wb.start(ref))
+        self.assertEqual(self.native.writes, [("submit", THREAD)])
+        self.native.state = "notLoaded"
+        rotate = counts["locks"] + 2
+        self.refusal("main_changed", lambda: self.wb.attach("selected", THREAD, resume=True))
+        self.assertEqual(self.native.writes, [("submit", THREAD)])
+
+    def test_subordinate_fork_and_temporary_metadata_do_not_authorize_main(self):
+        selected = dict(profile="selected", state="MAIN", thread=THREAD, session=SESSION, activation=1)
+        self.profiles.main_target = lambda p: selected
+        self.native.state = "notLoaded"
+        row = self.native.read_thread(THREAD)
+        for conflict in ({"parentThreadId": PARENT}, {"forkedFromId": OTHER}, {"threadSource": "agent"},
+                         {"ephemeral": True}, {"archived": True}):
+            with self.subTest(conflict=conflict), patch.object(self.native, "read_thread", return_value=row | conflict):
+                self.refusal("main_changed", lambda: self.wb.attach_main("selected", resume=True))
+        self.assertEqual(self.native.writes, [])
 
     def test_native_queue_turn_receipts_and_fresh_client_reconnect(self):
         queued = self.submit()

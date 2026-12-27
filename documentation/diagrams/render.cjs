@@ -32,29 +32,32 @@ body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.53 system-ui,
 a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:.18em}
 a:hover,a:focus-visible{color:var(--amber);text-decoration:underline}
 a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
-main{max-width:1450px;margin:auto;display:grid;grid-template-columns:280px minmax(0,1fr);gap:clamp(24px,3.8vw,60px);padding:0 3vw}
-nav{height:100vh;overflow:auto;position:sticky;top:0;padding:24px 18px 24px 0;border-right:1px solid var(--line);font-size:14px;line-height:1.42;scrollbar-width:thin}
-nav h2,header>p:first-child,.eyebrow{font-size:13px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin:0 0 12px}
+main{max-width:1450px;margin:auto;display:grid;grid-template-columns:280px minmax(0,1fr);column-gap:clamp(24px,3.8vw,60px);padding:0 3vw}
+nav{grid-column:1;grid-row:1 / span 2;height:100vh;overflow:auto;position:sticky;top:0;padding:24px 18px 24px 0;border-right:1px solid var(--line);font-size:14px;line-height:1.42;scrollbar-width:thin}
+nav h2,header>p:first-of-type,.eyebrow{font-size:13px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin:0 0 12px}
 nav strong{font-size:14px}
 nav p{margin:22px 0 5px}
 nav a{text-decoration:none;display:block;padding:4px 6px}
 nav li{margin:.16rem 0}
 nav ul{margin:.15rem 0 1.1rem;padding:0;list-style:none}
 nav a:hover,nav a:focus-visible{background:#e8f1ed}
-header{margin:23px 0 15px}
+header{grid-column:2;min-width:0;margin:23px 0 15px}main>div{grid-column:2}
 h1,h2{font-family:Georgia,"Liberation Serif",serif;font-weight:500;line-height:1.13;text-wrap:pretty;margin:0}
 h1{font-size:clamp(34px,3vw,46px);letter-spacing:-.03em}
 h2{font-size:clamp(27px,2.1vw,36px);letter-spacing:-.015em}
 header p,.intro,.links{font-size:15px;max-width:86ch;margin:.65em 0}
-header>p:first-child{max-width:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}header .credit{color:var(--muted);font-size:13px}
+header>p:first-of-type{max-width:none;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:12px}header .credit{color:var(--muted);font-size:13px}
 article{border-top:1px solid var(--line);padding:27px 0 32px;scroll-margin-top:6px;min-width:0}
 article:target{border-top:2px solid var(--accent)}
 article p{max-width:86ch}
 article .eyebrow{letter-spacing:.025em;margin-bottom:9px}
 article .limit{border-left:3px solid var(--amber);padding-left:17px;font-size:16px;max-width:85ch}
 article .links{font-size:14px;margin-top:18px}
-figure{margin:20px 0;padding:18px 8px;border:1px solid var(--line);background:#fff;overflow:auto}
-svg{display:block;max-width:100%;margin:auto;height:auto;font-family:"Liberation Sans",Arial,sans-serif;font-size:16px}
+details{margin:1rem 0}
+summary{font-size:16px;font-weight:600;color:var(--accent);cursor:pointer;padding:9px 0}
+summary:focus-visible,figure:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+figure{margin:4px 0;padding:18px 8px;border:1px solid var(--line);background:#fff;overflow:auto;max-width:100%}
+svg{display:block;max-width:none;margin:auto;height:auto;font-family:"Liberation Sans",Arial,sans-serif;font-size:16px}
 svg text{text-anchor:middle;fill:var(--ink)}
 svg .node rect.label-container{stroke:#669493;stroke-width:1.35px;fill:#edf5f2;rx:7px;ry:7px}
 svg .node polygon{stroke:#3b7476;stroke-width:1.7px;fill:#f8faf8}
@@ -77,7 +80,7 @@ code{font: .89em/1.5 ui-monospace,monospace;overflow-wrap:anywhere}
 article li,footer li{margin:.65em 0;max-width:84ch}
 article table{font-size:15px;line-height:1.54;margin:1.5em 0;background:white;overflow-wrap:anywhere}
 @media(max-width:980px){main{display:block}nav{height:auto;position:static;border:0}nav ul{padding-left:0}nav a{padding-left:0}header .credit{display:inline-block}}
-@media print{body{font-size:11pt;background:white}main{display:block}nav{display:none}article{break-before:page}figure{padding:0;border:0}svg{max-height:59vh}footer{break-before:page}}
+@media print{body{font-size:11pt;background:white}main{display:block}nav{display:none}article{padding:1em 0;break-inside:avoid}main.security article{break-inside:auto}tr{break-inside:avoid}.security .links:has(>a[href="#find-a-decision"]:only-child){display:none}h2,h3,.eyebrow{break-after:avoid}details::details-content{content-visibility:visible}summary{display:none}figure{padding:0;border:0;break-inside:avoid}svg{max-width:100%;max-height:62vh}footer{break-before:auto}}
 `;
 
 async function render() {
@@ -86,7 +89,7 @@ async function render() {
     pandoc: {type:'string'}, output: {type:'string'}, security: {type:'boolean'}, help: {type:'boolean'}
   }, allowPositionals:true});
   if (v.help) {
-    console.log('node render.cjs COLLECTION [--security] --ontology DIRECTORY --mermaid FILE --chromium FILE --pandoc FILE --output NEW.html');
+    console.log('node render.cjs COLLECTION [--security] --ontology DIRECTORY [--mermaid FILE] --chromium FILE --pandoc FILE --output NEW.html');
     return;
   }
   ensure(positionals.length === 1 && v.output && /^[\w.-]+\.html$/.test(path.basename(v.output)),
@@ -94,7 +97,7 @@ async function render() {
   const root = local(positionals[0], true);
   const ontology = local(v.ontology, true);
   const output = path.join(local(path.dirname(v.output), true), path.basename(v.output));
-  const engine = local(v.mermaid), pandoc = local(v.pandoc), executablePath = local(v.chromium);
+  const pandoc = local(v.pandoc), executablePath = local(v.chromium);
   for (const boundary of [root, ontology, path.dirname(__dirname)]) {
     ensure(!output.startsWith(boundary + path.sep), 'Keep the candidate outside the inputs');
   }
@@ -106,23 +109,17 @@ async function render() {
   // Only the projection above can supply text. Preserve diagram bytes across Pandoc conversion.
   ensure(!source.includes('WBFIGURE'), 'Reserved figure marker in the source');
   const charts = [];
-  if (v.security) {
-    // All drawings in a supplementary manual must originate in the checked projection.
-    const all = execFileSync('python3',['-IB',path.join(__dirname,'build.py'),root,
-      '--ontology', ontology, '--reader','workflows'],options);
-    for (const [part] of source.matchAll(/<!-- wb:diagram [a-z0-9-]+ -->\n[\s\S]*?<!-- \/wb:diagram -->/g))
-      ensure(all.includes(part), 'Review supplementary diagram');
-    ensure((source.match(/<!-- wb:diagram /g)||[]).length === (source.match(/```mermaid/g)||[]).length,
-      'Unexpected supplementary diagram');
-  }
+  // The checked builder verifies each registered entry in its original section.
+  // A drawing belongs to one page only. Reject any additional raw fence.
   const text = source.replace(/<!-- wb:diagram ([a-z0-9-]+) -->\n```mermaid\n([^`]+)```\n<!-- \/wb:diagram -->/g,
     (_, key, graph) => {
       charts.push({key, graph});
       return 'WBFIGURE' + charts.length;
     });
-  ensure(charts.length && new Set(charts.map(c=>c.key)).size === charts.length &&
+  ensure(new Set(charts.map(c=>c.key)).size === charts.length &&
     !text.includes('```') && !text.includes('<!-- wb:diagram') && !text.includes('<!-- /wb:diagram'),
     'Expected checked drawings with distinct identifiers');
+  const engine = charts.length ? local(v.mermaid) : null;
   const html = execFileSync(pandoc, ['--sandbox','-f','gfm-raw_html','-t','html5','--wrap=none'],
     {...options, input:text});
   const {chromium} = require('playwright-core');
@@ -131,7 +128,7 @@ async function render() {
   try {
     const page = await browser.newPage({viewport:{width:1440,height:900}, serviceWorkers:'block'});
     await page.route('**/*', route => route.abort());
-    await page.addScriptTag({path:engine});
+    if (engine) await page.addScriptTag({path:engine});
     result = await page.evaluate(async ({html, charts, security}) => {
       const doc = new DOMParser().parseFromString(html, 'text/html');
       const nodes = [...doc.body.children];
@@ -151,14 +148,15 @@ async function render() {
         return el;
       }
       const main = document.createElement('main');
+      if (security) main.className = 'security';
+      const header = get('header',main);
       const nav = get('nav',main);
       nav.setAttribute('aria-label','Questions');
       const content = get('div',main);
       content.style.minWidth = '0';
-      const header = get('header',content);
       const start = nodes.findIndex(n => n.id === 'find-a-decision');
       const first = nodes.findIndex((n,i) => i>start && n.tagName==='H2');
-      const endId = security ? 'before-using-a-site' : 'edit-these-diagrams';
+      const endId = security ? 'before-using-a-site' : 'edit-this-guide';
       const last = nodes.findIndex(n => n.id === endId);
       if (start<5 || first<start || last<first) throw new Error('Review guide navigation');
       const title = nodes[0].textContent;
@@ -170,31 +168,26 @@ async function render() {
       self.textContent = 'Markdown guide';
       self.setAttribute('href',security ? 'SECURITY.md' : 'WORKFLOWS.md');
       if (!security) tools.querySelector('a[href="SCRIPTS.md"]').setAttribute('href','SCRIPTS.html');
-      nodes[2].append(credit);
-      header.append(nodes[2],nodes[0],nodes[3],tools,...nodes.slice(5,start));
+      nodes[2].prepend(credit);
+      header.append(nodes[0],nodes[2],nodes[3],tools,...nodes.slice(5,start));
       if (security) header.append(nodes[first-1]);
       nav.append(...nodes.slice(start,first-1));
       get('a',nav).textContent = 'Sources and notices';
       nav.lastElementChild.setAttribute('href','#'+endId);
       if (security) nav.lastElementChild.textContent = 'Site checks and evidence';
-      mermaid.initialize({startOnLoad:false, securityLevel:'strict', htmlLabels:false,
+      if (charts.length) mermaid.initialize({startOnLoad:false, securityLevel:'strict', htmlLabels:false,
         deterministicIds:true, deterministicIDSeed:'wb', theme:'base',
         themeVariables:{fontSize:'16px',fontFamily:'"Liberation Sans",Arial,sans-serif'},
         flowchart:{useMaxWidth:false,curve:'basis',htmlLabels:false,rankSpacing:36,nodeSpacing:24,padding:12}});
       const heading = nodes.slice(first,last).filter(n=>n.tagName==='H2');
-      if (heading.length !== charts.length) throw new Error('Review figure count');
-      for (const [i,{key,graph}] of charts.entries()) {
-        const pos = nodes.indexOf(heading[i]);
-        const [h,component,explain,token,limit,links] = nodes.slice(pos,pos+6);
-        if (token.textContent !== 'WBFIGURE'+(i+1) || graph.split('\n')[1] !== '    accTitle: '+h.textContent)
-          throw new Error('Review '+key);
-        const article = get('article',content);
-        article.id = h.id;
-        h.removeAttribute('id');
-        component.className = 'eyebrow';
-        component.prepend(String(i+1).padStart(2,'0')+' / '+charts.length+'   ·   ');
-        article.append(component,h,explain);
-        const figure = get('figure',article);
+      if (!heading.length) throw new Error('Review decision headings');
+      async function draw(article, h, explain, limit, {key,graph}) {
+        if (graph.split('\n')[1] !== '    accTitle: '+h.textContent) throw new Error('Review '+key);
+        const panel = get('details',article);
+        get('summary',panel).textContent = 'Show the decision diagram';
+        const figure = get('figure',panel);
+        figure.tabIndex = 0;
+        figure.setAttribute('aria-label',h.textContent+' Scroll within the diagram if needed.');
         figure.dataset.diagram = key;
         const id = 'wb_'+key.replaceAll('-','_');
         const {svg} = await mermaid.render(id,graph);
@@ -228,11 +221,37 @@ async function render() {
         graphic.setAttribute('aria-describedby', id+'_explain '+id+'_limit');
         explain.id = id+'_explain';
         limit.id = id+'_limit';
+      }
+      // Preserve whole sections, including tables and examples on pages without a diagram.
+      let used = 0;
+      for (const [i,h] of heading.entries()) {
+        const pos = nodes.indexOf(h);
+        const next = i+1 < heading.length ? nodes.indexOf(heading[i+1]) : last;
+        const [,component,explain,...body] = nodes.slice(pos,next);
+        const marker = body[0]?.textContent.startsWith('WBFIGURE') ? body.shift() : null;
+        const [limit,links,...extra] = body;
+        if ([component,explain,limit,links].some(n=>n?.tagName !== 'P') ||
+            !links.querySelector('a[href="#find-a-decision"]')) throw new Error('Review '+h.id);
+        const article = get('article',content);
+        article.id = h.id;
+        h.removeAttribute('id');
+        component.className = 'eyebrow';
+        component.prepend(String(i+1).padStart(2,'0')+' / '+heading.length+'   ·   ');
         limit.className = 'limit';
         links.className = 'links';
-        const next = i+1<heading.length ? nodes.indexOf(heading[i+1]) : last;
-        article.append(limit,...nodes.slice(pos+6,next),links);
+        for (const link of links.querySelectorAll('a[href^="wb-security-intake/SECURITY.md#"]')) {
+          link.setAttribute('href',link.getAttribute('href').replace('SECURITY.md#','SECURITY.html#'));
+        }
+        article.append(component,h,explain,limit);
+        if (marker) {
+          if (marker.textContent !== 'WBFIGURE'+(used+1) || !charts[used])
+            throw new Error('Unexpected diagram order');
+          await draw(article,h,explain,limit,charts[used++]);
+        }
+        article.append(...extra,links);
       }
+      if (used !== charts.length || main.textContent.includes('WBFIGURE'))
+        throw new Error('Unplaced drawing');
       const footer = get('footer',content);
       if (!security) footer.append(nodes[first-1]);
       footer.append(...nodes.slice(last));

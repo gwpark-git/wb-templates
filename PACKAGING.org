@@ -1,40 +1,29 @@
 #+title: wb-templates — copying and source reference
 #+language: en
 
+* Command guide and distribution
+The [[file:SCRIPTS.md][nine command examples]] also have an [[file:SCRIPTS.html][offline reader]]. Use the variants in this folder. In a combined release, finish development and packaging first, verify each actual public folder and compare this tree with its main copy. Check catalog versions, notices and executable files after copying.
+
 * Collection
-The catalog =templates.json= identifies each reusable child and its entry
-document. The wb-python SDK can be installed from its independently exported source. The wb-studio scaffold creates a synthetic workspace at a new destination. The role exercise is shared collection material. Each scientific template owns its interfaces, data formats, tests,
-dependencies, scientific assumptions and applicable licenses.
+The catalog =templates.json= identifies each reusable child and its entry document. The wb-python SDK can be installed from its independently exported source. The wb-studio scaffold creates a synthetic workspace at a new destination. The role exercise is shared collection material. Each scientific template owns its interfaces, data formats, tests, dependencies, scientific assumptions and applicable licenses.
 
 * Workflows and reusable documents
 
-Collection 0.9.1 lists fifteen selectors. The [[file:WORKFLOWS.md][nineteen source diagrams]] include four shared decisions. Check their [[file:diagrams/records.json][records]] with the [[file:documentation/diagrams/README.md][projection tools]] and a reviewed wb-ontology 0.1.0. The HTML versions have static diagrams. The [[file:SCRIPTS.md][nine commands]] include a refusal at an existing workspace. The [[file:documentation/docs/VERIFICATION.org::#verification-list][verification list]] explains when a single observed route can replace repeated setup.
+Collection 0.11.0 lists fifteen selectors. The [[file:WORKFLOWS.md][nineteen decisions]] include four shared decisions. Check their [[file:diagrams/records.json][records]] with the [[file:documentation/diagrams/README.md][projection tools]] and a reviewed wb-ontology 0.1.1. This collection uses text for all questions. The same checker also supports diagrams where a branch or ownership change calls for one. The [[file:SCRIPTS.md][nine commands]] include a refusal at an existing workspace. The [[file:documentation/docs/VERIFICATION.org::#verification-list][verification list]] explains when a single observed route can replace repeated setup.
 
 Copy =documentation= for the command-line tools, thirteen document structures and their grants. Copy =documentation-quarto= for the comparison lesson alone. A full documentation child contains links to sibling templates for related examples. A document build requires the separate publishing child and local tools. Keep the examples and their notices together.
 
 * Check the Python receiver
-Use wb-python 0.10.1 and its [[file:wb-python/docs/VALIDATION.org][standalone checks]]. For Notebook local
-access, verify that the chosen server accepts this SDK. The matching
-0.8.0rc15 local extra accepts it. The previous rc14 local extra stops
-at 0.10.0. Preserve each earlier installation in its own environment.
+Use wb-python 0.10.2 and its [[file:wb-python/docs/VALIDATION.org][standalone checks]]. For Notebook local access, verify that the chosen server accepts this SDK. The matching 0.8.0rc16 local extra accepts it. The rc15 extra stops at 0.10.1 and rc14 at 0.10.0. Ordinary Main activation checks require Session Protocols 0.15.1 with this SDK. Preserve each earlier installation in its own environment.
 
 * Verify and copy
-Run =python3 tools/verify_manifest.py= to compare distributed paths, byte
-counts and SHA-256 hashes. Use =tools/export_template.py= with a new output
-directory to copy one child or the collection. Copy dependencies separately
-and use the child guide to run a supported example. For mBLA Level 3,
-copy the whole mBLA package so the example can build against its Level 2 solver.
+Run =python3 tools/verify_manifest.py= to compare distributed paths, byte counts and SHA-256 hashes. Use =tools/export_template.py= with a new output directory to copy one child or the collection. Copy dependencies separately and use the child guide to run a supported example. For mBLA Level 3, copy the whole mBLA package so the example can build against its Level 2 solver.
 
 Export IDs and folder names can differ. The =bd-mc= selector copies =wb-bd-mc/=, and =mbla-cpp= copies =wb-mbla/= with its Level 2 sibling for Level 3. A detached mBLA child receives =LICENSE.NEW= alongside its own grant and notices. If the destination already exists, preserve it and select a fresh path. A changed file hash calls for comparing with a trusted copy of the exact edition. The [[file:documentation/collection-guide/_reference.md][functional reference]] lists selectors, kinds, edition markers and dependencies.
 
 * Ontology and the worked comparison
 
-Export =ontology= to copy only the Template, the two invented projects,
-the guides and checks. Supply the separate wb-ontology 0.1.0 Plugin
-for execution on Python 3.11 or later on POSIX. No Plugin code is installed
-by the export. For the offline lesson, keep the [[file:methods/ontology-decisions/views/report.html][report]], linked slides,
-data, license, Template notice and third-party notices together in =methods/ontology-decisions/views/=.
-To rebuild it, use the whole collection and the [[file:methods/ontology-decisions/README.md][exercise instructions]].
+Export =ontology= to copy only the Template, the two invented projects, the guides and checks. Supply the separate wb-ontology 0.1.1 Plugin for execution on Python 3.11 or later on POSIX. No Plugin code is installed by the export. For the offline lesson, keep the [[file:methods/ontology-decisions/views/report.html][report]], linked slides, data, license, Template notice and third-party notices together in =methods/ontology-decisions/views/=. To rebuild it, use the whole collection and the [[file:methods/ontology-decisions/README.md][exercise instructions]].
 
 * Reuse an interactive component
 
@@ -43,10 +32,11 @@ The IDs =research-ui=, =agent-interface=, =scientific-publishing= and =plot-styl
 Check the unmodified copy first. A local build, environment, new file or executable bit can change the payload. The self-check covers paths, sizes and hashes. Use a trusted source for the digest of the manifest and preserve executable bits. Confirm [[file:LICENSE_SCOPE.md][separate reuse conditions]] before circulating inherited scientific materials.
 
 * Maintained documentation
-Place concise explanations at meaningful source, script and configuration
-units. Keep user-facing technical documentation and exact data-field
-contracts linked from the child entry.
+Place concise explanations at meaningful source, script and configuration units. Keep user-facing technical documentation and exact data-field contracts linked from the child entry.
 
 * Navigation
-Org is plain text. Headings use * and **, and file links name source documents.
-The companion wb-plugins collection describes reusable methodology.
+Org is plain text. Headings use * and **, and file links name source documents. The companion wb-plugins collection describes reusable methodology.
+
+* Check the selected documentation edition
+
+From the receiving copy of =documentation=, find “Check paragraph breaks” in the [[file:documentation/README.md][Documentation README]] and follow the [[file:documentation/docs/VERIFICATION.org::#paragraph-check][verification list]]. Discovery should show 1.3.0 and thirteen structures. Verify the source ranges and the reading result. Keep the existing workflow record format and the distinct versions of the document structures. The optional paragraph check supplies no execution approval.

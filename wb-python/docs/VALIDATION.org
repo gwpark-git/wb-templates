@@ -8,10 +8,7 @@ The managed scripts create temporary synthetic roots and a deterministic loopbac
 :PROPERTIES:
 :CUSTOM_ID: verify-entry
 :END:
-From the extracted SDK source, set =sdk_python= to the absolute path
-of the interpreter where you installed this wheel. With the temporary
-environment in [[file:SDK.org][the SDK guide]], use =sdk_python="$sdk_env/venv/bin/python"=
-in the same shell. Confirm version 0.10.1 before running the two checks.
+From the extracted SDK source, set =sdk_python= to the absolute path of the interpreter where you installed this wheel. With the temporary environment in [[file:SDK.org][the SDK guide]], use =sdk_python="$sdk_env/venv/bin/python"= in the same shell. Confirm version 0.10.2 before running the two checks.
 
 #+begin_src sh :eval never
 "${sdk_python:?select the installed SDK interpreter}" -IB -c 'from importlib.metadata import version; print(version("wb-python"))'
@@ -19,9 +16,22 @@ in the same shell. Confirm version 0.10.1 before running the two checks.
 "$sdk_python" -IB -m unittest discover -s tests -p test_foundation.py
 #+end_src
 
-Check stale and missing helper refusals before client or Session creation,
-unchanged Workspace access and refusal on later drift. Check a mismatched
-Main Session, a changed activation and a busy or unknown Thread with zero
-resume calls. A matching unloaded Main should resume once. A changed
-designation after dispatch must stop attachment without replay. These
-fixtures exercise local contracts and grant no real Thread access.
+Check stale and missing helper refusals before client or Session creation, unchanged Workspace access and refusal on later drift. Check a mismatched Main Session, a changed activation and a busy or unknown Thread with zero resume calls. A matching unloaded Main should resume once. A changed designation after dispatch must stop attachment without replay. These fixtures exercise local contracts and grant no real Thread access.
+
+* Reuse the same native ID after the Main changes
+:PROPERTIES:
+:CUSTOM_ID: main-revalidation
+:END:
+
+In a disposable workspace pair SDK 0.10.2 with Session Protocols 0.15.0. Keep a request reference, save a checkpoint and explicitly suspend and resume the designated Main. Require the previous reference and one with its activation missing to fail before any native mutation. Rotate the activation between resolution and each of resume, submit and queue start. Verify zero effects there. Read the original receipt unchanged. Require a fresh allowed request to reach the receiver exactly once. Reject an explicit child, fork, temporary or conflicting caller identity.
+
+Use the existing foundation and API preflight suites for the conditional branches. At delivery repeat the integrated path with the installed wheel or selected sources and the real pinned Session helper. Reuse unchanged evidence for the same transport and grants. Recheck a changed owner or runtime at its corresponding boundary.
+
+* Check the paired Session once per affected boundary
+
+Use a disposable Profile and a recording queue. Select a Main with Client 0.4.2. Hold one prepared action and interrupt a different action between native acceptance and receipt storage. Under the original activation, require exact recovery with no new submission. Repeat the interruption and suspend and resume the same Main before lookup. Require an unresolved result, unchanged earlier receipt and zero new effects from stale or unversioned selections. Include a rotation inside the writer guard and a migration of an older staging database. Reattach and check one new compact request and one chunked request. Keep the earlier v1 compatibility tests separate from Host deployment review.
+
+* Ordinary native qualification in SDK 0.10.2
+The ordinary adapter added exact =codex-tui/0.179.0= and =codex-tui/0.180.0= handshakes. Each Linux ARM64 application server ran against a synthetic loopback responder in a disposable, isolated workspace. The test used Session Protocols 0.15.0, Client 0.4.2 and a private socket. For each version it read the designated Main, resumed it, submitted short and staged requests and recovered the original result after reconnecting. An interrupted Turn left the expected queue item available for explicit start. A fork outside scope, stale activation, conflicting Session and a method outside the adapter contract produced no SDK write.
+
+This checks the selected local operations. A real provider, remote Host transport and production permissions require separate evidence. Managed Studies retain 0.172.0, 0.173.0 and 0.175.0. Visits retain 0.175.0.

@@ -3,36 +3,15 @@
 #+language: en
 
 * Purpose and ownership
-This guide describes an optional application-authored feature-help content set
-assembled with documentation templates. It adds no task-schema field, validator,
-help API, component, runtime dependency or automatic conversion. Existing
-CONTRACT.org owns task/registry/mode boundaries. The optional installed
-=wb-publication-support:documentation-system= procedure, edition 0.5.2 or later
-with references/feature-help.org, owns the expanded authoring/review method;
-read its actual selected edition before applying it. This child remains usable
-without that Plugin.
+This guide describes an optional application-authored feature-help content set assembled with documentation templates. It adds no task-schema field, validator, help API, component, runtime dependency or automatic conversion. Existing CONTRACT.org owns task/registry/mode boundaries. The optional installed =wb-publication-support:documentation-system= procedure, edition 0.5.2 or later with references/feature-help.org, owns the expanded authoring/review method; read its actual selected edition before applying it. This child remains usable without that Plugin.
 
 * Content pairing
-Keep concise layout guidance, documentation summary and detailed feature help
-as distinct presentation layers. The application owns stable IDs and its code
-help strings; code keeps short purpose/target text and links rather than a full
-copied procedure. Choose one maintained detailed owner per feature concern,
-then label the summary as an adaptation and reconcile it when the owner changes.
-Existing comprehensive user/API/architecture/scientific owners retain their
-separate concerns. Provide code help string -> detailed help -> summary ->
-comprehensive documentation routes without duplicating the whole manual.
+Keep concise layout guidance, documentation summary and detailed feature help as distinct presentation layers. The application owns stable IDs and its code help strings; code keeps short purpose/target text and links rather than a full copied procedure. Choose one maintained detailed owner per feature concern, then label the summary as an adaptation and reconcile it when the owner changes. Existing comprehensive user/API/architecture/scientific owners retain their separate concerns. Provide code help string -> detailed help -> summary -> comprehensive documentation routes without duplicating the whole manual.
 
-Org detail can use =CUSTOM_ID= and Markdown summary can use the renderer's
-supported explicit heading anchors. Declare exact source documents in the
-task; never infer or crawl them from an arbitrary application path. Keep links
-relative/portable within the selected public source boundary, with absent
-optional owners explicitly reported. Application registration and source access
-remain the application's responsibility.
+Org detail can use =CUSTOM_ID= and Markdown summary can use the renderer's supported explicit heading anchors. Declare exact source documents in the task; never infer or crawl them from an arbitrary application path. Keep links relative/portable within the selected public source boundary, with absent optional owners explicitly reported. Application registration and source access remain the application's responsibility.
 
 * Optional metadata shape
-An application can maintain compact metadata separately from prose. The
-following is inert illustrative JSON, not a newly accepted documentation task
-schema or implemented resolver:
+An application can maintain compact metadata separately from prose. The following is inert illustrative JSON, not a newly accepted documentation task schema or implemented resolver:
 
 #+begin_example
 {
@@ -52,39 +31,18 @@ schema or implemented resolver:
 }
 #+end_example
 
-The application chooses the actual registry/parser contract. Distinguish feature
-ID, document ID, path, section anchor and source version. Detailed prose links
-to the actual original implementation/guide owners. Missing/duplicate anchors
-cannot fall back to an unrelated first heading. Stale source and unregistered
-help remain explicit. =scaffold= records a missing description/source and its
-next step; =documented= describes content coverage, not behavior verification.
+The application chooses the actual registry/parser contract. Distinguish feature ID, document ID, path, section anchor and source version. Detailed prose links to the actual original implementation/guide owners. Missing/duplicate anchors cannot fall back to an unrelated first heading. Stale source and unregistered help remain explicit. =scaffold= records a missing description/source and its next step; =documented= describes content coverage, not behavior verification.
 
 * Recheck the assumptions behind the help
 :PROPERTIES:
 :CUSTOM_ID: change-review
 :END:
 
-An unchanged subsection can acquire a different meaning when its parent
-changes. Record the intended change, protected topics, readers and
-evidence before editing. Compare the actual change list and inspect
-the enclosing conditions even when a subsection's own text matches.
-Review the [[file:../examples/feature-impact/README.org][two-section example]]. Keep a reason and a check for each
-guide that stays unchanged. Track an unrecognized action with its owner.
+An unchanged subsection can acquire a different meaning when its parent changes. Record the intended change, protected topics, readers and evidence before editing. Compare the actual change list and inspect the enclosing conditions even when a subsection's own text matches. Review the [[file:../examples/feature-impact/README.org][two-section example]]. Keep a reason and a check for each guide that stays unchanged. Track an unrecognized action with its owner.
 
 * Finite full-feature check
-After a relevant change, compare all declared current navigation nodes, views,
-commands, regions, panels/editors and significant controls against the current
-mapping. Use actual explicit source inventories, including hidden modes and
-indirect routes; record manual inventory limits. Each feature needs meaningful
-layers or an explicit scaffold, exact paired anchors, source routes and an
-opening path. Record orphan/duplicate/missing mappings and intentional retired
-IDs. Do not label a sample or matching counts as exhaustive semantic proof.
+After a relevant change, compare all declared current navigation nodes, views, commands, regions, panels/editors and significant controls against the current mapping. Use actual explicit source inventories, including hidden modes and indirect routes; record manual inventory limits. Each feature needs meaningful layers or an explicit scaffold, exact paired anchors, source routes and an opening path. Record orphan/duplicate/missing mappings and intentional retired IDs. Do not label a sample or matching counts as exhaustive semantic proof.
 
-Artifact QA, application delivery and product behavior stay separate under the
-task's existing mode. A static link/anchor/coverage pass is not a product test.
-The template never launches an application recipe; an authorized caller owns
-runtime execution and receipts. Use VERIFICATION.org for mode/evidence limits.
-Keep private source inventories/receipts outside this reusable child and stop
-after the finite selected-edition check.
+Artifact QA, application delivery and product behavior stay separate under the task's existing mode. A static link/anchor/coverage pass is not a product test. The template never launches an application recipe; an authorized caller owns runtime execution and receipts. Use VERIFICATION.org for mode/evidence limits. Keep private source inventories/receipts outside this reusable child and stop after the finite selected-edition check.
 
 Project author and MIT scope are stated in the child README and LICENSE.

@@ -1,7 +1,7 @@
 {
   "schema": "wb.templates.catalog.v1",
   "name": "wb-templates",
-  "version": "0.9.1",
+  "version": "0.11.0",
   "templates": [
     {
       "id": "plot-styles",
@@ -49,7 +49,7 @@
       "id": "documentation",
       "path": "documentation",
       "entry": "README.md",
-      "version": "1.1.0",
+      "version": "1.3.0",
       "python_import": "wb_documentation",
       "capabilities": [
         "documentation-only-default",
@@ -60,7 +60,8 @@
         "thirteen-document-structures",
         "existing-quarto-publisher-adapter",
         "source-evidence-asset-registry",
-        "paired-presentations"
+        "paired-presentations",
+        "stdin-paragraph-check"
       ],
       "kind": "template",
       "rights": "MIT for first-party code. Preserve the child license, example grants, presentation notice and separate renderer terms.",
@@ -79,7 +80,7 @@
       "id": "wb-python",
       "path": "wb-python",
       "entry": "README.md",
-      "version": "0.10.1",
+      "version": "0.10.2",
       "kind": "sdk",
       "rights": "MIT; see LICENSE and NOTICE.md",
       "python_import": "wb_python",
@@ -125,7 +126,7 @@
       "id": "wb-studio",
       "path": "wb-studio",
       "entry": "README.md",
-      "version": "0.4.0",
+      "version": "0.4.1",
       "kind": "scaffold",
       "rights": "MIT",
       "status": "Included offline workspace generator"
@@ -202,7 +203,7 @@
     }
   ],
   "workflow_documentation": {
-    "version": "1.0.0",
+    "version": "2.0.0",
     "records": "diagrams/records.json",
     "entry": "WORKFLOWS.md",
     "reader": "WORKFLOWS.html"

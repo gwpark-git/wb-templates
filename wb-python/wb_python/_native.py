@@ -12,7 +12,7 @@ from ._websocket import MAX_MESSAGE, UnixWebSocket
 READ_METHODS = frozenset({"thread/read", "thread/queue/list", "thread/turns/list", "thread/items/list"})
 WRITE_METHODS = frozenset({"thread/resume", "thread/queue/add", "thread/queue/start"})
 NOTIFICATIONS = frozenset({"thread/status/changed", "thread/queue/changed", "turn/started", "turn/completed"})
-SUPPORTED_NATIVE_VERSIONS = frozenset({"0.171.0", "0.172.0", "0.175.0"})
+SUPPORTED_NATIVE_VERSIONS = frozenset({"0.171.0", "0.172.0", "0.175.0", "0.179.0", "0.180.0"})
 
 
 class NativeClient:

@@ -3,34 +3,16 @@
 #+language: en
 
 * Second-order pressure FDM and inlet axial velocity reconstruction
-The axial pressure equation uses second-order finite differences in both
-editions. With prescribed inlet pressure, the default
-=inlet_velocity_order=2= uses a three-point forward difference to
-reconstruct the inlet axial velocity factor. The
-pressure boundary rows and interior/outlet velocity formulas retain their
-existing discretizations. Prescribed inlet velocity uses the imposed value.
+The axial pressure equation uses second-order finite differences in both editions. With prescribed inlet pressure, the default =inlet_velocity_order=2= uses a three-point forward difference to reconstruct the inlet axial velocity factor. The pressure boundary rows and interior/outlet velocity formulas retain their existing discretizations. Prescribed inlet velocity uses the imposed value.
 
-The manufactured cubic tests the velocity stencil at 25 and 49 axial nodes.
-The clean pressure-driven solve gives observed inlet axial velocity orders
-of 1.970 and 1.985 across 25, 49 and 97 axial nodes. In the 1 kPa non-cake comparison
-against the separate semi-analytic Python solver, the maximum full-axis
-wall-concentration difference on the common radial grid decreased
-from 10.4522% to 0.06007%. Both radial-grid choices meet the selected 1%
-allowance for the three compared observables with the corrected stencil.
+The manufactured cubic tests the velocity stencil at 25 and 49 axial nodes. The clean pressure-driven solve gives observed inlet axial velocity orders of 1.970 and 1.985 across 25, 49 and 97 axial nodes. In the 1 kPa non-cake comparison against the separate semi-analytic Python solver, the maximum full-axis wall-concentration difference on the common radial grid decreased from 10.4522% to 0.06007%. Both radial-grid choices meet the selected 1% allowance for the three compared observables with the corrected stencil.
 
-At 5 kPa the 25 × 120 pressure-inlet input exhausts 2,400 iterations.
-The included [[file:../examples/pressure-inlet.inp][49 × 240 input]] meets the
-same stopping tolerances, with zero particle-flux drift at printed precision.
-The 20 kPa coarse diagnostic stops with 31.34% peak drift and first positive
-cake resistance at z/L = 0.125. The revised inlet axial velocity
-reconstruction is verified for the stated tests and conditions.
+At 5 kPa the 25 × 120 pressure-inlet input exhausts 2,400 iterations. The included [[file:../examples/pressure-inlet.inp][49 × 240 input]] meets the same stopping tolerances, with zero particle-flux drift at printed precision. The 20 kPa coarse diagnostic stops with 31.34% peak drift and first positive cake resistance at z/L = 0.125. The revised inlet axial velocity reconstruction is verified for the stated tests and conditions.
 
 [[file:INLET_VELOCITY.org][Current inlet report, figure, numerical data and scope of the JCP comparisons]]
 
 * Reproduce the standard checks
-Use the CMake/CTest commands in [[file:../README.md][the package README]].
-The suite covers independent component checks and CLI behavior. It uses
-separate run directories and leaves the frozen fixtures untouched.
+Use the CMake/CTest commands in [[file:../README.md][the package README]]. The suite covers independent component checks and CLI behavior. It uses separate run directories and leaves the frozen fixtures untouched.
 
 | CTest entry | Tested behavior |
 |-------------+-----------------|
@@ -38,41 +20,17 @@ separate run directories and leaves the frozen fixtures untouched.
 | =mbla_regression= | Compares all ten printed columns of three 25 × 120 pressure-inlet fixtures with =inlet_velocity_order=1=. Also checks CT table/analytic equivalence, detailed output and whitespace on the current default, plus invalid input and iteration-limit status. Reconstructs the mild-cake Darcy–Starling velocity and exports CSV. |
 | =mbla_input_contract= and =mbla_output_contract= | Exercise input/continuation and batch output contracts. Late write failures are exercised where POSIX supports the required resource limit. |
 
-The printed-table allowance is =1e-12 + 2e-6 * abs(reference)=
-for the absolute error in each stored value. It reflects the six places
-after the decimal point in the inherited scientific printer. All three
-legacy replays were equal at stored precision on the checked strict-FP GCC
-build. The allowance belongs to these fixtures. The historical
-researcher-reported Python/C++ agreement used an unrecovered comparison
-setup. The retained [[file:../provenance/FIXTURES.json][fixture manifest]]
-identifies inputs, source and generator settings.
+The printed-table allowance is =1e-12 + 2e-6 * abs(reference)= for the absolute error in each stored value. It reflects the six places after the decimal point in the inherited scientific printer. All three legacy replays were equal at stored precision on the checked strict-FP GCC build. The allowance belongs to these fixtures. The historical researcher-reported Python/C++ agreement used an unrecovered comparison setup. The retained [[file:../provenance/FIXTURES.json][fixture manifest]] identifies inputs, source and generator settings.
 
-An isolated denominator-sign mutation in the hydraulic series law failed
-the independent resistance test. These checks support selected component,
-interface and regression claims. The closed-form pressure check uses
-zero osmotic forcing and prescribed permeability and measures the axial
-discretization in that controlled problem.
+An isolated denominator-sign mutation in the hydraulic series law failed the independent resistance test. These checks support selected component, interface and regression claims. The closed-form pressure check uses zero osmotic forcing and prescribed permeability and measures the axial discretization in that controlled problem.
 
 * FP policy is part of source/environment identity
 The original Makefile used machine-specific Homebrew paths and did not declare floating-point contraction policy. On the checked Linux AArch64 GCC 14.2.0 / GSL 2.8 environment, adding only matrix bounds checks changed a demanding-cake run's branch/stop history: reported zero-based index 93→36, with max absolute differences 0.035163203 in wall concentration, 5.59734e-7 m/s in permeate velocity, 1.3455e-4 m/s in axial factor, and 1.39785 in Rcake/Rmem. The original default output is retained separately as cake.dat. Neither -O2 nor -O3 alone resolved it.
 
-In the historical comparison, applying =-ffp-contract=off= to both
-builds gave identical printed results with first-order inlet axial velocity
-reconstruction, including stopping index 92 for the demanding case. The maintained GCC/Clang
-builds use this strict-FP policy and reproduce those selected outputs
-when =inlet_velocity_order=1= selects that reconstruction. The original
-default-FMA output has a different branch history. The experiments did not trace the first
-changed machine instruction.
+In the historical comparison, applying =-ffp-contract=off= to both builds gave identical printed results with first-order inlet axial velocity reconstruction, including stopping index 92 for the demanding case. The maintained GCC/Clang builds use this strict-FP policy and reproduce those selected outputs when =inlet_velocity_order=1= selects that reconstruction. The original default-FMA output has a different branch history. The experiments did not trace the first changed machine instruction.
 
 * Historical diagnostics with first-order inlet axial velocity reconstruction
-The table records prescribed-pressure runs with second-order pressure FDM
-and historical first-order inlet axial velocity reconstruction under the
-common strict-FP policy. The compact runs are solver regression cases.
-The JCP 2026 published-case replays have separate input and grid identities. The
-particle-flux diagnostic is =max(abs(Phi(z)/Phi(0)-1))= from printed
-column 7. The ratios in the table are fractions and the diagnostic
-threshold is 0.01. An independent field reconstruction would require
-the transverse states.
+The table records prescribed-pressure runs with second-order pressure FDM and historical first-order inlet axial velocity reconstruction under the common strict-FP policy. The compact runs are solver regression cases. The JCP 2026 published-case replays have separate input and grid identities. The particle-flux diagnostic is =max(abs(Phi(z)/Phi(0)-1))= from printed column 7. The ratios in the table are fractions and the diagnostic threshold is 0.01. An independent field reconstruction would require the transverse states.
 
 | Case / common strict FP | Nz x Nr | Outlet phi | Outlet Rcake/Rmem | Maximum flux drift | Interpretation |
 |-------------------------+---------+------------+------------------+--------------------+----------------|
@@ -82,33 +40,18 @@ the transverse states.
 | Demanding cake, refined | 49 x 240 | 0.494 | 4.961410 | 0.101347 | Exceeds the 1% diagnostic threshold |
 | Mild cake, refined | 49 x 240 | — | — | — | Exhausted 2400 iterations in about 20 s |
 
-For the historical mild-cake case, the maximum absolute difference
-between printed and reconstructed Darcy–Starling wall velocity is
-4.2624e-7 after division by the maximum absolute printed wall permeate
-velocity. The reconstruction uses column 8 divided by the radius for
-cake resistance and columns 9 and 6 for TMP and osmotic pressure. The
-coarse mild case passes the flux diagnostic at its own grid. Its refined
-run exhausts the iteration allowance. The historical default-FMA demanding
-case has approximately 0.148956 drift.
+For the historical mild-cake case, the maximum absolute difference between printed and reconstructed Darcy–Starling wall velocity is 4.2624e-7 after division by the maximum absolute printed wall permeate velocity. The reconstruction uses column 8 divided by the radius for cake resistance and columns 9 and 6 for TMP and osmotic pressure. The coarse mild case passes the flux diagnostic at its own grid. Its refined run exhausts the iteration allowance. The historical default-FMA demanding case has approximately 0.148956 drift.
 
 * Inherited numerical and I/O limits
-- The pressure outlet row retains an osmotic forcing contribution, causing
-  a small endpoint mismatch (about +0.1 Pa after printing in the non-cake case).
-- Cake search thresholds, safety substitutions and stopping flags can give a
-  stopping message despite large flux drift; default-FMA sensitivity is material.
-- phi_cake input is ignored in favor of 0.64; cake thickness accounting is a
-  separate optional source rule. No constitutive coefficient was silently fixed.
+- The pressure outlet row retains an osmotic forcing contribution, causing a small endpoint mismatch (about +0.1 Pa after printing in the non-cake case).
+- Cake search thresholds, safety substitutions and stopping flags can give a stopping message despite large flux drift; default-FMA sensitivity is material.
+- phi_cake input is ignored in favor of 0.64; cake thickness accounting is a separate optional source rule. No constitutive coefficient was silently fixed.
 - The main cake column and outlet sidecar have inherited mixed normalization.
 
 * Reproduce the controlled C++–Python comparison
 The optional tool tools/compare_python.py takes an explicitly supplied reviewed public mBLA scripts directory. It records seven module hashes, imports only named numerical modules with bytecode writes disabled, and needs NumPy/SciPy. Do not import an unreviewed checkout. It is not part of standard CTest.
 
-Use =--radial-grid cpp-log --inlet-velocity-order 2= with the
-maintained executable for the matched-grid result. Repeat in a separate
-run directory with =--inlet-velocity-order 1= for the historical inlet
-axial velocity reconstruction. The
-common-grid legacy run exits 1 because its wall-concentration error
-exceeds the allowance. The native-grid option is =--radial-grid native=.
+Use =--radial-grid cpp-log --inlet-velocity-order 2= with the maintained executable for the matched-grid result. Repeat in a separate run directory with =--inlet-velocity-order 1= for the historical inlet axial velocity reconstruction. The common-grid legacy run exits 1 because its wall-concentration error exceeds the allowance. The native-grid option is =--radial-grid native=.
 
 The pre-correction v3.1 comparison used pressure inlet, R=0.5 mm, L=0.5 m, Lp=6.7e-10 m/(Pa s), eta0=1e-3 Pa s, T=293.15 K, a=a_H=10 nm, phi_feed=0.001, DLP=130 Pa, Pout=101325 Pa, linear HP TMP parameter 1 kPa, SPHS diffusion/viscosity, CS osmotic pressure and 25x120 nodes. kT used the same GSL constant; Python uses integral axial pressure, C++ finite differences. Python relaxed increments converged below 1e-6 with no cap in 128 iterations. The selected allowance was <1% maximum relative difference in wall concentration, permeate velocity and axial factor. The old wall-concentration comparison exceeded it.
 
@@ -117,13 +60,7 @@ The pre-correction v3.1 comparison used pressure inlet, R=0.5 mm, L=0.5 m, Lp=6.
 | Native Python radial grid | 0.105270 | 0.000158514 | 0.00335887 | 0.0495038 Pa |
 | Explicit C++ logarithmic grid in Python | 0.104522 | 0.000134041 | 0.00335948 | 0.0494790 Pa |
 
-Changing radial sampling alone left a wall-concentration discrepancy.
-The old inlet factor was 0.01755337 m/s in C++ and 0.0176125283 m/s
-in Python. The subsequent controlled comparison changed the C++ inlet
-gradient while holding the Python implementation, cases and other
-settings fixed. The current results appear above. The standalone
-semi-analytic Python solver used here covers non-cake runs. The optional
-Python/Numba inner cake search has its own verification scope at Level 2.
+Changing radial sampling alone left a wall-concentration discrepancy. The old inlet factor was 0.01755337 m/s in C++ and 0.0176125283 m/s in Python. The subsequent controlled comparison changed the C++ inlet gradient while holding the Python implementation, cases and other settings fixed. The current results appear above. The standalone semi-analytic Python solver used here covers non-cake runs. The optional Python/Numba inner cake search has its own verification scope at Level 2.
 
 * Feedback corrections and fast boundary/grid checks
 Two demonstrated engineering defects were corrected separately from the scientific method. A successfully opened main or sidecar stream can fail during writing, flushing or closing; each output now reports that error before successful execution is announced. The POSIX boundary test induces EFBIG after successful open using a 1024-byte RLIMIT_FSIZE and a deliberately preserved ignored SIGXFSZ disposition. It covers result.dat, .Rout and .Fval independently, first checking each corresponding unrestricted baseline. Platforms without that POSIX facility report NOT_RUN for this boundary; they do not acquire a passed late-write claim.

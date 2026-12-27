@@ -1,5 +1,5 @@
 """Mode-safe documentation planning; scientific-publishing owns rendering."""
-__version__ = "1.1.0"
+__version__ = "1.3.0"
 
 from .engine import DocumentationError, verification_gate
 

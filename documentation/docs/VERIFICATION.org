@@ -1,6 +1,6 @@
 #+title: Documentation system — verification and retained limits
 #+language: en
-#+date: 2026-11-19
+#+date: 2026-12-27
 
 * How do I document a repeat?
 :PROPERTIES:
@@ -19,60 +19,45 @@ These are unevaluated examples. During design, trace the decision and an excepti
 
 A shared exercise has one run reference and a distinct outcome per scenario. In execution mode use the existing =claim_id= mapping. Never copy a top-level result onto missing scenarios. In the other modes respect the [[file:CONTRACT.org::*Three modes][evidence limits]]. A recorded list neither launches a runner nor establishes execution.
 
-* Which diagram claim was checked?
-Follow [[file:../diagrams/README.md][the projection and drawing example]] in a separate copy. A complete catalog needs a placement for every registered component. Each owner link must resolve within the collection. Inspect a real approval and its refusal, compare the standalone file with each fence and render the actual guide. Use the focused tests to challenge a missing refusal, a withdrawn statement, a stale copy and an out-of-scope path.
+* Did the paragraph survive in the source and reader?
+:PROPERTIES:
+:CUSTOM_ID: paragraph-check
+:END:
 
-The diagram tests check structure and delivery. A reviewer still compares the recorded condition with the owning procedure. The local browser exercises one reader and one installed Mermaid edition. It cannot certify GitHub, a site's access controls or the science in the illustrated application.
+Open the [[file:../README.md][Documentation README]] in the selected copy. Find the two-sentence example under “Check paragraph breaks”. Keep one example as the input for the source and reader checks. For an unchanged reader and parser, reuse the earlier observations and check only the changed passages and their consumers.
+
+| ID | Check | Expected result |
+|----+-------+-----------------|
+| paragraph-source | Inspect the stored lines before and after the edit. | A split example gives 3 and lines 1 through 2. Joining it with a space gives 0. Words and punctuation stay in order. |
+| paragraph-boundary | Keep a blank line, separate list items, a quotation and a literal block. | Intended boundaries and literal content survive. A report never authorizes an automatic edit. |
+| paragraph-reader | Read the same text in the affected viewer. Check a link and narrow the text pane. | Short sentences can share a display line. Longer text wraps. The next paragraph remains separate and navigation works. |
+| paragraph-input | Supply malformed UTF-8 or exceed the stated limit in a disposable input. | Exit 2, no rewrite and no execution. A rejected input supplies no clean result. |
+
+* Which workflow claim was checked?
+Follow [[file:../diagrams/README.md][the projection example]] in a separate copy. Resolve the question, source and edition for every catalog entry. Inspect one permitted and one refused route at the owner. Check the answer and recovery in source and offline form. A clear answer needs no illustration. For each selected drawing check the exact file and single fence, accessible text, navigation, narrow-screen labels and print layout. Review links and preserved editions before removing an unused asset.
+
+The focused tests challenge a missing refusal, a withdrawn statement, stale files, an unexpected placement and out-of-scope paths. Structural checks leave the meaning of conditions with their owner. Local browser evidence cannot certify GitHub rendering, site access or the scientific result.
 
 * Contract oracles
-Tests keep a passing baseline and one deliberate disposable mode-guard mutation
-with the same oracle. Default documentation mode must refuse application
-verification with no caller launch; B must refuse new execution receipt import.
-Traversal, symlink routes and exclusions must fail at the selected input boundary.
-Source-pin drift must invalidate prior evidence. Unsupported claims must remain
-blocked. A generated website must preserve headings, math, code, image, navigation,
-source links and version. Paired render failure must retain the successful target
-and identify the missing target rather than report a complete package.
+Tests keep a passing baseline and one deliberate disposable mode-guard mutation with the same oracle. Default documentation mode must refuse application verification with no caller launch; B must refuse new execution receipt import. Traversal, symlink routes and exclusions must fail at the selected input boundary. Source-pin drift must invalidate prior evidence. Unsupported claims must remain blocked. A generated website must preserve headings, math, code, image, navigation, source links and version. Paired render failure must retain the successful target and identify the missing target rather than report a complete package.
 
-C receipt-to-claim tests start with not-evaluated claims and no circular evidence
-asset. Explicit scenario claim_id or fallback scenario id can derive the observed
-status only from a current source-pinned actual-test attestation. Missing/mismatched
-scenarios, false execution flags, missing or changed versions and A/B receipt
-imports cannot establish executed verification. Failed required scenarios retain
-their failure even when another scenario or a top-level status says PASS.
+C receipt-to-claim tests start with not-evaluated claims and no circular evidence asset. Explicit scenario claim_id or fallback scenario id can derive the observed status only from a current source-pinned actual-test attestation. Missing/mismatched scenarios, false execution flags, missing or changed versions and A/B receipt imports cannot establish executed verification. Failed required scenarios retain their failure even when another scenario or a top-level status says PASS.
 
-Unit tests use controlled inputs/publisher doubles where a real rendering tool
-would obscure the contract. Their limits are explicit. A separate native Quarto
-website check exercises the real adapter and artifact QA. A caller's application
-runner has its own source-pinned logs and must not relabel these package tests
-as application behavior verification. Same-agent review is not independent review.
+Unit tests use controlled inputs/publisher doubles where a real rendering tool would obscure the contract. Their limits are explicit. A separate native Quarto website check exercises the real adapter and artifact QA. A caller's application runner has its own source-pinned logs and must not relabel these package tests as application behavior verification. Same-agent review is not independent review.
 
 * Running
 #+begin_src sh :eval never
 PYTHONDONTWRITEBYTECODE=1 python3 tests/test_documentation.py
 #+end_src
 
-Run from this copied child. Products use temporary directories or an explicitly
-selected separate work root. Do not regenerate original scientific baselines.
-Retain failed runs and record actual command, source snapshot, runtime, outcome
-and limitation in the receiver's evidence store. A count alone is not a claim.
+Run from this copied child. Products use temporary directories or an explicitly selected separate work root. Do not regenerate original scientific baselines. Retain failed runs and record actual command, source snapshot, runtime, outcome and limitation in the receiver's evidence store. A count alone is not a claim.
 
 * Scientific and security limits
-Structural document QA does not establish application correctness, scientific
-validity, PowerPoint layout equivalence, rights clearance or external release
-authority. Conservative source intake rejects active directives and executable
-fences; it is not a general malware scanner or a same-user OS access boundary.
-Static evidence summaries remain summaries. Unchecked source locators remain
-unchecked. A source-pinned receipt is an attestation until its actual run evidence
-is separately assessed. No ongoing monitor or automatic cleanup is installed.
+Structural document QA does not establish application correctness, scientific validity, PowerPoint layout equivalence, rights clearance or external release authority. Conservative source intake rejects active directives and executable fences; it is not a general malware scanner or a same-user OS access boundary. Static evidence summaries remain summaries. Unchecked source locators remain unchecked. A source-pinned receipt is an attestation until its actual run evidence is separately assessed. No ongoing monitor or automatic cleanup is installed.
 
 * Recheck an unchanged instruction
 :PROPERTIES:
 :CUSTOM_ID: feature-impact
 :END:
 
-Use the [[file:../examples/feature-impact/README.org][example]] in a separate directory. Compare both child texts
-and their inherited conditions. Both unchanged children require review.
-A missing receipt keeps the example open. A different scope must refuse.
-Check the copied child without loading a plugin first. A successful
-fixture establishes only this synthetic comparison.
+Use the [[file:../examples/feature-impact/README.org][example]] in a separate directory. Compare both child texts and their inherited conditions. Both unchanged children require review. A missing receipt keeps the example open. A different scope must refuse. Check the copied child without loading a plugin first. A successful fixture establishes only this synthetic comparison.

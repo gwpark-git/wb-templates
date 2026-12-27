@@ -13,6 +13,9 @@ from .wire import encode_response
 class LocalTransport:
     """Serialized endpoint exchanges; close owns only this endpoint connection."""
 
+    # In-process pairing only. Older SDKs omit this capability.
+    supports_scoped_sessions = True
+
     def __init__(self, policy, *, branch_research=False):
         require(type(policy) is OperatorPolicy and type(branch_research) is bool
                 and (not branch_research or policy.source_path),

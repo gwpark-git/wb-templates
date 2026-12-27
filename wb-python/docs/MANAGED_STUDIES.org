@@ -104,18 +104,7 @@ To close a specific study, supply its binding, a new retirement operation and a 
 
 The standalone entry =wb-managed-study --policy /private/study.json status= accepts ={"profile":"study"}= on stdin. =profiles= or =overview= accepts an empty object. The in-process class and binary use the same local operator-selected owner, authenticated principal, operation scope, evidence checks and underlying native runtime. A Notebook kernel that can read or mutate broker records cannot serve as that private operator. Use an admitted separate OS principal and a restricted broker transport for such clients.
 
-A dedicated Notebook Sub backend that supports larger reviewed cell context
-can opt in with =StudyServer(..., notebook_cells=True)= and a matching
-=ManagedPeer(..., notebook_cells=True)=. The peer sends the selected text in
-=cell_context= on the original =submit= operation. This field is exclusive
-with =excerpt= and is bounded to 128 KiB UTF-8 within a 384 KiB frame. The
-Notebook validates the selection and disclosure before dispatch. The broker CLI
-enables this contract with =--notebook-cells= and requires =origin="notebook"= and
-a Notebook client UID distinct from the native worker. The receiving
-Sub owner must enforce the selected binding and verify the submitted text in the
-original Turn. Existing brokers and the dedicated Main route use the ordinary
-contract. The standard =ManagedStudies= request-size contract and the Host wire
-are unchanged.
+A dedicated Notebook Sub backend that supports larger reviewed cell context can opt in with =StudyServer(..., notebook_cells=True)= and a matching =ManagedPeer(..., notebook_cells=True)=. The peer sends the selected text in =cell_context= on the original =submit= operation. This field is exclusive with =excerpt= and is bounded to 128 KiB UTF-8 within a 384 KiB frame. The Notebook validates the selection and disclosure before dispatch. The broker CLI enables this contract with =--notebook-cells= and requires =origin="notebook"= and a Notebook client UID distinct from the native worker. The receiving Sub owner must enforce the selected binding and verify the submitted text in the original Turn. Existing brokers and the dedicated Main route use the ordinary contract. The standard =ManagedStudies= request-size contract and the Host wire are unchanged.
 
 Use a private operator-owned =wb.python.managed-local.v1= JSON file as illustrated in [[file:../compatibility/managed/native_fixture.py][the executable deployment fixture]]. Its required keys are:
 
@@ -149,46 +138,13 @@ Frozen v1 wb-client 0.2.3, 0.2.4 and 0.2.5 keep their established wire shapes. T
 
 * Initialize a new workspace
 
-Install a reviewed =wb-session-protocols= edition using its normal setup plan.
-Select =profile_gate,startup_summary,parking= for the Workspace, and establish
-the intended Main through the ordinary Profile selection. On Session Protocols
-0.10.0, =main-target --profile NAME= resolves the native Main identity and
-activation. Ordinary Python uses =ProfileAccess.main_target= or
-=Workbench.attach_main=. The latter uses the existing Thread allowlist and
-requires explicit =resume=True= for a native resume. Ordinary clients keep
-their existing =attach= path and wire version. Managed clients select the
-admitted Profile through the broker's =profiles=/=overview= route.
+Install a reviewed =wb-session-protocols= edition using its normal setup plan. Select =profile_gate,startup_summary,parking= for the Workspace, and establish the intended Main through the ordinary Profile selection. On Session Protocols 0.10.0, =main-target --profile NAME= resolves the native Main identity and activation. Ordinary Python uses =ProfileAccess.main_target= or =Workbench.attach_main=. The latter uses the existing Thread allowlist and requires explicit =resume=True= for a native resume. Ordinary clients keep their existing =attach= path and wire version. Managed clients select the admitted Profile through the broker's =profiles=/=overview= route.
 
-For a new managed Profile, save and verify the ordinary Main handoff, set up
-the operator policy and qualified worker above, then =enroll= the exact native
-Thread/Session against that handoff and confirmed binding. For a separate
-Affiliation catalogue, initialize it through the Agent Profiles owner, create
-or select a Global foundation, and grant the chosen principal the Profile-local
-registration, roster, preference, assignment and result actions it requires.
-Review current membership and selected Org sections for that subject. Start
-the broker with the intended Notebook client UID and a protected Unix socket.
-The receiving Notebook deployment selects this socket and its explicit
-operations. Use =--notebook-cells= only for a paired Notebook route providing
-the selected-cell review and expanded-input contract.
+For a new managed Profile, save and verify the ordinary Main handoff, set up the operator policy and qualified worker above, then =enroll= the exact native Thread/Session against that handoff and confirmed binding. For a separate Affiliation catalogue, initialize it through the Agent Profiles owner, create or select a Global foundation, and grant the chosen principal the Profile-local registration, roster, preference, assignment and result actions it requires. Review current membership and selected Org sections for that subject. Start the broker with the intended Notebook client UID and a protected Unix socket. The receiving Notebook deployment selects this socket and its explicit operations. Use =--notebook-cells= only for a paired Notebook route providing the selected-cell review and expanded-input contract.
 
-The [[file:../compatibility/managed/native_fixture.py][fresh managed fixture]]
-creates independent owner and worker configuration, a Session Profile and
-checked handoff, pinned native/provider settings, approved context and role
-grants. The [[file:../compatibility/managed/profile_revision_fixture.py][revision fixture]]
-adds member and preference changes, alternate settings, exact request replay,
-and source revision checks. Use both as executable configuration examples
-with the selected installed helper. Their synthetic operator decisions and
-loopback provider are test inputs. A deployment supplies its own private
-policies, source selections, runtime identity and disclosure authorization.
+The [[file:../compatibility/managed/native_fixture.py][fresh managed fixture]] creates independent owner and worker configuration, a Session Profile and checked handoff, pinned native/provider settings, approved context and role grants. The [[file:../compatibility/managed/profile_revision_fixture.py][revision fixture]] adds member and preference changes, alternate settings, exact request replay, and source revision checks. Use both as executable configuration examples with the selected installed helper. Their synthetic operator decisions and loopback provider are test inputs. A deployment supplies its own private policies, source selections, runtime identity and disclosure authorization.
 
-The paired integration was exercised with wb-notebook 0.6.0rc3,
-wb-client 0.2.5 and Notebook 7.4.7. Install the selected wb-python broker and
-the separately approved Notebook package in their respective environments.
-For a Notebook deployment that imports the broker adapter, install the tested
-wb-python version explicitly alongside the base Notebook package and its
-Jupyter dependencies. The wb-notebook 0.6.0rc3 =local= extra still selects
-wb-python 0.4.4. This candidate keeps that application dependency under the
-application owner's release procedure.
+The paired integration was exercised with wb-notebook 0.6.0rc3, wb-client 0.2.5 and Notebook 7.4.7. Install the selected wb-python broker and the separately approved Notebook package in their respective environments. For a Notebook deployment that imports the broker adapter, install the tested wb-python version explicitly alongside the base Notebook package and its Jupyter dependencies. The wb-notebook 0.6.0rc3 =local= extra still selects wb-python 0.4.4. This candidate keeps that application dependency under the application owner's release procedure.
 
 * Notebook-specific instructions and documents
 

@@ -208,8 +208,9 @@ class Endpoint:
                 "thread_status": value["thread_status"], "active_flags": value["active_flags"],
                 "progress": None, "event_replay_supported": False}
 
-    def _dispatch(self, operation, args):
+    def _dispatch(self, operation, args, *, scoped=False):
         self.policy.admit(operation)
+        selection = ("session_id", "main_activation") if scoped else ()
         if operation == "profile.list":
             fields(args, ())
             known = self._visible_profiles()
@@ -228,12 +229,15 @@ class Endpoint:
             return result
         if operation == "session.list":
             fields(args, ())
-            return {"sessions": [self._session(profile, thread, False) for thread, profile in self.policy.threads]}
+            return {"sessions": [self._session(profile, thread, False, scoped) for thread, profile in self.policy.threads]}
         if operation in ("session.attach", "session.resume"):
-            fields(args, ("profile", "thread_id"))
-            return self._session(args["profile"], args["thread_id"], operation == "session.resume")
+            resume = operation == "session.resume"
+            fields(args, ("profile", "thread_id") + (selection if resume else ()))
+            return self._session(args["profile"], args["thread_id"], resume, scoped,
+                                 args.get("main_activation"), native_id(args["session_id"]) if scoped and resume else None)
         if operation == "request.submit":
-            fields(args, ("profile", "thread_id", "request"), ("resume",))
+            fields(args, ("profile", "thread_id", "request", *selection), ("resume",))
+            expected = {"expected_session": native_id(args["session_id"])} if scoped else {}
             self.policy.thread(args["profile"], args["thread_id"])
             resume = args.get("resume", False)
             require(type(resume) is bool, "invalid_contract", "Resume must be an explicitly selected boolean.")
@@ -243,11 +247,12 @@ class Endpoint:
             wb = self._wb()
             if self.policy.capacity is not None and resume:
                 # The older envelope still obeys the admitted account's narrower settings.
-                session = wb.attach(args["profile"], args["thread_id"])
+                session = wb.attach(args["profile"], args["thread_id"], expected_activation=args.get("main_activation"), **expected)
                 capacity.admit_legacy(self, session, selected)
             if resume:
                 self._mutation_attempted, self._write_returned = True, False
-            session = wb.attach(args["profile"], args["thread_id"], resume=resume)
+            session = wb.attach(args["profile"], args["thread_id"], resume=resume,
+                                expected_activation=args.get("main_activation"), **expected)
             if self.policy.capacity is not None:
                 capacity.admit_legacy(self, session, selected)
             self._mutation_attempted, self._write_returned = True, False
@@ -296,16 +301,18 @@ class Endpoint:
         return {"request_handle": ReceiptLog.reference_id(ref), "acceptance": "native_acknowledged",
                 "native": _native_reference(ref), "request_sha256": ref.request_sha256}
 
-    def _session(self, profile, thread_id, resume):
+    def _session(self, profile, thread_id, resume, scoped=False, activation=None, expected_session=None):
         self.policy.thread(profile, thread_id)
         if resume:
             self.policy.admit("session.resume")
             self._mutation_attempted, self._write_returned = True, False
-        ref = self._wb().attach(profile, thread_id, resume=resume)
+        expected = {"expected_session": expected_session} if scoped and resume else {}
+        ref = (self._wb().attach(profile, thread_id, resume=True, expected_activation=activation, **expected)
+               if resume else self._wb().attach(profile, thread_id))
         if resume:
             self._write_returned = True
         return {"profile": ref.profile, "thread_id": ref.thread_id, "session_id": ref.session_id,
-                "native_resume_requested": resume}
+                "native_resume_requested": resume, **({"main_activation": ref.main_activation} if scoped else {})}
 
     @staticmethod
     def _public_error(error):

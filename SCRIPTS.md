@@ -1,6 +1,6 @@
 # Make and check a document from the terminal
 
-[AI-generated text](#ai-generation-details) · Project direction by Gunwoo Park · Guide 1.0.0 · 22 December 2026
+[AI-generated text](#ai-generation-details) · Project direction by Gunwoo Park · Guide 1.1.2 · 27 December 2026
 
 [Collection](README.md) · [Decisions](WORKFLOWS.md) · [Offline commands](SCRIPTS.html)
 
@@ -10,11 +10,13 @@ Choose an output before starting. The first examples list styles and plan a smal
 
 Start one directory above `wb-templates`. Use a POSIX shell and Python 3.11 or later on Linux. Read the selected code first. Copy one complete block at a time, including delimiters. Each starts independently. A block that writes files prints a private, new location. Keep it separate from working data. If a directory is unavailable, check your temporary storage and retry with a fresh destination. Avoid reusing a partial output. No sign-in, service, network or live research record is needed.
 
+With the sibling Plugins collection and Active Development 0.4.1, list these tasks with `python3 -IB wb-plugins/wb-active-development/scripts/active_development.py tools --guide wb-templates/SCRIPTS.md --list`. Check the requested output against the selected template and open the resulting document before relying on it.
+
 ## Document planning
 
 ### List available document structures
 
-Read only. Look for package `1.1.0` and `python-package-guide`. Families describe readers and purposes. Choose the output format separately. The source module commands enter a trusted directory before importing code.
+Read only. Look for package `1.3.0` and `python-package-guide`. Families describe readers and purposes. Choose the output format separately. The source module commands enter a trusted directory before importing code.
 
 ```sh
 (
@@ -46,9 +48,9 @@ JSON
 )
 ```
 
-### Check that the diagrams still match the catalog
+### Check the guide against the catalog
 
-Read only. Requires the sibling `wb-plugins/wb-ontology` package. Expect 15 components and 19 diagrams. If the check names a stale file, use the [diagram procedure](documentation/diagrams/README.md) to prepare a candidate and inspect the difference.
+Read only. Requires the sibling `wb-plugins/wb-ontology` package. Expect 15 components and 19 questions and no drawings. If the check names a stale file, use the [workflow procedure](documentation/diagrams/README.md) to prepare a candidate and inspect the difference.
 
 ```sh
 python3 -IB wb-templates/documentation/diagrams/build.py wb-templates \
@@ -108,7 +110,7 @@ Extract the five-cell example to a new directory. Open `inventory.json` and `out
 
 ### Make a clean copy of the documentation template
 
-The local export creates a new directory. Look for the workflow diagram, the diagram builder and the catalog. A source copy grants no installation or publication. Keep the separately reviewed ontology reader available when checking collection diagrams.
+The local export creates a new directory. Look for the workflow template, builder and catalog. A source copy grants no installation or publication. Keep the separately reviewed ontology reader available when checking collection decisions.
 
 ```sh
 (
@@ -117,7 +119,7 @@ The local export creates a new directory. Look for the workflow diagram, the dia
   out=$(mktemp -d)
   python3 -IB wb-templates/tools/export_template.py \
     --template documentation --destination "$out/docs"
-  test -s "$out/docs/diagrams/documentation.mmd"
+  test -s "$out/docs/diagrams/template.json"
   test -s "$out/docs/diagrams/build.py"
   printf '%s\n' "$out/docs/catalog.json"
 )
@@ -156,7 +158,7 @@ This example creates a private directory with one marker, then asks the generato
 
 ## Author and project information
 
-Gunwoo Park is the author and Project Director of [Agentic Workbench](https://github.com/gwpark-git/agentic-workbench). See the [workflow diagrams](WORKFLOWS.md) before adapting an example.
+Gunwoo Park is the author and Project Director of [Agentic Workbench](https://github.com/gwpark-git/agentic-workbench). See the [workflow guide](WORKFLOWS.md) before adapting an example.
 
 ## AI generation details
 
@@ -166,7 +168,7 @@ OpenAI Codex (GPT-6) assisted in drafting and checking the terminal examples. Ob
 
 | Material | Actual use and notice to retain |
 |---|---|
-| wb Templates | Gunwoo Park. Documentation 1.1.0, Scientific Publishing 0.4.0, Studio generator 0.4.0 and wb-ontology 0.1.0 supply the examples. Keep the [collection license](LICENSE) and separate component notices. |
+| wb Templates | Gunwoo Park. Documentation 1.3.0, Scientific Publishing 0.4.0, Studio generator 0.4.1 and wb-ontology 0.1.1 supply the examples. Keep the [collection license](LICENSE) and separate component notices. |
 | CPython 3.13.5 | Reads the examples and their local inputs. Keep the Python Software Foundation license with redistributed software. |
 | Pandoc 3.6.3 | Creates this continuous reader. Keep applicable GPL notices with a redistributed renderer. |
 | Quarto 1.8.26 and shell utilities | Quarto launches Pandoc for the Python reader. The shell, cp, cat, printf and mktemp make isolated examples. Keep the GPL and applicable utility notices if redistributing the tools. |

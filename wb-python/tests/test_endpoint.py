@@ -46,7 +46,8 @@ class WorkbenchPeer:
         self.raw = b"print('inert artifact')\n"
         self.receipts = None
 
-    def attach(self, profile, thread_id, *, resume=False):
+    def attach(self, profile, thread_id, *, resume=False, expected_activation=None):
+        assert expected_activation is None
         self.calls.append(("attach", profile, thread_id, resume))
         return SessionReference(profile, thread_id, SESSION, CWD)
 

@@ -1,6 +1,7 @@
 """Conditional genuine Sandbox Client workflow, using an existing reviewed policy.
 
-inspect/read are read-only; submit sends one actual Agentic AI request. No policy,
+Pair with Client 0.4.2 and wb-python 0.10.2. Inspect and read do not
+dispatch work. Submit sends one actual Agentic AI request. No policy,
 Session, backend, credentials or permissions are created by this example.
 """
 import argparse
@@ -83,16 +84,17 @@ def main():
     args = parser.parse_args()
     seconds = getattr(args, "wait_seconds", 0)
     if not math.isfinite(seconds) or not 0 <= seconds <= 60:
-        parser.error("--wait-seconds must be finite and within0..60")
+        parser.error("--wait-seconds must be finite and within 0..60")
     if args.action == "inspect" and args.thread and not args.profile:
         parser.error("inspect --thread also requires --profile")
     try:
         policy = OperatorPolicy.load(args.policy)
-        with Client(LocalTransport(policy)) as client:
+        with Client(LocalTransport(policy), scoped_sessions=True) as client:
             if args.action == "inspect":
                 profiles = [profile.name for profile in client.profiles()]
                 sessions = [{"profile": session.profile, "thread_id": session.thread_id,
-                             "session_id": session.session_id} for session in client.sessions()]
+                             "session_id": session.session_id,
+                             "main_activation": session.main_activation} for session in client.sessions()]
                 emit("selection", profiles=profiles, sessions=sessions, submitted=False,
                      next_action="Select an existing matching Profile/Thread. If empty, stop and ask the operator; do not invent values.")
                 if args.profile:
@@ -103,6 +105,7 @@ def main():
                 session = client.attach(args.profile, args.thread)
                 request = session.submit(args.message, context=args.context, resume=args.resume)
                 emit("ack", request_handle=request.handle, native=request.native,
+                     request_sha256=request.request_sha256, main_activation=session.main_activation,
                      acceptance="native_acknowledged", execution_state="not_polled")
                 emit("unrelated-calculation", sum_zero_to_one_hundred=sum(range(101)))
             else:

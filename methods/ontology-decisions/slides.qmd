@@ -20,8 +20,7 @@ format:
 
 Both copies have 800 rows. A dropped row and a duplicate could still cancel out.
 
-A colleague can check the count. The second register may still read
-3 April as 4 March.
+A colleague can check the count. The second register may still read 3 April as 4 March.
 
 **Which records support a check?** Who can settle the date convention?
 
@@ -29,8 +28,7 @@ A colleague can check the count. The second register may still read
 
 ## What does an arrow mean? {#map}
 
-An ontology defines what you can name and what each connection means.
-These arrows follow evidence toward a decision.
+An ontology defines what you can name and what each connection means. These arrows follow evidence toward a decision.
 
 ![](reading.svg){fig-alt="The hand count or the parser log can support a check. Both need shared conditions. An objection applies to reuse." width=98%}
 
@@ -43,8 +41,7 @@ These arrows follow evidence toward a decision.
 | Hand count | 2 | 2 | 0 |
 | Column rule | 0 | 4 | 3 |
 
-Five statements describe the work. Four questions use those records.
-The most widely shared requirement appears in the questions.
+Five statements describe the work. Four questions use those records. The most widely shared requirement appears in the questions.
 
 [Compare the two counts](report.html#scale)
 
@@ -54,8 +51,7 @@ The most widely shared requirement appears in the questions.
 - **100 items** allow 9,900. The editor decides which connections exist.
 - **10 removable inputs** allow 1,024 present or absent combinations, including the intact case.
 
-Start with common requirements and plausible joint failures.
-[Change the example sizes](report.html#scale)
+Start with common requirements and plausible joint failures. [Change the example sizes](report.html#scale)
 
 ## Is a smaller set enough? {#policy}
 
@@ -65,19 +61,15 @@ Start with common requirements and plausible joint failures.
 | Either one | Yes | No guarantee | No |
 | Both | Yes | Yes | No |
 
-Minimize the number kept. A new constraint changes the minimum from
-one to two. The last condition rules out every choice.
+Minimize the number kept. A new constraint changes the minimum from one to two. The last condition rules out every choice.
 
 [Try the three goals](report.html#choose)
 
 ## Whose decision? {#author-and-project-information}
 
-The reader traces recorded dependencies. The example compares four
-choices. A researcher judges the meaning, the costs and whether any
-scientific relationship belongs in the record.
+The reader traces recorded dependencies. The example compares four choices. A researcher judges the meaning, the costs and whether any scientific relationship belongs in the record.
 
-Project direction by Gunwoo Park. [Authorship, AI assistance and scope](report.html#credits).
-[Saved cases](observations.json).
+Project direction by Gunwoo Park. [Authorship, AI assistance and scope](report.html#credits). [Saved cases](observations.json).
 
 ## Software citations and license records {#software-notices}
 

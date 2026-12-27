@@ -34,6 +34,6 @@ Gunwoo Park holds the rights to his mBLA and BD–MC projects and directs select
 
 The previous distribution includes inherited mBLA solver material, validation fixtures and embedded reference results. Review the [original conditions](wb-mbla/LICENSE) and obtain the necessary permission before republishing restricted material. Treat the [EOS measurements and plots](examples/bdmc-eos/README.md) separately, too. The presence of earlier copies or a successful integrity check does not grant redistribution rights. This update adds no solver or measurement data.
 
-## Documentation 1.1.0
+## Documentation 1.2.0
 
 Gunwoo Park directed the collection. The [documentation grant](documentation/LICENSE) covers first-party template source and tools. Keep the [presentation notice](documentation/presentation/NOTICE.org) and the [comparison kit notices](documentation/examples/quarto-comparison/THIRD_PARTY_NOTICES.md) with their files. The scientific packages, fixtures, example data and external renderers retain their own terms.

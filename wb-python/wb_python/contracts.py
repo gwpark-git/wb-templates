@@ -79,15 +79,36 @@ class SessionReference:
     thread_id: str
     session_id: str
     cwd: str
+    main_activation: int | None = None
 
     def __post_init__(self):
         profile_name(self.profile)
         native_id(self.thread_id)
         native_id(self.session_id)
         canonical_cwd(self.cwd)
+        require(self.main_activation is None or (type(self.main_activation) is int and self.main_activation > 0),
+                "invalid_contract", "Main activation must be a positive integer when supplied.")
+
+    def require_activation(self, observed):
+        """Only an unversioned route can accept an unversioned selection."""
+        require((observed is None or type(observed) is int) and observed == self.main_activation,
+                "main_changed", "Check prior acceptance. Reattach using Client 0.4.2 with scoped_sessions=True "
+                "before sending new work to a designated Main.")
 
     def as_dict(self):
-        return asdict(self)
+        # Older unversioned receipts keep their exact canonical representation.
+        data = asdict(self)
+        if self.main_activation is None:
+            del data["main_activation"]
+        return data
+
+
+def main_origin(native):
+    """A positive conflicting native field defeats a Main claim on every supported transport."""
+    require(native.get("parentThreadId") is None and native.get("forkedFromId") is None
+            and native.get("threadSource", "user") == "user"
+            and native.get("ephemeral", False) is False and native.get("archived", False) is False,
+            "main_changed", "Check the designated native Main. A fork or temporary worker cannot stand in for it.")
 
 
 def resolve_session_reference(profile, thread_id, workspace, binding, recovery, native):
@@ -110,7 +131,11 @@ def resolve_session_reference(profile, thread_id, workspace, binding, recovery, 
             "thread_mismatch", "Native Thread identity differs from the explicitly selected Thread.")
     require(native.get("cwd") == workspace, "workspace_mismatch",
             "Native Thread belongs to a different workspace.")
-    return SessionReference(profile, thread_id, native_id(native.get("sessionId")), workspace)
+    if "main_activation" in recovery:
+        require(recovery["main_activation"] is not None, "invalid_contract", "Main activation is missing.")
+        main_origin(native)
+    return SessionReference(profile, thread_id, native_id(native.get("sessionId")), workspace,
+                            recovery.get("main_activation"))
 
 
 @dataclass(frozen=True)
@@ -203,7 +228,9 @@ class RequestReference:
         fields(value, ("schema", "session", "queue_id", "client_message_id", "request_sha256", "turn_id"),
                ("correlation_item_id",))
         require(value["schema"] == WIRE_VERSION, "unsupported_schema", "Unsupported request reference.")
-        fields(value["session"], ("profile", "thread_id", "session_id", "cwd"))
+        fields(value["session"], ("profile", "thread_id", "session_id", "cwd"), ("main_activation",))
+        require("main_activation" not in value["session"] or value["session"]["main_activation"] is not None,
+                "invalid_contract", "A supplied activation must identify an exact writer.")
         return cls(SessionReference(**value["session"]), value["queue_id"],
                    value["client_message_id"], value["request_sha256"], value["turn_id"],
                    value.get("correlation_item_id"))

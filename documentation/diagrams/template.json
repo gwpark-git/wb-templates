@@ -1,7 +1,7 @@
 {
   "schema": "wb.ontology.template.v1",
   "id": "wb-workflows",
-  "version": "1",
+  "version": "2",
   "domain": "operational",
   "title": "Which operation can follow and what would stop it?",
   "kinds": {
@@ -105,7 +105,8 @@
         "entry": "text",
         "source": "text",
         "first": "ref",
-        "edition": "text"
+        "edition": "text",
+        "display": "text"
       }
     },
     "captions": {
@@ -163,7 +164,7 @@
       ]
     },
     "coverage": {
-      "title": "Which diagrams document each component?",
+      "title": "Where can I read each decision and how is it presented?",
       "from": "table.sheets",
       "columns": [
         "component",
@@ -172,6 +173,7 @@
         "entry",
         "source",
         "edition",
+        "display",
         "availability"
       ]
     },

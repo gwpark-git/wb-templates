@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Project reviewed wb-ontology records into Mermaid and GitHub guides. No in-place edits."""
+"""Project reviewed decisions into a reader guide and selected drawings. No in-place edits."""
 from __future__ import annotations
 
 import argparse
@@ -14,7 +14,7 @@ HERE = Path(__file__).absolute().parent
 sys.path.insert(0, str(HERE.parent))
 from wb_documentation.engine import member_path, read_bytes, safe_path
 
-EDITION = "1.0.0"
+EDITION = "2.0.0"
 INTRO = {
     "wb-plugins": ("Who can act on a request?",
         "Follow one research request from the original words to an authorized result. "
@@ -49,7 +49,7 @@ def load_owner(directory):
     require(module.is_file(), "Supply the reviewed wb-ontology source package")
     sys.path.insert(0, str(scripts))
     import wb_ontology as api
-    require(Path(api.__file__) == module and api.VERSION == "0.1.0", "Verify the selected ontology reader")
+    require(Path(api.__file__) == module and api.VERSION == "0.1.1", "Verify the selected ontology reader")
     return api
 
 
@@ -104,21 +104,29 @@ def membership(root, name, api):
 
 
 def diagram(sheet, nodes, edges, captions):
-    """Preserve directed edges, require explicit adverse branches and reject ambiguous labels."""
+    """Validate all paths, including adverse branches. Draw only the selected views."""
     key = sheet["id"]
     first = sheet["first"]
+    draw = sheet["display"] != "text"
+    if not draw and not edges and len(nodes) == 1:
+        # A fact with a cited basis needs no invented transition.
+        require(first in nodes and first.startswith(key+".") and KEY.fullmatch(first[len(key)+1:])
+                and nodes[first]["kind"] in ("record", "result", "stop")
+                and LABEL.fullmatch(nodes[first]["label"]), key + " needs a cited fact")
+        return None
     require(2 <= len(nodes) <= 16 and len(edges) <= 26 and first == next(iter(nodes)),
             key + " needs a bounded graph with the declared start first")
     symbols = {}
-    lines = ["flowchart TD", "    accTitle: " + sheet["title"]]
+    lines = ["flowchart TD", "    accTitle: " + sheet["title"]] if draw else []
     for node, item in nodes.items():
         local = node.removeprefix(key + ".")
         require(node.startswith(key + ".") and KEY.fullmatch(local), "Unexpected node ID " + node)
-        symbols[node] = "n_" + local.replace("-", "_")
         label = item["label"]
         require(LABEL.fullmatch(label), key + " has an unsafe or long label " + label)
-        border = {"gate": "{}", "choice": "{}"}.get(item["kind"], "[]")
-        lines.append(f'    {symbols[node]}{border[0]}"{label}"{border[1]}')
+        if draw:
+            symbols[node] = "n_" + local.replace("-", "_")
+            border = {"gate": "{}", "choice": "{}"}.get(item["kind"], "[]")
+            lines.append(f'    {symbols[node]}{border[0]}"{label}"{border[1]}')
     out = defaultdict(list)
     for edge in edges:
         a, b = edge["subject"], edge["object"]
@@ -126,8 +134,9 @@ def diagram(sheet, nodes, edges, captions):
         caption = captions.get(edge["id"], "")
         require(not caption or (LABEL.fullmatch(caption) and len(caption) <= 30), "Invalid branch label")
         out[a].append((edge["predicate"], caption, b))
-        tag = f"|{caption}|" if caption else ""
-        lines.append(f"    {symbols[a]} -->{tag} {symbols[b]}")
+        if draw:
+            tag = f"|{caption}|" if caption else ""
+            lines.append(f"    {symbols[a]} -->{tag} {symbols[b]}")
     todo = [first]
     seen = set()
     while todo:
@@ -154,7 +163,7 @@ def diagram(sheet, nodes, edges, captions):
     for _ in nodes:
         ends.update(n for n, routes in out.items() if any(b in ends for _, _, b in routes))
     require(seen == ends, key + " contains a route with no exit")
-    return "\n".join(lines) + "\n"
+    return "\n".join(lines) + "\n" if draw else None
 
 
 def block(key, graph):
@@ -184,9 +193,9 @@ def guide(name, rows, scopes, graphs):
     """Group reader decisions and preserve ordinary Markdown heading targets on GitHub."""
     title, summary = INTRO[name]
     parts = [f"# {title}", "[AI-generated text](#ai-generation-details)",
-             f"{name} · Guide {EDITION} · 22 December 2026 · Project direction by Gunwoo Park",
+             f"{name} · Guide {EDITION} · 26 December 2026 · Project direction by Gunwoo Park",
              summary, "[Collection](README.md) · [Terminal examples](SCRIPTS.md) · "
-             "[Offline illustrated guide](WORKFLOWS.html) · [Edit these diagrams](#edit-these-diagrams)",
+             "[Offline guide](WORKFLOWS.html) · [Edit this guide](#edit-this-guide)",
              "## Find a decision"]
     if name == "wb-plugins":
         parts.insert(-1, "Read the [security guide](wb-security-intake/SECURITY.md) for Docker sbx, MCP, OAuth, "
@@ -197,47 +206,51 @@ def guide(name, rows, scopes, graphs):
     for group, members in groups.items():
         parts.append(f"**{group}**\n\n" + "\n".join(
             f"- [{row['title']}](#{anchor(row['title'])})" for row in members))
-    parts.append("Follow the arrow out of each decision. A condition describes the check to make. "
-                 "Only the responsible person or service can authorize the action. "
-                 "Each diagram has a text explanation and a separate Mermaid source.")
+    parts.append("Check the purpose, limit and owner before acting. Only the responsible person "
+                 "or service can authorize the action.")
     for row in rows:
         key = row["id"]
-        path, graph = graphs[key]
         scope = scopes[key]
         owner = row["source"]
+        links = []
         if Path(row["entry"]).name == "SECURITY.md":
             owner = row["entry"] + "#" + anchor(row["title"])
-        parts += ["## " + row["title"], f"**{row['component']}** · {row['edition']}", scope["purpose"], block(key, graph),
-                  scope["limit"], f"[Owner guide]({owner}) · [Mermaid source]({path}) · "
-                  f"[All decisions](#find-a-decision)"]
-    parts += ["## Edit these diagrams",
-              "The [operational records](diagrams/records.json) name the component, scope, "
-              "direction, choice, condition and stop. Each sheet records its source and edition. "
-              "Refer to a diagram by collection and ID together. The Studio template and application are separate. "
-              "Use the diagram tools in the documentation template with the reviewed wb-ontology reader. "
-              "Prepare a fresh candidate and compare the raw file with each Markdown fence before replacing a copy. "
-              "A reader needs neither tool to open this page.",
+        links.append(f"[Owner guide]({owner})")
+        parts += ["## " + row["title"], f"**{row['component']}** · {row['edition']}", scope["purpose"]]
+        if row["display"] == "guide":
+            path, graph = graphs[key]
+            parts.append(block(key, graph))
+            links.append(f"[Mermaid source]({path})")
+        elif row["display"] == "entry" and not owner.startswith(row["entry"]):
+            links.append(f"[Diagram in the package]({row['entry']})")
+        links.append("[All decisions](#find-a-decision)")
+        parts += [scope["limit"], " · ".join(links)]
+    parts += ["## Edit this guide",
+              "Find the question and its source edition in the [operational records](diagrams/records.json). "
+              "Correct the rule with the owner. Use text unless a diagram makes a difficult decision easier. "
+              "Rebuild with the documentation template and the reviewed wb-ontology reader. "
+              "Compare the candidate with the source and inspect the offline page before replacing a copy.",
               "## Author and project information",
               "Gunwoo Park is the author and Project Director of [Agentic Workbench](https://github.com/gwpark-git/agentic-workbench).",
               "## AI generation details",
-              "OpenAI Codex (GPT-6) assisted with the English explanations, diagrams and local checks. "
-              "The diagrams describe the named source edition. A site must verify its own configuration and permissions.",
+              "OpenAI Codex (GPT-6) assisted with the English explanations and local checks. "
+              "A site must verify its own configuration and permissions.",
               "## Software citations and license records",
               "| Material | Citation or notice to retain |\n|---|---|\n"
-              "| **wb documentation and wb-ontology** | Gunwoo Park. The documentation template 1.1.0 projects "
-              "operational records checked with wb-ontology 0.1.0. Retain the [project license](LICENSE) and separate component notices. |\n"
-              "| **Mermaid and the offline reader** | Mermaid 11.6.0 in Quarto 1.8.26 drew the local diagrams. "
-              "Retain the Mermaid MIT notice if distributing the renderer. The reader contains static drawings only. "
-              "GitHub selects its own renderer. |\n"
+              "| **wb documentation and wb-ontology** | Gunwoo Park. The documentation template 1.3.0 projects "
+              "operational records checked with wb-ontology 0.1.1. Retain the [project license](LICENSE) and separate component notices. |\n"
               "| **Local tools** | CPython 3.13.5 checked the records. Pandoc 3.6.3 converted Markdown. "
               "Keep the PSF and GPL notices respectively with any redistributed tools. |\n"
-              "| **Offline artwork** | Node.js 24.22.2 and Playwright Core 1.65.0 drove Chromium 156.0.8078.79 "
-              "to render SVG locally. Retain the Node MIT, Playwright Apache 2.0 and Chromium BSD and third-party "
+              "| **Offline reader** | Node.js 24.22.2 and Playwright Core 1.65.0 drove Chromium 156.0.8078.79 "
+              "to prepare the local page. Retain the Node MIT, Playwright Apache 2.0 and Chromium BSD and third-party "
               "notices if redistributing the tools. |"]
+    if any(row["display"] == "guide" for row in rows):
+        parts[-1] += ("\n| **Drawings** | Mermaid 11.6.0 from Quarto 1.8.26 created static SVG. "
+                      "Keep the MIT notice with the renderer. GitHub selects its own renderer. |")
     return "\n\n".join(parts) + "\n"
 
 
-def project(root, api):
+def project(root, api, *, candidate=False):
     """Join the catalog and the typed reader, then prepare a complete in-memory candidate."""
     root = safe_path(root)
     template = api.load(HERE / "template.json")
@@ -259,16 +272,17 @@ def project(root, api):
             "Missing, duplicate or unexpected catalog member")
     require(len({anchor(s["title"]) for s in sheets}) == len(ids), "Duplicate heading")
     require(all(v == "observed" for v in reading.states.values()), "Resolve unavailable sources first")
-    require(set(model.questions) == {k + ".review" for k in ids}, "Expected one evidence question per diagram")
+    require(set(model.questions) == {k + ".review" for k in ids}, "Expected one evidence question per sheet")
     require(all(a["evidence_complete"] and a["status"] == "review" for a in reading.results.values()),
             "Resolve the recorded evidence first")
     captions = {row["edge"]: row["label"] for row in records["tables"]["captions"]}
     require(captions.keys() <= model.links.keys() and len(captions) == len(records["tables"]["captions"]),
             "Each caption needs a distinct directed link")
-    require(all(x["scope"] in ids for x in model.entries.values()), "Every record needs a diagram")
+    require(all(x["scope"] in ids for x in model.entries.values()), "Every record needs a declared question")
     graphs, files, placements = {}, {}, defaultdict(set)
     for s in sheets:
         key, component, entry = s["id"], s["component"], s["entry"]
+        require(s["display"] in ("text", "guide", "entry"), "Choose text, guide or entry for " + key)
         require(KEY.fullmatch(key) and KEY.fullmatch(component), "Unsafe sheet identifier")
         require(component == name or key == component or s in supplements, "Use the catalog ID for " + component)
         require(re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9 -]*\??", s["title"])
@@ -286,7 +300,9 @@ def project(root, api):
         edges = [e for e in model.links.values() if e["scope"] == key]
         q = model.questions[key + ".review"]
         expected = {e["id"]: "restriction" if e["predicate"] == "fails" else "basis" for e in edges}
-        require({u["ref"]: u["role"] for u in q["uses"]} == expected and len(q["uses"]) == len(edges),
+        if not edges and len(nodes) == 1 and s["display"] == "text":
+            expected = {s["first"]: "basis"}
+        require({u["ref"]: u["role"] for u in q["uses"]} == expected and len(q["uses"]) == len(expected),
                 "All routes including refusals must be reviewed in " + key)
         for r in [*nodes.values(), *edges, q]:
             require((r["owner"], r["source"], r["revision"]) == (component, s["source"], s["edition"]),
@@ -298,24 +314,33 @@ def project(root, api):
                     "The security supplement must match its component")
         graph = diagram(s, nodes, edges, captions)
         path = str(Path(entry).parent / "diagrams" / (key + ".mmd"))
+        keys = placements[entry]  # Even a plain entry must be present and free of obsolete markers.
+        if graph is None:
+            if not candidate:
+                require(not member_path(root, path).exists(), "Review unselected drawing " + path)
+            continue
         graphs[key] = (path, graph)
         files[path] = graph
-        # The first route is on the landing page. Other collection topics live in the detailed guide.
-        if entry != "README.md" or s is sheets[0] or component != name:
-            placements[entry].add(key)
+        if s["display"] == "entry":
+            keys.add(key)
     files["WORKFLOWS.md"] = guide(name, sheets, records["scopes"], graphs)
     for entry, keys in placements.items():
         doc = read_bytes(member_path(root, entry)).decode("utf-8")
-        require(Counter(MARKER.findall(doc)) == Counter(keys) and doc.count(END) == len(keys),
+        require(doc.strip() and Counter(MARKER.findall(doc)) == Counter(keys)
+                and doc.count("<!-- wb:diagram ") == doc.count(END) == len(keys),
                 "Review placements in " + entry)
         for key in sorted(keys):
             doc = replace(doc, key, graphs[key][1])
         if entry.endswith("/SECURITY.md"):
-            for key in keys:
-                question = model.questions[key + ".review"]["text"]
-                section = doc.partition("## " + question + "\n")[2].split("\n## ", 1)[0]
-                require(block(key, graphs[key][1]) in section, "Check security heading for " + key)
-        files[entry] = doc
+            for sheet in supplements:
+                key = sheet["id"]
+                title = "## " + sheet["title"] + "\n"
+                section = doc.partition(title)[2].split("\n## ", 1)[0]
+                require(doc.count(title) == 1 and section.strip(), "Check security heading for " + key)
+                if key in keys:
+                    require(block(key, graphs[key][1]) in section, "Check security heading for " + key)
+        if keys or entry.endswith("/SECURITY.md"):
+            files[entry] = doc
     return files, len(sheets), len(catalog)
 
 
@@ -323,7 +348,7 @@ def main():
     """Check selected files by default. Write only to a new directory outside the source."""
     p = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     p.add_argument("collection", type=Path, help="Local development collection")
-    p.add_argument("--ontology", required=True, type=Path, help="Trusted wb-ontology 0.1.0 package to import")
+    p.add_argument("--ontology", required=True, type=Path, help="Trusted wb-ontology 0.1.1 package to import")
     mode = p.add_mutually_exclusive_group()
     mode.add_argument("--output", type=Path, help="New candidate directory. Omit to check the current files")
     mode.add_argument("--reader", nargs="?", const="workflows", choices=("workflows", "security"),
@@ -332,7 +357,7 @@ def main():
     require(not any(".." in p.parts for p in (args.collection, args.ontology, args.output) if p),
             "Use physical paths without parent traversal")
     root = safe_path(args.collection)
-    files, count, size = project(root, load_owner(args.ontology))
+    files, count, size = project(root, load_owner(args.ontology), candidate=bool(args.output))
     if args.output:
         dest = safe_path(args.output)
         require(not dest.is_relative_to(root) and not dest.is_relative_to(HERE.parent)
@@ -351,7 +376,8 @@ def main():
         require(which in files, "This collection has no such guide")
         sys.stdout.buffer.write(files[which].encode("utf-8"))
         return
-    print(json.dumps(dict(mode="candidate" if args.output else "checked", diagrams=count, components=size,
+    print(json.dumps(dict(mode="candidate" if args.output else "checked", questions=count, components=size,
+                          diagrams=sum(name.endswith(".mmd") for name in files),
                           files=len(files), guide_sha256=hashlib.sha256(files["WORKFLOWS.md"].encode()).hexdigest())))
 
 

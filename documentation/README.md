@@ -2,32 +2,32 @@
 
 [AI-generated text](#ai-assistance)
 
-**Documentation 1.1.0 · Project direction by Gunwoo Park**
+**Documentation 1.3.0 · Project direction by Gunwoo Park**
 
 A standalone copy contains the local catalog, planner, examples and [license](LICENSE). Use the discovery command below from the copied directory. For other collections, the handbook, worked scientific examples and links beginning with `../`, open this folder inside the complete wb-templates collection. The planner works without those siblings. Rebuilding the full site requires the collection and its separate tools.
 
 ## Use a document structure
 
-Use `python3 -B -m wb_documentation discover` from this directory with Python 3.11 or later. Look for version 1.1.0. Choose one of thirteen structures. [List structures and plan a small site (full collection)](../SCRIPTS.md#document-planning) before selecting a renderer. Planning leaves your document and your application untouched. A complete copy includes the [license](LICENSE), [catalog](catalog.json), schemas, tests and [diagram tools](diagrams/README.md).
+Use `python3 -B -m wb_documentation discover` from this directory with Python 3.11 or later. Look for version 1.3.0. Choose one of thirteen structures. [List structures and plan a small site (full collection)](../SCRIPTS.md#document-planning) before selecting a renderer. Planning leaves your document and your application untouched. A complete copy includes the [license](LICENSE), [catalog](catalog.json), schemas, tests and [workflow tools](diagrams/README.md).
 
-Read [the contract](docs/CONTRACT.org), [verification boundaries](docs/VERIFICATION.org)
-and [the catalog](catalog.json). Each `templates/<id>/template.json` shares
-[common definitions](definitions/common.json) and provides a `starter.md`.
-For application functions and contextual help, also read
-[feature-help pairing and coverage](docs/FEATURE_HELP.org). It separates short
-code/layout guidance, a documentation summary and detailed source procedures;
-its illustrative metadata adds no task-schema field or resolver.
-[Check a changed condition](examples/feature-impact/README.org) by hand or
-with an optional feature comparison. The existing document-plan command
-keeps its own inputs and output.
-The structures cover user guides, tutorials, how-to, technical reference,
-architecture, application manuals, Python package guides, release notes, websites, Reveal.js, PPTX,
-verification specifications and verification reports.
+Read [the contract](docs/CONTRACT.org), [verification boundaries](docs/VERIFICATION.org) and [the catalog](catalog.json). Each `templates/<id>/template.json` shares [common definitions](definitions/common.json) and provides a `starter.md`. For application functions and contextual help, also read [feature-help pairing and coverage](docs/FEATURE_HELP.org). It separates short code/layout guidance, a documentation summary and detailed source procedures; its illustrative metadata adds no task-schema field or resolver. [Check a changed condition](examples/feature-impact/README.org) by hand or with an optional feature comparison. The existing document-plan command keeps its own inputs and output. The structures cover user guides, tutorials, how-to, technical reference, architecture, application manuals, Python package guides, release notes, websites, Reveal.js, PPTX, verification specifications and verification reports.
 
-For an analysis, start with the [compact software citation and license style](examples/quarto-comparison/README.md#software-citations-and-license-records).
-It shows how to connect an actual revision to its use, attribution and notices in a closing table.
+For an analysis, start with the [compact software citation and license style](examples/quarto-comparison/README.md#software-citations-and-license-records). It shows how to connect an actual revision to its use, attribution and notices in a closing table.
 
 Include the [verification list](docs/VERIFICATION.org#verification-list) in the reader's edition. The [specification](templates/verification-spec/starter.md) and [report](templates/verification-report/starter.md) keep the same IDs from focused development checks to a combined stable recheck. A shared run can support multiple observations. Give every item its own outcome and limit.
+
+## Check paragraph breaks
+
+Use one physical line for each ordinary paragraph of an AI reply or document. Do not start a new source line at each sentence or fixed column. Leave a blank line between paragraphs. The editor or browser wraps the text to the available width. Preserve structural lines, quotations, source code and deliberate breaks.
+
+From the `documentation` directory, try a deliberately split paragraph. This optional Python 3.11+ check reads standard input and reports line ranges without rewriting the guide.
+
+```sh
+printf 'Choose the saved answer.\nOpen it in the reader.\n' |
+  python3 -IB wb_documentation/paragraphs.py --format md
+```
+
+Expect exit 3 and the range `[1, 2]`. Replace the first `\n` with a space and keep the last `\n`. Both sentences now share one source line and the check returns 0. For an Org file, use `python3 -IB wb_documentation/paragraphs.py --format org < guide.org`. Exit 2 means the input or arguments could not be checked. See the [limits](docs/CONTRACT.org#paragraphs) and [verification list](docs/VERIFICATION.org#paragraph-check).
 
 ## Choose a documentation family
 
@@ -36,27 +36,15 @@ Include the [verification list](docs/VERIFICATION.org#verification-list) in the 
 | Basic documentation (`basic`) | Project and research documentation, procedures, results and presentations | [Quarto comparison](examples/quarto-comparison/README.md) |
 | Python package guide (`python-package`) | Installation, first successful run, API and troubleshooting for a Python package | [Read a retained Workbench request with wb-python](examples/python-package/README.md) |
 
-The [catalog](catalog.json) assigns each structure to a family. `discover`
-shows those family IDs, and `plan` selects an individual template such as
-`user-guide` or `python-package-guide`. Use a family for the reader's purpose
-and choose the output separately.
+The [catalog](catalog.json) assigns each structure to a family. `discover` shows those family IDs, and `plan` selects an individual template such as `user-guide` or `python-package-guide`. Use a family for the reader's purpose and choose the output separately.
 
-The basic preset combines Markdown chapters into a continuous report and a
-Reveal.js deck with a physical-quantity comparison, linked data and a source
-diff. The Python preset pairs its [starter](templates/python-package-guide/starter.md)
-with the wb-python reader layout, including a hierarchical outline, copy
-buttons and an Edit route. Both examples have direct render commands. The
-catalog CLI supplies plan/build support. To reproduce the Python example's
-exact visual layout, use its dedicated render command.
+The basic preset combines Markdown chapters into a continuous report and a Reveal.js deck with a physical-quantity comparison, linked data and a source diff. The Python preset pairs its [starter](templates/python-package-guide/starter.md) with the wb-python reader layout, including a hierarchical outline, copy buttons and an Edit route. Both examples have direct render commands. The catalog CLI supplies plan/build support. To reproduce the Python example's exact visual layout, use its dedicated render command.
 
 See the [worked examples](#documentation-families) in this copy. A standalone copy can render both examples with the accompanying commands.
 
-The [scientific-publishing template (full collection)](../scientific-publishing/README.md) provides
-Org-first rendering and [format presets (full collection)](../scientific-publishing/presets/README.md).
+The [scientific-publishing template (full collection)](../scientific-publishing/README.md) provides Org-first rendering and [format presets (full collection)](../scientific-publishing/presets/README.md).
 
-Use the [scientific profile review guide](docs/SCIENTIFIC_PROFILES.md)
-to document interactive views of stored quantities and to select the mBLA or
-BD–MC analysis route.
+Use the [scientific profile review guide](docs/SCIENTIFIC_PROFILES.md) to document interactive views of stored quantities and to select the mBLA or BD–MC analysis route.
 
 ```sh
 PYTHONPATH=/path/documentation python3 -m wb_documentation discover
@@ -70,31 +58,13 @@ PYTHONPATH=/path/documentation python3 -m wb_documentation impact \
   --task task.json --baseline /previous/documentation-plan.json
 ```
 
-The task's `mode` defaults to `documentation-only`. `evidence-review` reviews
-existing source-version evidence. `executable-verification` requires a separate
-explicit authorization and a caller-owned fixed recipe; this engine never starts
-application tests. Modes grant no execution, privilege, release or scientific
-authority. Publication QA checks generated documents independently of claim
-evidence. Static plan/review never invoke a subprocess.
+The task's `mode` defaults to `documentation-only`. `evidence-review` reviews existing source-version evidence. `executable-verification` requires a separate explicit authorization and a caller-owned fixed recipe; this engine never starts application tests. Modes grant no execution, privilege, release or scientific authority. Publication QA checks generated documents independently of claim evidence. Static plan/review never invoke a subprocess.
 
-Website adaptation assembles the publisher's generated QMD fragments into one
-page per explicit source and supplies a searchable hierarchical sidebar, right
-“On this page” navigation, code copying, native math/images, source links and
-document version. Source content cannot supply Quarto execution/configuration.
-Same-origin search JSON is enabled only for the generated, separately served
-static documentation site; this adapter changes no application API permissions.
-Reveal.js/PPTX default to a paired output request; each render attempt survives
-later failure. The optional [presentation layout](presentation/README.md) offers
-additional editable PowerPoint and browser presentation design.
+Website adaptation assembles the publisher's generated QMD fragments into one page per explicit source and supplies a searchable hierarchical sidebar, right “On this page” navigation, code copying, native math/images, source links and document version. Source content cannot supply Quarto execution/configuration. Same-origin search JSON is enabled only for the generated, separately served static documentation site; this adapter changes no application API permissions. Reveal.js/PPTX default to a paired output request; each render attempt survives later failure. The optional [presentation layout](presentation/README.md) offers additional editable PowerPoint and browser presentation design.
 
-Copy this child with its license and guides. Document builds additionally need
-the separately copied scientific-publishing child and an explicitly selected
-Quarto. No original-workspace path, private Profile, transcript or dataset is
-needed. Generated products and application evidence stay outside this source.
-MIT covers the first-party tools. Keep each example’s terms and notices. Dependencies and supplied content retain their own terms.
+Copy this child with its license and guides. Document builds additionally need the separately copied scientific-publishing child and an explicitly selected Quarto. No original-workspace path, private Profile, transcript or dataset is needed. Generated products and application evidence stay outside this source. MIT covers the first-party tools. Keep each example’s terms and notices. Dependencies and supplied content retain their own terms.
 
-Project direction: Gunwoo Park. Local preparation does not claim publication,
-scientific validation or universal input isolation.
+Project direction: Gunwoo Park. Local preparation does not claim publication, scientific validation or universal input isolation.
 
 ## From the question to the reading
 
@@ -104,11 +74,7 @@ The [worked methods (full collection)](../methods/README.md) include finding a m
 
 ## An introduction to ontology
 
-Can a record with no arrows on a map affect four decisions? Start with
-the [interactive worksheet (full collection)](../methods/ontology-decisions/views/report.html)
-or the [short slides (full collection)](../methods/ontology-decisions/views/slides.html).
-[Follow the example by hand (full collection)](../methods/ontology-decisions/README.md),
-[choose a Template (full collection)](../ontology/README.md) or [compare the releases](changes-0.7.0.md).
+Can a record with no arrows on a map affect four decisions? Start with the [interactive worksheet (full collection)](../methods/ontology-decisions/views/report.html) or the [short slides (full collection)](../methods/ontology-decisions/views/slides.html). [Follow the example by hand (full collection)](../methods/ontology-decisions/README.md), [choose a Template (full collection)](../ontology/README.md) or [compare the releases](changes-0.7.0.md).
 
 ## Collection guide
 
@@ -125,13 +91,9 @@ or the [short slides (full collection)](../methods/ontology-decisions/views/slid
 
 ## Scientific templates
 
-- [mBLA modernization (full collection)](../wb-mbla/README.md), [inlet velocity validation (full collection)](../wb-mbla/docs/INLET_VELOCITY.org),
-  [profile guide (full collection)](../wb-mbla/modern-lv2/docs/PROFILE_EXPLORER.md),
-  and the [interactive regression and site examples (full collection)](../wb-mbla/modern-lv2/tools/profile-explorer.html)
-- [BD–MC modernization (full collection)](../wb-bd-mc/docs/MODERNIZATION_LEVELS.org), [build and use (full collection)](../wb-bd-mc/docs/BUILD_AND_USAGE.md),
-  and the [Carnahan–Starling pressure comparison (full collection)](../examples/bdmc-eos/README.md)
-- [Plot styles (full collection)](../plot-styles/README.md), [wb-style (full collection)](../wb-style/README.md),
-  and [scientific CSV I/O (full collection)](../scientific-io/README.md)
+- [mBLA modernization (full collection)](../wb-mbla/README.md), [inlet velocity validation (full collection)](../wb-mbla/docs/INLET_VELOCITY.org), [profile guide (full collection)](../wb-mbla/modern-lv2/docs/PROFILE_EXPLORER.md), and the [interactive regression and site examples (full collection)](../wb-mbla/modern-lv2/tools/profile-explorer.html)
+- [BD–MC modernization (full collection)](../wb-bd-mc/docs/MODERNIZATION_LEVELS.org), [build and use (full collection)](../wb-bd-mc/docs/BUILD_AND_USAGE.md), and the [Carnahan–Starling pressure comparison (full collection)](../examples/bdmc-eos/README.md)
+- [Plot styles (full collection)](../plot-styles/README.md), [wb-style (full collection)](../wb-style/README.md), and [scientific CSV I/O (full collection)](../scientific-io/README.md)
 - [wb-python reader guide and API reference (full collection)](../wb-python/README.md)
 
 ## Documentation families
@@ -145,11 +107,7 @@ The Quarto comparison report and deck were refreshed on 12 December. The Python 
 
 ## Build and read the HTML edition
 
-Follow the [README build command (full collection)](../README.md#build-the-html-site) to render the selected documentation with Quarto.
-Open the generated site from its output directory so relative links to PDF, CSV and
-source files resolve. **Source** opens the maintained Markdown or Org file.
-**Edit** in a formatted report, Python guide or slide deck opens the
-editing instructions within that document.
+Follow the [README build command (full collection)](../README.md#build-the-html-site) to render the selected documentation with Quarto. Open the generated site from its output directory so relative links to PDF, CSV and source files resolve. **Source** opens the maintained Markdown or Org file. **Edit** in a formatted report, Python guide or slide deck opens the editing instructions within that document.
 
 [Author and project information](#author-and-project-information)
 
@@ -157,29 +115,9 @@ editing instructions within that document.
 
 Start with a user action and the result they should recognize. Pick a structure from the catalog, keep its version and identify a source for the claim. Use a short example with its prerequisites and side effects.
 
-<!-- wb:diagram documentation -->
-```mermaid
-flowchart TD
-    accTitle: Which example belongs in a manual?
-    n_reader["Reader with a task"]
-    n_pick["Choose a guide or tutorial"]
-    n_source["Current feature and evidence"]
-    n_ok{"Does the example match this edition?"}
-    n_no["Correct the example or label the gap"]
-    n_show["Show action and expected result"]
-    n_done["Include the recovery path"]
-    n_reader --> n_pick
-    n_pick --> n_source
-    n_source --> n_ok
-    n_ok -->|No| n_no
-    n_ok -->|Yes| n_show
-    n_show --> n_done
-```
-<!-- /wb:diagram -->
-
 If a command can change data, show its boundary before the example. Keep the approved source, expected observation and an explanation of how to recover from a typical error.
 
-[Mermaid source](diagrams/documentation.mmd) · [Diagram provenance](#ai-assistance)
+[Guide provenance](#ai-assistance)
 
 ## Author and project information
 
@@ -187,4 +125,4 @@ Gunwoo Park originated and directs [Agentic Workbench](https://github.com/gwpark
 
 ## AI assistance
 
-OpenAI Codex (GPT-6) assisted with the English instructions, diagram projection, practical examples and checks for this edition. The examples, scientific sources and renderer assets retain their own attribution.
+OpenAI Codex (GPT-6) assisted with the English instructions, decision records, practical examples and checks for this edition. The examples, scientific sources and renderer assets retain their own attribution.

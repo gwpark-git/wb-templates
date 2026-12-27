@@ -1,4 +1,4 @@
-"""Reproduce the register lesson with a trusted wb-ontology 0.1.0. MIT license."""
+"""Reproduce the register lesson with a trusted wb-ontology 0.1.1 or the original 0.1.0. MIT license."""
 from argparse import ArgumentParser
 from hashlib import sha256
 from pathlib import Path
@@ -87,8 +87,8 @@ def run(plugin):
     lib = plugin / "scripts"
     sys.path.insert(0, str(lib))
     import wb_ontology as api
-    check(Path(api.__file__).resolve().parent == lib / "wb_ontology" and api.VERSION == "0.1.0",
-          "Use a trusted copy of wb-ontology 0.1.0")
+    check(Path(api.__file__).resolve().parent == lib / "wb_ontology" and api.VERSION in ("0.1.0", "0.1.1"),
+          "Use a trusted copy of wb-ontology 0.1.1 or 0.1.0")
     names = ("template.json", "records.json", "question.json")
     pins = {k: fingerprint(REFERENCE / k) for k in names}
     model = api.Model(api.load(REFERENCE / names[0]), api.load(REFERENCE / names[1]))
@@ -125,7 +125,15 @@ def main():
                 out.write(text)
             print("Created", args.save)
         else:
-            check((HERE / "observations.json").read_bytes() == text.encode(), "Saved observations differ")
+            # The worksheet records the original reader. Keep its exact bytes and
+            # require all observations to match under either reviewed edition.
+            original = (HERE / "observations.json").read_bytes()
+            check(sha256(original).hexdigest() == "79b80e647c96ecf55dff4e77bc26a4cf394d6fb7e0690d02bcb37aedc1208dd2",
+                  "Saved worksheet differs from the original edition")
+            reference = dict(json.loads(original), version=results["version"])
+            expected = json.dumps(reference, indent=2, sort_keys=True) + "\n"
+            check(text == expected, "Saved observations differ")
+            print("Reader", results["version"], "matched the worksheet recorded with 0.1.0.")
             print("Reproduced all 32 cases, four policies and three goals. Original reading restored.")
         print("Gunwoo Park · MIT · retain both package notices. CPython uses the PSF license.")
     except (OSError, ImportError, ValueError, KeyError) as error:
